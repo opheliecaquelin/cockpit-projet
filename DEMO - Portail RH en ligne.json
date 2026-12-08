@@ -396,7 +396,7 @@
         "titre": "Licences de l'éditeur de paie livrées en retard",
         "description": "Les licences de production n'ont pas été livrées à la date prévue.",
         "impact": "Impossible de préparer l'environnement de pré-production : la recette risque de glisser.",
-        "p": 3,
+        "p": 2,
         "g": 3,
         "critForce": null,
         "statut": "survenu",
@@ -419,8 +419,9 @@
             "texte": "Utiliser les licences de test pour la pré-production en attendant",
             "responsable": "Thomas Petit",
             "echeance": "2026-11-24",
-            "fait": false,
-            "creeLe": "2026-11-24"
+            "fait": true,
+            "creeLe": "2026-11-24",
+            "faitLe": "2026-11-25"
           }
         ],
         "initial": {
@@ -434,9 +435,14 @@
             "date": "2026-11-10",
             "p": 3,
             "g": 3
+          },
+          {
+            "date": "2026-11-25",
+            "p": 2,
+            "g": 3
           }
         ],
-        "resoluLe": "2026-11-19"
+        "resoluLe": "2026-11-25"
       },
       {
         "id": "pbdemo2",
@@ -761,7 +767,28 @@
           "notes": "",
           "verrou": false,
           "annulee": false,
-          "dateInitiale": "2026-09-07"
+          "dateInitiale": "2026-09-07",
+          "kick": {
+            "check": {},
+            "messages": "",
+            "regles": "Les décisions sont tracées dans le journal des décisions\nToute demande de changement de périmètre passe par une demande formalisée\nLes comptes rendus sont diffusés sous 48 h\nUn point bloquant est remonté au chef de projet dès qu'il apparaît\nLes documents du projet sont rangés dans l'espace partagé",
+            "outils": "",
+            "etapes": "",
+            "questions": "",
+            "diapos": [
+              "titre",
+              "odj",
+              "contexte",
+              "perimetre",
+              "equipe",
+              "gouvernance",
+              "planning",
+              "risques",
+              "regles",
+              "etapes",
+              "questions"
+            ]
+          }
         },
         {
           "id": "k12zmfiy8tq3",
@@ -1585,13 +1612,12 @@
               "odj",
               "meteo",
               "backlog",
-              "ecarts",
               "actions",
               "releve",
               "gonogo",
               "decisions",
-              "budget",
-              "etapes"
+              "etapes",
+              "avancement"
             ],
             "connues": [
               "titre",
@@ -2355,66 +2381,6 @@
         "notes": ""
       },
       {
-        "id": "w49w8rm98tq3",
-        "auto": true,
-        "cle": "47fiwx7t8tq3:dtx7bseh8tq3",
-        "texte": "✉️ Envoyer l'invitation",
-        "responsable": "",
-        "echeance": "2026-11-20",
-        "fait": false,
-        "creeLe": "2026-11-18",
-        "source": {
-          "type": "reunion",
-          "id": "47fiwx7t8tq3"
-        },
-        "notes": ""
-      },
-      {
-        "id": "pgbx1e2h8tq3",
-        "auto": true,
-        "cle": "47fiwx7t8tq3:hwdc4ck48tq3",
-        "texte": "🏛️ Préparer le copil (météo, faits marquants, décisions attendues)",
-        "responsable": "",
-        "echeance": "2026-11-25",
-        "fait": false,
-        "creeLe": "2026-11-18",
-        "source": {
-          "type": "reunion",
-          "id": "47fiwx7t8tq3"
-        },
-        "notes": ""
-      },
-      {
-        "id": "zd1jw8rt8tq3",
-        "auto": true,
-        "cle": "47fiwx7t8tq3:m380o8b28tq3",
-        "texte": "📤 Envoyer le support",
-        "responsable": "",
-        "echeance": "2026-11-27",
-        "fait": false,
-        "creeLe": "2026-11-18",
-        "source": {
-          "type": "reunion",
-          "id": "47fiwx7t8tq3"
-        },
-        "notes": ""
-      },
-      {
-        "id": "7uhqfda38tq3",
-        "auto": true,
-        "cle": "47fiwx7t8tq3:rkz4wdzo8tq3",
-        "texte": "📝 Envoyer le compte rendu et le relevé de décisions",
-        "responsable": "",
-        "echeance": "2026-12-02",
-        "fait": false,
-        "creeLe": "2026-11-18",
-        "source": {
-          "type": "reunion",
-          "id": "47fiwx7t8tq3"
-        },
-        "notes": ""
-      },
-      {
         "id": "y2b9njzka1qz",
         "texte": "Organiser l'atelier interface paie",
         "responsable": "Thomas Petit",
@@ -2500,6 +2466,18 @@
           "id": "w30p3vgs8tq3"
         },
         "notes": ""
+      },
+      {
+        "id": "eky0muttnznt",
+        "texte": "Commander les environnements dès le cadrage",
+        "responsable": "",
+        "echeance": "",
+        "fait": false,
+        "creeLe": "2026-11-25",
+        "source": {
+          "type": "libre"
+        },
+        "notes": "Issue du RETEX : Les environnements de test n'étaient pas prêts au sprint 1"
       }
     ],
     "decisions": [
@@ -2727,7 +2705,8 @@
         "cause": "Demande faite trop tard à l'infrastructure",
         "recommandation": "Commander les environnements dès le cadrage",
         "phase": "",
-        "partage": true
+        "partage": true,
+        "actionId": "eky0muttnznt"
       },
       {
         "id": "demo0016",
@@ -3607,7 +3586,12 @@
           "demo000g": "C"
         },
         "qo9qf3alb1hn": {
-          "demo000b": "R"
+          "demo000b": "R",
+          "demo000a": "A"
+        },
+        "21u27e0db1hn": {
+          "demo000e": "R",
+          "demo000a": "A"
         }
       }
     },
@@ -3678,6 +3662,32 @@
     },
     "flash": {
       "2026-11-16": {
+        "meteo": {
+          "global": "pluie",
+          "delais": "nuage",
+          "budget": "soleil",
+          "perimetre": "nuage",
+          "equipe": "soleil"
+        },
+        "faits": "",
+        "attention": "",
+        "besoins": "",
+        "envoyeLe": ""
+      },
+      "2026-11-23": {
+        "meteo": {
+          "global": "pluie",
+          "delais": "nuage",
+          "budget": "soleil",
+          "perimetre": "nuage",
+          "equipe": "soleil"
+        },
+        "faits": "",
+        "attention": "",
+        "besoins": "",
+        "envoyeLe": ""
+      },
+      "2026-12-07": {
         "meteo": {
           "global": "pluie",
           "delais": "nuage",
@@ -4120,9 +4130,22 @@
         "budget": 46
       },
       "2026-11-23": {
-        "meteo": 1,
+        "meteo": 2,
         "reel": 65,
         "temps": 39,
+        "backlog": 65,
+        "risques": 4,
+        "critiques": 2,
+        "problemes": 1,
+        "retard": 6,
+        "glissement": 24,
+        "budget": 46
+      },
+      "2026-12-07": {
+        "sante": 51,
+        "meteo": 2,
+        "reel": 65,
+        "temps": 46,
         "backlog": 65,
         "risques": 4,
         "critiques": 2,
@@ -4168,6 +4191,103 @@
         "2026-10": "2.0",
         "2026-11": "2.4"
       }
+    },
+    "sante": {
+      "acceptees": {}
+    },
+    "coach": {},
+    "tolerance": {
+      "actifs": {
+        "delai": true,
+        "budget": true,
+        "perimetre": true,
+        "risques": true,
+        "backlog": true,
+        "qualite": true
+      },
+      "delai": {
+        "o": 5,
+        "r": 10
+      },
+      "budget": {
+        "o": 3,
+        "r": 5
+      },
+      "perimetre": {
+        "oj": 10,
+        "ok": 5,
+        "rj": 20,
+        "rk": 10
+      },
+      "risques": {
+        "o": 7,
+        "r": 15
+      },
+      "backlog": {
+        "o": 5,
+        "r": 10
+      },
+      "qualite": {
+        "jours": 15
+      },
+      "qui": "sponsor",
+      "delaiH": 48,
+      "escalades": {},
+      "vu": {
+        "delai": "2026-12-07"
+      }
+    },
+    "benefices": {
+      "lignes": [],
+      "dates": {}
+    },
+    "conduite": {
+      "populations": []
+    },
+    "profil": {
+      "taille": "grand",
+      "approche": "",
+      "presta": false,
+      "methode": "",
+      "aCompleter": true
+    },
+    "renouvellements": [],
+    "mep": {
+      "intervenants": [],
+      "taches": [],
+      "jalonId": "",
+      "debut": "",
+      "fin": "",
+      "nonRetour": "",
+      "hypercareFin": "",
+      "retour": "",
+      "comm": ""
+    },
+    "qualite": {
+      "tests": {
+        "mode": "ici",
+        "outil": "",
+        "lien": "",
+        "resume": {
+          "total": "",
+          "joues": "",
+          "ok": "",
+          "ko": "",
+          "majLe": ""
+        }
+      },
+      "anomalies": {
+        "mode": "ici",
+        "outil": "",
+        "lien": ""
+      },
+      "campagnes": [],
+      "cas": [],
+      "anos": []
+    },
+    "formation": {
+      "sessions": [],
+      "ressources": []
     }
   },
   "personnes": [

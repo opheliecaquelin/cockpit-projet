@@ -4,6 +4,7 @@
   const localeTag = () => window.I18N?.language === "en" ? "en-GB" : "fr-FR";
   const dayAbbr = () => window.I18N?.t("planning.dayAbbreviation") || "j";
   const severityCode = () => window.I18N?.language === "en" ? "S" : "G";
+
   // ═══════════════ Constantes
   const KEY = "radar-risques-v1";
   const CATS = window.CATEGORIES;
@@ -45,28 +46,31 @@
       pages: [PG("🪪", "Fiche et interlocuteurs", "identite", "fiche"), PG("📝", "Réunions (entretiens)", "instances", "reunions"), PG("⚖️", "Décisions", "decisions", "decisions"), PG("🧩", "Templates", "livrables", "templates")], tpl: ["besoin", "entretien"],
       criteres: [["Au moins 3 interlocuteurs identifiés", p => p.interlocuteurs.length >= 3], ["Au moins un entretien utilisateur réalisé", p => p.planning ? (p.planning.reunions || []).some(r => r.type === "entretien" && !r.annulee && (r.cr || r.date < today())) : null], ["Expression de besoin validée", p => livOk(p, d => /besoin/i.test(d.titre))]] },
     { id: "cadrage", nom: "Cadrage", court: "Cadrage", emoji: "🧭", defaut: true, desc: "Note de cadrage, planning, organisation, risques",
-      pages: [PG("🪪", "Fiche d'identité", "identite", "fiche"), PG("🧩", "Matrice RACI", "identite", "raci"), PG("🗓️", "Planification", "planif", "frise"), PG("🎯", "Registre des risques", "risques", "registre"), PG("📝", "Réunions (lancement, cadrage)", "instances", "reunions"), PG("💶", "Budget", "budget"), PG("📚", "Livrables", "livrables", "liste")], tpl: ["cadrage", "raci"],
-      criteres: [["Objectifs et périmètre renseignés", p => !!(lignes(p.objectifs).length && lignes(p.perimetreIn).length)], ["Planning généré", p => !!p.planning?.methode], ["Matrice RACI remplie", p => !!p.raci?.activites?.some(a => Object.keys(p.raci.cells[a.id] || {}).length)], ["Au moins 3 risques identifiés", p => p.risques.length >= 3], ["Note de cadrage validée", p => livOk(p, d => /cadrage/i.test(d.titre))]] },
+      pages: [PG("🪪", "Fiche d'identité", "identite", "fiche"), PG("🧩", "Matrice RACI", "identite", "raci"), PG("🗓️", "Planification", "planif", "frise"), PG("🎯", "Registre des risques", "risques", "registre"), PG("🚀", "Kick-off", "instances", "kickoff"), PG("📝", "Réunions (cadrage)", "instances", "reunions"), PG("💶", "Budget", "budget"), PG("📚", "Livrables", "livrables", "liste")], tpl: ["cadrage", "raci"],
+      criteres: [["Objectifs et périmètre renseignés", p => !!(lignes(p.objectifs).length && lignes(p.perimetreIn).length)], ["Planning généré", p => !!p.planning?.methode], ["Matrice RACI remplie", p => !!p.raci?.activites?.some(a => Object.keys(p.raci.cells[a.id] || {}).length), p => !estPetit(p)], ["Au moins 3 risques identifiés", p => p.risques.length >= 3], ["Réunion de lancement réalisée", p => p.planning ? (p.planning.reunions || []).some(r => r.type === "lancement" && !r.annulee && (r.cr?.diffuseLe || r.date < today())) : null], ["Note de cadrage validée", p => livOk(p, d => /cadrage/i.test(d.titre))]] },
     { id: "contrat", nom: "Consultation & contractualisation", court: "Contractualisation", emoji: "🤝", defaut: false, desc: "Appel d'offres, choix du fournisseur ou du produit, négociation, contrat",
-      pages: [PG("📚", "Livrables (contrat, NDA)", "livrables", "liste"), PG("⚖️", "Décisions", "decisions", "decisions"), PG("💶", "Budget", "budget"), PG("🎯", "Risques fournisseur", "risques", "registre"), PG("🪪", "Interlocuteurs", "identite", "fiche"), PG("📝", "Réunions (soutenances, négociation)", "instances", "reunions")], tpl: ["offres", "nda"],
-      criteres: [["Fournisseur ajouté aux interlocuteurs", p => aRole(p, /fournisseur|prestataire/i)], ["Choix du fournisseur acté (décision validée)", p => p.decisions.some(d => d.statut === "validee" && /fournisseur|prestataire|éditeur|outil|offre|contrat|solution/i.test(d.titre))], ["Accord de confidentialité signé", p => livOk(p, d => d.cat === "nda")], ["Contrat signé", p => livOk(p, d => d.cat === "contrat")]] },
+      pages: [PG("🧮", "Grille de choix de la solution", "decisions", "choix"), PG("📚", "Livrables (cahier des charges, contrat, NDA, SLA)", "livrables", "liste"), PG("⚖️", "Décisions", "decisions", "decisions"), PG("💶", "Budget", "budget"), PG("🎯", "Risques fournisseur", "risques", "registre"), PG("🪪", "Interlocuteurs", "identite", "fiche"), PG("📝", "Réunions (soutenances, négociation)", "instances", "reunions")], tpl: ["offres", "nda"],
+      criteres: [["Fournisseur ajouté aux interlocuteurs", p => aRole(p, /fournisseur|prestataire/i)], ["Choix du fournisseur acté (décision validée)", p => p.decisions.some(d => d.statut === "validee" && /fournisseur|prestataire|éditeur|outil|offre|contrat|solution/i.test(d.titre))], ["Accord de confidentialité signé", p => livOk(p, d => d.cat === "nda")], ["Contrat signé", p => livOk(p, d => d.cat === "contrat")], ["Grille de choix : au moins 2 solutions notées", p => (p.choix?.solutions || []).filter(x => Object.keys(x.notes || {}).length).length >= 2, p => choixVisible(p)], ["Contrat de service (SLA) signé", p => livOk(p, d => d.cat === "sla"), p => estBuy(p)]] },
     { id: "conception", nom: "Conception", court: "Conception", emoji: "📐", defaut: false, desc: "Spécifications, maquettes, user stories",
-      pages: [PG("📚", "Livrables (spécifications)", "livrables", "liste"), PG("📈", "Backlog", "backlog"), PG("⚖️", "Décisions", "decisions", "decisions"), PG("📝", "Réunions", "instances", "reunions")], tpl: ["specs", "us"],
+      pages: [PG("📚", "Livrables (spécifications)", "livrables", "liste"), PG("📈", "Backlog", "backlog"), PG("⚖️", "Décisions", "decisions", "decisions"), PG("📝", "Réunions", "instances", "reunions"), PG("🌱", "Conduite du changement", "conduite")], tpl: ["specs", "us"],
       criteres: [["Spécifications validées", p => livOk(p, d => d.cat === "specs")], ["Backlog importé", p => !!p.backlog?.imports?.length]] },
     { id: "realisation", nom: "Réalisation", court: "Réalisation", emoji: "🛠️", defaut: true, desc: "Développement ou paramétrage, suivi au quotidien",
       pages: [PG("🗓️", "Frise du planning", "planif", "frise"), PG("🏃", "Sprints", "planif", "sprints"), PG("📈", "Backlog", "backlog"), PG("🏛️", "Réunions & copils", "instances", "reunions"), PG("✅", "Actions", "decisions", "actions"), PG("🔄", "Demandes de changement", "decisions", "changements"), PG("🎯", "Risques", "risques", "registre"), PG("💶", "Budget", "budget"), PG("📰", "Flash report", "cockpit", "flash")], tpl: ["cr", "changement"],
-      criteres: [["Fin de réalisation atteinte (jalon)", p => jalonAtteint(p, /réalisation|développement|construction/i)], ["Aucun élément bloqué dans le backlog", p => { const I = p.backlog?.imports?.slice(-1)[0]; return I ? !I.items.some(x => x.cat === "bloque") : null; }], ["Aucune action en retard", p => !p.actions.some(a => !a.fait && a.echeance && a.echeance < today())]] },
+      criteres: [["Fin de réalisation atteinte (jalon)", p => jalonAtteint(p, /réalisation|développement|construction/i)], ["Aucun élément bloqué dans le backlog", p => { const I = p.backlog?.imports?.slice(-1)[0]; return I ? !I.items.some(x => x.cat === "bloque") : null; }, p => moduleActif(p, "backlog")], ["Aucune action en retard", p => !p.actions.some(a => !a.fait && a.echeance && a.echeance < today())]] },
     { id: "recette", nom: "Recette", court: "Recette", emoji: "🧪", defaut: true, desc: "Tests par les utilisateurs, PV de recette, Go / No-Go",
-      pages: [PG("🚦", "Go / No-Go", "planif", "gonogo"), PG("📚", "Livrables (plan, PV)", "livrables", "liste"), PG("🎯", "Risques", "risques", "registre"), PG("⚖️", "Décisions", "decisions", "decisions"), PG("📈", "Backlog (anomalies)", "backlog")], tpl: ["plan-recette", "pv-recette"],
+      pages: [PG("🚦", "Go / No-Go", "planif", "gonogo"), PG("📚", "Livrables (plan, PV)", "livrables", "liste"), PG("🎯", "Risques", "risques", "registre"), PG("⚖️", "Décisions", "decisions", "decisions"), PG("📈", "Backlog (anomalies)", "backlog"), PG("🌱", "Conduite du changement", "conduite")], tpl: ["plan-recette", "pv-recette"],
       criteres: [["Plan de recette rédigé", p => livEnCours(p, d => /recette/i.test(d.titre) && /plan|cahier/i.test(d.titre))], ["PV de recette validé", p => livOk(p, d => /pv.*recette|recette.*pv/i.test(d.titre))], ["Go / No-Go prononcé", p => !!p.gonogo?.verdict]] },
+    { id: "recettemep", nom: "Recette & mise en production", court: "Recette & MEP", emoji: "🧪", defaut: false, petit: true, desc: "Petit projet : tests par les utilisateurs, PV, Go / No-Go et mise en production",
+      pages: [PG("🚦", "Go / No-Go", "planif", "gonogo"), PG("📚", "Livrables (PV, manuel)", "livrables", "liste"), PG("✅", "Actions", "decisions", "actions"), PG("🎯", "Risques", "risques", "registre"), PG("📈", "Backlog (anomalies)", "backlog"), PG("🎯", "Bénéfices", "identite", "benefices")], tpl: ["plan-recette", "pv-simple", "mep", "manuel"],
+      criteres: [["PV de recette validé", p => livOk(p, d => /pv.*recette|recette.*pv/i.test(d.titre))], ["Go / No-Go prononcé", p => !!p.gonogo?.verdict], ["Mise en production réalisée (jalon atteint)", p => jalonAtteint(p, /production|mep|bascule/i)]] },
     { id: "deploiement", nom: "Déploiement", court: "Déploiement", emoji: "🚀", defaut: true, desc: "Mise en production, formation, communication",
-      pages: [PG("🚦", "Go / No-Go", "planif", "gonogo"), PG("📚", "Livrables (manuel, tutos)", "livrables", "liste"), PG("📝", "Réunions", "instances", "reunions"), PG("✅", "Actions", "decisions", "actions")], tpl: ["mep", "communication", "manuel", "howto"],
+      pages: [PG("🚦", "Go / No-Go", "planif", "gonogo"), PG("📚", "Livrables (manuel, tutos)", "livrables", "liste"), PG("📝", "Réunions", "instances", "reunions"), PG("✅", "Actions", "decisions", "actions"), PG("🌱", "Conduite du changement", "conduite"), PG("🎯", "Bénéfices", "identite", "benefices")], tpl: ["mep", "communication", "manuel", "howto"],
       criteres: [["Mise en production réalisée (jalon atteint)", p => jalonAtteint(p, /production|mep|bascule/i)], ["Documentation utilisateur diffusée", p => livOk(p, d => ["manuel", "tuto"].includes(d.cat))], ["Fiches How-to support prêtes", p => livEnCours(p, d => d.cat === "support")]] },
     { id: "accompagnement", nom: "Accompagnement", court: "Accompagnement", emoji: "🛟", defaut: false, desc: "Support renforcé après la mise en production (hypercare)",
-      pages: [PG("✅", "Actions", "decisions", "actions"), PG("🎯", "Risques", "risques", "registre"), PG("📚", "Livrables (support)", "livrables", "liste")], tpl: ["howto"],
+      pages: [PG("✅", "Actions", "decisions", "actions"), PG("🎯", "Risques", "risques", "registre"), PG("📚", "Livrables (support)", "livrables", "liste"), PG("🌱", "Conduite du changement", "conduite"), PG("🎯", "Bénéfices", "identite", "benefices")], tpl: ["howto"],
       criteres: [["Fiches How-to support validées", p => livOk(p, d => d.cat === "support")], ["Aucun risque critique ouvert", p => !p.risques.some(r => !CLOS.has(r.statut) && crit(r) >= 9)]] },
     { id: "cloture", nom: "Clôture", court: "Clôture", emoji: "🏁", defaut: true, desc: "Bilan, retex, transfert, clôture officielle",
-      pages: [PG("🎓", "Retex", "retex"), PG("📚", "Livrables (bilan)", "livrables", "liste"), PG("💶", "Budget", "budget"), PG("📝", "Réunions (bilan de clôture)", "instances", "reunions")], tpl: ["cloture"],
+      pages: [PG("🎓", "Retex", "retex"), PG("📚", "Livrables (bilan)", "livrables", "liste"), PG("💶", "Budget", "budget"), PG("📝", "Réunions (bilan de clôture)", "instances", "reunions"), PG("🎯", "Bénéfices", "identite", "benefices")], tpl: ["cloture"],
       criteres: [["Au moins 3 enseignements de retex", p => (p.retex || []).length >= 3], ["Bilan de clôture validé", p => livOk(p, d => /bilan|clôture/i.test(d.titre))], ["Toutes les actions soldées", p => !p.actions.some(a => !a.fait && !a.auto)]] },
   ];
   const ETAPE = Object.fromEntries(ETAPES.map(e => [e.id, e]));
@@ -79,7 +83,7 @@
   const enTimeline = p => !!p && etapesDe(p).mode === "timeline" && etapesActives(p).length > 0;
   const etapesActives = p => ETAPES.filter(e => etapesDe(p).actives.includes(e.id));
   // dates proposées à partir des phases du planning (une étape peut regrouper plusieurs phases)
-  const RX_PHASE = { cadrage: /cadrage/i, conception: /spécif|concept/i, realisation: /réalis|dévelop|sprint|construction|paramétr/i, recette: /recette|test/i, deploiement: /déploi|production|bascule/i };
+  const RX_PHASE = { cadrage: /cadrage/i, conception: /spécif|concept/i, realisation: /réalis|dévelop|sprint|construction|paramétr/i, recette: /recette|test/i, deploiement: /déploi|production|bascule/i, recettemep: /recette|test|déploi|production|bascule/i };
   function datesProposees(p) {
     const P = {}; const ph = p.planning?.phases || [];
     Object.entries(RX_PHASE).forEach(([id, re]) => { const L = ph.filter(x => re.test(x.nom) && x.debut && x.fin); if (L.length) P[id] = { debut: L.map(x => x.debut).sort()[0], fin: L.map(x => x.fin).sort().pop() }; });
@@ -100,10 +104,10 @@
     return parDates || A[0];
   }
   const rangCourant = (p, A) => { const c = etapeCourante(p); const i = A.findIndex(x => x.id === c.id); return i === A.length - 1 && etapesDe(p).terminees[c.id] ? A.length : i; };
-  const criteresEtape = (p, e) => e.criteres.map(([lib, f]) => { let ok = null; try { ok = f(p); } catch (_) { ok = null; } return { lib, ok }; }).filter(c => c.ok !== null);
+  const criteresEtape = (p, e) => e.criteres.filter(c => !c[2] || c[2](p)).map(([lib, f]) => { let ok = null; try { ok = f(p); } catch (_) { ok = null; } return { lib, ok }; }).filter(c => c.ok !== null);
   const retardEtape = (p, e) => { const d = datesEtape(p, e.id); return d.fin && d.fin < today() ? diffJ(d.fin, today()) : 0; };
   const libDates = d => d.debut || d.fin ? `${d.debut ? fmtJM(d.debut) : "?"} → ${d.fin ? fmtJM(d.fin) : "?"}` : "dates à définir";
-  const pageDispo = (p, g) => moduleActif(p, g.module) && !(g.sub === "sprints" && !p.planning?.sprints?.length);
+  const pageDispo = (p, g) => moduleActif(p, g.module) && !(g.sub === "sprints" && !p.planning?.sprints?.length) && !(g.sub === "choix" && !choixVisible(p));
   function allerPage(module, sub) {
     allerA("projet", module); const p = proj();
     if (sub) {
@@ -114,6 +118,7 @@
       else if (module === "livrables") ui.livVue = sub;
       else if (module === "instances") { ui.vueInst = sub; ui.crSel = null; }
       else if (module === "risques") ui.vue = sub;
+      else if (module === "qualite") ui.vueQa = sub;
       render();
     }
   }
@@ -135,8 +140,8 @@
       const retard = etat === "cours" ? retardEtape(p, e) : 0;
       let info = libDates(d);
       if (etat === "cours" && d.debut && d.fin && d.debut <= t && t <= d.fin) info += ` · J${diffJ(d.debut, t) + 1}/${diffJ(d.debut, d.fin) + 1}`;
-      return `<button class="et-pas ${etat} ${vue.id === e.id ? "sel" : ""} ${retard ? "retard" : ""}" data-act="et-voir" data-id="${e.id}" title="${esc(e.nom)} : ${esc(e.desc)}">
-        <span class="et-nom">${etat === "fini" ? "✓ " : ""}${e.emoji} ${esc(e.court)}</span><span class="et-dates">${info}${retard ? ` · ⏰ +${retard} j` : ""}</span></button>`;
+      return `<button class="et-pas ${etat} ${vue.id === e.id ? "sel" : ""} ${retard ? "retard" : ""}" data-act="et-voir" data-id="${e.id}" title="${esc(e.nom)} : ${esc(e.desc)} · ${libDates(d)}">
+        <span class="et-nom">${etat === "fini" ? "✓ " : ""}${e.emoji} ${esc(e.court)}</span>${etat === "cours" ? `<span class="et-dates">${info.replace(/^.* · (J\d+\/\d+)$/, "$1")}${retard ? ` · ⏰ +${retard} j` : ""}</span>` : ""}</button>`;
     }).join(`<span class="et-sep" aria-hidden="true">›</span>`);
     // barre de temps : de la première à la dernière date connue
     const D = A.map(e => datesEtape(p, e.id)); const deb = D.map(x => x.debut).filter(Boolean).sort()[0]; const fin = D.map(x => x.fin).filter(Boolean).sort().pop();
@@ -152,14 +157,14 @@
     const i = A.findIndex(x => x.id === e.id), iCour = rangCourant(p, A);
     const etat = i < iCour ? `terminée${etapesDe(p).terminees[e.id] ? ` le ${fmtJM(etapesDe(p).terminees[e.id])}` : ""}` : i === iCour ? "en cours" : "à venir";
     const suiv = A[iCour + 1];
-    const tpls = e.tpl.map(id => TEMPLATES.find(x => x.id === id)).filter(Boolean);
+    const tpls = tplEtape(p, e).map(id => TEMPLATES.find(x => x.id === id)).filter(Boolean);
     return `<div class="et-panneau">
       <div class="row" style="gap:10px"><b class="et-titre">${e.emoji} ${esc(e.nom)}</b><span class="pill ${i < iCour ? "ok" : i === iCour ? "" : "soft"}">${etat}</span><span class="muted">${libDates(d)}${d.proposees ? " (d'après le planning)" : ""}</span>
-        <span class="spacer"></span>${C.length ? `<span class="${nOk === C.length ? "txt-ok" : "muted"}" style="font-size:.85rem">${nOk} / ${C.length} critère(s) rempli(s)</span>` : ""}<button class="x-btn" data-act="et-fermer" title="Fermer">✕</button></div>
+        <span class="spacer"></span>${C.length ? `<span class="${nOk === C.length ? "txt-ok" : "muted"}" style="font-size:.85rem">${nOk} / ${C.length} critère(s) rempli(s)</span>` : ""}<button class="btn ghost small" data-act="co-ouvrir" data-id="${e.id}">🧭 Voir le coach</button><button class="x-btn" data-act="et-fermer" title="Fermer">✕</button></div>
       <div class="et-cols">
         <div><h4>Pages à remplir</h4>${e.pages.filter(g => pageDispo(p, g)).map(g => `<button class="et-lien" data-act="et-page" data-m="${g.module}" data-s="${g.sub}"><span>${g.emoji}</span>${esc(g.nom)}<span class="spacer"></span>›</button>`).join("")}</div>
         <div><h4>Templates utiles</h4>${tpls.length ? tpls.map(x => `<button class="et-lien" data-act="tpl-apercu" data-id="${x.id}"><span>${x.emoji}</span>${esc(x.nom)}<span class="spacer"></span>👁️</button>`).join("") : `<p class="muted" style="font-size:.85rem;margin:0">Pas de template pour cette étape.</p>`}</div>
-        <div><h4>Pour terminer l'étape</h4>${C.length ? C.map(c => `<div class="et-crit ${c.ok ? "ok" : ""}"><span>${c.ok ? "✅" : "⬜"}</span>${esc(c.lib)}</div>`).join("") : `<p class="muted" style="font-size:.85rem;margin:0">Rien à vérifier automatiquement.</p>`}
+        <div><h4>Pour terminer l'étape</h4>${C.length ? C.map(c => `<div class="et-crit ${c.ok ? "ok" : ""}"><span>${c.ok ? "✅" : "⬜"}</span>${esc(window.I18N?.translateText(c.lib) || c.lib)}</div>`).join("") : `<p class="muted" style="font-size:.85rem;margin:0">Rien à vérifier automatiquement.</p>`}
           <div class="row" style="margin-top:10px;gap:6px">${i === iCour ? (suiv ? `<button class="btn small" data-act="et-suivante">Passer à « ${esc(suiv.court)} » →</button>` : `<button class="btn small" data-act="et-suivante">🏁 Clore le projet</button>`)
             : `<button class="btn ghost small" data-act="et-courante" data-id="${e.id}">${i < iCour ? "↩︎ Revenir à cette étape" : "Faire de cette étape l'étape en cours"}</button>`}</div></div>
       </div></div>`;
@@ -174,7 +179,7 @@
       return `<${tl ? "button" : "div"} class="et-pas ${etat} ${ret ? "retard" : ""}" ${tl ? `data-act="et-voir" data-id="${e.id}"` : ""} title="${esc(e.desc)}"><span class="et-nom">${etat === "fini" ? "✓ " : ""}${e.emoji} ${esc(e.court)}</span><span class="et-dates">${sous}${ret ? ` · ⏰ +${ret} j` : ""}</span></${tl ? "button" : "div"}>`;
     }).join(`<span class="et-sep" aria-hidden="true">›</span>`);
     return `<section class="panel idl-etapes"><div class="row" style="margin-bottom:10px"><h3 style="margin:0">🧭 Étapes du projet</h3>
-        <span class="pill soft">${r >= A.length ? "🏁 projet clos" : `étape ${r + 1} sur ${A.length} : ${esc(A[r].nom)}`}</span><span class="spacer"></span>
+        <span class="pill soft">${r >= A.length ? "🏁 projet clos" : `${window.I18N?.t("dashboard.phasePosition", { current: r + 1, total: A.length }) || `étape ${r + 1} sur ${A.length}`} : ${esc(A[r].nom)}`}</span><span class="spacer"></span>
         <span class="muted cp-tools" style="font-size:.82rem">${tl ? "Suivi en timeline" : "Navigation libre : le bandeau d'étapes est masqué"} · <span class="link" data-act="fiche-mode" data-id="saisie">modifier</span></span></div>
       <div class="et-rail">${pas}</div></section>`;
   }
@@ -198,11 +203,13 @@
         <button class="et-mode ${E.mode === "timeline" ? "on" : ""}" data-act="et-mode" data-id="timeline"><b>🧭 Suivi en timeline</b><span>Bandeau des étapes en haut de chaque page ; les onglets montrent les pages de l'étape.</span></button>
       </div>
       <div class="et-ligne et-entete"><span></span><span>Étape</span><span>Début</span><span>Fin</span><span></span></div>
-      ${ETAPES.map(ligne).join("")}
+      ${ETAPES.filter(e => !e.petit || estPetit(p) || E.actives.includes(e.id)).map(ligne).join("")}
       <div class="aide" style="margin-top:8px">Cochez les étapes de votre projet. Sans date saisie, l'appli reprend les dates des phases du planning. <span class="link" data-act="et-dates-plan">↺ Effacer mes dates et reprendre celles du planning</span></div>
     </section>`;
   }
 
+  // menu ⋯ : se ferme au clic ailleurs ou après un choix
+  document.addEventListener("click", e => { document.querySelectorAll("details.menu-pts[open]").forEach(d => { if (!d.contains(e.target) || e.target.closest(".menu-pts-liste button, .menu-pts-liste a")) d.open = false; }); }, true);
   document.addEventListener("click", e => {
     const el = e.target.closest("[data-act]"); if (!el || !el.dataset.act.startsWith("et-")) return;
     const p = proj(); if (!p) return; const { act, id } = el.dataset; const E = etapesDe(p);
@@ -249,26 +256,30 @@
     { id: "identite",  nom: "Identité", emoji: "🪪" },
     { id: "planif",    nom: "Planification", emoji: "🗓️" },
     { id: "backlog",   nom: "Analyse du backlog", emoji: "📈" },
+    { id: "qualite",   nom: "Tests & anomalies", emoji: "🧪" },
     { id: "risques",   nom: "Risques", emoji: "🎯" },
     { id: "instances", nom: "Réunions & copils", emoji: "🏛️" },
     { id: "decisions", nom: "Décisions & actions", emoji: "📒" },
+    { id: "conduite", nom: "Conduite du changement", emoji: "🌱" },
+    { id: "formation", nom: "Formation", emoji: "🧑‍🏫" },
     { id: "livrables", nom: "Livrables & docs", emoji: "📚" },
     { id: "budget", nom: "Budget", emoji: "💶" },
+    { id: "mco",       nom: "MCO", emoji: "🔧" },
     { id: "retex", nom: "Retex / rétrospective", emoji: "🎓" },
   ];
   const A_VENIR = {
   };
-  const ROLES = ["Sponsor", "Directeur de projet", "Chef de projet", "Product Owner", "Scrum Master", "Référent métier", "MOA", "MOE", "Architecte", "Équipe projet", "Fournisseur / prestataire", "Utilisateur clé", "Autre"];
+  const ROLES = ["Sponsor", "Directeur de projet", "Chef de projet", "Product Owner", "Scrum Master", "Référent métier", "MOA", "MOE", "Architecte", "Équipe projet", "Fournisseur / prestataire", "Éditeur / intégrateur", "Développeur", "Acheteur", "Juriste", "Utilisateur clé", "Autre"];
   const UNITES = { eur: "€", keur: "k€", jh: "jours-homme" };
 
   // ═══════════════ État
   const DEMO_MODE = new URLSearchParams(location.search).get("demo") === "1" || location.hostname.endsWith(".github.io");
   const DEMO_NAV_ACTIONS = new Set([
     "portefeuille", "ouvrir-projet", "module", "kpi", "clear-hl", "vue", "vue-risques",
-    "cat", "catReg", "statutF", "chips-scroll", "open", "close-modal", "ck-vue", "pl-vue",
+    "cat", "catReg", "statutF", "chips-scroll", "open", "close-modal", "aujourdhui", "coach-barre", "aj-tous", "aj-projet", "ck-vue", "pl-vue",
     "in-vue", "in-part", "pp-vue", "pp-chvue", "pp-annu", "pp-annu-ouvrir", "pf-vue",
     "dc-vue", "dl-filtre", "chg-filtre", "pl-filtre", "et-page", "et-toutes", "et-voir",
-    "cr-ouvrir", "pl-open", "mo-ouvrir"
+    "cr-ouvrir", "pl-open", "mo-ouvrir", "qa-vue", "qa-filtre", "sa-go", "co-go", "co-ouvrir", "aj-coach-go", "visite", "vis-prec", "vis-suiv", "nouveautes"
   ]);
   const DEMO_FILTER_IDS = new Set(["search", "searchAnnuaire"]);
   const DEMO_CHANGE_IDS = new Set(["projSel", "triSel", "masquerClos", "copilClos", "copilDetails", "languageSelect"]);
@@ -327,7 +338,7 @@
       budget: { montant: "", unite: "keur" }, interlocuteurs: [], liens: [], risques: [], planning: null, actions: [], decisions: [],
     };
     for (const k in def) if (p[k] == null) p[k] = def[k];
-    etapesDe(p);
+    etapesDe(p); profilDe(p);
     if (typeof p.budget !== "object") p.budget = { montant: p.budget, unite: "keur" };
     if (!p.options) p.options = { budget: !!(p.budget?.montant || p.budget?.lignes?.length), charge: false };
     return p;
@@ -440,7 +451,7 @@
     if (!data || !Array.isArray(data.projets)) throw new Error("format");
     S = normaliser({ projets: data.projets, actif: data.actif, annuaire: data.annuaire, calendrier: data.calendrier, theme: data.theme, tuiles: data.tuiles, modeles: data.modeles });
     if (!proj()) S.actif = S.projets[0]?.id || null;
-    if (!DEMO_MODE) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
     return true;
   }
   async function brancherFichier(h, { ecraser = false } = {}) {
@@ -523,7 +534,7 @@
     L.projets.sort((a, b) => a.nom.localeCompare(b.nom)).forEach(({ p, nom }) => { if (vus.has(p.id)) return; vus.add(p.id); projets.push(p); nomsProjets.set(p.id, nom); });
     S = normaliser({ projets, actif: L.commun?.actif, annuaire, calendrier: L.commun?.calendrier, theme: L.commun?.theme, tuiles: L.commun?.tuiles, modeles: L.commun?.modeles });
     if (!proj()) S.actif = S.projets[0]?.id || null;
-    if (!DEMO_MODE) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
   }
   // Charge le dossier ; s'il est vide alors que des projets sont affichés, on les y range (rien n'est perdu)
   async function chargerOuRemplir(dir) {
@@ -666,7 +677,7 @@
       <p style="margin-top:14px"><button class="btn ghost" data-act="fs-serveur">🖥️ Utiliser le dossier de l'appli</button></p>
       <p class="muted" style="font-size:.84rem;max-width:560px;margin:4px auto 0">Fonctionne dans tous les navigateurs (Safari, Firefox, Chrome…) : les données sont lues et écrites par le petit serveur lancé avec « Lancer Cockpit Projet ».</p>
       <details class="store-ancien" style="max-width:560px;margin:22px auto 0;text-align:left"><summary>📄 Ancien mode : tout dans un seul fichier</summary>
-        <p class="muted">Tous les projets dans un même fichier <code>.json</code> (par exemple ton ancien <code>radar-risques-donnees.json</code>).</p>
+        <p class="muted">Tous les projets dans un même fichier <code>.json</code> (une ancienne sauvegarde, par exemple).</p>
         <div class="row"><button class="btn ghost small" data-act="fs-open">Ouvrir un fichier de données</button><button class="btn ghost small" data-act="fs-create">Créer un fichier de données</button></div>
       </details></div>`;
   }
@@ -825,7 +836,8 @@
   }
 
   // ═══════════════ Rendu global
-  function render() {
+  function render() { renderBrut(); try { plierSections(); plierAides(); } catch (e) { console.error(e); } try { accueilSession(); } catch (_) {} }
+  function renderBrut() {
     if (ui.module === "cr") { ui.module = "instances"; ui.vueInst = "reunions"; } // ancien onglet mémorisé
     try { syncTheme(); } catch (e) {} // (au tout premier affichage, le module des thèmes n'est pas encore chargé)
     renderProjectBar();
@@ -833,10 +845,10 @@
     try { renderEtapes(); } catch (e) { console.error(e); }
     const main = $("#main");
     if (!connecte()) { main.innerHTML = vueConnexion(); return; }
-    const banniere = DEMO_MODE ? `<div class="demo-banner" role="note"><b>Vitrine en lecture seule</b><span>Explore les deux projets de démonstration. Les changements sont désactivés et rien n'est enregistré.</span></div>` : fichier.etat === "erreur" ? `<div class="store-banner">⚠️ Le dernier enregistrement dans ${fichier.dir ? "ton dossier" : "ton fichier"} <b>${nomSupport()}</b> a échoué. <button class="btn small" data-act="stockage">Voir mes données</button></div>` : fichier.etat === "attente" ? `<div class="store-banner">🔒 ${fichier.dir ? "Ton dossier" : "Ton fichier"} de données <b>${nomSupport()}</b> est prêt, mais le navigateur demande ton accord pour y accéder. <button class="btn small" data-act="fs-reconnect">🔓 Autoriser l'accès</button></div>` : "";
+    const banniere = fichier.etat === "erreur" ? `<div class="store-banner">⚠️ Le dernier enregistrement dans ${fichier.dir ? "ton dossier" : "ton fichier"} <b>${nomSupport()}</b> a échoué. <button class="btn small" data-act="stockage">Voir mes données</button></div>` : fichier.etat === "attente" ? `<div class="store-banner">🔒 ${fichier.dir ? "Ton dossier" : "Ton fichier"} de données <b>${nomSupport()}</b> est prêt, mais le navigateur demande ton accord pour y accéder. <button class="btn small" data-act="fs-reconnect">🔓 Autoriser l'accès</button></div>` : "";
     remplirListePersonnes();
-    if (!DEMO_MODE && proj()?.planning) { etendre(proj()); if (syncTaches(proj())) save(); }
-    try { if (!DEMO_MODE && proj() && photoSemaine(proj())) save(); } catch (e) { console.error(e); }
+    if (proj()?.planning) { etendre(proj()); if (syncTaches(proj())) save(); }
+    try { if (proj() && photoSemaine(proj())) save(); } catch (e) { console.error(e); }
     if (ui.ecran === "annuaire") { main.innerHTML = banniere + vueAnnuaire(); return; }
     if (ui.ecran === "reglages") { main.innerHTML = banniere + vueReglages(); return; }
     if (!S.projets.length) { main.innerHTML = banniere + vueBienvenue(); return; }
@@ -847,13 +859,190 @@
       if (ui.vue === "catalogue") { renderCatList(); initChips(); }
       return;
     }
-    const fn = { cockpit: () => ui.vueCk === "flash" ? vueFlash() : ui.vueCk === "tendances" ? vueTendances(proj()) : vueCockpit(), livrables: vueLivrables, retex: vueRetex, identite: vuePartiesPrenantes, cr: vueModuleCR, planif: vuePlanif, instances: vueInstances, decisions: vueDecisionsModule, budget: vueBudget, parties: vuePartiesPrenantes, backlog: vueBacklog }[moduleActif(proj(), ui.module) ? ui.module : "cockpit"] || vueAVenir;
+    const fn = { cockpit: () => ui.vueCk === "sante" ? vueSante(proj()) : ui.vueCk === "coach" ? vueCoach(proj()) : ui.vueCk === "flash" ? vueFlash() : ui.vueCk === "tendances" ? vueTendances(proj()) : ui.vueCk === "journal" ? vueJournalBord(proj()) : vueCockpit(), livrables: vueLivrables, retex: vueRetex, identite: vuePartiesPrenantes, conduite: vueConduite, cr: vueModuleCR, planif: vuePlanif, instances: vueInstances, decisions: vueDecisionsModule, budget: vueBudget, parties: vuePartiesPrenantes, backlog: vueBacklog, qualite: vueQualite, formation: vueFormation, mco: vueMco }[moduleActif(proj(), ui.module) ? ui.module : "cockpit"] || vueAVenir;
     main.innerHTML = banniere + fn();
     if (ui.module === "planif" && ui.vuePlanif === "frise" && ui.allerAujourdhui) {
       ui.allerAujourdhui = false;
       requestAnimationFrame(() => $("#friseToday")?.scrollIntoView({ block: "center" }));
     }
   }
+
+  // ═══════════════ Quoi de neuf (journal des versions) et visite guidée
+  const VERSIONS = [
+    { v: "1.10", date: "2026-12-07", titre: "Centré sur le projet ouvert", items: [
+      ["📌", "À faire aujourd'hui du projet", "Dans un projet, la liste ne montre que ce projet ; le lien « voir tous mes projets » rouvre la liste complète. Le badge compte ce projet seulement.", "aujourdhui"],
+      ["🧭", "Bouton Coach", "À côté de « À faire aujourd'hui », toujours visible : dans un projet, il ouvre son coach (la page Coach a quitté les sous-onglets de la vue d'ensemble) ; depuis le portefeuille, la prochaine chose à faire sur chaque projet.", "aujourdhui"] ] },
+    { v: "1.9", date: "2026-12-07", titre: "Moins de saisie", items: [
+      ["🧭", "Tuile Coach", "Une nouvelle tuile de la vue d'ensemble : les prochaines choses à faire de l'étape, à cocher sans changer de page.", "tuile-coach"],
+      ["📌", "À faire aujourd'hui, recentré", "La tuile ne garde que ce qui arrive à échéance aujourd'hui ou qui est en retard.", "tuile-coach"],
+      ["📥", "Import des tests", "Tests & anomalies › Tests : importez les cas de test et leurs résultats depuis un export Squash ou un fichier Excel / CSV.", "import-qualite"],
+      ["📥", "Import Jira ou ClickUp", "Les anomalies et le backlog du prochain lot (MCO) se remplissent depuis un export Jira ou ClickUp ; un nouvel import met à jour sans doublon.", "import-qualite"],
+      ["📗", "Manuels et tutos dans la formation", "Les ressources de la formation rangent les manuels utilisateur et les tutoriels des livrables, même sans lien encore.", "formation"] ] },
+    { v: "1.8", date: "2026-12-07", titre: "De la recette au run", items: [
+      ["🚀", "Plan de mise en production", "Planification › Mise en production : fenêtre de bascule, intervenants et astreintes, déroulé heure par heure à partir d'un modèle, retour arrière et communication.", "mep"],
+      ["🧪", "Tests & anomalies", "Cas de test par campagne, anomalies et leur gravité ; le compteur du Go / No-Go se remplit tout seul. Facultatif : gardez seulement le lien si vous utilisez Squash ou Jira.", "qualite"],
+      ["🧑‍🏫", "Formation", "Sessions, inscrits, présences, évaluations, convocations et feuille d'émargement, avec les liens vers les tutos, le manuel et le ticketing.", "formation"],
+      ["🔧", "MCO", "Organisation du support, liens vers le ticketing et les statistiques de l'appli, backlog du prochain lot.", "mco"],
+      ["📓", "Journal de bord", "Vue d'ensemble › Journal de bord : une note par jour, datée et enregistrée au fil de la frappe, avec recherche.", "journal"],
+      ["🧑‍💼", "Nouveau risque type", "« Arrivée d'un nouveau membre dans l'équipe », avec ses actions : accès, formation, kit d'accueil, binôme.", "risques"] ] },
+    { v: "1.7", date: "2026-12-07", titre: "Le coach dans ta liste du matin", items: [
+      ["🧭", "Pour avancer", "« À faire aujourd'hui » te propose, pour chaque projet, la prochaine chose à faire d'après le coach : c'est fait, pas maintenant, ou ouvrir la bonne page.", "pour-avancer"],
+      ["🏁", "Fin d'étape", "Un rappel 5 jours avant la fin d'une étape s'il manque des critères, et un bouton pour passer à l'étape suivante quand tout est rempli.", "pour-avancer"] ] },
+    { v: "1.6", date: "2026-12-07", titre: "Petit ou grand, make ou buy", items: [
+      ["🧬", "Profil du projet", "Petit ou grand projet, make, buy ou mixte : étapes, gouvernance, livrables, Go / No-Go et bilan de santé s'adaptent.", "profil"],
+      ["🧮", "Grille de choix de la solution", "Comparez éditeurs ou prestataires sur des critères pondérés, puis actez le choix : Décisions & actions.", "choix"],
+      ["🔁", "Contrats et licences à renouveler", "Dans le Budget : un rappel dans « À faire aujourd'hui » un mois avant l'échéance.", "renouvellements"] ] },
+    { v: "1.5", date: "2026-12-07", titre: "Après la mise en production", items: [
+      ["🎯", "Bénéfices après la mise en production", "Mesurez vos objectifs à M+1, M+3 et M+6 : Identité › Bénéfices.", "benefices"],
+      ["🌱", "Conduite du changement", "Nouvel onglet : populations impactées, adhésion et plan de communication et de formation.", "conduite"],
+      ["🧭", "Visite guidée", "Un tour de l'appli en 8 étapes, à relancer depuis le menu ❓.", "visite"],
+      ["✨", "Quoi de neuf", "Cette fenêtre : les nouveautés s'affichent une fois après chaque mise à jour.", "reglages"] ] },
+    { v: "1.4", date: "2026-12-07", titre: "Tolérances et escalade", items: [
+      ["🚨", "Seuils de tolérance", "Délai, budget, périmètre, risques, backlog, qualité : convenus avec le sponsor dans la fiche d'identité.", "tolerances"],
+      ["📣", "Escalade préparée", "Au-delà d'un seuil, un bandeau rouge et un message prérempli pour le sponsor.", "tolerances"] ] },
+    { v: "1.3", date: "2026-12-07", titre: "Des pages plus lisibles", items: [
+      ["🩺", "Bilan de santé", "Contrôles de bonne pratique, score sur 100 et alertes à corriger.", "ensemble"],
+      ["🧭", "Coach par étape", "Que faire à cette étape, les pièges et les questions à se poser.", "coach"],
+      ["🧹", "Pages épurées", "Aides derrière l'icône ⓘ, blocs secondaires repliés, 6 tuiles par défaut.", "ensemble"],
+      ["🎓", "Risques suggérés par les RETEX", "Les enseignements de vos autres projets proposés dans le catalogue.", "risques"] ] },
+    { v: "1.2", date: "2026-12-07", titre: "Lancer le projet", items: [
+      ["🚀", "Kick-off", "Préparer la réunion de lancement : liste de contrôle et diapos.", "instances"],
+      ["🧱", "Backlog de démarrage", "42 tâches types à importer dans ClickUp ou Jira.", "backlog"] ] },
+    { v: "1.1", date: "2026-11-19", titre: "Suivi renforcé", items: [
+      ["⚠️", "Problèmes", "Un risque avéré devient un problème à résoudre.", "risques"],
+      ["📈", "Tendances", "Une photo par semaine des indicateurs du projet.", "ensemble"],
+      ["📊", "Avancement réel", "Le réalisé par phase comparé au prévu.", "planif"] ] },
+  ];
+  const VERSION = VERSIONS[0].v;
+  const lsGet = k => { try { return localStorage.getItem(KEY + "-" + k); } catch (_) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(KEY + "-" + k, v); } catch (_) {} };
+  const vNum = v => (v || "0").split(".").map(Number).reduce((n, x) => n * 1000 + x, 0);
+
+  function carteVersion(x) {
+    return `<section class="nv-version"><div class="row" style="gap:8px"><span class="pill soft">v${x.v}</span><b>${esc(x.titre)}</b><span class="muted" style="font-size:.82rem">${fmtDate(x.date)}</span></div>
+      <ul class="nv-liste">${x.items.map(([e, t, d, a]) => `<li><span class="nv-ic">${e}</span><div><b>${esc(t)}</b><div class="muted">${esc(d)}</div></div>${a ? `<a class="link" href="manuel/#${a}" target="_blank" rel="noopener" title="Ouvrir le manuel à cet endroit">Manuel ↗</a>` : ""}</li>`).join("")}</ul></section>`;
+  }
+  function ouvrirNouveautes(depuis) {
+    const L = depuis ? VERSIONS.filter(x => vNum(x.v) > vNum(depuis)) : VERSIONS.slice(0, 1);
+    lsSet("nouveautes", VERSION);
+    openModal(`
+      <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">✨ Quoi de neuf ?</h2><span class="muted">version ${VERSION}</span><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">${(L.length ? L : VERSIONS.slice(0, 1)).map(carteVersion).join("")}
+        <p class="muted" style="font-size:.84rem;margin:6px 0 0">L'historique complet est dans <span class="link" data-act="nv-historique">⚙️ Réglages › Quoi de neuf</span>.</p></div>
+      <div class="modal-foot"><button class="btn ghost" data-act="visite">🧭 Lancer la visite guidée</button><button class="btn" data-act="close-modal">C'est noté</button></div>`);
+  }
+  function blocNouveautesReglages() {
+    return `<section class="panel" style="margin-bottom:16px" data-pli="rg-nouveautes"><div class="row"><h3 style="margin:0">✨ Quoi de neuf</h3><span class="pill soft">version ${VERSION}</span></div>
+      <div class="row" style="margin:6px 0 10px"><button class="btn ghost small" data-act="visite">🧭 Lancer la visite guidée</button></div>
+      ${VERSIONS.map(carteVersion).join("")}</section>`;
+  }
+
+  // ─── Visite guidée : des bulles qui pointent les éléments de l'écran
+  const VISITE = [
+    { sel: "#projectBar [data-act=portefeuille]", t: "🗂️ Le portefeuille", d: "Tous tes projets d'un coup d'œil : en cartes, en frise ou en rapport pour la direction." },
+    { sel: "#projSel", t: "📁 Le projet affiché", d: "Choisis ici le projet à piloter. Chaque projet a sa fiche, son planning, ses risques, ses réunions…" },
+    { sel: "#etapes", t: "🧭 Les étapes du projet", d: "Du recueil des besoins à la clôture. L'étape en cours est mise en avant ; clique sur une étape pour voir ses critères de sortie." },
+    { sel: "#tabs", t: "📑 Les onglets", d: "En mode timeline, seuls les onglets utiles à l'étape s'affichent. « Toutes les pages » les montre tous." },
+    { sel: "#subtabs", t: "🩺 Vue d'ensemble", d: "La synthèse en tuiles, le bilan de santé (ce qui cloche et comment le corriger), le flash report, le journal de bord et les tendances." },
+    { sel: "#main .dash-cols .tuile", t: "🧩 Les tuiles", d: "L'essentiel du projet : santé, risques, échéances, météo, budget. Menu ⋯ › Personnaliser pour choisir tes tuiles." },
+    { sel: "#projectBar [data-act=aujourdhui]", t: "📌 À faire aujourd'hui", d: "Ce qui t'attend aujourd'hui : actions en retard, réunions, comptes rendus, alertes. Dans un projet, seulement ce projet ; depuis le portefeuille, tous tes projets." },
+    { sel: "#projectBar [data-act=coach-barre]", t: "🧭 Le coach", d: "Le mode d'emploi de l'étape en cours : que faire, dans quel ordre, quels pièges éviter. Depuis le portefeuille : la prochaine chose à faire sur chaque projet." },
+    { sel: "#projectBar .menu-aide", t: "❓ L'aide", d: "Le manuel pas à pas, cette visite et les nouveautés. Les ⓘ à côté des titres donnent l'aide de chaque bloc." },
+  ];
+  let visite = null;
+  function lancerVisite() {
+    closeModal(); lsSet("visite", "faite");
+    if (S.projets.length) { if (!proj()) S.actif = S.projets[0].id; ui.toutesPages = false; allerA("projet", "cockpit"); }
+    visite = { i: 0 }; etapeVisite(0);
+  }
+  function finirVisite() { visite = null; $("#visite")?.remove(); }
+  function etapeVisite(i) {
+    const n = VISITE.length;
+    while (i < n && !document.querySelector(VISITE[i].sel)?.getClientRects().length) i++;
+    if (i >= n || i < 0) { finirVisite(); toast("🧭 Bonne route ! La visite se relance depuis le menu ❓"); return; }
+    visite.i = i; const s = VISITE[i]; const cible = document.querySelector(s.sel);
+    // les éléments du haut de page : on remonte en haut ; les autres : juste ce qu'il faut pour les voir
+    if (cible.closest(".topbar, #etapes, #tabs, #subtabs")) window.scrollTo(0, 0); else cible.scrollIntoView({ block: "nearest" });
+    const R = cible.getBoundingClientRect(); const m = 6;
+    let o = $("#visite"); if (!o) { o = document.createElement("div"); o.id = "visite"; document.body.appendChild(o); }
+    // le halo reste dans l'écran, même pour un élément plus grand que la fenêtre
+    const sx = Math.max(4, R.left - m), sy = Math.max(4, R.top - m);
+    const sw = Math.min(innerWidth - 4, R.right + m) - sx, sh = Math.min(innerHeight - 4, R.bottom + m) - sy;
+    const L = Math.min(Math.max(12, R.left), innerWidth - 372);
+    o.innerHTML = `<div class="vis-spot" style="top:${sy}px;left:${sx}px;width:${sw}px;height:${sh}px"></div>
+      <div class="vis-bulle" role="dialog" aria-label="Visite guidée" style="left:${L}px;top:0;visibility:hidden">
+        <div class="row"><b>${s.t}</b><span class="spacer"></span><span class="muted" style="font-size:.8rem">${i + 1} / ${n}</span></div>
+        <p>${s.d}</p>
+        <div class="row"><button class="btn ghost small" data-act="vis-fin">Passer</button><span class="spacer"></span>${i ? `<button class="btn ghost small" data-act="vis-prec">← Précédent</button>` : ""}<button class="btn small" data-act="vis-suiv">${i === n - 1 ? "Terminer" : "Suivant →"}</button></div></div>`;
+    // la bulle : sous l'élément, sinon au-dessus, sinon en bas de l'écran ; toujours entièrement visible
+    const b = o.querySelector(".vis-bulle"); const h = b.offsetHeight;
+    let top = R.bottom + 14 + h < innerHeight - 12 ? R.bottom + 14 : R.top - 14 - h > 12 ? R.top - 14 - h : innerHeight - h - 24;
+    top = Math.min(Math.max(12, top), innerHeight - h - 12);
+    b.style.top = top + "px"; b.style.visibility = "";
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act]"); if (!el) return;
+    const a = el.dataset.act;
+    if (a === "visite") { e.preventDefault(); lancerVisite(); }
+    else if (a === "nouveautes") { e.preventDefault(); ouvrirNouveautes(); }
+    else if (a === "nv-historique") { closeModal(); ui.plis["rg-nouveautes"] = true; allerA("reglages"); }
+    else if (a === "vis-suiv" && visite) etapeVisite(visite.i + 1);
+    else if (a === "vis-prec" && visite) { let i = visite.i - 1; while (i > 0 && !document.querySelector(VISITE[i].sel)?.getClientRects().length) i--; etapeVisite(i); }
+    else if (a === "vis-fin") finirVisite();
+  });
+  document.addEventListener("keydown", e => { if (visite && e.key === "Escape") finirVisite(); });
+  addEventListener("resize", () => { if (visite) etapeVisite(visite.i); });
+
+  // Au premier affichage de la session : nouveautés après une mise à jour, visite guidée pour un nouvel utilisateur
+  let accueilFait = false;
+  function accueilSession() {
+    if (accueilFait || !connecte() || navigator.webdriver || !$("#modalBack").hidden) return;
+    const vu = lsGet("nouveautes");
+    if (!vu) {
+      if (S.projets.length) { accueilFait = true; lsSet("visite", lsGet("visite") || "proposee"); ouvrirNouveautes(); return; } // utilisateur déjà installé
+      lsSet("nouveautes", VERSION); // tout nouvel utilisateur : rien à annoncer
+    } else if (vNum(vu) < vNum(VERSION)) { accueilFait = true; ouvrirNouveautes(vu); return; }
+    if (!lsGet("visite") && S.projets.length && ui.ecran === "projet") { accueilFait = true; setTimeout(lancerVisite, 400); }
+  }
+
+  // Épuration : les textes d'aide de la page deviennent une icône ⓘ dans le titre de leur bloc (survol ou clic pour lire)
+  function plierAides() {
+    document.querySelectorAll("#main .aide, #main .aide-i").forEach(el => {
+      if (el.closest(".field, .modal, .info-pop, .tuile-edit") || !el.textContent.trim()) return;
+      const bloc = el.closest(".panel, section, .coach-tete") || el.parentElement;
+      const titre = bloc && [...bloc.querySelectorAll("h2, h3, .toolbar")].find(h => !h.closest(".info-pop") && (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const i = document.createElement("span"); i.className = "info-i"; i.tabIndex = 0; i.setAttribute("role", "button"); i.setAttribute("aria-label", "Aide : " + el.textContent.trim().slice(0, 120));
+      i.innerHTML = `ⓘ<span class="info-pop"></span>`; const pop = i.querySelector(".info-pop");
+      el.classList.remove("aide", "aide-i", "muted", "cp-tools"); el.removeAttribute("style"); pop.appendChild(el);
+      if (titre) { const h = titre.matches(".toolbar") ? titre.querySelector("h2, h3") || titre : titre; h.appendChild(i); } else bloc.insertBefore(i, bloc.firstChild);
+    });
+  }
+  // Épuration : blocs repliables. Un élément [data-pli="clé"] devient un <details> dont le titre (h3) reste visible.
+  // Fermé par défaut, ouvert par défaut avec [data-pli-ouvert] ; le choix de l'utilisateur est retenu pendant la session.
+  Object.assign(ui, { plis: {} });
+  function plierSections() {
+    document.querySelectorAll("#main [data-pli]").forEach(el => {
+      const cle = el.dataset.pli; const tete = [...el.children].find(c => c.matches("h3, .row")) || el.querySelector("h3");
+      if (!tete) return;
+      const d = document.createElement("details");
+      d.className = el.className + " pli"; d.dataset.pliCle = cle;
+      const st = el.getAttribute("style"); if (st) d.setAttribute("style", st);
+      d.open = ui.plis[cle] ?? el.hasAttribute("data-pli-ouvert");
+      const sum = document.createElement("summary"); sum.appendChild(tete); d.appendChild(sum);
+      while (el.firstChild) d.appendChild(el.firstChild);
+      el.replaceWith(d);
+    });
+  }
+  document.addEventListener("toggle", e => { const d = e.target; if (d.matches?.("details[data-pli-cle]")) ui.plis[d.dataset.pliCle] = d.open; }, true);
+
+  // un lien ou un bouton placé dans le titre d'un bloc repliable ne le replie pas
+  document.addEventListener("click", e => { const s = e.target.closest("details[data-pli-cle] > summary"); if (s && e.target !== s && e.target.closest("[data-act], button, a, .info-i") && !e.target.matches("input, select, textarea")) e.preventDefault(); }, true);
+
+  document.addEventListener("click", e => {
+    const i = e.target.closest(".info-i");
+    document.querySelectorAll(".info-i.ouvert").forEach(x => { if (x !== i) x.classList.remove("ouvert"); });
+    if (i && !e.target.closest(".info-pop")) i.classList.toggle("ouvert");
+  });
 
   // Liste de noms proposée dans les champs « responsable » / « propriétaire »
   function remplirListePersonnes() {
@@ -872,26 +1061,25 @@
     if (module === "livrables") ui.livVue = "liste";
     if (module === "cockpit") ui.vueCk = "synthese";
     if (module === "instances" && ui.vueInst === "gonogo") ui.vueInst = "reunions";
-    if (!DEMO_MODE) try { localStorage.setItem(KEY + "-module", ui.module); } catch (_) {}
+    try { localStorage.setItem(KEY + "-module", ui.module); } catch (_) {}
     render(); window.scrollTo(0, 0);
   }
 
   function renderProjectBar() {
     const bar = $("#projectBar");
-    if (DEMO_MODE) {
-      const enProjet = ui.ecran === "projet" && proj();
-      const opts = (enProjet ? "" : `<option value="" selected>Choisir un projet…</option>`) + S.projets.map(p => `<option value="${p.id}" ${enProjet && p.id === S.actif ? "selected" : ""}>${esc(p.emoji)} ${esc(p.nom)}</option>`).join("");
-      bar.innerHTML = `${S.projets.length ? `<button class="btn light ${ui.ecran === "portefeuille" ? "on" : ""}" data-act="portefeuille">🗂️ Projets de démonstration</button><select class="project-select" id="projSel" aria-label="Projet affiché">${opts}</select>` : ""}<a class="btn light icon" href="manuel/" target="_blank" rel="noopener" title="Ouvrir le manuel utilisateur">❓</a>`;
-      return;
-    }
     if (!connecte()) { bar.innerHTML = ""; return; }
     const enProjet = ui.ecran === "projet" && proj();
     const opts = (enProjet ? "" : `<option value="" selected>Choisir un projet…</option>`) + S.projets.map(p => `<option value="${p.id}" ${enProjet && p.id === S.actif ? "selected" : ""}>${esc(p.emoji)} ${esc(p.nom)}</option>`).join("");
     bar.innerHTML = `
       ${S.projets.length ? `<button class="btn light ${ui.ecran === "portefeuille" ? "on" : ""}" data-act="portefeuille" title="Tous mes projets">🗂️ Portefeuille</button>
         <select class="project-select" id="projSel" aria-label="Projet affiché">${opts}</select>` : ""}
-      ${S.projets.length ? (() => { const n = nbAFaire(); return `<button class="btn light ${n ? "aj-on" : ""}" data-act="aujourdhui" title="Ce qui t'attend aujourd'hui, sur tous tes projets">📌 À faire aujourd'hui${n ? `<span class="aj-badge">${n}</span>` : ""}</button>`; })() : ""}
-      <a class="btn light icon" href="manuel/" target="_blank" rel="noopener" title="Aide : le manuel utilisateur, pas à pas (s'ouvre dans un nouvel onglet)">❓</a>
+      ${S.projets.length ? (() => { const po = projetOuvert(); const n = nbAFaire(po?.id); return `<button class="btn light ${n ? "aj-on" : ""}" data-act="aujourdhui" title="${po ? `Ce qui t'attend aujourd'hui sur « ${esc(po.nom)} »` : "Ce qui t'attend aujourd'hui, sur tous tes projets"}">📌 À faire aujourd'hui${n ? `<span class="aj-badge">${n}</span>` : ""}</button>
+        <button class="btn light ${po && ui.module === "cockpit" && ui.vueCk === "coach" ? "on" : ""}" data-act="coach-barre" title="${po ? `Le coach de « ${esc(po.nom)} » : que faire à cette étape ?` : "Le coach : la prochaine chose à faire sur chaque projet"}">🧭 Coach</button>`; })() : ""}
+      <details class="menu-pts menu-aide"><summary class="btn light icon" title="Aide : manuel, visite guidée, nouveautés" aria-label="Aide">❓</summary><div class="menu-pts-liste">
+        <a href="manuel/" target="_blank" rel="noopener">📖 Manuel utilisateur ↗</a>
+        <button data-act="visite">🧭 Visite guidée</button>
+        <button data-act="nouveautes">✨ Quoi de neuf ?</button>
+      </div></details>
       <button class="btn light icon ${ui.ecran === "reglages" || ui.ecran === "annuaire" ? "on" : ""}" data-act="reglages" title="Réglages : mes données, annuaire, jours fériés et fermetures">⚙️</button>
       <button class="btn light" data-act="new-projet">➕ Projet</button>
       `;
@@ -935,8 +1123,9 @@
       return;
     }
     if (ui.module === "cockpit") {
-      $("#subtabs").innerHTML = VUES_CK.map(v => `
-        <button class="subtab ${ui.vueCk === v.id ? "active" : ""}" data-act="ck-vue" data-id="${v.id}"><span>${v.emoji}</span>${v.nom}</button>`).join("");
+      const nbRouge = (() => { try { return bilanSante(p).r; } catch (_) { return 0; } })();
+      $("#subtabs").innerHTML = VUES_CK.filter(v => v.id !== "tendances" || !masque(p, "tendances")).map(v => `
+        <button class="subtab ${ui.vueCk === v.id ? "active" : ""}" data-act="ck-vue" data-id="${v.id}"><span>${v.emoji}</span>${v.nom}${v.id === "sante" && nbRouge ? `<span class="count">${nbRouge}</span>` : ""}</button>`).join("");
       return;
     }
     if (ui.module === "identite") {
@@ -946,7 +1135,7 @@
     }
     if (ui.module === "decisions") {
       const nbAtt = p.decisions.filter(d => d.statut === "attente").length + copilsAStatuer(p).length;
-      $("#subtabs").innerHTML = VUES_DEC.map(v => `
+      $("#subtabs").innerHTML = VUES_DEC.filter(v => v.id !== "choix" || choixVisible(p)).map(v => `
         <button class="subtab ${ui.vueDec === v.id ? "active" : ""}" data-act="dc-vue" data-id="${v.id}"><span>${v.emoji}</span>${v.nom}${v.id === "decisions" && nbAtt ? `<span class="count">${nbAtt}</span>` : ""}${v.id === "changements" && chgOuverts(p).length ? `<span class="count">${chgOuverts(p).length}</span>` : ""}</button>`).join("");
       return;
     }
@@ -955,8 +1144,13 @@
       return;
     }
     if (ui.module === "instances") {
-      $("#subtabs").innerHTML = VUES_INST.filter(v => v.id === "reunions" || p.planning?.methode).map(v => `
+      $("#subtabs").innerHTML = VUES_INST.filter(v => v.id === "reunions" || v.libre || p.planning?.methode).map(v => `
         <button class="subtab ${ui.vueInst === v.id ? "active" : ""}" data-act="in-vue" data-id="${v.id}"><span>${v.emoji}</span>${v.nom}</button>`).join("");
+      return;
+    }
+    if (ui.module === "qualite") {
+      const Q = qualiteDe(p); const nb = Q.anomalies.mode === "ici" ? Q.anos.filter(anoOuverte).length : 0;
+      $("#subtabs").innerHTML = sousOnglet(ui.vueQa !== "anomalies", "qa-vue", "tests", "🧪", "Tests") + sousOnglet(ui.vueQa === "anomalies", "qa-vue", "anomalies", "🐞", "Anomalies", nb ? `<span class="count">${nb}</span>` : "");
       return;
     }
     if (ui.module === "planif" && p.planning?.methode && !ui.choixOuvert) {
@@ -978,7 +1172,7 @@
     return `<div class="welcome">
       <span class="hero">🧭</span>
       <h1>Bienvenue dans ton Cockpit Projet</h1>
-      <p class="muted">La fiche d'identité, les risques, et bientôt la planification et les copils de tes projets, au même endroit.</p>
+      <p class="muted">La fiche d'identité, le planning, les risques, les copils, les livrables et le suivi après la mise en production de tes projets, au même endroit.</p>
       <div class="steps">
         <div class="step"><div class="n">1️⃣</div><b>Crée un projet</b><p class="muted">Nom, dates, budget, enjeu.</p></div>
         <div class="step"><div class="n">2️⃣</div><b>Ajoute les interlocuteurs</b><p class="muted">Depuis l'annuaire commun à tous tes projets.</p></div>
@@ -1001,7 +1195,8 @@
             <div class="muted pf-sub">${p.code ? `<span class="code-pill">${esc(p.code)}</span>` : ""}${p.dateDebut ? `${fmtDate(p.dateDebut)} → ${p.dateFin ? fmtDate(p.dateFin) : "fin non fixée"}` : "Dates à préciser"}</div></div>
         </div>
         ${p.enjeu ? `<div class="pf-enjeu">${esc(p.enjeu)}</div>` : ""}
-        ${enTimeline(p) ? (() => { const A = etapesActives(p); const e = etapeCourante(p); const r = rangCourant(p, A); const ret = r < A.length ? retardEtape(p, e) : 0; return `<div><div class="row pf-mini"><span>${r >= A.length ? "🏁 Projet clos" : `${e.emoji} Étape : <b>${esc(e.nom)}</b> (${r + 1}/${A.length})`}</span><span class="spacer"></span>${ret ? `<span class="txt-danger">⏰ +${ret} ${dayAbbr()}</span>` : ""}</div>
+        <div class="row pr-badges">${badgesProfil(p)}</div>
+        ${enTimeline(p) ? (() => { const A = etapesActives(p); const e = etapeCourante(p); const r = rangCourant(p, A); const ret = r < A.length ? retardEtape(p, e) : 0; return `<div><div class="row pf-mini"><span>${r >= A.length ? "🏁 Projet clos" : `${e.emoji} Étape : <b>${esc(e.nom)}</b> (${r + 1}/${A.length})`}</span><span class="spacer"></span>${ret ? `<span class="txt-danger">⏰ +${ret} j</span>` : ""}</div>
           <div class="pf-etapes">${A.map((x, k) => `<span class="${k < r ? "fini" : k === r ? "cours" : ""}" title="${esc(x.nom)}"></span>`).join("")}</div></div>`; })() : ""}
         ${av ? `<div><div class="row pf-mini"><span>⏳ Temps écoulé</span><span class="spacer"></span><span>${Math.round(av.pct * 100)} %</span></div><div class="progress time"><div style="width:${av.pct * 100}%"></div></div></div>` : ""}
         <div class="row pf-mini">
@@ -1013,6 +1208,8 @@
           <span>${METHODES[p.planning.methode].emoji} ${METHODES[p.planning.methode].nom}${spr ? ` · sprint ${spr.num} en cours` : ""}</span>
           ${cop ? `<span>🏛️ Prochain copil : ${fmtJM(cop.d)}</span>` : ""}</div>`; })() : ""}
         <div class="row">
+          ${pastilleSante(bilanSante(p))}
+          ${(() => { const H = horsTolerance(p); return H.length ? `<span class="pill danger" title="Hors tolérance : ${esc(H.map(x => AXES_TOL[x.axe].nom).join(", "))}${H.every(x => x.silence) ? " (escaladé)" : ""}">🚨 Hors tolérance</span>` : ""; })()}
           <span class="pill soft">🎯 ${st.ouverts.length} risque(s) ouvert(s)</span>
           ${st.critiques.length ? `<span class="pill warn">${st.critiques.length} élevé(s) ou critique(s)</span>` : ""}
           ${st.retard.length ? `<span class="pill danger">⏰ ${st.retard.length} action(s) en retard</span>` : ""}
@@ -1021,11 +1218,11 @@
     };
     return `
       <div class="toolbar cp-tools"><h2 style="margin:0">🗂️ Portefeuille de projets</h2><span class="muted">${S.projets.length} projet(s)</span>
-
+        ${filtresPortefeuille()}
         <span class="spacer"></span>
         <button class="btn ghost" data-act="fs-ajout-projet" title="Ouvrir le fichier .json d'un projet envoyé par un collègue">📥 Ajouter un projet</button>
         <button class="btn" data-act="new-projet">🚀 Nouveau projet</button></div>
-      ${ui.pfVue === "rapport" ? vueRapportPortefeuille() : ui.pfVue === "frise" ? vueFrisePortefeuille() : `<div class="pf-grid">${S.projets.map(carte).join("")}
+      ${ui.pfVue === "rapport" ? vueRapportPortefeuille() : ui.pfVue === "frise" ? vueFrisePortefeuille() : `<div class="pf-grid">${S.projets.filter(filtrePf).map(carte).join("")}
         <button class="pf-card pf-new" data-act="new-projet"><span style="font-size:1.6rem">➕</span>Nouveau projet</button>
       </div>`}`;
   }
@@ -1041,7 +1238,11 @@
           ${opt(p, "budget") && fmtMontant(p.budget) ? ` · 💶 ${fmtMontant(p.budget)}` : ""}
           ${av ? ` · ⏳ ${av.restants >= 0 ? `J-${av.restants}` : `échéance dépassée de ${-av.restants} j`}` : ""}</div>
       </div>
-      <button class="btn ghost small" data-act="fiche-saisie">✏️ Modifier la fiche</button>
+      <details class="menu-pts"><summary class="btn ghost small" title="Plus d'actions" aria-label="Plus d'actions">⋯</summary><div class="menu-pts-liste">
+        <button data-act="fiche-saisie">✏️ Modifier la fiche</button>
+        <button data-act="tu-rapport">📤 Rapport à partager</button>
+        ${ui.module === "cockpit" && (ui.vueCk || "synthese") === "synthese" ? `<button data-act="tu-perso">⚙️ Personnaliser les tuiles</button>` : ""}
+      </div></details>
     </div>`;
   }
 
@@ -1060,6 +1261,7 @@
     const tuile = m => `<button class="brick ${m.bientot ? "soon-brick" : ""}" data-act="module" data-id="${m.id}"><span class="brick-ic">${m.emoji}</span><b>${m.nom}</b><span class="muted">${m.bientot ? "Bientôt disponible" : "Ouvrir"}</span></button>`;
     return `
       ${enteteProjet(p)}
+      ${bandeauTolerance(p)}
       ${grilleTuiles(p, {
         avancement: `<div class="panel">
           <h3>⏳ Avancement calendaire</h3>
@@ -1082,16 +1284,16 @@
           : `<p class="muted" style="font-size:.85rem;margin:10px 0 0">🗓️ <span class="link" data-act="module" data-id="planif">Mettre en place la planification</span> (méthode, sprints, jalons, copils).</p>`}
         </div>`,
         risques: `<div class="panel">
-          <div class="row" style="margin-bottom:8px"><h3 style="margin:0">🎯 Risques</h3><span class="spacer"></span><span class="link" data-act="module" data-id="risques">${window.I18N.t("dashboard.risks.openRadar")}</span></div>
+          <div class="row" style="margin-bottom:8px"><h3 style="margin:0">🎯 Risques</h3><span class="spacer"></span><span class="link" data-act="module" data-id="risques">Ouvrir le radar →</span></div>
           <div class="mini-kpis">
-            <div><b>${st.ouverts.length}</b><span>${window.I18N.t("dashboard.risks.openPlural")}</span></div>
-            <div class="${st.critiques.length ? "warn" : ""}"><b>${st.critiques.length}</b><span>${window.I18N.t("dashboard.risks.highOrCriticalLabel")}</span></div>
-            <div class="${st.retard.length ? "danger" : ""}"><b>${st.retard.length}</b><span>${window.I18N.t("dashboard.risks.overdueActions")}</span></div>
+            <div><b>${st.ouverts.length}</b><span>ouverts</span></div>
+            <div class="${st.critiques.length ? "warn" : ""}"><b>${st.critiques.length}</b><span>élevés ou critiques</span></div>
+            <div class="${st.retard.length ? "danger" : ""}"><b>${st.retard.length}</b><span>actions en retard</span></div>
           </div>
           ${st.ouverts.length ? miniMatrice(st.ouverts) : `<p class="muted">Aucun risque ouvert. <span class="link" data-act="vue-risques" data-id="catalogue">Ouvrir le catalogue</span></p>`}
         </div>`,
         echeances: `<div class="panel">
-          <h3>${window.I18N.t("dashboard.deadlines.title")}</h3>
+          <h3>📅 ${window.I18N?.t("dashboard.upcomingDeadlines") || "Prochaines échéances"}</h3>
           ${echeances.length ? echeances.map(e => `<div class="top-item" ${e.action ? `data-act="dc-edit" data-id="${e.action}"` : e.planif ? `data-act="pl-open" data-k="${e.planif}" data-id="${e.id}"` : `data-act="open" data-id="${e.id}"`}><span class="date-chip">${fmtDate(e.d).replace(/ \d{4}$/, "")}</span><div style="flex:1"><b>${e.ic} ${esc(e.txt)}</b><div class="muted" style="font-size:.82rem">${esc(e.sous)}</div></div></div>`).join("")
             : `<p class="muted">Aucune échéance à venir.</p>`}
         </div>`,
@@ -1109,9 +1311,7 @@
           ${cles.length ? cles.map(c => `<div class="kv"><span class="muted">${c.role}</span><b>${esc(c.n)}</b></div>`).join("") : `<p class="muted">Aucun interlocuteur clé. <span class="link" data-act="module" data-id="identite">En ajouter</span></p>`}
           ${p.interlocuteurs.length ? `<p class="muted" style="font-size:.82rem;margin:8px 0 0">${p.interlocuteurs.length} interlocuteur(s) au total · ${p.interlocuteurs.filter(i => i.copil).length} invité(s) au copil</p>` : ""}
         </div>`
-      })}
-      <h3 style="margin:26px 0 10px">🧩 Briques du cockpit</h3>
-      <div class="bricks">${MODULES.filter(m => m.id !== "cockpit" && moduleActif(p, m.id)).map(tuile).join("")}</div>`;
+      })}`;
   }
 
   function vueAVenir() {
@@ -1160,6 +1360,7 @@
     const dateKo = p.dateDebut && p.dateFin && p.dateFin < p.dateDebut;
     return `
       <div class="toolbar"><h2 style="margin:0">🪪 Fiche d'identité</h2>${basculeFiche()}<span class="muted">Chaque modification est enregistrée automatiquement</span><span class="spacer"></span><button class="btn small" data-act="fiche-mode" data-id="lecture">✓ Terminé</button></div>
+      ${bandeauProfil(p)}
       <div class="id-grid">
         <section class="panel">
           <h3>📌 L'essentiel</h3>
@@ -1183,12 +1384,7 @@
               <button class="${p.finFerme ? "on" : ""}" data-act="fin-ferme" data-id="1">Date ferme (engagement)</button>
             </div>
           </section>
-          <section class="panel">
-            <h3>🧩 Modules optionnels</h3>
-            <label class="type-row"><input type="checkbox" data-act="set-opt" data-id="budget" ${opt(p, "budget") ? "checked" : ""}><span>💶 Suivre le budget<div class="muted" style="font-size:.78rem">Onglet Budget, diapo budget du copil</div></span></label>
-            <label class="type-row"><input type="checkbox" data-act="set-opt" data-id="charge" ${opt(p, "charge") ? "checked" : ""}><span>📊 Suivre la charge des parties prenantes<div class="muted" style="font-size:.78rem">Jours prévus par personne et par mois, alerte de surcharge tous projets</div></span></label>
-            <div class="aide">Désactiver un module le masque sans effacer ses données.</div>
-          </section>
+          ${blocProfilFiche(p)}
           ${opt(p, "budget") ? `          <section class="panel">
             <h3>💶 Budget</h3>
             <div class="row" style="flex-wrap:nowrap">
@@ -1213,6 +1409,7 @@
           </section>
         </div>
         ${blocEtapesFiche(p)}
+        ${blocToleranceFiche(p)}
         <section class="panel id-wide">
           <h3>👥 Interlocuteurs</h3>
           <p class="muted" style="margin-top:-4px;font-size:.88rem">Les personnes viennent de l'annuaire commun : saisies une fois, réutilisables dans tous tes projets.</p>
@@ -1256,7 +1453,7 @@
     hybride: { nom: "Hybride", emoji: "🔀", desc: "Cadrage, recette et déploiement en phases ; la réalisation se fait en sprints." },
     v:       { nom: "Cycle en V", emoji: "📐", desc: "Des phases successives, un jalon à la fin de chaque phase et un copil à chaque jalon." },
   };
-  const joursNoms = () => Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(localeTag(), { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + i))));
+  const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   const TYPES_REU = {
     lancement: { nom: "Réunion de lancement", emoji: "🚀", heure: "10:00", duree: 90, cat: "autre" },
     cadrage:   { nom: "Réunion de cadrage", emoji: "🧭", heure: "14:00", duree: 120, cat: "autre" },
@@ -1279,6 +1476,7 @@
   const VUES_PLANIF = [
     { id: "frise", nom: "Frise", emoji: "📍" },
     { id: "gonogo", nom: "Go / No-Go", emoji: "🚦" },
+    { id: "mep", nom: "Mise en production", emoji: "🚀" },
     { id: "sprints", nom: "Sprints", emoji: "🏃", sprints: true },
     { id: "parametres", nom: "Paramètres", emoji: "⚙️" },
     { id: "reunions", nom: "Réunions", emoji: "🗓️" },
@@ -1286,7 +1484,7 @@
     { id: "taches", nom: "Tâches de préparation", emoji: "✅" },
   ];
   Object.assign(ui, { vuePlanif: "frise", choixMethode: "agile", choixDuree: 2, choixOuvert: false, reuPassees: false, allerAujourdhui: true,
-    friseFiltres: { structure: true, jalons: true, copil: true, agile: true, autre: true, annulees: false, passe: true, feries: true } });
+    friseFiltres: { structure: true, jalons: true, copil: true, agile: true, autre: true, annulees: false, passe: false, feries: true }, friseRituels: false, reuRituels: false });
 
   // Dates « AAAA-MM-JJ » calculées sans fuseau horaire
   const dJ = s => new Date(s + "T00:00:00Z");
@@ -1330,6 +1528,7 @@
     if (methode === "agile") jalons.push(jalon("Mise en production", "fin"));
     p.planning = { methode, sprint: { duree, jour: 1, avance: 6 }, types: typesParDefaut(methode), phases, sprints: [], jalons,
       reunions: (ancien?.reunions || []).filter(r => !r.auto), base: null };
+    if (estPetit(p)) Object.assign(p.planning.types.copil, GOUV_PETIT);
     genererPlanning(p, p.planning);
   }
   const horizon = (p, pl) => p.dateFin || pl.sprints[pl.sprints.length - 1]?.fin || pl.phases[pl.phases.length - 1]?.fin || addJ(p.dateDebut || today(), 182);
@@ -1404,13 +1603,15 @@
     });
     if (T.copil.actif) {
       const r = T.copil;
-      if (r.regle === "sprints") pl.sprints.forEach((s, i) => { if ((i + 1) % r.tousLes === 0) add("copil", s.id, addJ(s.fin, 1), `après le sprint ${s.num}`); });
-      else if (r.regle === "jalons") pl.jalons.filter(j => j.date).forEach(j => add("copil", "j" + j.id, j.date, j.nom));
+      // r.depuis : rythme changé en cours de projet (profil) ; on ne recrée pas de copils dans le passé
+      const addC = (ref, date, motif) => { if (!r.depuis || (date && ouvre(date) >= r.depuis)) add("copil", ref, date, motif); };
+      if (r.regle === "sprints") pl.sprints.forEach((s, i) => { if ((i + 1) % r.tousLes === 0) addC(s.id, addJ(s.fin, 1), `après le sprint ${s.num}`); });
+      else if (r.regle === "jalons") pl.jalons.filter(j => j.date).forEach(j => addC("j" + j.id, j.date, j.nom));
       else {
         const fin = horizon(p, pl);
         for (let m = debutP.slice(0, 7); m <= fin.slice(0, 7); m = moisSuivant(m)) {
           const d = nieme(m, r.rang, r.jourSemaine);
-          if (d >= debutP && d <= fin) add("copil", m, d, fmtMois(m));
+          if (d >= debutP && d <= fin) addC(m, d, fmtMois(m));
         }
       }
     }
@@ -1420,11 +1621,16 @@
       if (!r.auto) { garde.push(r); return; }
       const v = voulues.get(r.cle);
       if (v) { if (!r.verrou) r.date = v.date; r.motif = v.motif; voulues.delete(r.cle); garde.push(r); }
-      else if (r.verrou && T[r.type]?.actif) garde.push(r); // une réunion verrouillée reste, même si son sprint a disparu
+      else if ((r.verrou && T[r.type]?.actif) || r.cr || (r.type === "copil" && T.copil.depuis && r.date < T.copil.depuis)) garde.push(r); // une réunion verrouillée reste, même si son sprint a disparu ; une réunion avec compte rendu n'est jamais perdue
     });
     voulues.forEach((v, cle) => garde.push({ id: uid(), auto: true, cle, type: v.type, date: v.date, heure: TYPES_REU[v.type].heure, duree: TYPES_REU[v.type].duree, motif: v.motif, titre: "", notes: "", verrou: false, annulee: false }));
     pl.reunions = garde;
     pl.reunions.forEach(r => { if (!r.dateInitiale) r.dateInitiale = r.date; });
+    // petit projet : le copil devient un « point sponsor » de 30 min, le lancement dure 30 min
+    pl.reunions.filter(r => T.copil.depuis ? r.date >= T.copil.depuis : (r.date >= today() || !r.cr)).forEach(r => {
+      if (r.type === "copil") { r.nomCopil = T.copil.libelle || ""; if (r.auto && !r.verrou) { if (T.copil.duree) r.duree = T.copil.duree; else if (r.duree === GOUV_PETIT.duree) r.duree = TYPES_REU.copil.duree; } }
+      if (r.type === "lancement" && r.auto && !r.verrou && estPetit(p) && r.duree === TYPES_REU.lancement.duree) r.duree = 30;
+    });
     if (!pl.referenceLe) pl.referenceLe = today();
     pl.base = { dateDebut: p.dateDebut, dateFin: p.dateFin };
   }
@@ -1463,7 +1669,7 @@
   function titreReu(r, nums) {
     if (r.titre) return r.titre;
     const T = TYPES_REU[r.type] || TYPES_REU.libre;
-    if (r.type === "copil") return `Copil${nums?.get(r.id) ? " n°" + nums.get(r.id) : ""}`;
+    if (r.type === "copil") return `${r.nomCopil || "Copil"}${nums?.get(r.id) ? " n°" + nums.get(r.id) : ""}`;
     return T.nom + (r.motif ? " · " + r.motif : "");
   }
   const sprintEnCours = pl => pl?.sprints.find(s => s.debut <= today() && s.fin >= today());
@@ -1498,8 +1704,8 @@
     if (!pl?.methode || ui.choixOuvert) return vueChoixMethode(p);
     const M = METHODES[pl.methode];
     const changement = pl.base && (pl.base.dateDebut !== p.dateDebut || pl.base.dateFin !== p.dateFin);
-    const resume = pl.methode === "v" ? `${pl.phases.length} phases` : `sprints de ${pl.sprint.duree} semaine${pl.sprint.duree > 1 ? "s" : ""}, le ${joursNoms()[pl.sprint.jour]}`;
-    const fn = { frise: vueFrise, hfrise: vueFriseCopil, reunions: vueReunions, jalons: vueJalons, gonogo: vueGoNoGo, sprints: vueSprints, parametres: vueParametresPlanif, taches: vueReglagesTaches }[ui.vuePlanif] || vueFrise;
+    const resume = pl.methode === "v" ? `${pl.phases.length} phases` : `sprints de ${pl.sprint.duree} semaine${pl.sprint.duree > 1 ? "s" : ""}, le ${JOURS[pl.sprint.jour]}`;
+    const fn = { frise: vueFrise, hfrise: vueFriseCopil, reunions: vueReunions, jalons: vueJalons, gonogo: vueGoNoGo, mep: vueMep, sprints: vueSprints, parametres: vueParametresPlanif, taches: vueReglagesTaches }[ui.vuePlanif] || vueFrise;
     return `
       <div class="toolbar cp-tools">
         <h2 style="margin:0">🗓️ Planification</h2>
@@ -1515,6 +1721,7 @@
 
   function vueChoixMethode(p) {
     const existe = p.planning?.methode;
+    if (!existe && ui.choixMethodeP !== p.id) { ui.choixMethodeP = p.id; if (profilDe(p).methode) ui.choixMethode = profilDe(p).methode; }
     const m = ui.choixMethode;
     return `
       <div class="toolbar"><h2 style="margin:0">🗓️ ${existe ? "Changer de méthode" : "Mettre en place la planification"}</h2></div>
@@ -1556,7 +1763,15 @@
       if (!f[c] || (x.annulee && !f.annulees)) return;
       items.push({ d: x.date, o: 3, k: "reunion", x });
     });
-    if (!f.passe) items = items.filter(i => (i.fin || i.d) >= t);
+    if (!f.passe) items = items.filter(i => (i.fin || i.d) >= addJ(t, -7));
+    // rituels de sprint : regroupés dans la bande du sprint (sauf si on demande le détail)
+    const sprintDe = d => pl.sprints.find(x => x.debut <= d && d <= x.fin);
+    const rituels = new Map();
+    if (f.structure && pl.sprints.length && !ui.friseRituels) items = items.filter(i => {
+      if (i.k !== "reunion" || !TYPES_REU[i.x.type]?.agile || i.x.annulee) return true;
+      const sp = sprintDe(i.x.date); if (!sp) return true;
+      (rituels.get(sp.id) || rituels.set(sp.id, []).get(sp.id)).push(i.x); return false;
+    });
     if (f.feries && items.length) {
       const ds = items.map(i => i.d).sort(); const J = joursNonOuvres(ds[0], ds[ds.length - 1]);
       J.feries.forEach(x => items.push({ d: x.d, o: 2.5, k: "ferie", x }));
@@ -1576,7 +1791,8 @@
       if (i.k === "phase") { h += `<div class="fr-band fr-phase ${passe}" data-act="pl-open" data-k="phase" data-id="${i.x.id}"><span>▶ <b>${esc(i.x.nom)}</b></span><span class="muted">${fmtJM(i.x.debut)} → ${fmtJM(i.x.fin)}</span>${i.x.finInitiale && (i.x.finInitiale !== i.x.fin || i.x.debutInitial !== i.x.debut) ? `<span class="ini">initialement ${fmtJM(i.x.debutInitial)} → ${fmtJM(i.x.finInitiale)}</span>${pillEcart(ecartPhase(i.x), i.x.finInitiale)}` : ""}<span class="spacer"></span>${lockBtn("phase", i.x)}</div>`; continue; }
       if (i.k === "sprint") {
         const enc = i.x.debut <= t && i.x.fin >= t;
-        h += `<div class="fr-band fr-sprint ${passe} ${enc ? "encours" : ""}" data-act="pl-open" data-k="sprint" data-id="${i.x.id}"><span>🏃 <b>Sprint ${i.x.num}</b></span><span class="muted">${fmtJM(i.x.debut)} → ${fmtJM(i.x.fin)}</span>${i.x.finInitiale && (i.x.finInitiale !== i.x.fin || i.x.debutInitial !== i.x.debut) ? `<span class="ini">initialement ${fmtJM(i.x.debutInitial)} → ${fmtJM(i.x.finInitiale)}</span>${pillEcart(ecart(i.x.finInitiale, i.x.fin), i.x.finInitiale)}` : ""}${enc ? `<span class="pill soft">en cours</span>` : ""}${i.x.objectif ? `<span class="fr-obj">🎯 ${esc(i.x.objectif)}</span>` : ""}<span class="spacer"></span>${lockBtn("sprint", i.x)}</div>`;
+        const RT = (rituels.get(i.x.id) || []).sort((a, b) => a.date.localeCompare(b.date) || (a.heure || "").localeCompare(b.heure || ""));
+        h += `<div class="fr-band fr-sprint ${passe} ${enc ? "encours" : ""}" data-act="pl-open" data-k="sprint" data-id="${i.x.id}"><span>🏃 <b>Sprint ${i.x.num}</b></span><span class="muted">${fmtJM(i.x.debut)} → ${fmtJM(i.x.fin)}</span>${i.x.finInitiale && (i.x.finInitiale !== i.x.fin || i.x.debutInitial !== i.x.debut) ? `<span class="ini">initialement ${fmtJM(i.x.debutInitial)} → ${fmtJM(i.x.finInitiale)}</span>${pillEcart(ecart(i.x.finInitiale, i.x.fin), i.x.finInitiale)}` : ""}${enc ? `<span class="pill soft">en cours</span>` : ""}${i.x.objectif ? `<span class="fr-obj">🎯 ${esc(i.x.objectif)}</span>` : ""}<span class="spacer"></span>${lockBtn("sprint", i.x)}${RT.length ? `<span class="fr-rituels">${RT.map(x => `<span class="fr-rit ${x.date < t ? "passe" : ""}" data-act="pl-open" data-k="reunion" data-id="${x.id}" title="${esc(titreReu(x, nums))} · ${fmtCourt(x.date)}${x.heure ? " " + x.heure.replace(":", "h") : ""}">${(TYPES_REU[x.type] || TYPES_REU.libre).emoji} ${fmtJM(x.date)}${ecartReu(x) ? " ⚠️" : ""}</span>`).join("")}</span>` : ""}</div>`;
         continue;
       }
       if (i.k === "jalon") {
@@ -1597,18 +1813,18 @@
     const chip = (id, nom) => `<button class="chip ${f[id] ? "on" : ""}" data-act="pl-filtre" data-id="${id}">${nom}</button>`;
     return `
       <div class="row" style="margin-bottom:14px">
-        <div class="chips" style="margin:0">${chip("structure", pl.sprints.length ? "Phases & sprints" : "Phases")}${chip("jalons", "◆ Jalons")}${chip("copil", "🏛️ Copils")}${pl.sprints.length ? chip("agile", "🧩 Cérémonies agiles") : ""}${chip("autre", "📌 Autres réunions")}${chip("feries", "🎌 Fériés & fermetures")}${chip("annulees", "Annulées")}${chip("passe", "Passé")}</div>
+        <div class="chips" style="margin:0">${chip("structure", pl.sprints.length ? "Phases & sprints" : "Phases")}${chip("jalons", "◆ Jalons")}${chip("copil", "🏛️ Copils")}${pl.sprints.length ? chip("agile", "🧩 Cérémonies agiles") : ""}${chip("autre", "📌 Autres réunions")}${chip("feries", "🎌 Fériés & fermetures")}${chip("annulees", "Annulées")}${chip("passe", "Tout le passé")}${pl.sprints.length && f.structure ? `<button class="chip ${ui.friseRituels ? "on" : ""}" data-act="pl-rituels">Rituels en détail</button>` : ""}</div>
         <span class="spacer"></span><button class="btn ghost small" data-act="pl-today">⤓ Aujourd'hui</button>
       </div>
       <div class="frise">${h}</div>
-      <p class="muted" style="font-size:.82rem;margin-top:10px">🔓 date calculée automatiquement · 🔒 date verrouillée (déplacée à la main, elle ne bouge plus au recalcul) · clique sur un élément pour le modifier</p>`;
+      <p class="aide-i muted" style="font-size:.82rem;margin-top:10px">🔓 date calculée automatiquement · 🔒 date verrouillée (déplacée à la main, elle ne bouge plus au recalcul) · clique sur un élément pour le modifier</p>`;
   }
 
   function reglageType(pl, id) {
     const T = pl.types[id] || {}; const sel = (f, opts, val) => `<select class="inp mini-sel" data-pl="param" data-f="${f}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(val) ? "selected" : ""}>${l}</option>`).join("")}</select>`;
     if (id === "cadrage") return `<span class="muted" style="display:block;font-size:.8rem">${T.depuis ? "projet déjà commencé : ajoutez-la avec « ＋ Réunion » si besoin" : "le premier jour du projet, après la réunion de lancement"}</span>`;
     if (id === "entretien") return `<span class="muted type-regle">${sel("entretienNombre", [1, 2, 3, 4, 5, 6, 8, 10].map(n => [n, n]), T.nombre || 3)} entretien(s), un par semaine dès le début · questions types dans l'ordre du jour</span>`;
-    if (id === "avancement") return `<span class="muted type-regle">toutes les ${sel("avancementTousLes", [1, 2, 3, 4].map(n => [n, n]), T.tousLes || 2)} semaine(s), le ${sel("avancementJour", [1, 2, 3, 4, 5].map(j => [j, joursNoms()[j]]), T.jourSemaine ?? 4)}</span>`;
+    if (id === "avancement") return `<span class="muted type-regle">toutes les ${sel("avancementTousLes", [1, 2, 3, 4].map(n => [n, n]), T.tousLes || 2)} semaine(s), le ${sel("avancementJour", [1, 2, 3, 4, 5].map(j => [j, JOURS[j]]), T.jourSemaine ?? 4)}</span>`;
     return "";
   }
   function vueReunions(p, pl) {
@@ -1616,13 +1832,14 @@
     const t = today(); const nums = numerosCopil(pl);
     const types = Object.entries(TYPES_REU).filter(([id, T]) => !T.manuel && (!T.agile || pl.sprints.length));
     const regle = pl.types.copil;
-    const regleTxt = regle.regle === "sprints" ? `tous les ${regle.tousLes} sprint(s), le lendemain de la revue` : regle.regle === "jalons" ? "à chaque jalon" : `le ${RANGS[regle.rang]} ${joursNoms()[regle.jourSemaine]} du mois`;
-    const liste = pl.reunions.filter(r => ui.reuPassees || r.date >= t).sort((a, b) => a.date.localeCompare(b.date) || (a.heure || "").localeCompare(b.heure || ""));
+    const regleTxt = regle.regle === "sprints" ? `tous les ${regle.tousLes} sprint(s), le lendemain de la revue` : regle.regle === "jalons" ? "à chaque jalon" : `le ${RANGS[regle.rang]} ${JOURS[regle.jourSemaine]} du mois`;
+    const nbRit = pl.reunions.filter(r => TYPES_REU[r.type]?.agile && (ui.reuPassees || r.date >= t)).length;
+    const liste = pl.reunions.filter(r => (ui.reuPassees || r.date >= t) && (ui.reuRituels || !TYPES_REU[r.type]?.agile)).sort((a, b) => a.date.localeCompare(b.date) || (a.heure || "").localeCompare(b.heure || ""));
     return `
       <div class="two-col">
         <section class="panel">
           <h3>Types de réunions générées</h3>
-          <p class="muted" style="margin-top:0;font-size:.85rem">Décoche un type pour retirer toutes ses réunions automatiques (les réunions 🔒 et celles ajoutées à la main sont gardées).</p>
+          <p class="aide-i muted" style="margin-top:0;font-size:.85rem">Décoche un type pour retirer toutes ses réunions automatiques (les réunions 🔒 et celles ajoutées à la main sont gardées).</p>
           ${types.map(([id, T]) => { const n = pl.reunions.filter(r => r.type === id && r.auto && !r.annulee).length; return `
             <label class="type-row"><input type="checkbox" data-pl="type" data-id="${id}" ${pl.types[id].actif ? "checked" : ""}>
               <span>${T.emoji} ${T.nom}${id === "copil" ? `<span class="muted" style="display:block;font-size:.8rem">${regleTxt} · <span class="link" data-act="pl-vue" data-id="parametres">changer</span></span>` : ""}${reglageType(pl, id)}</span>
@@ -1630,7 +1847,8 @@
         </section>
         <section class="panel">
           <div class="row" style="margin-bottom:8px"><h3 style="margin:0">${ui.reuPassees ? "Toutes les réunions" : "Réunions à venir"}</h3><span class="spacer"></span>
-            <label class="row" style="font-size:.85rem;cursor:pointer"><input type="checkbox" data-act="pl-passees" ${ui.reuPassees ? "checked" : ""}> Afficher les passées</label>
+            <label class="row" style="font-size:.85rem;cursor:pointer"><input type="checkbox" data-act="pl-passees" ${ui.reuPassees ? "checked" : ""}> Passées</label>
+            ${nbRit ? `<label class="row" style="font-size:.85rem;cursor:pointer"><input type="checkbox" data-act="pl-rituels-reu" ${ui.reuRituels ? "checked" : ""}> Rituels de sprint (${nbRit})</label>` : ""}
             <button class="btn small" data-act="pl-new-reunion">＋ Réunion</button></div>
           ${liste.length ? `<div class="pl-list">${liste.map(r => { const T = TYPES_REU[r.type] || TYPES_REU.libre; return `
             <div class="pl-item ${r.annulee ? "annulee" : ""} ${r.date < t ? "passe" : ""}">
@@ -1662,7 +1880,7 @@
             ${estAuto("jalon", j) ? lockBtn("jalon", j) : "<span></span>"}
             <button class="x-btn" data-act="pl-jalon-del" data-id="${j.id}" title="Supprimer">✕</button>
           </div>`).join("")}</div>` : `<p class="muted">Aucun jalon.</p>`}
-        <p class="muted" style="font-size:.8rem;margin:8px 0 0">L'écart compare la date revue à la date initiale (référence du ${fmtDate(pl.referenceLe)}). Pour figer une nouvelle référence : onglet Paramètres.</p>
+        <p class="aide-i muted" style="font-size:.8rem;margin:8px 0 0">L'écart compare la date revue à la date initiale (référence du ${fmtDate(pl.referenceLe)}). Pour figer une nouvelle référence : onglet Paramètres.</p>
       </section>
       <section class="panel">
         <div class="row" style="margin-bottom:8px"><h3 style="margin:0">▶ Phases</h3>${chipAvReel(pl)}${pl.avReel && avancementReel(p) ? `<span class="muted" style="font-size:.85rem">réel ${Math.round(avancementReel(p).reel * 100)} % · prévu ${Math.round(avancementReel(p).prevu * 100)} % · ${libEcartAv(avancementReel(p))}</span>` : ""}<span class="spacer"></span><button class="btn small ghost" data-act="pl-phase-add">＋ Phase</button></div>
@@ -1698,7 +1916,7 @@
           ${lockBtn("sprint", s)}
         </div>`; }).join("")}
       </div>
-      <p class="muted" style="font-size:.8rem;margin:8px 0 0">${p.dateFin || pl.methode === "hybride" ? "" : "Sans date de fin, 6 sprints d'avance sont toujours planifiés ; les suivants s'ajoutent automatiquement. "}Changer la date d'un sprint le verrouille 🔒 ; les sprints suivants non verrouillés s'enchaînent derrière.</p>
+      <p class="aide-i muted" style="font-size:.8rem;margin:8px 0 0">${p.dateFin || pl.methode === "hybride" ? "" : "Sans date de fin, 6 sprints d'avance sont toujours planifiés ; les suivants s'ajoutent automatiquement. "}Changer la date d'un sprint le verrouille 🔒 ; les sprints suivants non verrouillés s'enchaînent derrière.</p>
     </section>`;
   }
 
@@ -1711,23 +1929,23 @@
         <div class="row"><span class="pill soft" style="font-size:.95rem">${M.emoji} ${M.nom}</span><span class="spacer"></span><button class="btn ghost small" data-act="pl-changer-methode">Changer de méthode</button></div>
         ${aSprints ? `<h3 style="margin-top:18px">Sprints</h3>
           <div class="param-row"><span>Durée par défaut</span>${sel("duree", [1, 2, 3, 4].map(n => [n, `${n} semaine${n > 1 ? "s" : ""}`]), pl.sprint.duree)}</div>
-          <div class="param-row"><span>Jour de début</span>${sel("jour", [1, 2, 3, 4, 5].map(n => [n, joursNoms()[n]]), pl.sprint.jour)}</div>
+          <div class="param-row"><span>Jour de début</span>${sel("jour", [1, 2, 3, 4, 5].map(n => [n, JOURS[n]]), pl.sprint.jour)}</div>
           ${!p.dateFin && pl.methode === "agile" ? `<div class="param-row"><span>Sprints planifiés d'avance</span>${sel("avance", [3, 4, 5, 6, 8, 10, 12].map(n => [n, n]), pl.sprint.avance)}</div>` : ""}` : ""}
-        <p class="muted" style="font-size:.8rem">Chaque changement s'applique tout de suite aux dates non verrouillées 🔓. Les dates 🔒 ne bougent pas.</p>
+        <p class="aide-i muted" style="font-size:.8rem">Chaque changement s'applique tout de suite aux dates non verrouillées 🔓. Les dates 🔒 ne bougent pas.</p>
       </section>
       <section class="panel">
         <h3>Règle des copils</h3>
         ${[aSprints ? ["sprints", "Tous les N sprints, le lendemain de la revue"] : null, ["mensuel", "Une fois par mois"], ["jalons", "À chaque jalon"]].filter(Boolean).map(([v, l]) => `
           <label class="type-row"><input type="radio" name="regleCopil" data-pl="param" data-f="regle" value="${v}" ${c.regle === v ? "checked" : ""}><span>${l}</span></label>`).join("")}
         ${c.regle === "sprints" ? `<div class="param-row"><span>Fréquence</span>${sel("tousLes", [1, 2, 3, 4, 5, 6].map(n => [n, n === 1 ? "chaque sprint" : `tous les ${n} sprints`]), c.tousLes)}</div>` : ""}
-        ${c.regle === "mensuel" ? `<div class="param-row"><span>Jour</span><span class="row" style="gap:6px">le ${sel("rang", Object.entries(RANGS), c.rang)} ${sel("jourSemaine", [1, 2, 3, 4, 5].map(n => [n, joursNoms()[n]]), c.jourSemaine)} du mois</span></div>` : ""}
+        ${c.regle === "mensuel" ? `<div class="param-row"><span>Jour</span><span class="row" style="gap:6px">le ${sel("rang", Object.entries(RANGS), c.rang)} ${sel("jourSemaine", [1, 2, 3, 4, 5].map(n => [n, JOURS[n]]), c.jourSemaine)} du mois</span></div>` : ""}
         ${!c.actif ? `<div class="alert" style="margin-top:10px">Les copils sont désactivés dans l'onglet Réunions.</div>` : ""}
       </section>
     </div>
     <section class="panel" style="margin-top:20px">
       <h3>◇ Référence (dates initiales)</h3>
       <p style="margin:0 0 6px">Référence actuelle : <b>planning du ${fmtDate(pl.referenceLe)}</b>.</p>
-      <p class="muted" style="font-size:.88rem;margin:0 0 12px">Les dates initiales servent à mesurer les écarts (« +14 j ») et sont affichées en pointillés sur la frise copil. Après une replanification validée en copil, fige le planning actuel comme nouvelle référence : les écarts repartent de zéro.</p>
+      <p class="aide-i muted" style="font-size:.88rem;margin:0 0 12px">Les dates initiales servent à mesurer les écarts (« +14 j ») et sont affichées en pointillés sur la frise copil. Après une replanification validée en copil, fige le planning actuel comme nouvelle référence : les écarts repartent de zéro.</p>
       <button class="btn ghost" data-act="pl-rebase">◇ Figer le planning actuel comme référence</button>
     </section>`;
   }
@@ -1855,6 +2073,8 @@
       case "pl-annuler-choix": ui.choixOuvert = false; render(); break;
       case "pl-vue": ui.vuePlanif = id; if (id === "frise") ui.allerAujourdhui = true; render(); window.scrollTo(0, 0); break;
       case "pl-filtre": ui.friseFiltres[id] = !ui.friseFiltres[id]; render(); break;
+      case "pl-rituels": ui.friseRituels = !ui.friseRituels; render(); break;
+      case "pl-rituels-reu": ui.reuRituels = el.checked; render(); break;
       case "pl-today": $("#friseToday")?.scrollIntoView({ behavior: "smooth", block: "center" }); break;
       case "pl-open":
         if (k === "reunion") ouvrirReunion(id);
@@ -2126,7 +2346,7 @@
         </div>
         ${ui.hOpts.initial ? tableauEcarts(p, pl) : ""}
       </div>
-      <p class="muted cp-tools" style="font-size:.82rem;margin-top:10px">Astuce : passe en mode capture puis fais ta capture d'écran (Windows : touche Windows + Maj + S). Clique sur un jalon ou un copil pour le modifier.</p>`;
+      <p class="aide-i muted cp-tools" style="font-size:.82rem;margin-top:10px">Pour l'insérer dans un support : passe en mode capture puis fais ta capture d'écran (Windows : touche Windows + Maj + S). Clique sur un jalon ou un copil pour le modifier.</p>`;
   }
 
   // Tableau « date initiale → date revue » des éléments qui ont bougé
@@ -2226,6 +2446,8 @@
     { id: "reunions", nom: "Réunions & comptes rendus", emoji: "📝" },
     { id: "copil", nom: "Préparer le copil", emoji: "🏛️" },
     { id: "diapos", nom: "Diapos copil", emoji: "🖼️" },
+    { id: "kickoff", nom: "Préparer le kick-off", emoji: "🚀", libre: true },
+    { id: "kdiapos", nom: "Diapos kick-off", emoji: "🎞️", libre: true },
   ];
   const METEO = { soleil: ["☀️", "Tout va bien"], nuage: ["⛅", "Quelques points d'attention"], pluie: ["🌧️", "Difficultés"], orage: ["⛈️", "Situation critique"] };
   const AXES_METEO = { global: "Météo générale", delais: "Délais", budget: "Budget", perimetre: "Périmètre", equipe: "Équipe" };
@@ -2241,8 +2463,11 @@
     { id: "releve", nom: "Relevé des décisions prises", duree: 5 },
     { id: "changements", nom: "Demandes de changement", duree: 10 },
     { id: "gonogo", nom: "Go / No-Go de mise en production", duree: 15 },
+    { id: "choix", nom: "Choix de la solution", duree: 15 },
     { id: "decisions", nom: "Décisions attendues", duree: 20 },
     { id: "budget", nom: "Budget", duree: 10 },
+    { id: "conduite", nom: "Conduite du changement", duree: 10 },
+    { id: "benefices", nom: "Bénéfices obtenus", duree: 10 },
     { id: "etapes", nom: "Prochaines étapes", duree: 5 },
   ];
   const FORMATS_RETRO = ["Start / Stop / Continue", "Météo de l'équipe", "4L (Liked, Learned, Lacked, Longed for)", "Speedboat (bateau)", "Mad / Sad / Glad"];
@@ -2275,14 +2500,17 @@
   const nomR = (p, r) => `R${p.risques.indexOf(r) + 1} ${r.titre}`;
   const actionsListe = p => p.risques.flatMap(r => r.actions.filter(a => !a.fait).map(a => ({ a, r })));
   const lignes = s => String(s || "").split("\n").map(x => x.trim()).filter(Boolean);
+  // petit projet : point sponsor de 30 min, quelques diapos courtes
+  const DUREE_PETIT = { meteo: 5, avancement: 5, risques: 5, decisions: 10, etapes: 5, gonogo: 10, choix: 10 };
   function prepCopil(r) {
     r.prep = r.prep || {};
     const d = r.prep;
     d.meteo = d.meteo || {}; d.faits = d.faits || ""; d.decisions = d.decisions || ""; d.etapes = d.etapes || ""; d.budget = d.budget || "";
-    if (!d.diapos) d.diapos = DIAPOS.map(x => x.id).filter(id => (id !== "budget" || (opt(proj(), "budget") && totauxBudget(proj()).prevu)) && (id !== "backlog" || dernierImport(proj())) && (id !== "changements" || changementsDe(proj()).length) && (id !== "gonogo" || proj().gonogo));
+    if (!d.diapos && estPetit(proj())) d.diapos = DIAPOS.map(x => x.id).filter(id => ["titre", "odj", "meteo", "avancement", "risques", "decisions", "etapes"].includes(id) || (id === "gonogo" && proj().gonogo) || (id === "choix" && proj().choix?.solutions?.length && !proj().choix.retenue));
+    if (!d.diapos) d.diapos = DIAPOS.map(x => x.id).filter(id => (id !== "budget" || (opt(proj(), "budget") && totauxBudget(proj()).prevu)) && (id !== "backlog" || dernierImport(proj())) && (id !== "changements" || changementsDe(proj()).length) && (id !== "gonogo" || proj().gonogo) && (id !== "conduite" || conduiteDe(proj()).populations.length) && (id !== "benefices" || beneficesDe(proj()).lignes.some(l => derniereMesure(l))) && (id !== "choix" || !!proj().choix?.solutions?.length));
     // nouvelles diapos apparues depuis la préparation : ajoutées dès qu'elles ont du contenu
-    if (!d.connues) d.connues = DIAPOS.map(x => x.id).filter(id => !["changements", "gonogo"].includes(id));
-    const nouv = DIAPOS.map(x => x.id).filter(id => !d.connues.includes(id) && ((id === "changements" && changementsDe(proj()).length) || (id === "gonogo" && proj().gonogo)));
+    if (!d.connues) d.connues = DIAPOS.map(x => x.id).filter(id => !["changements", "gonogo", "conduite", "benefices", "choix"].includes(id));
+    const nouv = DIAPOS.map(x => x.id).filter(id => !d.connues.includes(id) && (!estPetit(proj()) || ["gonogo", "choix"].includes(id)) && ((id === "changements" && changementsDe(proj()).length) || (id === "gonogo" && proj().gonogo) || (id === "conduite" && conduiteDe(proj()).populations.length) || (id === "benefices" && beneficesDe(proj()).lignes.some(l => derniereMesure(l))) || (id === "choix" && proj().choix?.solutions?.length)));
     if (nouv.length) { d.diapos = DIAPOS.map(x => x.id).filter(id => d.diapos.includes(id) || nouv.includes(id)); d.connues.push(...nouv); }
     return d;
   }
@@ -2314,9 +2542,14 @@
           budget: (() => { const T = totauxBudget(p); return T.prevu ? [`Consommé ${fmtB(p, T.consomme)} sur ${fmtB(p, T.prevu)} (${Math.round(T.conso * 100)} %)`, `Atterrissage ${fmtB(p, T.atterrissage)} (${T.ecart > 0 ? "+" : ""}${fmtB(p, T.ecart)})`, d.budget] : [d.budget]; })(),
           etapes: [...jalProches.slice(0, 3).map(j => `${j.nom} · ${fmtJM(j.date)}`), ...lignes(d.etapes)],
           changements: (() => { const O = chgOuverts(p); return O.length ? [`${O.length} demande(s) à arbitrer`, ...O.slice(0, 3).map(c => `${numChg(p, c)} · ${c.titre}`)] : ["Aucune demande en attente"]; })(),
+          conduite: conduiteDe(p).populations.map(x => `${x.nom} : ${adhesionDe(x) ? ADHESION[adhesionDe(x)].e + " " + ADHESION[adhesionDe(x)].nom : "adhésion non évaluée"}`).slice(0, 4),
+          benefices: beneficesDe(p).lignes.map(l => { const m = derniereMesure(l); return `${l.lib} : ${m ? `${m.etat ? ETATS_BEN[m.etat].e + " " : ""}${m.m.val} (M+${m.k.slice(1)})` : "pas encore mesuré"}`; }).slice(0, 4),
+          choix: p.choix?.solutions?.length ? scoresChoix(p).tri.slice(0, 3).map(x => `${x.s.nom} : ${Math.round(x.score)} / 100`) : [],
           gonogo: p.gonogo ? [p.gonogo.verdict ? `Décision : ${VERDICTS_GNG[p.gonogo.verdict.v].nom}` : evalGoNoGo(p).reco.lib, jalonMEP(p) ? `${jalonMEP(p).nom} · ${fmtDate(jalonMEP(p).date)}` : ""] : [],
         };
-        return DIAPOS.filter(x => d.diapos.includes(x.id) && x.duree && (x.id !== "budget" || opt(p, "budget"))).map(x => I(x.nom, x.duree, det[x.id]));
+        const hors = horsTolerance(p);
+        return [...(hors.length ? [I("🚨 Hors tolérance : décision attendue", estPetit(p) ? 5 : 10, hors.map(x => `${AXES_TOL[x.axe].nom} : ${x.constat}${x.escalade ? ` (escaladé le ${fmtJM(x.escalade.le)})` : ""}`))] : []),
+          ...DIAPOS.filter(x => d.diapos.includes(x.id) && x.duree && (x.id !== "budget" || opt(p, "budget"))).map(x => I(x.nom, estPetit(p) ? DUREE_PETIT[x.id] || 5 : x.duree, det[x.id]))];
       }
       case "revue": return [
         I("Rappel de l'objectif du sprint", 5, [spr?.objectif ? `Sprint ${spr.num} : ${spr.objectif}` : spr ? `Sprint ${spr.num} : objectif à rappeler` : ""]),
@@ -2347,7 +2580,7 @@
         I("Découpage et estimation", 25),
         I("Dépendances et risques", 10, rs.critiques.slice(0, 2).map(x => nomR(p, x))),
       ];
-      case "lancement": return [
+      case "lancement": if (r.kick) return odjKickoff(p, r); return [
         I("Présentation du projet", 15, [p.enjeu ? `Enjeu : ${p.enjeu}` : "", ...lignes(p.objectifs).slice(0, 3)]),
         I("Périmètre", 10, [p.perimetreIn ? `Inclus : ${tronque(p.perimetreIn.replace(/\n/g, ", "), 120)}` : "", p.perimetreOut ? `Exclu : ${tronque(p.perimetreOut.replace(/\n/g, ", "), 120)}` : ""]),
         I("Organisation et rôles", 15, p.interlocuteurs.slice(0, 6).map(i => `${i.role} : ${personne(i.personneId)?.nom || "?"}`)),
@@ -2456,6 +2689,8 @@
   // ─── Vues de la brique
   function vueInstances() {
     const p = proj(); const pl = p.planning;
+    if (ui.vueInst === "kickoff") return vueKickoff(p);
+    if (ui.vueInst === "kdiapos") return vueDiaposKick(p);
     const fn = { copil: vuePrepCopil, diapos: vueDiapos }[ui.vueInst];
     if (!fn || !pl?.methode) return vueModuleCR();
     return fn(p, pl);
@@ -2517,7 +2752,7 @@
         <button class="btn ghost small" data-act="in-ics" data-id="${r.id}">📅 Invitation .ics</button>
         <button class="btn small" data-act="in-vue" data-id="diapos">🖼️ Voir les diapos →</button>
       </div>
-      <p class="muted" style="margin-top:-6px;font-size:.88rem">${fmtCourt(r.date)} à ${heureOk(r.heure).replace(":", "h")} · ${r.duree || 90} min${prev ? ` · copil précédent le ${fmtDate(prev.date)}` : " · premier copil"}. Tout ce que tu saisis ici est enregistré avec ce copil.</p>
+      <p class="muted" style="margin-top:-6px;font-size:.88rem">${fmtCourt(r.date)} à ${heureOk(r.heure).replace(":", "h")} · ${r.duree || 90} min${prev ? ` · copil précédent le ${fmtDate(prev.date)}` : " · premier copil"}.</p>
       <div class="prep-grid">
         <div style="display:grid;gap:16px">
           <section class="panel"><h3>🌤️ Météo du projet</h3>${Object.keys(AXES_METEO).filter(a => a !== "budget" || opt(p, "budget")).map(choixMeteo).join("")}</section>
@@ -2526,13 +2761,13 @@
           <section class="panel"><h3>⚖️ Décisions attendues</h3><textarea class="inp" rows="4" data-prep="decisions" placeholder="Une décision par ligne. Ex : valider le report du jalon de recette">${esc(d.decisions)}</textarea></section>
           <section class="panel"><h3>➡️ Prochaines étapes (en plus des jalons)</h3><textarea class="inp" rows="3" data-prep="etapes" placeholder="Une étape par ligne">${esc(d.etapes)}</textarea></section>
           ${opt(p, "budget") && d.diapos.includes("budget") ? `<section class="panel"><h3>💶 Commentaire budget</h3><textarea class="inp" rows="2" data-prep="budget" placeholder="Consommé, reste à faire, alertes…">${esc(d.budget)}</textarea></section>` : ""}
-          <section class="panel"><h3>👥 Participants</h3>
+          <section class="panel" data-pli="participants"><h3>👥 Participants</h3>
             ${sel.length ? sel.map(i => `<label class="type-row"><input type="checkbox" data-act="in-part" data-reu="${r.id}" data-id="${i.id}" ${actifs.includes(i.id) ? "checked" : ""}><span>${esc(personne(i.personneId)?.nom || "?")} <span class="muted" style="font-size:.8rem">· ${esc(i.role)}</span></span></label>`).join("") : `<p class="muted">Aucun interlocuteur. <span class="link" data-act="module" data-id="identite">En ajouter</span></p>`}
             <div class="aide">Par défaut : les interlocuteurs cochés « copil » dans la fiche d'identité.</div></section>
         </div>
         <div style="display:grid;gap:16px;align-content:start">
-          ${tachesReunion(p, r).length ? `<section class="panel"><div class="row" style="margin-bottom:6px"><h3 style="margin:0">✅ Tâches de préparation</h3><span class="spacer"></span><span class="link" data-act="pl-vue" data-id="taches" data-module="planif">Régler</span></div>${puceTaches(p, r)}</section>` : ""}
-          <section class="panel"><h3>🖼️ Diapos à présenter</h3>
+          ${tachesReunion(p, r).length ? `<section class="panel" data-pli="cp-taches" data-pli-ouvert><div class="row" style="margin-bottom:6px"><h3 style="margin:0">✅ Tâches de préparation</h3><span class="spacer"></span><span class="link" data-act="pl-vue" data-id="taches" data-module="planif">Régler</span></div>${puceTaches(p, r)}</section>` : ""}
+          <section class="panel" data-pli="diapos"><h3>🖼️ Diapos à présenter</h3>
             ${DIAPOS.filter(x => x.id !== "budget" || opt(p, "budget")).map(x => `<label class="type-row"><input type="checkbox" data-act="in-diapo" data-reu="${r.id}" data-id="${x.id}" ${d.diapos.includes(x.id) ? "checked" : ""}><span>${x.nom}</span><span class="spacer"></span>${x.duree ? `<span class="muted" style="font-size:.8rem">${x.duree} min</span>` : ""}</label>`).join("")}
           </section>
           <section class="panel"><div class="row" style="margin-bottom:6px"><h3 style="margin:0">📋 Ordre du jour proposé</h3><span class="spacer"></span><span class="pill soft">${total} min</span></div>${odjHtml(odj)}</section>
@@ -2631,6 +2866,11 @@
         return titre("Demandes de changement", `${O.length} à arbitrer`) + (O.length ? `<table class="slide-table big"><thead><tr><th>N°</th><th>Demande</th><th>Impacts</th><th>Arbitrage</th></tr></thead><tbody>${O.slice(0, 6).map(c => `<tr><td><span class="code-pill">${numChg(p, c)}</span></td><td><b>${esc(c.titre)}</b>${c.demandeur ? `<div class="muted" style="font-size:.8rem">👤 ${esc(c.demandeur)}</div>` : ""}</td><td><div class="row" style="gap:4px">${puceImpacts(p, c) || "—"}</div></td><td><span class="decision-box">☐ Accepté&nbsp; ☐ Refusé&nbsp; ☐ Reporté</span></td></tr>`).join("")}</tbody></table>` : `<p class="muted">Aucune demande de changement en attente.</p>`)
           + (arb.length ? `<h3 style="margin-top:14px">Arbitrées${prev ? ` depuis le copil du ${fmtDate(prev.date)}` : ""}</h3><ul class="slide-list">${arb.map(c => `<li>${STATUTS_CHG[c.statut].emoji} <b>${numChg(p, c)} · ${esc(c.titre)}</b> <span class="muted">· ${STATUTS_CHG[c.statut].nom} le ${fmtJM(c.arbitrage.date)}</span></li>`).join("")}</ul>` : "");
       }
+      case "choix": {
+        if (!p.choix?.solutions?.length) return titre("Choix de la solution") + `<p class="muted">Grille non remplie : Décisions & actions › Choix de la solution.</p>`;
+        const { tri } = scoresChoix(p); const ret = p.choix.solutions.find(x => x.id === p.choix.retenue);
+        return titre("Choix de la solution", ret ? `solution retenue : ${esc(ret.nom)}` : `en tête : ${esc(tri[0].s.nom)} (${Math.round(tri[0].score)} / 100)`) + grilleChoix(p, true);
+      }
       case "gonogo": {
         if (!p.gonogo) return titre("Go / No-Go") + `<p class="muted">Évaluation non commencée : onglet Planification › Go / No-Go.</p>`;
         const E = evalGoNoGo(p); const j = jalonMEP(p); const V = p.gonogo.verdict ? VERDICTS_GNG[p.gonogo.verdict.v] : null;
@@ -2646,6 +2886,8 @@
         ${(() => { const L = budgetDe(p).lignes.map(l => ({ l, ec: num(l.consomme) + rafLigne(l) - num(l.prevu) })).filter(x => Math.abs(x.ec) > 0.005).sort((a, b) => b.ec - a.ec).slice(0, 5); return L.length ? `<h3>Principaux écarts</h3><table class="slide-table"><tbody>${L.map(x => `<tr><td>${esc(x.l.poste || CATS_BUDGET[x.l.categorie])}</td><td class="num-txt ${x.ec > 0 ? "txt-danger" : "txt-ok"}">${x.ec > 0 ? "+" : ""}${fmtB(p, x.ec)}</td></tr>`).join("")}</tbody></table>` : ""; })()}
         <h3 style="margin-top:12px">Commentaire</h3>${lignes(d.budget).length ? `<ul class="slide-list">${lignes(d.budget).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">Aucun commentaire.</p>`}
         ${d.meteo.budget ? `<p>Météo budget : ${METEO[d.meteo.budget][0]} ${METEO[d.meteo.budget][1]}</p>` : ""}</div></div>`;
+      case "conduite": return titre("Conduite du changement", `${conduiteDe(p).populations.length} population(s) impactée(s)`) + (conduiteDe(p).populations.length ? `${carteImpactAdhesion(p)}<div style="margin-top:12px">${syntheseConduite(p, true)}</div>` : `<p class="muted">Aucune population identifiée : onglet 🌱 Conduite du changement.</p>`);
+      case "benefices": { const R = refBenefices(p); return titre("Bénéfices obtenus", R ? `mesurés après « ${esc(R.lib)} » (${fmtDate(R.d)})` : "") + (beneficesDe(p).lignes.length ? tableauBenefices(p, true) : `<p class="muted">Aucun bénéfice défini : Identité › Bénéfices.</p>`); }
       case "etapes": {
         const fin = suiv?.date || addJ(t, 60);
         const jal = pl.jalons.filter(j => j.date && !j.atteint && j.date >= t).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5);
@@ -2663,7 +2905,9 @@
   // ─── Événements
   document.addEventListener("click", e => {
     const el = e.target.closest("[data-act]"); if (!el || !el.dataset.act.startsWith("in-")) return;
-    const { act, id } = el.dataset; const p = proj(); const pl = p?.planning; if (!pl) return;
+    const { act, id } = el.dataset; const p = proj();
+    if (act === "in-vue" && p) { ui.vueInst = id; ui.deckIdx = 0; render(); window.scrollTo(0, 0); return; }
+    const pl = p?.planning; if (!pl) return;
     const reu = rid => pl.reunions.find(x => x.id === rid);
     switch (act) {
       case "in-vue": ui.vueInst = id; ui.deckIdx = 0; if (id === "cr") ui.crSel = null; render(); window.scrollTo(0, 0); break;
@@ -2706,9 +2950,449 @@
   });
 
   // ═══════════════════════════════════════════════════════════════
+  // ═══════════════ Kick-off : préparer la réunion de lancement et son support
+  // ═══════════════════════════════════════════════════════════════
+  const KICK_DIAPOS = [
+    { id: "titre", nom: "Page de titre", duree: 0 },
+    { id: "odj", nom: "Ordre du jour", duree: 0 },
+    { id: "contexte", nom: "Contexte, enjeux et objectifs", duree: 15 },
+    { id: "perimetre", nom: "Périmètre : inclus / exclu", duree: 10 },
+    { id: "equipe", nom: "Équipe et rôles", duree: 15 },
+    { id: "gouvernance", nom: "Gouvernance et rituels", duree: 10 },
+    { id: "planning", nom: "Planning et jalons clés", duree: 15 },
+    { id: "risques", nom: "Premiers risques identifiés", duree: 10 },
+    { id: "regles", nom: "Règles du jeu et outils", duree: 10 },
+    { id: "etapes", nom: "Prochaines étapes", duree: 5 },
+    { id: "questions", nom: "Questions et tour de table", duree: 10 },
+  ];
+  const REGLES_KICK = [
+    "Les décisions sont tracées dans le journal des décisions",
+    "Toute demande de changement de périmètre passe par une demande formalisée",
+    "Les comptes rendus sont diffusés sous 48 h",
+    "Un point bloquant est remonté au chef de projet dès qu'il apparaît",
+    "Les documents du projet sont rangés dans l'espace partagé",
+  ];
+  const KICK_CHECK = [
+    { id: "sponsor", quand: "avant", lib: "Caler la date et la liste des participants avec le sponsor" },
+    { id: "invit", quand: "avant", lib: "Envoyer l'invitation (au moins 10 jours avant)" },
+    { id: "fiche", quand: "avant", lib: "Compléter la fiche projet : enjeu, objectifs, périmètre", auto: p => !!(p.enjeu && p.objectifs && (p.perimetreIn || p.perimetreOut)), lien: `data-act="pp-vue" data-id="fiche" data-module="identite"` },
+    { id: "equipe", quand: "avant", lib: "Renseigner l'équipe et les rôles", auto: p => p.interlocuteurs.length >= 2, lien: `data-act="pp-vue" data-id="fiche" data-module="identite"` },
+    { id: "raci", quand: "avant", lib: "Remplir la matrice RACI", auto: p => raciDe(p).activites.some(a => Object.keys(p.raci.cells[a.id] || {}).length), lien: `data-act="pp-vue" data-id="raci" data-module="identite"` },
+    { id: "planning", quand: "avant", lib: "Poser le planning et les jalons clés", auto: p => !!(p.planning?.methode && p.planning.jalons.length), lien: `data-act="module" data-id="planif"` },
+    { id: "risques", quand: "avant", lib: "Identifier les premiers risques", auto: p => p.risques.length > 0, lien: `data-act="module" data-id="risques"` },
+    { id: "support", quand: "avant", lib: "Préparer le support (diapos cochées ci-contre)" },
+    { id: "relu", quand: "avant", lib: "Faire relire le support par le sponsor" },
+    { id: "salle", quand: "avant", lib: "Réserver la salle et / ou le lien visio" },
+    { id: "cr", quand: "apres", lib: "Diffuser le compte rendu", auto: (p, r) => !!r.cr?.diffuseLe },
+    { id: "partage", quand: "apres", lib: "Partager le support et les liens utiles (espace documentaire, outil de suivi)" },
+    { id: "backlog", quand: "apres", lib: "Importer le backlog de démarrage dans ClickUp ou Jira", lien: `data-act="bl-type"` },
+  ];
+  Object.assign(ui, { kickSel: null });
+
+  const lancementsDe = p => (p.planning?.reunions || []).filter(r => r.type === "lancement" && !r.annulee).sort((a, b) => a.date.localeCompare(b.date));
+  function lancementChoisi(p) {
+    const L = lancementsDe(p);
+    let r = L.find(x => x.id === ui.kickSel);
+    if (!r) { r = L.find(x => x.date >= today()) || L[L.length - 1]; ui.kickSel = r?.id || null; }
+    return r;
+  }
+  function kickDe(p, r) {
+    r.kick = r.kick || {};
+    const k = r.kick;
+    k.check = k.check || {};
+    if (k.messages == null) k.messages = "";
+    if (k.regles == null) k.regles = REGLES_KICK.join("\n");
+    if (k.outils == null) k.outils = "";
+    if (k.etapes == null) k.etapes = "";
+    if (k.questions == null) k.questions = "";
+    if (!k.diapos) k.diapos = estPetit(p) ? KICK_PETIT.slice() : KICK_DIAPOS.map(x => x.id);
+    return k;
+  }
+  const kickCoche = (p, r, c) => r.kick?.check?.[c.id] ?? (c.auto ? c.auto(p, r) : false);
+  const plVide = () => ({ methode: null, reunions: [], sprints: [], jalons: [], phases: [], types: typesParDefaut("agile") });
+
+  // Fréquence lisible de chaque type de réunion actif
+  function rituels(p, depuis = today()) {
+    const pl = p.planning; if (!pl?.types) return [];
+    const T = pl.types; const t = depuis;
+    const freq = {
+      copil: x => x.regle === "sprints" ? `tous les ${x.tousLes} sprints` : x.regle === "jalons" ? "à chaque jalon" : "tous les mois",
+      cadrage: () => "en début de projet",
+      entretien: x => `${x.nombre || 3} entretien(s), un par semaine`,
+      avancement: x => `toutes les ${x.tousLes || 2} semaines, le ${JOURS[x.jourSemaine ?? 4]}`,
+      planning: () => "au début de chaque sprint", affinage: () => "pendant chaque sprint",
+      revue: () => "à la fin de chaque sprint", retro: () => "à la fin de chaque sprint",
+      cloture: () => "en fin de projet",
+    };
+    return Object.keys(freq).filter(k => T[k]?.actif && (!TYPES_REU[k].agile || pl.sprints.length)).map(k => {
+      const proch = pl.reunions.filter(r => r.type === k && !r.annulee && r.date >= t).sort((a, b) => a.date.localeCompare(b.date))[0];
+      return { k, T: TYPES_REU[k], freq: freq[k](T[k]), proch };
+    });
+  }
+  function outilsKick(p) {
+    const b = backlogDe(p); const L = [];
+    if (b.url || b.outil) L.push(`${OUTILS_BL[b.outil] || "Outil de suivi"}${b.url ? ` : ${b.url}` : ""}`);
+    return [...L, ...lignes(lancementChoisi(p)?.kick?.outils)];
+  }
+
+  // Ordre du jour du kick-off = diapos cochées
+  function odjKickoff(p, r) {
+    const k = kickDe(p, r); const pl = p.planning || plVide();
+    const I = (titre, duree, details = []) => ({ titre, duree, details: details.filter(Boolean) });
+    const jal = pl.jalons.filter(j => j.date && !j.atteint).sort((a, b) => a.date.localeCompare(b.date));
+    const det = {
+      contexte: [p.enjeu ? `Enjeu : ${p.enjeu}` : "", ...lignes(p.objectifs).slice(0, 3)],
+      perimetre: [p.perimetreIn ? `Inclus : ${tronque(p.perimetreIn.replace(/\n/g, ", "), 120)}` : "", p.perimetreOut ? `Exclu : ${tronque(p.perimetreOut.replace(/\n/g, ", "), 120)}` : ""],
+      equipe: p.interlocuteurs.slice(0, 6).map(i => `${i.role} : ${personne(i.personneId)?.nom || "?"}`),
+      gouvernance: rituels(p, r.date).filter(x => ["copil", "avancement", "revue"].includes(x.k)).map(x => `${x.T.nom} : ${x.freq}`),
+      planning: [pl.methode ? `Méthode : ${METHODES[pl.methode].nom}` : "", ...jal.slice(0, 4).map(j => `${j.nom} · ${fmtJM(j.date)}`)],
+      risques: syntheseRisques(p).ouverts.sort((a, b) => crit(b) - crit(a)).slice(0, 3).map(x => nomR(p, x)),
+      regles: lignes(k.regles).slice(0, 3),
+      etapes: lignes(k.etapes).slice(0, 3),
+      questions: lignes(k.questions).slice(0, 3),
+    };
+    return KICK_DIAPOS.filter(x => x.duree && k.diapos.includes(x.id)).map(x => I(x.nom, x.duree, det[x.id] || []));
+  }
+
+  function planifierLancement(p) {
+    const pl = conteneurReunions(p);
+    const date = ouvre(p.dateDebut && p.dateDebut > today() ? p.dateDebut : today());
+    const r = { id: uid(), auto: false, horsPlanning: !pl.methode, type: "lancement", date, dateInitiale: date, heure: TYPES_REU.lancement.heure, duree: TYPES_REU.lancement.duree, titre: "", notes: "", annulee: false, verrou: false };
+    pl.reunions.push(r); kickDe(p, r); ui.kickSel = r.id;
+    return r;
+  }
+
+  function vueKickoff(p) {
+    const r = lancementChoisi(p);
+    if (!r) return `<div class="empty" style="max-width:640px;margin:0 auto"><span class="big">🚀</span><h3>Aucune réunion de lancement</h3>
+      <p class="muted">Planifie le kick-off : l'outil prépare la liste de contrôle, l'ordre du jour et les diapos à partir de la fiche projet, du planning et des risques.</p>
+      <button class="btn" data-act="ko-planifier">🚀 Planifier la réunion de lancement</button></div>`;
+    const k = kickDe(p, r); const odj = odjKickoff(p, r); const total = odj.reduce((n, x) => n + x.duree, 0);
+    const actifs = r.participants || participantsDefaut(p, r);
+    const ligneCheck = c => { const on = kickCoche(p, r, c); const detecte = c.auto && k.check[c.id] == null && on;
+      return `<label class="type-row"><input type="checkbox" data-act="ko-check" data-id="${c.id}" ${on ? "checked" : ""}><span style="${on ? "text-decoration:line-through;color:var(--muted)" : ""}">${esc(c.lib)}</span>${detecte ? `<span class="pill soft" title="Coché automatiquement : l'information est déjà dans l'outil">détecté</span>` : ""}<span class="spacer"></span>${c.lien && !on ? `<span class="link" ${c.lien}>Ouvrir</span>` : ""}</label>`; };
+    const avant = KICK_CHECK.filter(c => c.quand === "avant"), apres = KICK_CHECK.filter(c => c.quand === "apres");
+    const nb = KICK_CHECK.filter(c => kickCoche(p, r, c)).length;
+    const J = diffJ(today(), r.date);
+    return `
+      <div class="toolbar">
+        <h2 style="margin:0">🚀 Préparer le kick-off</h2>
+        ${lancementsDe(p).length > 1 ? `<select class="inp" id="koSel" style="width:auto">${lancementsDe(p).map(x => `<option value="${x.id}" ${x.id === r.id ? "selected" : ""}>${esc(titreReu(x, new Map()))} · ${fmtDate(x.date)}</option>`).join("")}</select>` : ""}
+        <span class="spacer"></span>
+        <button class="btn ghost small" data-act="pl-open" data-k="reunion" data-id="${r.id}" title="Date, heure, durée, participants">🗓️ Date et heure</button>
+        <button class="btn ghost small" data-act="cr-ouvrir" data-id="${r.id}">📝 Compte rendu</button>
+        <button class="btn ghost small" data-act="ko-copier">📋 Copier l'ordre du jour</button>
+        ${p.planning?.methode ? `<button class="btn ghost small" data-act="in-ics" data-id="${r.id}">📅 Invitation .ics</button>` : ""}
+        <button class="btn small" data-act="in-vue" data-id="kdiapos">🖼️ Voir les diapos →</button>
+      </div>
+      <p class="muted" style="margin-top:-6px;font-size:.88rem">${fmtCourt(r.date)} à ${heureOk(r.heure).replace(":", "h")} · ${r.duree || 90} min · ${J > 0 ? `dans ${J} jour(s)` : J === 0 ? "aujourd'hui" : `il y a ${-J} jour(s)`}.</p>
+      <div class="prep-grid">
+        <div style="display:grid;gap:16px;align-content:start">
+          <section class="panel" data-pli="ko-check" data-pli-ouvert><div class="row" style="margin-bottom:6px"><h3 style="margin:0">✅ Liste de contrôle</h3><span class="spacer"></span><span class="pill ${nb === KICK_CHECK.length ? "ok" : "soft"}">${nb} / ${KICK_CHECK.length}</span></div>
+            <div class="muted" style="font-size:.8rem;margin:4px 0">Avant la réunion</div>${avant.map(ligneCheck).join("")}
+            <div class="muted" style="font-size:.8rem;margin:10px 0 4px">Après la réunion</div>${apres.map(ligneCheck).join("")}
+            <div class="aide">« détecté » : l'outil a trouvé l'information (fiche, planning, risques…). Tu peux toujours cocher ou décocher à la main.</div></section>
+          <section class="panel"><h3>💬 Messages clés</h3><textarea class="inp" rows="3" data-kick="messages" placeholder="Ce que chacun doit retenir en sortant. Un message par ligne">${esc(k.messages)}</textarea>
+            <div class="aide">Affichés sur la diapo « Contexte, enjeux et objectifs ».</div></section>
+          <section class="panel"><h3>🤝 Règles du jeu</h3><textarea class="inp" rows="5" data-kick="regles" placeholder="Une règle par ligne">${esc(k.regles)}</textarea></section>
+          <section class="panel"><h3>🧰 Outils et espaces partagés</h3><textarea class="inp" rows="3" data-kick="outils" placeholder="Ex : Espace documentaire : lien… · Canal Teams : …">${esc(k.outils)}</textarea>
+            <div class="aide">${backlogDe(p).outil || backlogDe(p).url ? `L'outil de suivi du backlog (${esc(OUTILS_BL[backlogDe(p).outil] || "lien")}) est ajouté automatiquement.` : `Le lien vers ClickUp / Jira de la fiche d'identité sera ajouté automatiquement.`}</div></section>
+          <section class="panel"><h3>➡️ Prochaines étapes</h3><textarea class="inp" rows="3" data-kick="etapes" placeholder="Une étape par ligne. Les réunions et jalons à venir sont ajoutés automatiquement">${esc(k.etapes)}</textarea></section>
+          <section class="panel"><h3>❓ Points à valider en séance</h3><textarea class="inp" rows="3" data-kick="questions" placeholder="Une question par ligne. Ex : valider la disponibilité des référents métier">${esc(k.questions)}</textarea></section>
+        </div>
+        <div style="display:grid;gap:16px;align-content:start">
+          <section class="panel" data-pli="diapos"><h3>🖼️ Diapos à présenter</h3>
+            ${KICK_DIAPOS.map(x => `<label class="type-row"><input type="checkbox" data-act="ko-diapo" data-id="${x.id}" ${k.diapos.includes(x.id) ? "checked" : ""}><span>${x.nom}</span><span class="spacer"></span>${x.duree ? `<span class="muted" style="font-size:.8rem">${x.duree} min</span>` : ""}</label>`).join("")}</section>
+          <section class="panel"><div class="row" style="margin-bottom:6px"><h3 style="margin:0">📋 Ordre du jour</h3><span class="spacer"></span><span class="pill ${total > (r.duree || 90) ? "warn" : "soft"}" title="${total > (r.duree || 90) ? "Plus long que la réunion prévue" : ""}">${total} min / ${r.duree || 90}</span></div>${odjHtml(odj)}
+            <div class="aide">Il suit les diapos cochées et sert aussi de trame au compte rendu.</div></section>
+          <section class="panel" data-pli="participants"><h3>👥 Participants</h3>
+            ${p.interlocuteurs.length ? p.interlocuteurs.map(i => `<label class="type-row"><input type="checkbox" data-act="ko-part" data-id="${i.id}" ${actifs.includes(i.id) ? "checked" : ""}><span>${esc(personne(i.personneId)?.nom || "?")} <span class="muted" style="font-size:.8rem">· ${esc(i.role)}</span></span></label>`).join("") : `<p class="muted">Aucun interlocuteur. <span class="link" data-act="module" data-id="identite">En ajouter</span></p>`}
+            <div class="aide">Par défaut : tous les interlocuteurs du projet.</div></section>
+        </div>
+      </div>`;
+  }
+
+  function vueDiaposKick(p) {
+    const r = lancementChoisi(p); if (!r) return vueKickoff(p);
+    const k = kickDe(p, r); const ids = KICK_DIAPOS.map(x => x.id).filter(id => k.diapos.includes(id));
+    if (!ids.length) return `<div class="empty">Aucune diapo cochée. <span class="link" data-act="in-vue" data-id="kickoff">Préparer le kick-off</span></div>`;
+    ui.deckIdx = Math.min(ui.deckIdx, ids.length - 1);
+    const W = Math.min(1280, largeurDispo());
+    const slides = ids.map((id, i) => `<section class="slide ${i === ui.deckIdx ? "courante" : ""}" style="max-width:${W}px">${diapoKick(id, p, r, W)}<div class="slide-foot">${esc(p.nom)} · Réunion de lancement · ${fmtDate(r.date)}<span class="spacer"></span>${i + 1} / ${ids.length}</div></section>`).join("");
+    return `
+      <div class="toolbar cp-tools">
+        <h2 style="margin:0">🖼️ Diapos kick-off</h2><span class="muted">${ids.length} diapo(s)</span><span class="spacer"></span>
+        <button class="btn ghost small" data-act="in-vue" data-id="kickoff">✏️ Préparer / choisir les diapos</button>
+        <button class="btn" data-act="in-capture">⛶ Mode capture</button>
+      </div>
+      <div class="deck-nav cp-exit"><button class="btn ghost small" data-act="in-deck" data-id="-1">←</button><span>${ui.deckIdx + 1} / ${ids.length}</span><button class="btn ghost small" data-act="in-deck" data-id="1">→</button><button class="btn ghost small" data-act="quit-capture">✕ Quitter (Échap)</button></div>
+      <div class="deck">${slides}</div>
+      <p class="muted cp-tools" style="font-size:.82rem">En mode capture, une seule diapo s'affiche : capture-la (Windows + Maj + S), puis passe à la suivante avec la flèche → du clavier.</p>`;
+  }
+
+  function diapoKick(id, p, r, W) {
+    const k = kickDe(p, r); const pl = p.planning || plVide(); const t = today();
+    const titre = (txt, sous = "") => `<div class="slide-titre"><h2>${txt}</h2>${sous ? `<span class="muted">${sous}</span>` : ""}</div>`;
+    const liste = (L, vide) => L.length ? `<ul class="slide-list">${L.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">${vide}</p>`;
+    const aCompleter = (txt, mod) => `<p class="muted">${txt} <span class="link cp-tools" data-act="module" data-id="${mod}">compléter</span></p>`;
+    switch (id) {
+      case "titre": {
+        const pa = participantsReu(p, r);
+        return `<div class="slide-cover"><div class="project-emoji" style="width:72px;height:72px;font-size:2.4rem" data-mono="${esc(monoProjet(p))}">${esc(p.emoji)}</div>
+          <div class="cover-nom">${esc(p.nom)}</div><div class="cover-sous">🚀 Réunion de lancement · ${fmtCourt(r.date)} ${new Date(r.date + "T00:00").getFullYear()}</div>
+          ${p.code ? `<span class="code-pill">${esc(p.code)}</span>` : ""}
+          ${pa.length ? `<div class="cover-part">${pa.map(x => `<span>${esc(x.nom)} <span class="muted">· ${esc(x.role)}</span></span>`).join("")}</div>` : ""}</div>`;
+      }
+      case "odj": {
+        let h = heureOk(r.heure);
+        return titre("Ordre du jour") + `<ol class="odj big">${odjKickoff(p, r).map(x => { const deb = h; h = plusMinutes(r.date, h, x.duree).h; return `<li><span class="odj-h">${deb.replace(":", "h")}</span><b>${esc(x.titre)}</b> <span class="muted">· ${x.duree} min</span></li>`; }).join("")}</ol>`;
+      }
+      case "contexte": return titre("Contexte, enjeux et objectifs") + `<div class="slide-2col">
+          <div><h3>Contexte</h3>${p.description ? `<p style="white-space:pre-line;margin:0">${esc(p.description)}</p>` : aCompleter("Contexte non renseigné.", "identite")}
+            ${p.enjeu ? `<h3 style="margin-top:16px">Enjeu</h3><blockquote style="margin:0;padding:8px 14px;border-left:4px solid var(--primary);font-size:1.05rem">${esc(p.enjeu)}</blockquote>` : ""}</div>
+          <div><h3>🎯 Objectifs</h3>${lignes(p.objectifs).length ? liste(lignes(p.objectifs)) : aCompleter("Objectifs non renseignés.", "identite")}
+            ${lignes(k.messages).length ? `<h3 style="margin-top:16px">💬 À retenir</h3>${liste(lignes(k.messages))}` : ""}</div></div>`;
+      case "perimetre": return titre("Périmètre") + `<div class="slide-2col" style="grid-template-columns:1fr 1fr">
+          <div><h3>✅ Ce qui est inclus</h3>${lignes(p.perimetreIn).length ? liste(lignes(p.perimetreIn)) : aCompleter("À préciser.", "identite")}</div>
+          <div><h3>⛔ Ce qui est exclu</h3>${lignes(p.perimetreOut).length ? liste(lignes(p.perimetreOut)) : aCompleter("À préciser.", "identite")}</div></div>`;
+      case "equipe": {
+        const I = p.interlocuteurs; const R = raciDe(p);
+        const cartes = I.map(i => { const x = personne(i.personneId) || {}; const ini = String(x.nom || "?").split(/\s+/).map(m => m[0]).slice(0, 2).join("").toUpperCase();
+          return `<div class="kv" style="align-items:center;gap:10px"><span class="row" style="gap:10px"><span class="pill soft" style="min-width:34px;justify-content:center">${esc(ini)}</span><span><b>${esc(x.nom || "?")}</b><div class="muted" style="font-size:.8rem">${esc([x.fonction, x.entite].filter(Boolean).join(" · "))}</div></span></span><span>${esc(i.role)}${i.copil ? ` <span class="pill soft">copil</span>` : ""}</span></div>`; }).join("");
+        const raci = R.activites.length ? `<h3>Qui fait quoi (RACI)</h3><table class="slide-table"><thead><tr><th>Activité</th><th>Responsable (R)</th><th>Valide (A)</th></tr></thead><tbody>${R.activites.slice(0, 7).map(a => {
+            const qui = l => I.filter(i => R.cells[a.id]?.[i.id] === l).map(i => prenomNom(personne(i.personneId)?.nom)).join(", ") || "—";
+            return `<tr><td>${esc(a.nom)}</td><td>${esc(qui("R"))}</td><td>${esc(qui("A"))}</td></tr>`; }).join("")}</tbody></table>` : "";
+        return titre("Équipe et rôles", `${I.length} interlocuteur(s)`) + (I.length ? `<div class="${raci ? "slide-2col" : ""}"><div>${cartes}</div>${raci ? `<div>${raci}</div>` : ""}</div>` : aCompleter("Aucun interlocuteur.", "identite"));
+      }
+      case "gouvernance": {
+        const R = rituels(p, r.date); const cop = p.interlocuteurs.filter(i => i.copil).map(i => personne(i.personneId)?.nom).filter(Boolean);
+        return titre("Gouvernance et rituels") + `<div class="slide-2col">
+          <div>${R.length ? `<table class="slide-table big"><thead><tr><th>Instance</th><th>Fréquence</th><th>Prochaine</th></tr></thead><tbody>${R.map(x => `<tr><td>${x.T.emoji} <b>${esc(x.T.nom)}</b></td><td>${esc(x.freq)}</td><td class="muted">${x.proch ? fmtJM(x.proch.date) : "—"}</td></tr>`).join("")}</tbody></table>` : aCompleter("Planning non posé : les instances ne sont pas encore définies.", "planif")}</div>
+          <div><h3>🏛️ Membres du copil</h3>${liste(cop, "À définir (case « copil » dans la fiche d'identité).")}</div></div>`;
+      }
+      case "planning": {
+        if (!pl.methode) return titre("Planning et jalons clés") + aCompleter("Le planning n'est pas encore posé.", "planif");
+        const jal = pl.jalons.filter(j => j.date).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
+        return titre("Planning et jalons clés", `${METHODES[pl.methode].emoji} ${METHODES[pl.methode].nom}${p.dateFin ? ` · fin prévue le ${fmtDate(p.dateFin)}` : ""}`)
+          + `<div class="hf-wrap">${friseHorizontale(p, W - 64, { periode: "tout", ...ui.hOpts })}</div>`
+          + (jal.length ? `<div class="hf-tiles" style="margin-top:12px">${jal.map(j => `<div><span>◆ ${esc(tronque(j.nom, 30))}</span><b>${fmtJM(j.date)}</b><small>${new Date(j.date + "T00:00").getFullYear()}</small></div>`).join("")}</div>` : "");
+      }
+      case "risques": {
+        const s = syntheseRisques(p); const top = s.ouverts.slice().sort((a, b) => crit(b) - crit(a)).slice(0, 6);
+        return titre("Premiers risques identifiés", `${s.ouverts.length} risque(s) ouvert(s)`) + (s.ouverts.length ? `<div class="slide-2col">
+          <div>${miniMatrice(s.ouverts)}</div>
+          <div>${top.map(x => `<div class="slide-risk"><span class="crit ${niveau(crit(x))}">${crit(x)}</span><div style="flex:1"><b>R${p.risques.indexOf(x) + 1} · ${esc(x.titre)}</b>${x.responsable ? `<div class="muted" style="font-size:.82rem">👤 ${esc(x.responsable)}</div>` : ""}</div></div>`).join("")}
+            <p class="muted" style="font-size:.85rem;margin-top:10px">Chacun peut signaler un nouveau risque au chef de projet à tout moment.</p></div></div>` : aCompleter("Aucun risque identifié pour l'instant.", "risques"));
+      }
+      case "regles": {
+        const O = outilsKick(p);
+        return titre("Règles du jeu et outils") + `<div class="slide-2col">
+          <div><h3>🤝 Règles de fonctionnement</h3>${liste(lignes(k.regles), "Aucune règle saisie.")}</div>
+          <div><h3>🧰 Outils et espaces partagés</h3>${liste(O, "Aucun outil saisi.")}</div></div>`;
+      }
+      case "etapes": {
+        const fin = addJ(r.date, 30);
+        const reus = pl.reunions.filter(x => !x.annulee && x.date > r.date && x.date <= fin && !TYPES_REU[x.type]?.agile).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
+        const jal = pl.jalons.filter(j => j.date && !j.atteint && j.date >= r.date).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+        return titre("Prochaines étapes") + `<div class="slide-2col">
+          <div><h3>➡️ Dans les prochaines semaines</h3>${liste(lignes(k.etapes), "Aucune étape saisie.")}</div>
+          <div>${reus.length ? `<h3>🗓️ Rendez-vous</h3><ul class="slide-list">${reus.map(x => `<li>${(TYPES_REU[x.type] || TYPES_REU.libre).emoji} ${esc(titreReu(x, numerosCopil(pl)))} · ${fmtDate(x.date)}</li>`).join("")}</ul>` : ""}
+            ${jal.length ? `<h3 style="margin-top:14px">◆ Jalons</h3><ul class="slide-list">${jal.map(j => `<li><b>${esc(j.nom)}</b> · ${fmtDate(j.date)}</li>`).join("")}</ul>` : ""}
+            ${!reus.length && !jal.length ? `<p class="muted">Aucun rendez-vous planifié dans le mois qui suit.</p>` : ""}</div></div>`;
+      }
+      case "questions": {
+        const Q = lignes(k.questions);
+        return titre("Questions et tour de table") + (Q.length ? `<h3>Points à valider ensemble</h3><ol class="slide-decisions">${Q.map(x => `<li><span>${esc(x)}</span><span class="decision-box">☐ Validé&nbsp;&nbsp; ☐ À revoir</span></li>`).join("")}</ol>` : "")
+          + `<div style="flex:1;display:flex;align-items:center;justify-content:center;font-size:3rem;color:var(--primary);min-height:${Q.length ? 120 : 260}px">Vos questions ?</div>`;
+      }
+    }
+    return "";
+  }
+
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act]"); if (!el || !el.dataset.act.startsWith("ko-")) return;
+    const p = proj(); if (!p) return; const { act, id } = el.dataset;
+    if (act === "ko-ouvrir") { e.stopPropagation(); ui.kickSel = id; ui.vueInst = "kickoff"; ui.crSel = null; render(); window.scrollTo(0, 0); return; }
+    if (act === "ko-planifier") { planifierLancement(p); save(); render(); toast("🚀 Réunion de lancement planifiée : ajuste la date avec « Date et heure »"); return; }
+    const r = lancementChoisi(p); if (!r) return; const k = kickDe(p, r);
+    if (act === "ko-check") { k.check[id] = el.checked; save(); render(); }
+    if (act === "ko-diapo") { k.diapos = el.checked ? KICK_DIAPOS.map(x => x.id).filter(x => k.diapos.includes(x) || x === id) : k.diapos.filter(x => x !== id); save(); render(); }
+    if (act === "ko-part") { const cur = r.participants || participantsDefaut(p, r); r.participants = el.checked ? [...new Set([...cur, id])] : cur.filter(x => x !== id); save(); render(); }
+    if (act === "ko-copier") {
+      const txt = `Réunion de lancement · ${p.nom} · ${fmtDate(r.date)} à ${heureOk(r.heure).replace(":", "h")}\n\n${odjTexte(odjKickoff(p, r))}`;
+      (navigator.clipboard?.writeText(txt) || Promise.reject()).then(() => toast("📋 Ordre du jour copié : colle-le dans ton invitation")).catch(() => toast("Copie impossible dans ce navigateur"));
+    }
+  });
+  document.addEventListener("change", e => {
+    if (e.target.id === "koSel") { ui.kickSel = e.target.value; ui.deckIdx = 0; render(); }
+    if (e.target.dataset?.kick) render();
+  });
+  document.addEventListener("input", e => {
+    const f = e.target.dataset?.kick; if (!f) return;
+    const p = proj(); const r = p && lancementChoisi(p); if (!r) return;
+    kickDe(p, r)[f] = e.target.value; save();
+  });
+
+  // ═══════════════════════════════════════════════════════════════
+  // ═══════════════ Backlog de démarrage : CSV à importer dans ClickUp ou Jira
+  // ═══════════════════════════════════════════════════════════════
+  // [titre, description, priorité 1 haute · 2 normale · 3 basse, rôle, ancre (d début · k kick-off · m MEP · f fin) + décalage en jours, récurrence, critère de fin]
+  const BACKLOG_TYPE = [
+    { id: "cadrage", nom: "Cadrage", emoji: "🧭", taches: [
+      ["Rédiger la fiche projet", "Objectifs, périmètre inclus et exclu, contexte. Base : la fiche d'identité du Cockpit.", 1, "Chef de projet", "d+3", "", "Fiche relue par le sponsor"],
+      ["Valider les objectifs avec le sponsor", "Entretien avec le sponsor pour confirmer les objectifs et l'enjeu.", 1, "Sponsor", "d+5", "", "Objectifs validés par écrit"],
+      ["Cartographier les parties prenantes", "Lister les personnes concernées, leur rôle, leur influence et leur attente.", 2, "Chef de projet", "d+5", "", "Liste partagée avec l'équipe"],
+      ["Définir les critères de succès et les KPI", "Indicateurs mesurables : cible, mode de mesure, échéance.", 2, "Product Owner", "d+10", "", "KPI validés en cadrage"],
+      ["Estimer le budget et les ressources", "Charge par profil, coûts externes, licences.", 2, "Chef de projet", "d+10", "", "Estimation partagée avec le sponsor"],
+      ["Identifier les contraintes", "Réglementaires, techniques, calendrier, sécurité, achats.", 2, "Chef de projet", "d+10", "", "Contraintes listées dans la note de cadrage"],
+      ["Identifier les premiers risques", "Atelier risques ; saisir les risques dans le Radar à Risques du Cockpit.", 1, "Chef de projet", "d+10", "", "Risques saisis et notés"],
+      ["Valider le cadrage (Go / No Go)", "Présenter la note de cadrage au comité de pilotage.", 1, "Sponsor", "d+20", "", "Décision tracée dans le journal des décisions"],
+    ] },
+    { id: "lancement", nom: "Organisation et lancement", emoji: "🚀", taches: [
+      ["Constituer l'équipe et définir les rôles (RACI)", "Nommer les interlocuteurs et remplir la matrice RACI.", 1, "Chef de projet", "k-7", "", "RACI validé (1 A et au moins 1 R par activité)"],
+      ["Définir la gouvernance", "Comités, fréquence, participants, circuit de décision.", 1, "Chef de projet", "k-7", "", "Gouvernance présentée au kick-off"],
+      ["Planifier les cérémonies et les réunions récurrentes", "Sprints, copils, points d'avancement : export .ics depuis le Cockpit.", 2, "Chef de projet", "k-5", "", "Invitations envoyées"],
+      ["Mettre en place les outils", "Espace ClickUp / Jira, espace documentaire, canal d'équipe.", 2, "Chef de projet", "k-5", "", "Accès ouverts à toute l'équipe"],
+      ["Construire le planning macro et les jalons", "Phases, jalons clés, date de mise en production.", 1, "Chef de projet", "k-5", "", "Planning présenté au kick-off"],
+      ["Préparer le support de kick-off", "Diapos générées par le Cockpit (Réunions & copils › Préparer le kick-off).", 1, "Chef de projet", "k-3", "", "Support relu par le sponsor"],
+      ["Animer la réunion de lancement", "Présentation du projet, de l'équipe, des règles du jeu et des prochaines étapes.", 1, "Chef de projet", "k+0", "", "Réunion tenue"],
+      ["Diffuser le compte rendu du kick-off", "Compte rendu + support partagés à tous les participants.", 2, "Chef de projet", "k+2", "", "CR diffusé"],
+    ] },
+    { id: "besoin", nom: "Définition du besoin", emoji: "📋", taches: [
+      ["Recueillir les besoins", "Entretiens utilisateurs et ateliers métier.", 1, "Product Owner", "k+10", "", "Synthèse des entretiens partagée"],
+      ["Rédiger les exigences / user stories prioritaires", "Format : en tant que… je veux… afin de…, avec critères d'acceptation.", 1, "Product Owner", "k+20", "", "Stories prêtes pour le premier sprint"],
+      ["Prioriser le backlog produit", "MoSCoW ou valeur / effort, avec le métier.", 1, "Product Owner", "k+20", "", "Backlog trié et partagé"],
+      ["Définir la « Definition of Done »", "Critères communs pour dire qu'un élément est terminé.", 2, "Product Owner", "k+10", "", "DoD validée par l'équipe"],
+      ["Valider le périmètre de la V1 / MVP", "Arbitrer ce qui entre dans la première version.", 1, "Sponsor", "k+25", "", "Décision tracée"],
+    ] },
+    { id: "specs", nom: "Spécifications", emoji: "📐", appr: "make", taches: [
+      ["Rédiger les spécifications fonctionnelles", "Règles de gestion, écrans, cas d'usage, à partir de l'expression de besoin.", 1, "Product Owner", "k+25", "", "Spécifications relues par le métier"],
+      ["Rédiger le dossier d'architecture", "Choix techniques, interfaces, sécurité, exploitation (template du Cockpit).", 1, "Architecte", "k+25", "", "Dossier validé par l'architecte et la sécurité"],
+      ["Définir les exigences non fonctionnelles", "Performances, disponibilité, sécurité, accessibilité.", 2, "Architecte", "k+20", "", "Exigences chiffrées"],
+      ["Faire valider les maquettes", "Maquettes des écrans principaux montrées aux utilisateurs clés.", 2, "Product Owner", "k+30", "", "Maquettes validées"],
+    ] },
+    { id: "dev", nom: "Développement", emoji: "💻", appr: "make", taches: [
+      ["Mettre en place les environnements", "Développement, recette, préproduction ; accès de l'équipe.", 1, "Équipe projet", "k+15", "", "Environnements disponibles"],
+      ["Mettre en place l'intégration continue", "Build, tests automatiques et déploiement en recette.", 2, "Développeur", "k+20", "", "Chaque livraison est testée automatiquement"],
+      ["Développer les fonctions prioritaires", "Selon le backlog priorisé, sprint après sprint.", 1, "Développeur", "m-45", "Chaque sprint", "Fonctions livrées en recette"],
+      ["Faire les tests de performance et de sécurité", "Tests de charge et audit de sécurité avant la mise en production.", 1, "Architecte", "m-20", "", "Rapports de test sans point bloquant"],
+      ["Rédiger la documentation d'exploitation", "Installation, supervision, sauvegardes, incidents connus (template du Cockpit).", 2, "Développeur", "m-10", "", "Documentation remise à l'exploitation"],
+    ] },
+    { id: "choix", nom: "Choix de la solution", emoji: "🛒", appr: "buy", taches: [
+      ["Rédiger le cahier des charges", "Besoin, exigences techniques et de service, critères de choix (template du Cockpit).", 1, "Chef de projet", "k+20", "", "Cahier des charges validé par le métier et les achats"],
+      ["Consulter les éditeurs", "Envoi du cahier des charges avec l'acheteur, questions-réponses.", 1, "Acheteur", "k+30", "", "Offres reçues"],
+      ["Organiser les démonstrations", "Scénarios métier joués par chaque éditeur devant les utilisateurs clés.", 1, "Chef de projet", "k+40", "", "Démonstrations notées"],
+      ["Remplir la grille de choix", "Notes pondérées dans Décisions & actions › Choix de la solution.", 1, "Chef de projet", "k+45", "", "Grille complète"],
+      ["Faire valider la sécurité et le RGPD", "Questionnaire sécurité, localisation des données, DPA.", 1, "Chef de projet", "k+45", "", "Avis favorable de la sécurité et du DPO"],
+      ["Négocier et signer le contrat et le SLA", "Prix, niveaux de service, réversibilité, avec l'acheteur et le juriste.", 1, "Acheteur", "k+55", "", "Contrat et SLA signés"],
+    ] },
+    { id: "param", nom: "Paramétrage", emoji: "⚙️", appr: "buy", taches: [
+      ["Animer les ateliers de paramétrage", "Avec l'éditeur ou l'intégrateur : processus, règles, écrans.", 1, "Chef de projet", "k+60", "", "Choix de paramétrage validés"],
+      ["Limiter les développements spécifiques", "Chaque écart à la solution standard est arbitré.", 2, "Product Owner", "k+60", "Au fil de l'eau", "Liste des spécifiques validée en copil"],
+      ["Mettre en place les interfaces", "Échanges avec les autres applications (annuaire, paie, ERP…).", 1, "Fournisseur / prestataire", "m-40", "", "Interfaces testées"],
+      ["Configurer les droits et le SSO", "Profils, habilitations, authentification unique.", 2, "Fournisseur / prestataire", "m-30", "", "Droits testés par profil"],
+    ] },
+    { id: "reprise", nom: "Reprise de données", emoji: "🗄️", appr: "buy", taches: [
+      ["Identifier les données à reprendre", "Sources, volumes, historique à garder, propriétaires.", 1, "Référent métier", "k+40", "", "Périmètre de reprise validé"],
+      ["Nettoyer les données sources", "Doublons, champs vides, formats.", 2, "Référent métier", "m-40", "", "Données prêtes"],
+      ["Faire une reprise à blanc", "Essai complet sur un jeu réel, contrôlé par le métier.", 1, "Fournisseur / prestataire", "m-25", "", "Écarts corrigés"],
+      ["Valider la reprise définitive", "Contrôles de cohérence signés par le métier.", 1, "Référent métier", "m-3", "", "PV de reprise signé"],
+    ] },
+    { id: "pilotage", nom: "Pilotage", emoji: "🔄", taches: [
+      ["Mettre à jour le Radar à Risques", "Revoir probabilité, gravité et actions de chaque risque ouvert.", 2, "Chef de projet", "k+7", "Hebdomadaire", "Risques revus"],
+      ["Préparer et animer le comité de pilotage", "Météo, avancement, décisions attendues : diapos copil du Cockpit.", 1, "Chef de projet", "k+30", "Selon la gouvernance", "Relevé de décisions diffusé"],
+      ["Rédiger le flash report", "Météo, faits marquants, points d'attention, besoins.", 2, "Chef de projet", "k+7", "Hebdomadaire", "Flash envoyé"],
+      ["Suivre le budget", "Prévu, engagé, consommé, reste à faire.", 2, "Chef de projet", "k+30", "Mensuel", "Budget à jour"],
+      ["Tenir le registre des décisions", "Chaque décision : date, décideur, impacts.", 3, "Chef de projet", "k+7", "Au fil de l'eau", "Registre à jour"],
+      ["Gérer les demandes de changement", "Analyse d'impact puis arbitrage en copil.", 2, "Chef de projet", "k+14", "Au fil de l'eau", "Demandes arbitrées"],
+      ["Animer la rétrospective", "Ce qui a bien marché, ce qui est à améliorer, actions.", 3, "Scrum Master", "k+14", "Chaque sprint", "Actions d'amélioration notées"],
+      ["Faire le point sur la charge de l'équipe", "Charge prévue / réalisée, disponibilités.", 3, "Chef de projet", "k+30", "Mensuel", "Charge à jour"],
+    ] },
+    { id: "recette", nom: "Livraison et recette", emoji: "🎯", taches: [
+      ["Définir la stratégie de recette", "Qui teste quoi, quand, avec quels jeux de données.", 1, "Product Owner", "m-45", "", "Stratégie validée"],
+      ["Préparer les cas de test", "Cas de test reliés aux critères d'acceptation.", 2, "Utilisateur clé", "m-30", "", "Cahier de recette prêt"],
+      ["Organiser la recette avec les utilisateurs", "Planning des sessions, accès, convocations.", 1, "Product Owner", "m-20", "", "Sessions de recette tenues"],
+      ["Traiter les anomalies bloquantes", "Suivi des anomalies jusqu'à correction.", 1, "Équipe projet", "m-10", "", "Aucune anomalie bloquante ouverte"],
+      ["Obtenir le PV de recette", "Validation formelle par le métier.", 1, "Sponsor", "m-7", "", "PV signé"],
+      ["Préparer la conduite du changement", "Communication, formation, supports utilisateurs.", 2, "Chef de projet", "m-15", "", "Utilisateurs formés"],
+      ["Planifier la mise en production", "Plan de déploiement, retour arrière, Go / No-Go.", 1, "Chef de projet", "m-10", "", "Go / No-Go prononcé"],
+    ] },
+    { id: "cloture", nom: "Clôture", emoji: "🏁", taches: [
+      ["Organiser le retour d'expérience (REX)", "Atelier « bien marché / à améliorer » : onglet RETEX du Cockpit.", 2, "Chef de projet", "f-10", "", "CR de RETEX diffusé"],
+      ["Rédiger le bilan projet", "Objectifs atteints, budget, délais, écarts.", 1, "Chef de projet", "f-7", "", "Bilan présenté au comité de clôture"],
+      ["Transférer à l'exploitation / au support", "Passation, documentation, contacts.", 1, "Chef de projet", "f-5", "", "Passation signée"],
+      ["Archiver la documentation", "Livrables finaux rangés dans l'espace documentaire.", 3, "Chef de projet", "f-2", "", "Documentation archivée"],
+      ["Clôturer formellement le projet", "Comité de clôture, libération de l'équipe.", 1, "Sponsor", "f+0", "", "Clôture prononcée"],
+      ["Communiquer sur les résultats et remercier", "Message aux équipes et aux utilisateurs.", 3, "Sponsor", "f+0", "", "Message envoyé"],
+    ] },
+  ];
+  const PRIO_BL = { clickup: { 1: "High", 2: "Normal", 3: "Low" }, jira: { 1: "High", 2: "Medium", 3: "Low" } };
+
+  function dateBacklogType(p, ancre) {
+    const [, a, s, n] = ancre.match(/^([dkmf])([+-])(\d+)$/) || [];
+    if (!a) return "";
+    const L = lancementsDe(p)[0]; const mep = jalonMEP(p)?.date || "";
+    const base = { d: p.dateDebut, k: L?.date || (p.dateDebut ? addOuvres(p.dateDebut, 5) : ""), m: mep || p.dateFin || "", f: p.dateFin || mep || "" }[a];
+    if (!base) return "";
+    const d = addJ(base, s === "-" ? -n : +n);
+    const j = s === "-" ? ouvreAvant(d) : ouvre(d);
+    return p.dateDebut && j < p.dateDebut ? ouvre(p.dateDebut) : j; // jamais avant le début du projet
+  }
+  function lignesBacklogType(p, epics) {
+    const qui = role => { const i = p.interlocuteurs.find(x => x.role === role); const x = i && personne(i.personneId); return x ? (x.email || x.nom) : ""; };
+    return BACKLOG_TYPE.filter(e => epics.includes(e.id)).map(e => ({ e, taches: e.taches.map(([titre, desc, prio, role, ancre, rec, fin]) =>
+      ({ titre, desc, prio, role, rec, fin, date: dateBacklogType(p, ancre), qui: qui(role) })) }));
+  }
+  function csvBacklogType(p, format, epics) {
+    const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const G = lignesBacklogType(p, epics); const P = PRIO_BL[format];
+    const descr = x => [x.desc, x.fin ? `Critère de fin : ${x.fin}` : "", x.rec ? `Récurrence : ${x.rec}` : "", `Rôle : ${x.role}`].filter(Boolean).join("\n");
+    let rows;
+    if (format === "jira") {
+      rows = [["Issue Id", "Issue Type", "Summary", "Description", "Priority", "Due date", "Labels", "Parent", "Assignee"]];
+      let n = 0;
+      G.forEach(({ e, taches }) => {
+        const eid = ++n; rows.push([eid, "Epic", e.nom, `Epic du backlog de démarrage : ${e.nom}`, "", "", "demarrage", "", ""]);
+        taches.forEach(x => rows.push([++n, "Task", x.titre, descr(x), P[x.prio], x.date, ["demarrage", x.rec ? "recurrent" : ""].filter(Boolean).join(" "), eid, x.qui]));
+      });
+    } else {
+      rows = [["Task Name", "Description", "Status", "Priority", "Due Date", "Assignee", "Tags", "Epic", "Rôle", "Récurrence", "Critère de fin"]];
+      G.forEach(({ e, taches }) => taches.forEach(x => rows.push([x.titre, descr(x), "to do", P[x.prio], x.date, x.qui, [e.nom, x.rec ? "récurrent" : ""].filter(Boolean).join(","), e.nom, x.role, x.rec, x.fin])));
+    }
+    return "﻿" + rows.map(r => r.map(q).join(",")).join("\r\n");
+  }
+  function ouvrirBacklogType() {
+    const p = proj(); const b = backlogDe(p);
+    const st = { format: b.outil === "jira" ? "jira" : "clickup", epics: BACKLOG_TYPE.filter(e => !e.appr || (e.appr === "make" ? estMake(p) : estBuy(p))).map(e => e.id), voir: null };
+    const draw = () => {
+      const G = lignesBacklogType(p, st.epics); const nb = G.reduce((n, g) => n + g.taches.length, 0);
+      const sansDate = G.flatMap(g => g.taches).filter(x => !x.date).length;
+      openModal(`
+        <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">🧱 Backlog de démarrage</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+        <div class="modal-body">
+          <p class="muted" style="margin:0">Un backlog type pour ne pas partir d'une page blanche : coche les epics utiles, télécharge le CSV, puis importe-le dans ton outil. Tu adapteras ensuite les tâches là-bas.</p>
+          <div class="seg2"><button class="${st.format === "clickup" ? "on" : ""}" data-f="clickup">ClickUp</button><button class="${st.format === "jira" ? "on" : ""}" data-f="jira">Jira</button></div>
+          <div>${BACKLOG_TYPE.map(e => `<div><label class="type-row"><input type="checkbox" data-e="${e.id}" ${st.epics.includes(e.id) ? "checked" : ""}><span>${e.emoji} <b>${e.nom}</b>${e.appr ? ` <span class="pill soft" style="font-size:.7rem">${APPROCHES[e.appr].emoji} ${APPROCHES[e.appr].nom}</span>` : ""}</span><span class="spacer"></span><span class="link" data-v="${e.id}">${st.voir === e.id ? "Masquer" : `${e.taches.length} tâches`}</span></label>
+            ${st.voir === e.id ? `<ul style="margin:0 0 8px 28px;font-size:.85rem">${lignesBacklogType(p, [e.id])[0].taches.map(x => `<li>${esc(x.titre)} <span class="muted">· ${esc(x.role)}${x.date ? ` · ${fmtJM(x.date)}` : ""}${x.rec ? ` · ${esc(x.rec)}` : ""}</span></li>`).join("")}</ul>` : ""}</div>`).join("")}</div>
+          <p style="margin:0"><b>${nb}</b> tâche(s) dans ${G.length} epic(s).${sansDate ? ` <span class="muted">${sansDate} sans échéance (date de fin ou de mise en production inconnue).</span>` : ""}</p>
+          <div class="aide">Échéances calculées à partir du début du projet${lancementsDe(p).length ? ", du kick-off" : ""}${jalonMEP(p) ? ", de la mise en production" : ""}${p.dateFin ? " et de la date de fin" : ""}, en jours ouvrés. Responsable = l'interlocuteur qui a ce rôle dans la fiche (son e-mail s'il est connu).<br>
+            ${st.format === "jira" ? "Jira : Paramètres › Système › Importation externe › CSV. Associe « Issue Id » et « Parent » pour rattacher les tâches à leurs epics, et indique le format de date <b>yyyy-MM-dd</b>." : "ClickUp : dans ta liste, ＋ › Importer › CSV. Associe la colonne « Epic » à un champ personnalisé (ou utilise les étiquettes), et vérifie l'association de « Due Date »."}</div>
+        </div>
+        <div class="modal-foot"><span></span><div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="btOk" ${nb ? "" : "disabled"}>⬇️ Télécharger le CSV</button></div></div>`);
+      $$("#modal [data-f]").forEach(x => x.onclick = () => { st.format = x.dataset.f; draw(); });
+      $$("#modal [data-e]").forEach(x => x.onchange = () => { st.epics = BACKLOG_TYPE.map(e => e.id).filter(id => id === x.dataset.e ? x.checked : st.epics.includes(id)); draw(); });
+      $$("#modal [data-v]").forEach(x => x.onclick = ev => { ev.preventDefault(); st.voir = st.voir === x.dataset.v ? null : x.dataset.v; draw(); });
+      $("#btOk").onclick = () => { telecharger(`backlog-demarrage-${nomFichier(p)}-${st.format}.csv`, csvBacklogType(p, st.format, st.epics), "text/csv;charset=utf-8"); closeModal(); toast(`🧱 ${nb} tâche(s) exportée(s) : importe le fichier dans ${st.format === "jira" ? "Jira" : "ClickUp"}`); };
+    };
+    draw();
+  }
+  document.addEventListener("click", e => { const el = e.target.closest("[data-act=bl-type]"); if (el && proj()) { e.preventDefault(); ouvrirBacklogType(); } });
+
+  // ═══════════════════════════════════════════════════════════════
   // ═══════════════ Étape 5 : Décisions & actions
   // ═══════════════════════════════════════════════════════════════
   const VUES_DEC = [{ id: "actions", nom: "Registre des actions", emoji: "✅" }, { id: "decisions", nom: "Journal des décisions", emoji: "⚖️" }, { id: "changements", nom: "Demandes de changement", emoji: "🔄" }];
+  VUES_DEC.push({ id: "choix", nom: "Choix de la solution", emoji: "🧮" });
   const STATUTS_DEC = {
     attente:  { nom: "En attente", emoji: "⏳", cls: "soft" },
     validee:  { nom: "Validée", emoji: "✅", cls: "ok" },
@@ -2723,6 +3407,7 @@
     const s = a.source || {};
     if (s.type === "reunion") { const r = p.planning?.reunions.find(x => x.id === s.id); return r ? { lib: `${titreReu(r, nums)} · ${fmtJM(r.date)}`, ic: (TYPES_REU[r.type] || TYPES_REU.libre).emoji } : { lib: "Réunion supprimée", ic: "🗓️" }; }
     if (s.type === "decision") { const d = p.decisions.find(x => x.id === s.id); return { lib: d ? `Décision : ${d.titre}` : "Décision supprimée", ic: "⚖️" }; }
+    if (s.type === "conduite") return { lib: `Conduite du changement · ${nomPop(p, s.id || "")}`, ic: "🌱" };
     return { lib: "Action libre", ic: "✍️" };
   }
   function actionsToutes(p) {
@@ -2756,7 +3441,7 @@
 
   function vueDecisionsModule() {
     const p = proj();
-    return ui.vueDec === "changements" ? vueChangements(p) : ui.vueDec === "decisions" ? vueJournal(p) : vueRegistre2(p);
+    return ui.vueDec === "choix" ? vueChoix(p) : ui.vueDec === "changements" ? vueChangements(p) : ui.vueDec === "decisions" ? vueJournal(p) : vueRegistre2(p);
   }
 
   function vueRegistre2(p) {
@@ -2855,7 +3540,7 @@
           <div class="dec-date">${fmtDate(d.date)}</div>
           <div style="flex:1;min-width:0">
             <div class="row" style="gap:8px"><b>${esc(d.titre)}</b><span class="pill ${STATUTS_DEC[d.statut].cls}">${STATUTS_DEC[d.statut].emoji} ${STATUTS_DEC[d.statut].nom}</span></div>
-            ${d.description ? `<div class="muted" style="font-size:.86rem;margin-top:2px">${esc(tronque(d.description, 180))}</div>` : ""}
+            ${d.description ? `<div class="muted clamp2" style="font-size:.86rem;margin-top:2px" title="${esc(d.description)}">${esc(d.description)}</div>` : ""}
             <div class="row" style="gap:6px;margin-top:6px;font-size:.8rem">
               <span class="muted">${inst(d)}</span>${d.decideur ? `<span class="muted">· 👤 ${esc(d.decideur)}</span>` : ""}
               ${(d.impacts || []).map(i => `<span class="pill soft">${i}</span>`).join("")}
@@ -3084,7 +3769,7 @@
               <button class="x-btn" data-act="tc-suppr" data-type="${k}" data-id="${m.id}" title="Supprimer ce modèle">✕</button>
             </div>`).join("") : `<p class="muted" style="font-size:.86rem;margin:0">Aucune tâche générée pour ce type.</p>`}
         </section>`).join("")}</div>
-      <p class="muted" style="font-size:.82rem;margin-top:10px">J-10 = 10 jours avant la réunion (ramené au jour ouvré précédent) · J+2 = 2 jours après.</p>`;
+      <p class="aide-i muted" style="font-size:.82rem;margin-top:10px">J-10 = 10 jours avant la réunion (ramené au jour ouvré précédent) · J+2 = 2 jours après.</p>`;
   }
 
   document.addEventListener("click", e => {
@@ -3107,7 +3792,7 @@
   function aFaireAujourdhui() {
     const t = today(); let modif = false;
     const res = S.projets.map(p => {
-      if (p.planning?.methode && syncTaches(p)) modif = true;
+      if (!DEMO_MODE && p.planning?.methode && syncTaches(p)) modif = true;
       const A = actionsToutes(p).filter(x => !x.a.fait && x.a.echeance && x.a.echeance <= t).sort((a, b) => a.a.echeance.localeCompare(b.a.echeance));
       const pl = p.planning?.methode ? p.planning : null; const nums = pl ? numerosCopil(pl) : new Map();
       return {
@@ -3118,56 +3803,148 @@
         jalons: pl ? pl.jalons.filter(j => j.date === t && !j.atteint) : [],
         revues: p.risques.filter(r => !CLOS.has(r.statut) && r.revue && r.revue <= t),
         statuer: pl ? copilsAStatuer(p).map(r => ({ r, titre: titreReu(r, nums) })) : [],
-        flash: p.flashRappel && jSem(t) === 5 && !p.flash?.[lundiDe(t)]?.envoyeLe ? [1] : [],
+        flash: p.flashRappel && jSem(t) === 5 && !p.flash?.[lundiDe(t)]?.envoyeLe && !((p.flashFreq || 1) > 1 && p.flash?.[addJ(lundiDe(t), -7)]?.envoyeLe) ? [1] : [],
+        benef: (() => { try { return mesuresAFaire(p); } catch (_) { return []; } })(),
+        renouv: (() => { try { return renouvAFaire(p); } catch (_) { return []; } })(),
         docs: (p.livrables || []).filter(d => d.echeance && d.echeance <= t && !["valide", "diffuse"].includes(d.statut)),
         crs: pl ? pl.reunions.filter(r => !r.annulee && r.date < t && r.date >= addJ(t, -60) && !realisee(r) && (!TYPES_REU[r.type]?.agile || r.cr)).sort((a, b) => a.date.localeCompare(b.date)).map(r => ({ r, titre: titreReu(r, nums) })) : [],
+        sante: (() => { try { return bilanSante(p).alertes.filter(a => a.niv === "r" && !a.aujourdhui); } catch (_) { return []; } })(),
         gng: (() => { const j = pl ? jalonMEP(p) : null; return j && !j.atteint && j.date >= t && j.date <= addJ(t, 10) && !p.gonogo?.verdict ? [j] : []; })(),
+        coach: (() => { try { return coachDuJour(p); } catch (_) { return null; } })(),
+        l8: (() => { try { return aFaireLot8(p); } catch (_) { return { mep: [], form: [], pres: [] }; } })(),
       };
     });
     if (modif) save();
-    res.forEach(x => { x.total = x.retard.length + x.jour.length + x.reunions.length + x.jalons.length + x.revues.length + x.statuer.length + x.flash.length + x.docs.length + x.gng.length + x.crs.length; });
+    // « À anticiper » : ce qui n'est pas encore dû (renouvellement avant l'échéance, Go / No-Go dans les 10 jours) ; hors badge
+    res.forEach(x => { x.anticiper = { renouv: x.renouv.filter(r => r.echeance > t), gng: x.gng.filter(j => j.date > t) }; x.renouv = x.renouv.filter(r => !(r.echeance > t)); x.gng = x.gng.filter(j => j.date <= t); x.nAnticiper = x.anticiper.renouv.length + x.anticiper.gng.length; });
+    res.forEach(x => { x.total = x.sante.length + x.retard.length + x.jour.length + x.reunions.length + x.jalons.length + x.revues.length + x.statuer.length + x.flash.length + x.docs.length + x.gng.length + x.crs.length + x.benef.length + x.renouv.length + x.l8.mep.length + x.l8.form.length + x.l8.pres.length; });
     return res;
   }
-  const nbAFaire = () => { try { return aFaireAujourdhui().reduce((n, x) => n + x.total, 0); } catch (e) { return 0; } };
+  // 🧭 coaching du jour : la prochaine chose à faire, et les rappels de fin d'étape (ne compte pas dans le badge)
+  function coachDuJour(p) {
+    const t = today(); const R = p.coachReporte || {}; const tard = k => R[k] === t;
+    const tl = enTimeline(p); const A = etapesActives(p);
+    if (tl && rangCourant(p, A) >= A.length) return null; // projet clos
+    const e = etapeCoachCourante(p); if (!e) return null;
+    const pas = pasCoach(p, e).find(x => !x.fait && !tard(x.cle)) || null;
+    let fin = null, passer = null;
+    if (tl) {
+      const C = criteresEtape(p, e); const manque = C.filter(x => !x.ok); const d = datesEtape(p, e.id);
+      const i = A.findIndex(x => x.id === e.id);
+      if (C.length && !manque.length && !tard("passer:" + e.id)) passer = { suiv: A[i + 1] || null };
+      else if (manque.length && d.fin && diffJ(t, d.fin) <= 5 && !tard("fin:" + e.id)) fin = { j: diffJ(t, d.fin), manque, fin: d.fin };
+    }
+    return pas || fin || passer ? { e, pas, fin, passer } : null;
+  }
+  function passerEtapeSuivante(p) {
+    const A = etapesActives(p); const c = etapeCourante(p); const i = A.findIndex(x => x.id === c.id); const E = etapesDe(p);
+    E.terminees[c.id] = today();
+    if (A[i + 1]) { E.courante = A[i + 1].id; toast(`${A[i + 1].emoji} Étape « ${A[i + 1].nom} » démarrée`); }
+    else { E.courante = c.id; toast("🏁 Projet clos : toutes les étapes sont terminées"); }
+  }
+  const nbAFaire = pid => { try { return aFaireAujourdhui().filter(x => !pid || x.p.id === pid).reduce((n, x) => n + x.total, 0); } catch (e) { return 0; } };
+  // projet ouvert (écran projet) : « À faire aujourd'hui » et le coach se limitent à lui
+  const projetOuvert = () => ui.ecran === "projet" && proj() ? proj() : null;
 
+  // partie « 🧭 Pour avancer » d'un projet dans la fenêtre
+  function blocCoachAj(p, c) {
+    const t = today(); const { e, pas, fin, passer } = c;
+    const att = (act, id) => `data-act="${act}" data-p="${p.id}" data-id="${esc(id)}"`;
+    const tard = id => `<button class="btn ghost small" ${att("aj-coach-tard", id)} title="Masquer jusqu'à demain">⏭ Pas maintenant</button>`;
+    return `<div class="aj-sous">🧭 Pour avancer · ${e.emoji} ${esc(e.nom)}</div>
+      ${pas ? `<div class="aj-item aj-coach"><button class="check" ${att("aj-coach-fait", pas.cle)} aria-label="C'est fait" title="C'est fait : passer au pas suivant"></button>
+        <div style="flex:1;min-width:0"><b>👉 ${esc(pas.lib)}</b><div class="muted" style="font-size:.8rem">${window.I18N?.t("dashboard.nextStep") || "Prochaine chose à faire"}, d'après le coach</div></div>
+        <div class="row" style="gap:6px;flex-wrap:nowrap">${pas.lien ? `<button class="btn ghost small" ${att("aj-coach-go", pas.lien.join("|"))}>${pas.lien[0] === "tpl" ? "🧩 Template" : "Ouvrir →"}</button>` : ""}${tard(pas.cle)}</div></div>` : ""}
+      ${fin ? `<div class="aj-item aj-coach"><span class="aj-ic">🏁</span>
+        <div class="clic" style="flex:1;min-width:0" ${att("aj-coach-etape", e.id)}><b>${fin.j < 0 ? `« ${esc(e.nom)} » a dépassé sa date de fin` : fin.j === 0 ? `« ${esc(e.nom)} » se termine aujourd'hui` : `« ${esc(e.nom)} » se termine dans ${fin.j} j`} : ${nbTxt(fin.manque.length, "critère à remplir", "critères à remplir")}</b>
+          <div class="muted" style="font-size:.8rem">${fin.manque.map(x => esc(x.lib)).join(" · ")}</div></div>
+        <span class="pill ${fin.j < 0 ? "danger" : "warn"}">${fin.j < 0 ? `${-fin.j} j de retard` : `J-${fin.j}`}</span>${tard("fin:" + e.id)}</div>` : ""}
+      ${passer ? `<div class="aj-item aj-coach"><span class="aj-ic">➡️</span>
+        <div style="flex:1;min-width:0"><b>Tous les critères de « ${esc(e.nom)} » sont remplis</b><div class="muted" style="font-size:.8rem">${passer.suiv ? `L'étape « ${esc(passer.suiv.nom)} » peut commencer.` : "Toutes les étapes sont terminées : le projet peut être clos."}</div></div>
+        <div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn small" ${att("aj-passer", e.id)}>${passer.suiv ? `Passer à « ${esc(passer.suiv.court)} » →` : "🏁 Clore le projet"}</button>${tard("passer:" + e.id)}</div></div>` : ""}`;
+  }
+  // 🧭 Coach depuis le portefeuille : la prochaine chose à faire sur chaque projet
+  function ouvrirCoachTous() {
+    ui.ajModeCoach = true;
+    const L = S.projets.map(p => { let c = null; try { c = coachDuJour(p); } catch (_) {} return { p, c }; });
+    const avec = L.filter(x => x.c), sans = L.filter(x => !x.c);
+    openModal(`
+      <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">🧭 Coach</h2><span class="muted">la prochaine chose à faire sur chaque projet</span><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">
+        ${avec.length ? avec.map(({ p, c }) => `<section class="aj-projet"><div class="aj-head" style="--c:${p.couleur}"><span>${esc(p.emoji)}</span><b>${esc(p.nom)}</b><span class="spacer"></span><button class="btn ghost small" data-act="aj-coach-go" data-p="${p.id}" data-id="page|cockpit|coach">Ouvrir le coach →</button></div>${blocCoachAj(p, c)}</section>`).join("")
+          : `<div class="empty" style="margin:0"><span class="big">🌤️</span>Le coach n'a rien de nouveau à te proposer aujourd'hui.</div>`}
+        ${sans.length ? `<p class="muted" style="font-size:.82rem;margin:10px 0 0">Rien de nouveau pour : ${sans.map(x => `${esc(x.p.emoji)} ${esc(x.p.nom)}`).join(" · ")}</p>` : ""}
+      </div>`);
+  }
   function ouvrirAujourdhui() {
-    const t = today(); const L = aFaireAujourdhui().filter(x => x.total);
+    const t = today(); ui.ajModeCoach = false; const po = ui.ajTous ? null : projetOuvert();
+    const L = aFaireAujourdhui().filter(x => (!po || x.p.id === po.id) && (x.total || x.coach || x.nAnticiper));
+    const portee = po ? `<span class="muted">· ${esc(po.emoji)} ${esc(po.nom)} · <span class="link" data-act="aj-tous">voir tous mes projets</span></span>`
+      : ui.ajTous && projetOuvert() ? `<span class="muted">· tous les projets · <span class="link" data-act="aj-projet">seulement ce projet</span></span>` : "";
     const go = (p, k, id) => `data-act="aj-go" data-p="${p.id}" data-k="${k}" data-id="${id}"`;
     const action = (p, x) => `<div class="aj-item"><button class="check" data-act="aj-fait" data-p="${p.id}" data-id="${x.a.id}" aria-label="Marquer comme faite"></button>
       <div class="clic" ${go(p, "action", x.a.id)} style="flex:1;min-width:0"><b>${esc(x.a.texte)}</b><div class="muted" style="font-size:.8rem">${x.ic} ${esc(tronque(x.lib, 60))}${x.a.responsable ? ` · 👤 ${esc(x.a.responsable)}` : ""}</div></div>
-      ${x.a.echeance < t ? `<span class="pill danger">${window.I18N.t("time.overdueDays", { days: diffJ(x.a.echeance, t) })}</span>` : `<span class="pill soft">aujourd'hui</span>`}</div>`;
+      ${x.a.echeance < t ? `<span class="pill danger">${diffJ(x.a.echeance, t)} j de retard</span>` : `<span class="pill soft">aujourd'hui</span>`}</div>`;
     const ligne = (p, k, id, ic, txt, sous, pill = "") => `<div class="aj-item clic" ${go(p, k, id)}><span class="aj-ic">${ic}</span><div style="flex:1;min-width:0"><b>${txt}</b>${sous ? `<div class="muted" style="font-size:.8rem">${sous}</div>` : ""}</div>${pill}</div>`;
     openModal(`
-      <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">📌 À faire aujourd'hui</h2><span class="muted">${fmtCourt(t)}</span><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">📌 À faire aujourd'hui</h2><span class="muted">${fmtCourt(t)}</span>${portee}<span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
       <div class="modal-body">
-        ${L.length ? L.map(({ p, retard, jour, reunions, jalons, revues, statuer, flash, docs, gng, crs, total }) => `
+        ${L.length ? L.map(({ p, retard, jour, reunions, jalons, revues, statuer, flash, docs, gng, crs, sante, benef, renouv, total, coach, l8, anticiper }) => `
           <section class="aj-projet">
-            <div class="aj-head" style="--c:${p.couleur}"><span>${esc(p.emoji)}</span><b>${esc(p.nom)}</b><span class="pill soft">${total}</span></div>
+            <div class="aj-head" style="--c:${p.couleur}"><span>${esc(p.emoji)}</span><b>${esc(p.nom)}</b>${total ? `<span class="pill danger">${total}</span>` : ""}</div>
+            ${coach ? blocCoachAj(p, coach) : ""}
+            ${total ? `<div class="aj-sous">🔥 Urgent</div>` : ""}
             ${reunions.map(({ r, titre }) => ligne(p, "reunion", r.id, (TYPES_REU[r.type] || TYPES_REU.libre).emoji, `${heureOk(r.heure).replace(":", "h")} · ${esc(titre)}`, r.type === "copil" ? "Copil aujourd'hui : diapos prêtes ?" : "Réunion aujourd'hui", r.type === "copil" ? `<span class="pill soft">🖼️ diapos</span>` : "")).join("")}
             ${jalons.map(j => ligne(p, "jalon", j.id, "◆", esc(j.nom), "Jalon prévu aujourd'hui : est-il atteint ?")).join("")}
+            ${l8.mep.map(x => ligne(p, "mep", x.id, x.decision ? "🚦" : "🚀", `${x.heure ? heureOk(x.heure).replace(":", "h") + " · " : ""}${esc(x.lib)}`, `Plan de mise en production${x.qui ? ` · 👤 ${esc(nomInterv(mepDe(p), x.qui))}` : ""}`, x.statut === "encours" ? `<span class="pill warn">en cours</span>` : x.statut === "ko" ? `<span class="pill danger">problème</span>` : "")).join("")}
+            ${l8.form.map(s => ligne(p, "formation", s.id, "🧑‍🏫", `${s.heure ? heureOk(s.heure).replace(":", "h") + " · " : ""}Formation : ${esc(s.titre)}`, `${nbTxt(s.inscrits.length, "inscrit", "inscrits")} · pense à la feuille d'émargement`)).join("")}
+            ${l8.pres.map(s => ligne(p, "formation", s.id, "✍️", `Saisir les présences : ${esc(s.titre)}`, `Session du ${fmtDate(s.date)}`)).join("")}
             ${retard.map(x => action(p, x)).join("")}
             ${jour.map(x => action(p, x)).join("")}
             ${crs.map(({ r, titre }) => ligne(p, "cr", r.id, "📝", `${r.cr ? "Finaliser" : "Rédiger"} le compte rendu · ${esc(titre)}`, `Réunion du ${fmtDate(r.date)}`, `<span class="pill ${diffJ(r.date, t) > 3 ? "danger" : "warn"}">${diffJ(r.date, t)} j</span>`)).join("")}
             ${statuer.map(({ r, titre }) => ligne(p, "statuer", r.id, "⚖️", `Statuer sur les décisions du ${esc(titre)}`, `Copil du ${fmtDate(r.date)}`)).join("")}
             ${gng.map(j => ligne(p, "gonogo", j.id, "🚦", `Préparer le Go / No-Go : ${esc(j.nom)}`, `Mise en production le ${fmtDate(j.date)}`, `<span class="pill warn">J-${diffJ(t, j.date)}</span>`)).join("")}
+            ${sante.map(a => ligne(p, "sante", a.id, "🩺", esc(a.constat), "Bilan de santé : à traiter", `<span class="pill danger">🔴</span>`)).join("")}
             ${flash.map(() => ligne(p, "flash", "x", "📰", "Envoyer le flash report de la semaine", "Rappel du vendredi")).join("")}
-            ${docs.map(d => ligne(p, "livrable", d.id, "📚", esc(d.titre), `${CATS_DOC[d.cat] || ""} · ${STATUTS_DOC[d.statut]?.[0] || ""}`, d.echeance < t ? `<span class="pill danger">${window.I18N.t("time.overdueDays", { days: diffJ(d.echeance, t) })}</span>` : "")).join("")}
-            ${revues.map(r => ligne(p, "risque", r.id, "🔁", `Revoir le risque R${p.risques.indexOf(r) + 1} · ${esc(r.titre)}`, `Revue prévue le ${fmtDate(r.revue)}`, r.revue < t ? `<span class="pill danger">${window.I18N.t("time.overdueDays", { days: diffJ(r.revue, t) })}</span>` : "")).join("")}
+            ${benef.map(x => ligne(p, "benefices", x.k, "🎯", `Mesurer les bénéfices (M+${x.n})`, `${x.L.length} bénéfice${x.L.length > 1 ? "s" : ""} à mesurer · prévu le ${fmtDate(x.d)}`, x.d < t ? `<span class="pill ${diffJ(x.d, t) > 15 ? "danger" : "warn"}">${diffJ(x.d, t)} j</span>` : "")).join("")}
+            ${renouv.map(x => { const e = etatRenouv(x); return ligne(p, "renouv", x.id, "🔁", `Renouveler : ${esc(x.libelle)}`, `${x.fournisseur ? `${esc(x.fournisseur)} · ` : ""}échéance le ${fmtDate(x.echeance)} : renouveler, renégocier ou arrêter ?`, `<span class="pill ${e.cls}">${e.k === "echu" ? "échu" : `J-${e.j}`}</span>`); }).join("")}
+            ${docs.map(d => ligne(p, "livrable", d.id, "📚", esc(d.titre), `${CATS_DOC[d.cat] || ""} · ${STATUTS_DOC[d.statut]?.[0] || ""}`, d.echeance < t ? `<span class="pill danger">${diffJ(d.echeance, t)} j de retard</span>` : "")).join("")}
+            ${revues.map(r => ligne(p, "risque", r.id, "🔁", `Revoir le risque R${p.risques.indexOf(r) + 1} · ${esc(r.titre)}`, `Revue prévue le ${fmtDate(r.revue)}`, r.revue < t ? `<span class="pill danger">${diffJ(r.revue, t)} j de retard</span>` : "")).join("")}
+          ${anticiper.renouv.length + anticiper.gng.length ? `<div class="aj-sous aj-anticiper">🗓️ À anticiper</div>
+            ${anticiper.gng.map(j => ligne(p, "gonogo", j.id, "🚦", `Préparer le Go / No-Go : ${esc(j.nom)}`, `Mise en production le ${fmtDate(j.date)}`, `<span class="pill soft">J-${diffJ(t, j.date)}</span>`)).join("")}
+            ${anticiper.renouv.map(x => ligne(p, "renouv", x.id, "🔁", `Renouveler : ${esc(x.libelle)}`, `${x.fournisseur ? `${esc(x.fournisseur)} · ` : ""}échéance le ${fmtDate(x.echeance)} : renouveler, renégocier ou arrêter ?`, `<span class="pill soft">J-${diffJ(t, x.echeance)}</span>`)).join("")}` : ""}
           </section>`).join("")
-        : `<div class="empty" style="margin:0"><span class="big">🌤️</span>Rien d'urgent aujourd'hui : aucune action en retard ou à échéance, aucune réunion, aucun jalon.</div>`}
+        : `<div class="empty" style="margin:0"><span class="big">🌤️</span>Rien d'urgent aujourd'hui${po ? " sur ce projet" : ""}, et le coach n'a rien de nouveau à te proposer.</div>`}
       </div>
-      <div class="modal-foot"><span class="muted" style="font-size:.82rem">Actions en retard ou à échéance aujourd'hui, réunions et jalons du jour, comptes rendus à rédiger (60 derniers jours), revues de risques et décisions à statuer, sur tous tes projets.</span><button class="btn" data-act="close-modal">Fermer</button></div>`);
+      <div class="modal-foot"><span class="muted" style="font-size:.82rem">Alertes 🔴 du bilan de santé, actions en retard ou à échéance aujourd'hui, réunions et jalons du jour, comptes rendus à rédiger (60 derniers jours), revues de risques, décisions à statuer, contrats et licences à renouveler, sur tous tes projets. 🧭 Pour avancer : la prochaine étape conseillée par le coach (hors badge)</span><button class="btn" data-act="close-modal">Fermer</button></div>`);
   }
 
   document.addEventListener("click", e => {
-    const el = e.target.closest("[data-act]"); if (!el || !["aujourdhui", "aj-fait", "aj-go"].includes(el.dataset.act)) return;
+    const el = e.target.closest("[data-act]"); if (!el || !["aujourdhui", "aj-tous", "aj-projet", "coach-barre", "aj-fait", "aj-go", "aj-coach-fait", "aj-coach-tard", "aj-coach-go", "aj-coach-etape", "aj-passer"].includes(el.dataset.act)) return;
     const { act, id, k } = el.dataset;
-    if (act === "aujourdhui") { ouvrirAujourdhui(); return; }
+    if (act === "aujourdhui") { ui.ajTous = false; ouvrirAujourdhui(); return; }
+    if (act === "aj-tous" || act === "aj-projet") { ui.ajTous = act === "aj-tous"; ouvrirAujourdhui(); return; }
+    if (act === "coach-barre") {
+      if (projetOuvert()) { closeModal(); allerA("projet", "cockpit"); ui.vueCk = "coach"; render(); window.scrollTo(0, 0); }
+      else ouvrirCoachTous();
+      return;
+    }
     const p = S.projets.find(x => x.id === el.dataset.p); if (!p) return;
     if (act === "aj-fait") {
       const x = actionsToutes(p).find(y => y.a.id === id); if (!x) return;
       x.a.fait = true; x.a.faitLe = today(); save(); toast("💪 Action réalisée");
       const sc = $("#modal").scrollTop; ouvrirAujourdhui(); $("#modal").scrollTop = sc; renderProjectBar(); return;
+    }
+    const rouvrir = msg => { save(); if (msg) toast(msg); const sc = $("#modal").scrollTop; if (ui.ajModeCoach) ouvrirCoachTous(); else ouvrirAujourdhui(); $("#modal").scrollTop = sc; if (S.actif === p.id && ui.ecran === "projet") render(); };
+    if (act === "aj-coach-fait") { (p.coach = p.coach || {})[id] = true; rouvrir("✅ C'est fait : voici la suite"); return; }
+    if (act === "aj-coach-tard") { (p.coachReporte = p.coachReporte || {})[id] = today(); rouvrir("⏭ Masqué jusqu'à demain"); return; }
+    if (act === "aj-passer") { const c = etapeCourante(p); if (c?.id !== id) return; passerEtapeSuivante(p); rouvrir(); return; }
+    if (act === "aj-coach-go" || act === "aj-coach-etape") {
+      S.actif = p.id; ui.ecran = "projet"; save(); closeModal();
+      if (act === "aj-coach-etape") { allerA("projet", "cockpit"); ui.etapeVue = id; ui.etapePanneau = id; render(); window.scrollTo(0, 0); return; }
+      const l = id.split("|");
+      if (l[0] === "tpl") { allerPage("livrables", "templates"); const tp = TEMPLATES.find(x => x.id === l[1]); if (tp) apercuTemplate(p, tp); return; }
+      allerPage(l[1], l[2]); if (!l[2]) render(); window.scrollTo(0, 0); return;
     }
     // aller à l'élément : on ouvre le projet, puis la fiche concernée
     S.actif = p.id; ui.ecran = "projet"; save(); closeModal();
@@ -3177,9 +3954,14 @@
     else if (k === "cr") { ui.vueInst = "reunions"; allerA("projet", "instances"); ui.crSel = id; const r = p.planning.reunions.find(y => y.id === id); if (r) { crDe(p, r); save(); } render(); window.scrollTo(0, 0); }
     else if (k === "statuer") { ui.vueDec = "decisions"; allerA("projet", "decisions"); ouvrirStatuer(id); }
     else if (k === "risque") ouvrirRisque(id);
+    else if (k === "sante") { allerA("projet", "cockpit"); ui.vueCk = "sante"; render(); }
     else if (k === "flash") { allerA("projet", "cockpit"); ui.vueCk = "flash"; ui.flashSemaine = null; render(); }
     else if (k === "livrable") { allerA("projet", "livrables"); ouvrirLivrable(id); }
+    else if (k === "renouv") { if (moduleActif(p, "budget")) allerA("projet", "budget"); ouvrirRenouv(p, id); }
     else if (k === "gonogo") { allerA("projet", "planif"); ui.vuePlanif = "gonogo"; render(); }
+    else if (k === "benefices") allerPage("identite", "benefices");
+    else if (k === "mep") { allerA("projet", "planif"); if (p.planning?.methode) ui.vuePlanif = "mep"; render(); }
+    else if (k === "formation") { ui.fmSel = id; allerA("projet", "formation"); render(); }
   });
 
   // ═══════════════════════════════════════════════════════════════
@@ -3266,6 +4048,7 @@
             <div class="muted" style="font-size:.8rem">${r.cr ? `${r.cr.points.filter(x => x.notes.trim()).length}/${r.cr.points.length} point(s) renseigné(s) · ` : ""}${decisionsReu(p, r).length} décision(s) · ${actionsReu(p, r).length} action(s)</div></div>
           <span class="pill ${cls}">${lib}</span>
           ${pl.methode ? `<button class="btn ghost small icon" data-act="in-ics" data-id="${r.id}" title="Invitation pour Outlook (.ics)">📅</button>` : ""}
+          ${r.type === "lancement" && !realisee(r) ? `<button class="btn small" data-act="ko-ouvrir" data-id="${r.id}" title="Liste de contrôle, ordre du jour et diapos du kick-off">🚀 Préparer le kick-off</button>` : ""}
           ${r.type === "copil" && pl.methode && r.date > t && !realisee(r) ? `<button class="btn small" data-act="in-prep" data-id="${r.id}" title="Ordre du jour du copil : météo, faits marquants, décisions attendues, diapos. La fiche de la réunion (participants, compte rendu) s'ouvre en cliquant sur la carte.">🏛️ Définir l'ordre du jour</button>`
             : `<button class="btn ${r.cr ? "ghost" : ""} small">${r.cr ? "Ouvrir" : r.date > t ? "Préparer" : "Rédiger le CR"}</button>`}
         </div>`; };
@@ -3319,7 +4102,7 @@
       ${barreEtatReu(r)}
       <div class="prep-grid">
         <div style="display:grid;gap:16px;align-content:start">
-          <section class="panel"><h3>👥 Participants</h3>
+          <section class="panel" data-pli="participants"><h3>👥 Participants</h3>
             ${p.interlocuteurs.length ? p.interlocuteurs.map(i => `<div class="cr-pres"><span>${esc(personne(i.personneId)?.nom || "?")} <span class="muted" style="font-size:.8rem">· ${esc(i.role)}</span></span><div class="seg3">${pres(i, "present", "Présent")}${pres(i, "excuse", "Excusé")}${pres(i, "", "—")}</div></div>`).join("") : `<p class="muted">Aucun interlocuteur dans la fiche d'identité.</p>`}
             <div class="field" style="margin-top:10px"><label>Autres participants</label><input class="inp" data-cr="autres" value="${esc(cr.autres)}" placeholder="Noms séparés par des virgules"></div>
           </section>
@@ -3504,22 +4287,23 @@
     const conflits = conflitsCalendrier();
     const liste = a => [...feriesAnnee(a)].map(([d, nom]) => `<div class="kv"><span>${nom}</span><span class="muted">${fmtCourt(d)}${jSem(d) % 6 ? "" : " · week-end"}</span></div>`).join("");
     return `
-      <div class="toolbar"><h2 style="margin:0">${window.I18N.t("settings.title")}</h2><span class="muted">${window.I18N.t("settings.shared")}</span></div>
+      <div class="toolbar"><h2 style="margin:0">⚙️ Réglages</h2><span class="muted">communs à tous tes projets</span></div>
       ${blocThemes()}
-      <section class="panel" style="margin-bottom:16px"><div class="row"><div style="flex:1"><h3 style="margin:0">${window.I18N.t("settings.data.title")}</h3>
-        <div class="muted" style="font-size:.88rem;margin-top:4px">${window.I18N.t("settings.data.summary", { icon: fichier.dir ? "📁" : "📄", kind: window.I18N.t(fichier.dir ? "settings.data.folder" : "settings.data.file"), name: esc(nomSupport()), details: fichier.dir ? window.I18N.t("settings.data.contents", { count: S.projets.length, commonFile: esc(COMMUN) }) : "", lastSaved: fichier.derniere ? window.I18N.t("settings.data.lastSaved", { time: fichier.derniere.toLocaleTimeString(localeTag()) }) : "" })}</div></div>
-        <button class="btn ghost small" data-act="stockage">${window.I18N.t("settings.data.manage")}</button></div></section>
-      <section class="panel" style="margin-bottom:16px"><div class="row"><div style="flex:1"><h3 style="margin:0">${window.I18N.t("settings.directory.title")}</h3>
-        <div class="muted" style="font-size:.88rem;margin-top:4px">${window.I18N.t("settings.directory.count", { count: S.annuaire.length })}</div></div>
+      ${blocNouveautesReglages()}
+      <section class="panel" style="margin-bottom:16px"><div class="row"><div style="flex:1"><h3 style="margin:0">💾 Mes données</h3>
+        <div class="muted" style="font-size:.88rem;margin-top:4px">${fichier.dir ? "📁 Dossier" : "📄 Fichier"} <b>${nomSupport()}</b>${fichier.dir ? ` · un fichier par projet (${S.projets.length}) + ${COMMUN}` : ""}${fichier.derniere ? ` · dernier enregistrement à ${fichier.derniere.toLocaleTimeString(localeTag())}` : ""}</div></div>
+        <button class="btn ghost small" data-act="stockage">Gérer : changer de dossier, copies, ajouter un projet</button></div></section>
+      <section class="panel" style="margin-bottom:16px"><div class="row"><div style="flex:1"><h3 style="margin:0">👥 Annuaire</h3>
+        <div class="muted" style="font-size:.88rem;margin-top:4px">${S.annuaire.length} personne(s), communes à tous tes projets</div></div>
         <button class="btn ghost small" data-act="pp-annu-ouvrir" data-id="charge">📊 Charge tous projets</button>
         <button class="btn small" data-act="pp-annu-ouvrir" data-id="liste">Ouvrir l'annuaire</button></div></section>
-      <section class="panel" style="margin-bottom:16px"><h3 style="margin:0 0 4px">${window.I18N.t("settings.projects.title")}</h3>
-        <div class="muted" style="font-size:.86rem;margin-bottom:8px">${window.I18N.t(fichier.dir ? "settings.projects.helpFolder" : "settings.projects.helpFile")}</div>
-        ${S.projets.length ? S.projets.map(q => `<div class="kv" style="align-items:center"><span>${esc(q.emoji)} <b>${esc(q.nom)}</b>${q.code ? ` <span class="code-pill">${esc(q.code)}</span>` : ""}<span class="muted" style="font-size:.8rem">${window.I18N.t("settings.projects.riskCount", { count: q.risques.length })}</span></span>
-          <span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost small" data-act="rg-export" data-id="${q.id}">${window.I18N.t("settings.projects.export")}</button><button class="btn danger small" data-act="rg-suppr" data-id="${q.id}">🗑️ Supprimer</button></span></div>`).join("") : `<p class="muted" style="margin:0">Aucun projet.</p>`}
+      <section class="panel" style="margin-bottom:16px"><h3 style="margin:0 0 4px">🗂️ Mes projets</h3>
+        <div class="muted" style="font-size:.86rem;margin-bottom:8px">📤 Télécharge le fichier d'un projet seul (avec les fiches de ses interlocuteurs) pour l'envoyer à un autre PO. 🗑️ Supprimer : ${fichier.dir ? "le fichier du projet est déplacé dans le sous-dossier « corbeille »." : "pense à exporter une copie avant."}</div>
+        ${S.projets.length ? S.projets.map(q => `<div class="kv" style="align-items:center"><span>${esc(q.emoji)} <b>${esc(q.nom)}</b>${q.code ? ` <span class="code-pill">${esc(q.code)}</span>` : ""}<span class="muted" style="font-size:.8rem"> · ${q.risques.length} risque(s)</span></span>
+          <span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost small" data-act="rg-export" data-id="${q.id}">📤 Fichier du projet</button><button class="btn danger small" data-act="rg-suppr" data-id="${q.id}">🗑️ Supprimer</button></span></div>`).join("") : `<p class="muted" style="margin:0">Aucun projet.</p>`}
       </section>
-      <section class="panel" style="margin-bottom:16px"><div class="row"><div style="flex:1"><h3 style="margin:0">${window.I18N.t("settings.docs.title")}</h3>
-        <div class="muted" style="font-size:.88rem;margin-top:4px">${window.I18N.t("settings.docs.help")}</div></div>
+      <section class="panel" style="margin-bottom:16px"><div class="row"><div style="flex:1"><h3 style="margin:0">📘 Documentation</h3>
+        <div class="muted" style="font-size:.88rem;margin-top:4px">Le manuel pour utiliser l'appli au quotidien ; la documentation technique pour l'installer, la maintenir ou la présenter au service informatique.</div></div>
         <a class="btn ghost small" href="manuel/" target="_blank" rel="noopener">📗 Manuel utilisateur</a>
         <a class="btn small" href="manuel/doc-technique.html" target="_blank" rel="noopener">🛠️ Documentation technique</a></div></section>
       ${blocEditeurLibelles()}
@@ -3531,16 +4315,16 @@
           <p class="muted" style="margin-top:0;font-size:.88rem">Calculés automatiquement chaque année (Pâques, Ascension, Pentecôte compris). Aucune réunion ni tâche n'est placée ces jours-là.</p>
           <label class="type-row"><input type="checkbox" data-cal="pentecoteTravaillee" ${C.pentecoteTravaillee ? "checked" : ""}><span>Le lundi de Pentecôte est travaillé (journée de solidarité)</span></label>
           <label class="type-row"><input type="checkbox" data-cal="alsace" ${C.alsace ? "checked" : ""}><span>Alsace-Moselle : ajouter le Vendredi saint et le 26 décembre</span></label>
-          <details style="margin-top:10px"><summary class="link">${window.I18N.t("settings.holidays.view", { year1: an, year2: an + 1 })}</summary><h3 style="margin-top:10px">${an}</h3>${liste(an)}<h3 style="margin-top:12px">${an + 1}</h3>${liste(an + 1)}</details>
+          <details style="margin-top:10px"><summary class="link">Voir les jours fériés ${an} et ${an + 1}</summary><h3 style="margin-top:10px">${an}</h3>${liste(an)}<h3 style="margin-top:12px">${an + 1}</h3>${liste(an + 1)}</details>
         </section>
         <section class="panel">
-          <div class="row" style="margin-bottom:8px"><h3 style="margin:0">${window.I18N.t("settings.closures.title")}</h3><span class="spacer"></span><button class="btn small ghost" data-act="cal-ajout">${window.I18N.t("settings.closures.add")}</button></div>
-          <p class="muted" style="margin-top:0;font-size:.88rem">${window.I18N.t("settings.closures.help")}</p>
+          <div class="row" style="margin-bottom:8px"><h3 style="margin:0">🏖️ Fermetures de l'entreprise</h3><span class="spacer"></span><button class="btn small ghost" data-act="cal-ajout">＋ Fermeture</button></div>
+          <p class="muted" style="margin-top:0;font-size:.88rem">Ex : fermeture de Noël, pont, semaines d'août. Les réunions et tâches qui tombent dedans sont décalées au premier jour ouvré.</p>
           ${C.fermetures.length ? `<div class="pl-table">${C.fermetures.slice().sort((a, b) => (a.debut || "").localeCompare(b.debut || "")).map(f => `
-            <div class="pl-tr ferm"><input class="inp" data-fe="${f.id}" data-f="libelle" value="${esc(f.libelle)}" placeholder="Libellé"><input class="inp" type="date" data-fe="${f.id}" data-f="debut" value="${esc(f.debut)}"><input class="inp" type="date" data-fe="${f.id}" data-f="fin" value="${esc(f.fin)}"><button class="x-btn" data-act="cal-suppr" data-id="${f.id}" title="Supprimer">✕</button></div>`).join("")}</div>` : `<p class="muted">${window.I18N.t("settings.closures.none")}</p>`}
+            <div class="pl-tr ferm"><input class="inp" data-fe="${f.id}" data-f="libelle" value="${esc(f.libelle)}" placeholder="Libellé"><input class="inp" type="date" data-fe="${f.id}" data-f="debut" value="${esc(f.debut)}"><input class="inp" type="date" data-fe="${f.id}" data-f="fin" value="${esc(f.fin)}"><button class="x-btn" data-act="cal-suppr" data-id="${f.id}" title="Supprimer">✕</button></div>`).join("")}</div>` : `<p class="muted">Aucune fermeture.</p>`}
         </section>
       </div>
-      <p class="muted" style="font-size:.82rem;margin-top:12px">${window.I18N.t("settings.schedule.note")}</p>`;
+      <p class="muted" style="font-size:.82rem;margin-top:12px">Chaque changement recalcule les plannings de tous tes projets ; seules les dates non verrouillées 🔓 bougent.</p>`;
   }
 
   const LABELS_PAGE_SIZE = 40;
@@ -3554,7 +4338,7 @@
     const L = libellesFiltres(); const debut = ui.labelPage * LABELS_PAGE_SIZE;
     return L.slice(debut, debut + LABELS_PAGE_SIZE).map(x => `<tr>
       <td><div class="label-fr" data-keep-source>${esc(x.fr)}</div></td>
-      <td><div class="label-en-cell"><textarea class="label-en-input" data-label-key="${esc(x.key)}" aria-label="${esc(window.I18N.t("labels.englishField"))}" spellcheck="true">${esc(x.en)}</textarea><span class="label-error" hidden>${esc(window.I18N.t("labels.variablesError"))}</span></div></td>
+      <td><div class="label-en-cell"><textarea class="label-en-input" data-keep-source data-label-key="${esc(x.key)}" aria-label="${esc(window.I18N.t("labels.englishField"))}" spellcheck="true">${esc(x.en)}</textarea><span class="label-error" hidden>${esc(window.I18N.t("labels.variablesError"))}</span></div></td>
     </tr>`).join("") || `<tr><td colspan="2" class="muted label-empty">${esc(window.I18N.t("labels.noResults"))}</td></tr>`;
   }
   function actualiserEditeurLibelles() {
@@ -3598,9 +4382,9 @@
   document.addEventListener("click", e => {
     const el = e.target.closest("[data-act]"); if (!el) return;
     const { act, id } = el.dataset;
-    if (act === "reglages") { allerA("reglages"); return; }
     if (act === "labels-page") { ui.labelPage = Math.max(0, ui.labelPage + (+el.dataset.dir || 0)); actualiserEditeurLibelles(); return; }
     if (act === "labels-reset") { window.I18N.resetEnglishOverrides(); ui.labelPage = 0; actualiserEditeurLibelles(); toast(window.I18N.t("labels.resetDone")); return; }
+    if (act === "reglages") { allerA("reglages"); return; }
     if (act === "rg-export") { const q = S.projets.find(x => x.id === id); if (q) exporterProjet(q); return; }
     if (act === "rg-suppr") {
       const q = S.projets.find(x => x.id === id); if (!q) return;
@@ -3625,7 +4409,9 @@
   // ═══════════════════════════════════════════════════════════════
   // ═══════════════ Budget détaillé
   // ═══════════════════════════════════════════════════════════════
-  const CATS_BUDGET = { interne: "👥 Interne", externe: "🤝 Prestations externes", licences: "💿 Licences / logiciels", materiel: "🖥️ Matériel / infrastructure", autre: "📦 Autre" };
+  const CATS_BUDGET = { interne: "👥 Interne (jours de l'équipe)", externe: "🤝 Prestations externes", licences: "💿 Licences / abonnement", integrateur: "🧩 Intégrateur", run: "🔁 Coûts de run annuels", materiel: "🖥️ Matériel / infrastructure", autre: "📦 Autre" };
+  // ordre proposé selon l'approche : en buy, licences, intégrateur et run d'abord
+  const catsBudget = p => { const o = estBuy(p) ? ["licences", "integrateur", "run", "interne", "externe", "materiel", "autre"] : estMake(p) ? ["interne", "externe", "materiel", "licences", "run", "autre", "integrateur"] : Object.keys(CATS_BUDGET); return o.map(k => [k, CATS_BUDGET[k]]); };
   const num = v => { const n = parseFloat(String(v ?? "").replace(/\s/g, "").replace(",", ".")); return isFinite(n) ? n : 0; };
   function budgetDe(p) { const b = p.budget; b.lignes = b.lignes || []; b.points = b.points || []; return b; }
   const rafLigne = l => l.raf === "" || l.raf == null ? Math.max(0, num(l.prevu) - num(l.consomme)) : num(l.raf);
@@ -3685,9 +4471,9 @@
       ${tuilesBudget(p)}
       <section class="panel" style="margin-bottom:16px">
         <div class="row" style="margin-bottom:8px"><h3 style="margin:0">Postes budgétaires</h3><span class="spacer"></span>
-          <select class="inp" id="buCat" style="width:auto">${Object.entries(CATS_BUDGET).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select><button class="btn small ghost" data-act="bu-ajout">＋ Poste</button></div>
+          <select class="inp" id="buCat" style="width:auto">${catsBudget(p).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select><button class="btn small ghost" data-act="bu-ajout">＋ Poste</button></div>
         ${b.lignes.length ? `<div class="pl-table">
-          <div class="pl-tr pl-th bud"><span>Poste</span><span>Prévu</span><span>Engagé</span><span>Consommé</span><span title="Laisse vide pour « prévu − consommé »">Reste à faire</span><span>${window.I18N.t("dashboard.budget.landingLabel")}</span><span>Écart</span><span></span></div>
+          <div class="pl-tr pl-th bud"><span>Poste</span><span>Prévu</span><span>Engagé</span><span>Consommé</span><span title="Laisse vide pour « prévu − consommé »">Reste à faire</span><span>Atterrissage</span><span>Écart</span><span></span></div>
           ${parCat.map(({ k, L }) => `<div class="pl-tr bud-cat">${CATS_BUDGET[k]}</div>${L.map(l => { const att = num(l.consomme) + rafLigne(l); const ec = att - num(l.prevu); return `
             <div class="pl-tr bud"><input class="inp" data-bl="${l.id}" data-f="poste" value="${esc(l.poste)}" placeholder="Ex : développement, recette…">${cell(l, "prevu")}${cell(l, "engage")}${cell(l, "consomme")}${cell(l, "raf", new Intl.NumberFormat(localeTag()).format(rafLigne(l)))}
               <span class="num-txt">${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(att)}</span><span class="num-txt ${ec > 0.005 ? "txt-danger" : ec < -0.005 ? "txt-ok" : ""}">${ec > 0 ? "+" : ""}${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(ec)}</span>
@@ -3696,6 +4482,7 @@
         </div>` : `<p class="muted">Aucun poste. Ajoute des postes (interne, prestations, licences…) pour suivre prévu, engagé et consommé. En attendant, l'enveloppe de la fiche d'identité (${fmtMontant(b) || "non renseignée"}) sert de budget prévu.</p>`}
         <p class="aide" style="margin:8px 0 0"><b>Engagé</b> = commandé ou contractualisé · <b>Consommé</b> = réellement dépensé · <b>Reste à faire</b> = ce qu'il faudra encore dépenser (vide = prévu − consommé) · <b>Atterrissage</b> = consommé + reste à faire.</p>
       </section>
+      ${blocRenouvellements(p)}
       <div class="two-col" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
         <section class="panel"><h3>📈 Évolution</h3>${b.points.length ? "" : `<p class="muted" style="margin:0 0 6px;font-size:.86rem">Enregistre un point budgétaire régulièrement (par exemple avant chaque copil) pour tracer la courbe.</p>`}<div class="hf-wrap">${courbeBudget(p, Math.min(760, largeurDispo() * 0.58))}</div>${legendeBudget}</section>
         <section class="panel"><h3>📸 Points budgétaires</h3>
@@ -3738,7 +4525,7 @@
   // ═══════════════ Modules optionnels (budget, charge) par projet
   // ═══════════════════════════════════════════════════════════════
   const opt = (p, k) => !!p?.options?.[k];
-  const moduleActif = (p, id) => id !== "budget" || opt(p, "budget");
+  const moduleActif = (p, id) => (id !== "budget" || opt(p, "budget")) && !masque(p, id);
 
   // ═══════════════ Météo historisée (copil après copil)
   const NIV_METEO = { soleil: 4, nuage: 3, pluie: 2, orage: 1 };
@@ -3779,7 +4566,7 @@
   const RACI = { R: ["Réalise", "r"], A: ["Approuve (responsable final)", "a"], C: ["Consulté", "c"], I: ["Informé", "i"] };
   const ACTIVITES_TYPES = ["Pilotage du projet", "Expression du besoin", "Rédaction des spécifications", "Validation des spécifications", "Réalisation", "Recette", "Validation des livrables", "Mise en production", "Conduite du changement / communication"];
   Object.assign(ui, { vuePP: "fiche", annuVue: "liste" });
-  const VUES_PP = [{ id: "fiche", nom: "Fiche", emoji: "🪪" }, { id: "raci", nom: "Matrice RACI", emoji: "🧩" }, { id: "charge", nom: "Charge", emoji: "📊", opt: "charge" }];
+  const VUES_PP = [{ id: "fiche", nom: "Fiche", emoji: "🪪" }, { id: "raci", nom: "Matrice RACI", emoji: "🧩" }, { id: "charge", nom: "Charge", emoji: "📊", opt: "charge" }, { id: "benefices", nom: "Bénéfices", emoji: "🎯" }];
   function raciDe(p) { p.raci = p.raci || { activites: [], cells: {} }; return p.raci; }
   const prenomNom = n => { const m = String(n || "?").trim().split(/\s+/); return m.length > 1 ? `${m[0]} ${m[m.length - 1][0]}.` : m[0]; };
 
@@ -3787,6 +4574,7 @@
     const p = proj();
     if (ui.vuePP === "charge" && opt(p, "charge")) return vueCharge(p);
     if (ui.vuePP === "raci") return vueRaci(p);
+    if (ui.vuePP === "benefices") return vueBenefices(p);
     return vueIdentite();
   }
 
@@ -3811,7 +4599,7 @@
           </tbody></table></div>
         <div class="cp-legend" style="margin-left:0">${Object.entries(RACI).map(([k, [lib, c]]) => `<span><b class="raci-cell raci-${c} mini">${k}</b> ${lib}</span>`).join("")}<span>⚠️ = pas exactement un A, ou aucun R</span></div>
       </div>
-      <p class="muted cp-tools" style="font-size:.82rem;margin-top:10px">Clique sur une case pour passer de vide à R, A, C, I. Les colonnes suivent les interlocuteurs de la fiche d'identité.</p>`;
+      <p class="aide-i muted cp-tools" style="font-size:.82rem;margin-top:10px">Clique sur une case pour passer de vide à R, A, C, I. Les colonnes suivent les interlocuteurs de la fiche d'identité.</p>`;
   }
 
   // ─── Charge des parties prenantes (jours prévus par mois)
@@ -4151,7 +4939,7 @@
     } else {
       pts = backlogDe(p).imports.map(i => ({ d: i.date, scope: A.u === "pts" ? i.totaux.pts : i.totaux.nb, fait: A.u === "pts" ? i.totaux.fait.pts : i.totaux.fait.nb }));
     }
-    if (pts.length < 2) return `<p class="muted" style="margin:0">La courbe apparaîtra avec les dates de création / fin dans l'export, ou à partir de deux imports.</p>`;
+    if (pts.length < 2) return `<p class="aide-i muted" style="margin:0">La courbe apparaîtra avec les dates de création / fin dans l'export, ou à partir de deux imports.</p>`;
     const max = Math.max(1, ...pts.map(q => q.scope)) * 1.08; const L = 40, R = W - 10, B = H - 24;
     const x = echelle(pts[0].d, pts[pts.length - 1].d, L, R); const y = v => 8 + (1 - v / max) * (B - 8);
     let svg = [0, .5, 1].map(f => `<line x1="${L}" y1="${y(max * f)}" x2="${R}" y2="${y(max * f)}" class="hf-grid"/><text x="${L - 5}" y="${y(max * f) + 4}" text-anchor="end" class="hf-t s">${Math.round(max * f)}</text>`).join("");
@@ -4177,7 +4965,7 @@
     const p = proj(); const b = backlogDe(p); const A = analyseBacklog(p);
     const lien = b.url ? `<a class="btn ghost small" href="${esc(b.url)}" target="_blank" rel="noopener">↗ Ouvrir dans ${OUTILS_BL[b.outil] || "l'outil"}</a>` : `<span class="link" data-act="module" data-id="identite">Renseigner le lien vers Jira / ClickUp</span>`;
     if (!A) return `
-      <div class="toolbar"><h2 style="margin:0">📈 Analyse du backlog</h2><span class="spacer"></span>${lien}</div>
+      <div class="toolbar"><h2 style="margin:0">📈 Analyse du backlog</h2><span class="spacer"></span>${lien}<button class="btn ghost small" data-act="bl-type" title="Un backlog type à importer dans ClickUp ou Jira">🧱 Backlog de démarrage</button></div>
       <div class="empty" style="max-width:680px;margin:0 auto"><span class="big">📥</span><h3>Importe ton backlog pour voir le tableau de bord</h3>
         <p class="muted">Exporte le backlog en CSV depuis ${b.outil ? OUTILS_BL[b.outil] : "Jira, ClickUp ou Azure DevOps"} et importe-le ici. L'outil reconnaît les colonnes (statut, points, sprint, epic, dates…) ; tu pourras corriger la correspondance.</p>
         <button class="btn" data-act="bl-import">📥 Importer un export CSV</button></div>`;
@@ -4186,6 +4974,7 @@
     return `
       <div class="toolbar cp-tools"><h2 style="margin:0">📈 Analyse du backlog</h2><span class="muted">photo du ${fmtDate(A.I.date)} · ${esc(A.I.source)}</span>
         <div class="seg2" style="width:auto">${seg}</div><span class="spacer"></span>${lien}
+        <button class="btn ghost small" data-act="bl-type" title="Un backlog type à importer dans ClickUp ou Jira">🧱 Backlog de démarrage</button>
         <button class="btn ghost small" data-act="bl-historique">🗂️ Imports (${b.imports.length})</button>
         <button class="btn ghost small" data-act="bl-import">📥 Nouvel import</button><button class="btn small" data-act="capture">⛶ Mode capture</button></div>
       <button class="btn ghost small cp-exit" data-act="quit-capture">✕ Quitter le mode capture (Échap)</button>
@@ -4204,7 +4993,7 @@
         ${A.sansStatut ? `<div class="alert" style="margin-top:14px">Cet import n'a pas de statut : tout est compté « À faire ». Ajoute la colonne Status dans ${OUTILS_BL[backlogDe(p).outil] || "ton outil"} avant d'exporter.</div>` : ""}
         ${A.avecEch && (A.retards.length || A.aVenir.length) ? `<div class="bl-grid" style="margin-top:14px">
           <section><h3>⏰ En retard (${A.retards.length})</h3>${A.retards.slice(0, 8).map(x => `<div class="kv"><span>${esc(tronque(x.t, 60))}${x.type ? ` <span class="pill soft">${esc(x.type)}</span>` : ""}</span><span class="txt-danger" style="white-space:nowrap">${fmtJM(x.ech)} · ${diffJ(x.ech, today())} j</span></div>`).join("") || `<p class="muted">Aucun retard.</p>`}${A.retards.length > 8 ? `<div class="muted" style="font-size:.78rem">… et ${A.retards.length - 8} autre(s)</div>` : ""}</section>
-          <section><h3>📅 Prochaines échéances</h3>${A.aVenir.slice(0, 8).map(x => `<div class="kv"><span>${esc(tronque(x.t, 60))}${x.type ? ` <span class="pill soft">${esc(x.type)}</span>` : ""}</span><span class="muted" style="white-space:nowrap">${fmtJM(x.ech)}</span></div>`).join("") || `<p class="muted">Aucune échéance à venir.</p>`}</section>
+          <section><h3>📅 ${window.I18N?.t("dashboard.upcomingDeadlines") || "Prochaines échéances"}</h3>${A.aVenir.slice(0, 8).map(x => `<div class="kv"><span>${esc(tronque(x.t, 60))}${x.type ? ` <span class="pill soft">${esc(x.type)}</span>` : ""}</span><span class="muted" style="white-space:nowrap">${fmtJM(x.ech)}</span></div>`).join("") || `<p class="muted">Aucune échéance à venir.</p>`}</section>
         </div>` : ""}
         ${A.bloques.length ? `<div class="bl-bloques"><h3>⛔ Éléments bloqués (${A.bloques.length})</h3>${A.bloques.slice(0, 8).map(x => `<div class="kv"><span>${x.k ? `<b>${esc(x.k)}</b> · ` : ""}${esc(tronque(x.t, 80))}</span><span class="muted">${esc(x.qui || "non assigné")}</span></div>`).join("")}</div>` : ""}
       </div>
@@ -4249,11 +5038,2287 @@
   // ═══════════════ Flash report hebdomadaire (sous-onglet de la vue d'ensemble)
   // ═══════════════════════════════════════════════════════════════
   Object.assign(ui, { vueCk: "synthese", flashSemaine: null, docFiltre: "tous", retexVue: "atelier", retexCat: "toutes", retexQ: "" });
-  const VUES_CK = [{ id: "synthese", nom: "Synthèse", emoji: "🧭" }, { id: "flash", nom: "Flash report", emoji: "📰" }, { id: "tendances", nom: "Tendances", emoji: "📈" }];
+  const VUES_CK = [{ id: "synthese", nom: "Synthèse", emoji: "🧭" }, { id: "sante", nom: "Bilan de santé", emoji: "🩺" }, { id: "flash", nom: "Flash report", emoji: "📰" }, { id: "journal", nom: "Journal de bord", emoji: "📓" }, { id: "tendances", nom: "Tendances", emoji: "📈" }];
+  // ═══════════════════════════════════════════════════════════════
+  // ═══════════════════════════════════════════════════════════════
+  // ═══════════════ Coach par étape : le mode d'emploi de chaque étape du projet
+  // ═══════════════════════════════════════════════════════════════
+  // pas = [clé, libellé, détection (p → vrai/faux, ou null = à cocher à la main), lien]
+  // lien = ["page", module, sous-onglet] ou ["tpl", id du template]
+  const nbLiv = (p, test) => (p.livrables || []).filter(test).length;
+  const reuFaites = (p, type) => (p.planning?.reunions || []).filter(r => r.type === type && !r.annulee && (realisee(r) || r.date < today()));
+  const decValidee = (p, re) => p.decisions.some(d => d.statut === "validee" && re.test(`${d.titre} ${d.description || ""}`));
+  const budgetPrevu = p => { try { return totauxBudget(p).prevu > 0; } catch (_) { return false; } };
+  const COACH = {
+    opportunite: {
+      objectif: "Décider, avec un sponsor, si le sujet mérite d'être étudié : quel problème, pour qui, et quel gain on en attend.",
+      pas: [
+        ["enjeu", "Écrire l'enjeu : le problème à résoudre et ce qu'on y gagne", p => !!(p.enjeu || "").trim(), ["page", "identite", "fiche"]],
+        ["sponsor", "Trouver un sponsor prêt à porter le sujet", p => aRole(p, /sponsor/i), ["page", "identite", "fiche"]],
+        ["interloc", "Identifier les bénéficiaires et les premiers interlocuteurs", p => p.interlocuteurs.length >= 2, ["page", "identite", "fiche"]],
+        ["freins", "Repérer les premiers risques et freins", p => p.risques.length > 0, ["page", "risques", "catalogue"]],
+        ["ordre", "Donner un ordre de grandeur de durée et de coût", p => !!p.dateFin || num(p.budget?.montant) > 0, ["page", "identite", "fiche"]],
+        ["decision", "Obtenir la décision d'étudier le projet", p => p.decisions.some(d => d.statut === "validee"), ["page", "decisions", "decisions"]],
+      ],
+      pieges: ["Partir sur une solution avant d'avoir compris le problème", "Lancer l'étude sans sponsor identifié", "Promettre une date avant d'avoir cadré"],
+      questions: ["Quel problème résout-on, et pour qui ?", "Que se passe-t-il si on ne fait rien ?", "Qui paiera, et qui décidera ?"],
+      livrables: [["Note d'opportunité ou d'enjeu", p => nbLiv(p, d => /opportunit|enjeu/i.test(d.titre))]],
+    },
+    besoins: {
+      objectif: "Comprendre ce dont les utilisateurs ont vraiment besoin, avant de parler de solution.",
+      pas: [
+        ["interloc", "Identifier les utilisateurs clés et les référents métier", p => p.interlocuteurs.length >= 3, ["page", "identite", "fiche"]],
+        ["guide", "Préparer le guide d'entretien", p => livEnCours(p, d => /entretien/i.test(d.titre)), ["tpl", "entretien"]],
+        ["entretiens", "Mener au moins 3 entretiens utilisateurs", p => reuFaites(p, "entretien").length >= 3, ["page", "instances", "reunions"]],
+        ["synthese", "Rédiger la synthèse des entretiens", p => livEnCours(p, d => /synth/i.test(d.titre)), ["page", "livrables", "liste"]],
+        ["expression", "Rédiger l'expression de besoin", p => livEnCours(p, d => /besoin/i.test(d.titre)), ["tpl", "besoin"]],
+        ["prio", "Prioriser les besoins avec le métier : indispensable, souhaitable, plus tard", null, ["page", "livrables", "liste"]],
+        ["valide", "Faire valider l'expression de besoin", p => livOk(p, d => /besoin/i.test(d.titre)), ["page", "livrables", "liste"]],
+      ],
+      pieges: ["N'écouter que les managers, pas les utilisateurs du quotidien", "Noter des solutions au lieu de besoins (« il faut un bouton… »)", "Vouloir tout couvrir dès la première version", "Oublier les besoins de sécurité, de données et de support"],
+      questions: ["Qui utilisera l'outil au quotidien, et l'a-t-on interrogé ?", "Quels besoins sont indispensables pour la première version ?", "Comment saura-t-on que le besoin est satisfait ?"],
+      livrables: [["Expression de besoin", p => nbLiv(p, d => /besoin/i.test(d.titre))], ["Synthèse des entretiens", p => nbLiv(p, d => /synth|entretien/i.test(d.titre))]],
+    },
+    cadrage: {
+      objectif: "Se mettre d'accord avec le sponsor sur le pourquoi, le quoi, le qui, le quand et le combien, et obtenir son feu vert pour lancer la réalisation.",
+      pas: [
+        ["objectifs", "Clarifier l'enjeu et des objectifs mesurables avec le sponsor", p => !!((p.enjeu || "").trim() && lignes(p.objectifs).length), ["page", "identite", "fiche"]],
+        ["perimetre", "Écrire le périmètre inclus et exclu", p => !!(lignes(p.perimetreIn).length && lignes(p.perimetreOut).length), ["page", "identite", "fiche"]],
+        ["raci", "Constituer l'équipe et remplir le RACI", p => raciDe(p).activites.some(a => Object.keys(p.raci.cells[a.id] || {}).length), ["page", "identite", "raci"]],
+        ["planning", "Poser le planning macro et les jalons clés", p => !!(p.planning?.methode && p.planning.jalons.length), ["page", "planif", "frise"]],
+        ["risques", "Identifier au moins 3 risques majeurs", p => p.risques.length >= 3, ["page", "risques", "catalogue"]],
+        ["budget", "Estimer le budget", p => budgetPrevu(p) || num(p.budget?.montant) > 0, ["page", "budget", ""]],
+        ["kickoff", "Préparer et tenir le kick-off", p => reuFaites(p, "lancement").length > 0, ["page", "instances", "kickoff"]],
+        ["note", "Rédiger la note de cadrage", p => livEnCours(p, d => /cadrage/i.test(d.titre)), ["tpl", "cadrage"]],
+        ["valide", "Faire valider le cadrage en copil", p => decValidee(p, /cadrage|go/i) || livOk(p, d => /cadrage/i.test(d.titre)), ["page", "decisions", "decisions"]],
+        ["reference", "Figer le planning validé comme référence", p => !!p.planning?.referenceLe, ["page", "planif", "parametres"]],
+      ],
+      pieges: ["Démarrer la réalisation avant la validation du cadrage", "Des objectifs non mesurables (« améliorer », « faciliter »…)", "Oublier le périmètre exclu : c'est là que naissent les demandes « en plus »", "Sous-estimer la recette et l'accompagnement des utilisateurs"],
+      questions: ["Que se passe-t-il si on ne fait pas ce projet ?", "Qui tranche en cas de désaccord ?", "Quelle date est vraiment impossible à décaler, et pourquoi ?"],
+      livrables: [["Note de cadrage", p => nbLiv(p, d => /cadrage/i.test(d.titre))], ["Matrice RACI", p => raciDe(p).activites.length], ["Planning macro", p => p.planning?.methode ? 1 : 0], ["Registre des risques", p => p.risques.length]],
+    },
+    contrat: {
+      objectif: "Choisir le bon fournisseur ou le bon produit, et sécuriser l'engagement par un contrat.",
+      pas: [
+        ["cahier", "Formaliser le besoin à soumettre aux fournisseurs (cahier des charges)", p => livEnCours(p, d => /cahier|consultation|besoin/i.test(d.titre)), ["tpl", "besoin"]],
+        ["nda", "Signer un accord de confidentialité si besoin", p => livOk(p, d => d.cat === "nda"), ["tpl", "nda"]],
+        ["grille", "Préparer la grille d'analyse des offres", p => livEnCours(p, d => /offre/i.test(d.titre)), ["tpl", "offres"]],
+        ["soutenances", "Organiser les soutenances des fournisseurs", null, ["page", "instances", "reunions"]],
+        ["choix", "Acter le choix du fournisseur (décision)", p => decValidee(p, /fournisseur|prestataire|éditeur|offre|solution|outil/i), ["page", "decisions", "decisions"]],
+        ["fournisseur", "Ajouter le fournisseur aux interlocuteurs", p => aRole(p, /fournisseur|prestataire/i), ["page", "identite", "fiche"]],
+        ["risques", "Évaluer les risques fournisseur : dépendance, solidité, réversibilité", p => p.risques.some(r => r.cat === "fournis"), ["page", "risques", "catalogue"]],
+        ["contrat", "Négocier et signer le contrat", p => livOk(p, d => d.cat === "contrat"), ["page", "livrables", "liste"]],
+        ["engage", "Reporter les montants engagés dans le budget", p => { try { return totauxBudget(p).engage > 0; } catch (_) { return false; } }, ["page", "budget", ""]],
+      ],
+      pieges: ["Comparer les offres sur le prix seul", "Oublier la réversibilité : comment sortir du contrat ?", "Laisser le fournisseur rédiger seul le périmètre", "Signer avant d'avoir validé son planning de déploiement"],
+      questions: ["Que se passe-t-il si le fournisseur disparaît ?", "Qui sera notre interlocuteur chez lui, et avec quelle disponibilité ?", "Les pénalités et les engagements de service sont-ils écrits ?"],
+      livrables: [["Grille d'analyse des offres", p => nbLiv(p, d => /offre/i.test(d.titre))], ["Accord de confidentialité", p => nbLiv(p, d => d.cat === "nda")], ["Contrat", p => nbLiv(p, d => d.cat === "contrat")]],
+    },
+    conception: {
+      objectif: "Décrire précisément ce qui sera construit, pour que l'équipe puisse le réaliser sans ambiguïté.",
+      pas: [
+        ["specs", "Rédiger les spécifications ou les user stories", p => livEnCours(p, d => d.cat === "specs" && !/besoin/i.test(d.titre)), ["tpl", "specs"]],
+        ["maquettes", "Faire valider des maquettes par les utilisateurs", null, ["page", "instances", "reunions"]],
+        ["dod", "Définir les critères d'acceptation et la « Definition of Done »", null, ["tpl", "us"]],
+        ["archi", "Valider les choix techniques et les interfaces avec les autres systèmes", null, ["page", "decisions", "decisions"]],
+        ["donnees", "Prévoir la reprise des données", null, ["page", "risques", "catalogue"]],
+        ["backlog", "Construire le backlog et l'importer pour le suivre", p => !!p.backlog?.imports?.length, ["page", "backlog", ""]],
+        ["valide", "Faire valider les spécifications", p => livOk(p, d => d.cat === "specs" && !/besoin/i.test(d.titre)), ["page", "livrables", "liste"]],
+      ],
+      pieges: ["Spécifier sans les utilisateurs", "Laisser des règles de gestion floues", "Oublier les cas d'erreur et les exceptions", "Négliger la reprise des données"],
+      questions: ["Un développeur peut-il réaliser chaque élément sans venir poser de question ?", "Chaque besoin indispensable est-il couvert ?", "Sait-on comment on testera chaque élément ?"],
+      livrables: [["Spécifications ou user stories", p => nbLiv(p, d => d.cat === "specs" && !/besoin/i.test(d.titre))]],
+    },
+    realisation: {
+      objectif: "Construire la solution en gardant le cap sur les délais, le budget et la qualité, avec une équipe embarquée.",
+      pas: [
+        ["backlog", "Importer le backlog à chaque fin de sprint", p => { const I = dernierImport(p); return !!I && diffJ(I.date, today()) <= 21; }, ["page", "backlog", ""]],
+        ["risques", "Revoir les risques chaque semaine", p => p.risques.length > 0 && !p.risques.some(r => !CLOS.has(r.statut) && r.revue && r.revue < today()), ["page", "risques", "registre"]],
+        ["actions", "Solder les actions en retard", p => !actionsToutes(p).some(x => !x.a.fait && x.a.echeance && x.a.echeance < today()), ["page", "decisions", "actions"]],
+        ["copil", "Tenir les copils et diffuser leurs comptes rendus", p => { const L = (p.planning?.reunions || []).filter(r => r.type === "copil" && !r.annulee && r.date < today()); return L.length > 0 && L.every(realisee); }, ["page", "instances", "reunions"]],
+        ["flash", "Envoyer le flash report chaque semaine", p => Object.values(p.flash || {}).some(f => f?.envoyeLe && diffJ(f.envoyeLe, today()) <= 14), ["page", "cockpit", "flash"]],
+        ["changements", "Faire arbitrer chaque demande de changement", p => !chgOuverts(p).length, ["page", "decisions", "changements"]],
+        ["demo", "Montrer régulièrement le produit aux utilisateurs", null, ["page", "instances", "reunions"]],
+        ["recette", "Préparer la recette dès maintenant : plan, jeux de données, testeurs", p => livEnCours(p, d => /recette/i.test(d.titre)), ["tpl", "plan-recette"]],
+      ],
+      pieges: ["Accepter des « petits » changements sans les faire arbitrer", "Attendre la fin pour montrer le produit", "Laisser les retards s'accumuler sans prévenir le sponsor", "Sous-estimer la préparation de la recette"],
+      questions: ["Le sponsor connaît-il la situation réelle du projet ?", "Quels sont les 3 risques qui m'empêchent de dormir ?", "L'équipe est-elle au complet et disponible ?"],
+      livrables: [["Plan de recette (en préparation)", p => nbLiv(p, d => /recette/i.test(d.titre) && /plan|cahier/i.test(d.titre))]],
+    },
+    recette: {
+      objectif: "Vérifier avec les utilisateurs que la solution répond au besoin, puis décider si on peut la mettre en production.",
+      pas: [
+        ["plan", "Rédiger le plan et le cahier de recette", p => livEnCours(p, d => /recette/i.test(d.titre) && /plan|cahier/i.test(d.titre)), ["tpl", "plan-recette"]],
+        ["donnees", "Préparer les jeux de données et les accès des testeurs", null, ["page", "decisions", "actions"]],
+        ["sessions", "Planifier les sessions de recette avec les utilisateurs", null, ["page", "instances", "reunions"]],
+        ["anomalies", "Suivre et trier les anomalies : bloquantes, majeures, mineures", p => !!p.gonogo?.anomalies?.majLe, ["page", "planif", "gonogo"]],
+        ["gonogo", "Remplir le Go / No-Go", p => !!p.gonogo && p.gonogo.criteres.some(c => c.statut), ["page", "planif", "gonogo"]],
+        ["pv", "Faire signer le PV de recette", p => livOk(p, d => /pv.*recette|recette.*pv/i.test(d.titre)), ["tpl", "pv-recette"]],
+        ["verdict", "Prononcer le Go / No-Go en comité", p => !!p.gonogo?.verdict, ["page", "planif", "gonogo"]],
+      ],
+      pieges: ["Faire tester par l'équipe projet plutôt que par les utilisateurs", "Raccourcir la recette pour tenir la date", "Mettre en production avec des anomalies bloquantes ouvertes", "Oublier de tester les performances et les droits d'accès"],
+      questions: ["Les testeurs sont-ils disponibles aux dates prévues ?", "Quelles anomalies sont acceptables pour démarrer ?", "Qui signe le PV de recette ?"],
+      livrables: [["Plan et cahier de recette", p => nbLiv(p, d => /recette/i.test(d.titre) && /plan|cahier/i.test(d.titre))], ["PV de recette", p => nbLiv(p, d => /pv.*recette|recette.*pv/i.test(d.titre))]],
+    },
+    deploiement: {
+      objectif: "Mettre en service dans de bonnes conditions, pour que les utilisateurs sachent s'en servir dès le premier jour.",
+      pas: [
+        ["planmep", "Rédiger le plan de mise en production, avec un plan de retour arrière", p => livEnCours(p, d => /production|mep|bascule/i.test(d.titre)), ["tpl", "mep"]],
+        ["comm", "Préparer la communication et la conduite du changement", p => actionsCdc(p).length > 0 || livEnCours(p, d => /changement|communication/i.test(d.titre)), ["page", "conduite", ""]],
+        ["benefices", "Définir les bénéfices à mesurer après la mise en production", p => beneficesDe(p).lignes.length > 0, ["page", "identite", "benefices"]],
+        ["formation", "Former les utilisateurs", null, ["page", "instances", "reunions"]],
+        ["doc", "Diffuser la documentation utilisateur", p => livOk(p, d => ["manuel", "tuto"].includes(d.cat)), ["tpl", "manuel"]],
+        ["support", "Préparer le support : fiches how-to, contacts, circuit des incidents", p => livEnCours(p, d => d.cat === "support"), ["tpl", "howto"]],
+        ["mep", "Réaliser la mise en production", p => !!jalonAtteint(p, /production|mep|bascule/i), ["page", "planif", "jalons"]],
+        ["annonce", "Annoncer l'ouverture aux utilisateurs", null, ["tpl", "communication"]],
+      ],
+      pieges: ["Mettre en production un vendredi ou à la veille de congés", "Ne pas prévoir de retour arrière", "Former trop tôt (tout est oublié) ou trop tard", "Laisser le support découvrir l'outil le jour J"],
+      questions: ["Que fait-on si la mise en production échoue ?", "Le support sait-il qui appeler ?", "Les utilisateurs savent-ils ce qui change pour eux, et quand ?"],
+      livrables: [["Plan de mise en production", p => nbLiv(p, d => /production|mep|bascule/i.test(d.titre))], ["Plan de conduite du changement", p => nbLiv(p, d => /changement|communication/i.test(d.titre))], ["Manuel ou tutoriels", p => nbLiv(p, d => ["manuel", "tuto"].includes(d.cat))], ["Fiches how-to support", p => nbLiv(p, d => d.cat === "support")]],
+    },
+    accompagnement: {
+      objectif: "Sécuriser les premières semaines : répondre vite aux utilisateurs et corriger ce qui bloque.",
+      pas: [
+        ["renfort", "Organiser un support renforcé : qui répond, quand, comment", null, ["page", "decisions", "actions"]],
+        ["points", "Faire un point quotidien, puis hebdomadaire, sur les incidents", null, ["page", "instances", "reunions"]],
+        ["anomalies", "Corriger en priorité les anomalies remontées", null, ["page", "backlog", ""]],
+        ["howto", "Compléter les fiches how-to avec les questions fréquentes", p => livOk(p, d => d.cat === "support"), ["tpl", "howto"]],
+        ["adoption", "Mesurer l'utilisation et la satisfaction", null, ["page", "planif", "gonogo"]],
+        ["risques", "Mettre à jour ou clore les risques", p => !p.risques.some(r => !CLOS.has(r.statut) && crit(r) >= 9), ["page", "risques", "registre"]],
+        ["transfert", "Préparer le passage au support habituel", null, ["page", "decisions", "actions"]],
+      ],
+      pieges: ["Libérer l'équipe projet dès la mise en production", "Ignorer les remontées « mineures » qui découragent les utilisateurs", "Ne pas mesurer l'adoption"],
+      questions: ["Les utilisateurs se servent-ils vraiment de l'outil ?", "Quand le support habituel prend-il le relais ?", "Quels irritants reviennent le plus souvent ?"],
+      livrables: [["Fiches how-to support", p => nbLiv(p, d => d.cat === "support")]],
+    },
+    cloture: {
+      objectif: "Terminer proprement : faire le bilan, tirer les enseignements, transférer la solution et libérer l'équipe.",
+      pas: [
+        ["retex", "Animer le RETEX avec l'équipe", p => retexDe(p).length >= 3, ["page", "retex", ""]],
+        ["benefices", "Mesurer les bénéfices obtenus (M+1, M+3, M+6)", p => beneficesDe(p).lignes.some(l => derniereMesure(l)), ["page", "identite", "benefices"]],
+        ["bilan", "Rédiger le bilan : objectifs, délais, budget, écarts", p => livEnCours(p, d => /bilan|clôture/i.test(d.titre)), ["tpl", "cloture"]],
+        ["budget", "Arrêter le budget final", null, ["page", "budget", ""]],
+        ["actions", "Solder ou transférer les actions ouvertes", p => !p.actions.some(a => !a.fait && !a.auto), ["page", "decisions", "actions"]],
+        ["transfert", "Transférer la solution à l'exploitation et au support", null, ["page", "livrables", "liste"]],
+        ["archive", "Archiver la documentation", null, ["page", "livrables", "liste"]],
+        ["comite", "Tenir le comité de clôture", p => reuFaites(p, "cloture").length > 0, ["page", "instances", "reunions"]],
+        ["merci", "Remercier l'équipe et communiquer les résultats", null, ["page", "instances", "reunions"]],
+      ],
+      pieges: ["Passer au projet suivant sans faire de bilan", "Un RETEX qui cherche des coupables au lieu des causes", "Laisser des actions ouvertes sans propriétaire"],
+      questions: ["Les objectifs du départ sont-ils atteints ?", "Que referait-on autrement ?", "Qui est désormais propriétaire de la solution ?"],
+      livrables: [["Bilan et PV de clôture", p => nbLiv(p, d => /bilan|clôture/i.test(d.titre))], ["CR de RETEX", p => nbLiv(p, d => d.cat === "retex") + docsAuto(p).filter(d => d.cat === "retex").length]],
+    },
+  };
+  Object.assign(ui, { coachEtape: null });
+
+  // étapes du coach : celles du projet, sinon celles proposées par défaut (projets en navigation libre)
+  // pas propres au make ou au buy (5e élément), et étape « Recette & MEP » des petits projets
+  COACH.conception.pas.forEach(x => { if (x[0] === "archi") x[4] = "make"; });
+  COACH.conception.pas.splice(1, 0, ["ateliers", "Animer les ateliers de paramétrage avec l'éditeur ou l'intégrateur", p => (p.planning?.reunions || []).some(r => /atelier|paramétr/i.test(r.titre || "")), ["page", "instances", "reunions"], "buy"]);
+  COACH.realisation.pas.splice(COACH.realisation.pas.length - 1, 0,
+    ["parametrage", "Suivre le paramétrage et les interfaces avec l'intégrateur", null, ["page", "decisions", "actions"], "buy"],
+    ["reprise", "Tester la reprise des données sur un jeu réel, contrôlé par le métier", p => livEnCours(p, d => /reprise|migration/i.test(d.titre)), ["page", "livrables", "liste"], "buy"]);
+  COACH.contrat.pas.forEach(x => { if (x[0] === "grille") { const f = x[2]; x[2] = p => (p.choix?.solutions || []).length >= 2 || (f ? f(p) : false); x[3] = ["page", "decisions", "choix"]; } });
+  COACH.contrat.pas.splice(COACH.contrat.pas.findIndex(x => x[0] === "contrat"), 0, ["sla", "Négocier le contrat de service (SLA) : disponibilité, délais de support, pénalités, réversibilité", p => livEnCours(p, d => d.cat === "sla"), ["tpl", "sla"], "buy"]);
+  COACH.recettemep = { ...COACH.recette,
+    objectif: "Vérifier avec les utilisateurs que la solution fait ce qu'on attend, décider de la mise en production, puis ouvrir le service.",
+    pas: [...["plan", "pv", "verdict"].map(k => COACH.recette.pas.find(x => x[0] === k)), ...["formation", "mep"].map(k => COACH.deploiement.pas.find(x => x[0] === k))].filter(Boolean),
+    livrables: [...(COACH.recette.livrables || []), ...(COACH.deploiement.livrables || [])].slice(0, 4) };
+  const etapesCoach = p => etapesActives(p).length ? etapesActives(p) : ETAPES.filter(e => e.defaut);
+  function etapeCoachCourante(p) {
+    const A = etapesCoach(p); if (!A.length) return null;
+    if (etapesActives(p).length) { const r = rangCourant(p, A); return r >= A.length ? A[A.length - 1] : etapeCourante(p); }
+    const t = today(); return A.find(e => { const d = datesEtape(p, e.id); return d.debut && d.fin && d.debut <= t && t <= d.fin; }) || [...A].reverse().find(e => { const d = datesEtape(p, e.id); return d.debut && d.debut <= t; }) || A[0];
+  }
+  function pasCoach(p, e) {
+    const C = COACH[e.id]; if (!C) return [];
+    const M = (p.coach = p.coach || {});
+    return coachPas(p, e).map(([cle, lib, f, lien]) => {
+      let auto = null; if (f) { try { auto = !!f(p); } catch (_) { auto = null; } }
+      const k = `${e.id}:${cle}`; const main = M[k];
+      return { cle: k, lib, lien, auto, fait: main != null ? main : !!auto, detecte: main == null && !!auto };
+    });
+  }
+  const prochainPas = (p, e) => pasCoach(p, e).find(x => !x.fait) || null;
+  const lienCoach = (l, txt) => l[0] === "tpl" ? `<button class="btn ghost small" data-act="tpl-apercu" data-id="${l[1]}">🧩 ${txt || "Template"}</button>`
+    : `<button class="btn ghost small" data-act="co-go" data-m="${l[1]}" data-s="${l[2] || ""}">${txt || "Ouvrir"} →</button>`;
+
+  function vueCoach(p) {
+    if (ui.coachProj !== p.id) { ui.coachProj = p.id; ui.coachEtape = null; }
+    const A = etapesCoach(p); const cour = etapeCoachCourante(p);
+    if (!A.length || !cour) return `<div class="empty"><span class="big">🧭</span>Aucune étape pour ce projet. <span class="link" data-act="module" data-id="identite">Choisir les étapes dans la fiche d'identité →</span></div>`;
+    const e = ETAPE[ui.coachEtape] && A.some(x => x.id === ui.coachEtape) ? ETAPE[ui.coachEtape] : cour;
+    const C = COACH[e.id]; const P = pasCoach(p, e); const nb = P.filter(x => x.fait).length; const suiv = P.find(x => !x.fait);
+    const crit = criteresEtape(p, e); const d = datesEtape(p, e.id); const tl = enTimeline(p);
+    const iE = A.findIndex(x => x.id === e.id), iC = A.findIndex(x => x.id === cour.id);
+    const etat = iE < iC ? "terminée" : iE === iC ? "en cours" : "à venir";
+    return `
+      <div class="toolbar"><h2 style="margin:0">🧭 Coach</h2><span class="muted">le mode d'emploi de chaque étape</span><span class="spacer"></span>
+        <select class="inp" id="coSel" style="width:auto">${A.map(x => `<option value="${x.id}" ${x.id === e.id ? "selected" : ""}>${x.emoji} ${esc(x.nom)}${x.id === cour.id ? " (en cours)" : ""}</option>`).join("")}</select></div>
+      <div class="coach-tete">
+        <div class="coach-titre"><span class="coach-ic">${e.emoji}</span><div><b>${esc(e.nom)}</b><div class="muted" style="font-size:.85rem">étape ${iE + 1} sur ${A.length} · ${etat} · ${libDates(d)}${!tl ? " · d'après les dates du planning" : ""}</div></div></div>
+        <div class="coach-objectif"><span>🎯 Objectif de l'étape</span>${esc(C.objectif)}</div>
+      </div>
+      ${suiv ? `<div class="coach-next"><span class="coach-next-lab">👉 ${window.I18N?.t("dashboard.nextStep") || "Prochaine chose à faire"}</span><b>${esc(suiv.lib)}</b><span class="spacer"></span>${lienCoach(suiv.lien, suiv.lien[0] === "tpl" ? "Ouvrir le template" : "J'y vais")}</div>`
+        : `<div class="coach-next fini"><span class="coach-next-lab">🎉 Tout est fait</span><b>Toutes les actions de l'étape sont cochées.</b>${tl && iE === iC ? `<span class="spacer"></span><button class="btn small" data-act="et-suivante">Passer à l'étape suivante →</button>` : ""}</div>`}
+      <div class="prep-grid">
+        <section class="panel"><div class="row" style="margin-bottom:6px"><h3 style="margin:0">✅ Pas à pas</h3><span class="spacer"></span><span class="pill ${nb === P.length ? "ok" : "soft"}">${nb} / ${P.length}</span></div>
+          ${P.map((x, i) => `<div class="coach-pas ${x.fait ? "fait" : ""} ${suiv === x ? "suivant" : ""}">
+            <input type="checkbox" data-act="co-check" data-id="${x.cle}" ${x.fait ? "checked" : ""} aria-label="${esc(x.lib)}">
+            <span class="coach-num">${i + 1}</span><span class="coach-lib">${esc(x.lib)}</span>
+            ${x.detecte ? `<span class="pill soft" title="Coché automatiquement : l'appli a trouvé l'information">détecté</span>` : ""}
+            <span class="spacer"></span>${x.fait ? "" : lienCoach(x.lien)}</div>`).join("")}
+          <div class="aide">« détecté » : l'appli a trouvé l'information (fiche, planning, livrables, décisions…). Tu peux toujours cocher ou décocher à la main.</div></section>
+        <div style="display:grid;gap:16px;align-content:start">
+          <section class="panel" data-pli="co-pieges"><h3>⚠️ Pièges classiques</h3><ul class="coach-liste">${C.pieges.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>
+          <section class="panel" data-pli="co-questions"><h3>❓ Questions à se poser</h3><ul class="coach-liste">${C.questions.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>
+          <section class="panel"><h3>📦 Livrables attendus</h3>${C.livrables.map(([lib, f]) => { let n = 0; try { n = f(p) || 0; } catch (_) {} return `<div class="et-crit ${n ? "ok" : ""}"><span>${n ? "✅" : "⬜"}</span>${esc(lib)}</div>`; }).join("")}
+            <div class="row" style="margin-top:8px;gap:6px">${tplEtape(p, e).map(id => TEMPLATES.find(t => t.id === id)).filter(Boolean).map(t => `<button class="btn ghost small" data-act="tpl-apercu" data-id="${t.id}">${t.emoji} ${esc(t.nom)}</button>`).join("")}</div></section>
+          ${crit.length ? `<section class="panel"><h3>🚪 Pour passer à l'étape suivante</h3>${crit.map(c => `<div class="et-crit ${c.ok ? "ok" : ""}"><span>${c.ok ? "✅" : "⬜"}</span>${esc(window.I18N?.translateText(c.lib) || c.lib)}</div>`).join("")}
+            ${tl && iE === iC ? `<div style="margin-top:8px"><button class="btn small" data-act="et-suivante">Passer à l'étape suivante →</button></div>` : ""}</section>` : ""}
+        </div>
+      </div>`;
+  }
+
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act]"); if (!el || !el.dataset.act.startsWith("co-")) return;
+    const p = proj(); if (!p) return; const { act, id } = el.dataset;
+    if (act === "co-check") { (p.coach = p.coach || {})[id] = el.checked; save(); render(); }
+    if (act === "co-go") { allerPage(el.dataset.m, el.dataset.s); if (!el.dataset.s) render(); window.scrollTo(0, 0); }
+    if (act === "co-ouvrir") { ui.coachEtape = id; ui.etapePanneau = null; allerPage("cockpit", "coach"); window.scrollTo(0, 0); }
+  });
+  document.addEventListener("change", e => { if (e.target.id === "coSel") { ui.coachEtape = e.target.value; render(); } });
+
+  // ═══════════════ Risques suggérés par les RETEX des autres projets
+  const CAT_RETEX_RISQUE = { "Planning": "planning", "Budget": "budget", "Périmètre / besoin": "perimetre", "Technique": "infra", "Qualité / recette": "qualite", "Organisation & équipe": "orga", "Communication": "adoption", "Fournisseurs": "fournis", "Outils": "infra", "Autre": "orga" };
+  Object.assign(ui, { rrTout: false, rrOuvert: false });
+  function retexSuggeres(p) {
+    const ign = new Set(p.retexIgnores || []); const deja = new Set(p.risques.map(r => r.retexId).filter(Boolean));
+    return S.projets.filter(q => q.id !== p.id).flatMap(q => retexDe(q).filter(x => x.nature !== "positif" && x.partage !== false && (x.constat || "").trim()).map(x => ({ x, q })))
+      .filter(({ x }) => !ign.has(x.id) && !deja.has(x.id)).sort((a, b) => (b.x.date || "").localeCompare(a.x.date || ""));
+  }
+  function blocRetexRisques(p) {
+    const L = retexSuggeres(p); if (!L.length) return "";
+    if (!ui.rrOuvert) return `<div class="rr-bloc rr-ferme" data-act="rr-ouvrir"><b>🎓 ${L.length} risque${L.length > 1 ? "s" : ""} suggéré${L.length > 1 ? "s" : ""} par tes RETEX</b><span class="spacer"></span><span class="link">Voir →</span></div>`;
+    const vus = ui.rrTout ? L : L.slice(0, 3);
+    return `<div class="rr-bloc">
+      <div class="row" style="margin-bottom:6px"><b>🎓 Risques suggérés par les RETEX de tes autres projets</b><span class="pill soft">${L.length}</span><span class="spacer"></span>${L.length > 3 ? `<span class="link" data-act="rr-tout">${ui.rrTout ? "Réduire" : `Tout voir (${L.length})`}</span>` : ""}<span class="link" data-act="rr-ouvrir">Replier</span></div>
+      <div class="aide-i muted" style="font-size:.82rem;margin-bottom:8px">Ce qui a posé problème ailleurs peut se reproduire ici. Ajoute ceux qui te parlent comme risques du projet ; la recommandation devient une action à planifier.</div>
+      ${vus.map(({ x, q }) => { const c = CAT[CAT_RETEX_RISQUE[x.categorie] || "orga"]; return `<div class="rr-item">
+        <span title="${esc(c.nom)}">${c.emoji}</span>
+        <div style="flex:1;min-width:0"><b>${esc(x.constat)}</b>
+          <div class="muted" style="font-size:.8rem">${esc(q.emoji || "")} ${esc(q.nom)}${x.date ? ` · ${fmtDate(x.date)}` : ""} · ${esc(x.categorie || "")}${x.cause ? ` · cause : ${esc(tronque(x.cause, 80))}` : ""}</div>
+          ${x.recommandation ? `<div style="font-size:.82rem;margin-top:2px">💡 ${esc(x.recommandation)}</div>` : ""}</div>
+        <div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn small" data-act="rr-ajout" data-id="${x.id}" data-q="${q.id}">＋ Ajouter comme risque</button><button class="x-btn" data-act="rr-ignorer" data-id="${x.id}" title="Ne plus proposer">✕</button></div></div>`; }).join("")}
+    </div>`;
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act]"); if (!el || !el.dataset.act.startsWith("rr-")) return;
+    const p = proj(); if (!p) return; const { act, id } = el.dataset;
+    if (act === "rr-tout") { ui.rrTout = !ui.rrTout; render(); return; }
+    if (act === "rr-ouvrir") { ui.rrOuvert = !ui.rrOuvert; render(); return; }
+    if (act === "rr-ignorer") { (p.retexIgnores = p.retexIgnores || []).push(id); save(); render(); toast("Suggestion retirée"); return; }
+    if (act === "rr-ajout") {
+      const q = S.projets.find(y => y.id === el.dataset.q); const x = q && retexDe(q).find(y => y.id === id); if (!x) return;
+      const r = { id: uid(), refId: null, retexId: x.id, cat: CAT_RETEX_RISQUE[x.categorie] || "orga", titre: x.constat, description: `Issu du RETEX du projet « ${q.nom} »${x.date ? ` (${fmtDate(x.date)})` : ""}.${x.cause ? `\nCause constatée : ${x.cause}` : ""}`,
+        impact: "", p: 2, g: 2, critForce: null, statut: "identifie", responsable: "", revue: "", notes: "", actions: [], initial: { p: 2, g: 2, c: 4 }, creeLe: today(), historique: [{ date: today(), p: 2, g: 2 }] };
+      if (x.recommandation) r.actions.push({ id: uid(), texte: x.recommandation, responsable: "", echeance: "", fait: false, creeLe: today() });
+      p.risques.push(r); save(); render(); toast(`🎓 Risque ajouté : évalue sa probabilité et sa gravité`); ouvrirRisque(r.id);
+    }
+  });
+
+  // ═══════════════ Bilan de santé : l'appli examine le projet et dit quoi corriger
+  // ═══════════════════════════════════════════════════════════════
+  const NIV_SANTE = {
+    r: { nom: "À traiter", emoji: "🔴", poids: 15, cls: "danger" },
+    o: { nom: "À surveiller", emoji: "🟠", poids: 6, cls: "warn" },
+    b: { nom: "Conseil", emoji: "🔵", poids: 2, cls: "soft" },
+  };
+  const THEMES_SANTE = {
+    fiche: "🪪 Fiche et organisation", planning: "🗓️ Planning", risques: "🎯 Risques", actions: "✅ Actions et décisions",
+    reunions: "🏛️ Réunions et reporting", budget: "💶 Budget", livrables: "📚 Livrables", backlog: "📈 Backlog", etape: "🧭 Étape en cours", tolerance: "🚨 Tolérances", conduite: "🌱 Conduite du changement", benefices: "🎯 Bénéfices",
+  };
+  const pl_ = n => n > 1 ? "s" : "";
+  const nbTxt = (n, sing, plur) => `${n} ${n > 1 ? plur : sing}`;
+  // Chaque contrôle : f(p, c) renvoie null si tout va bien, sinon { niv?, constat, items? }. c = contexte calculé une fois.
+  const CONTROLES_SANTE = [
+    // ─── Tolérances convenues avec le sponsor
+    { id: "tolerance", theme: "tolerance", niv: "r", lib: "Le projet est dans ses tolérances (ou l'écart est escaladé)", go: ["cockpit", "synthese"], corriger: "Préparer l'escalade",
+      pourquoi: "Au-delà des seuils convenus au cadrage, la décision n'appartient plus au chef de projet : le sponsor doit choisir entre des options.",
+      f: p => { const L = aEscalader(p); return L.length ? { constat: `Hors tolérance (${L.map(x => AXES_TOL[x.axe].nom).join(", ")}) : escalader au ${destEscalade(p).lib}`, items: L.map(x => ({ lib: `${AXES_TOL[x.axe].nom} : ${x.constat}`, k: "page", m: x.go[0], s: x.go[1] || "" })) } : null; } },
+    { id: "toleranceProche", theme: "tolerance", niv: "o", lib: "Aucun axe n'approche de sa limite de tolérance", go: ["cockpit", "synthese"], corriger: "Voir le détail",
+      pourquoi: "Le seuil de vigilance laisse le temps d'agir avant de devoir escalader : c'est le moment de corriger la trajectoire.",
+      f: p => { const L = evalTolerance(p).filter(x => x.niv === "o"); return L.length ? { constat: `Proche de la limite de tolérance : ${L.map(x => AXES_TOL[x.axe].nom).join(", ")}`, items: L.map(x => ({ lib: `${AXES_TOL[x.axe].nom} : ${x.constat}`, k: "page", m: x.go[0], s: x.go[1] || "" })) } : null; } },
+    // ─── Conduite du changement
+    { id: "cdcPopulations", theme: "conduite", niv: "b", lib: "Les populations impactées sont identifiées", go: ["conduite"], corriger: "Identifier les populations",
+      si: (p, c) => { const R = refBenefices(p); return !!R && !p.planning?.jalons?.some(j => j === jalonMEP(p) && j.atteint) && diffJ(c.t, R.d) <= 90 && diffJ(c.t, R.d) >= 0; },
+      pourquoi: "Savoir qui est touché, et comment, est le point de départ de la communication et de la formation.",
+      f: p => conduiteDe(p).populations.length ? null : { constat: "Aucune population impactée n'est identifiée à moins de 3 mois de la mise en production" } },
+    { id: "cdcActions", theme: "conduite", niv: "o", lib: "Chaque population fortement impactée a une action prévue", go: ["conduite"], corriger: "Planifier des actions", si: p => conduiteDe(p).populations.length,
+      pourquoi: "Une population fortement impactée sans communication ni formation découvre le changement le jour J : c'est la meilleure recette du rejet.",
+      f: p => { const L = conduiteDe(p).populations.filter(x => x.impact === "fort" && !actionsCdc(p, x.id).length); return L.length ? { constat: `${nbTxt(L.length, "population fortement impactée n'a", "populations fortement impactées n'ont")} aucune action prévue`, items: L.map(x => ({ lib: x.nom, k: "page", m: "conduite" })) } : null; } },
+    { id: "cdcAdhesion", theme: "conduite", niv: "r", lib: "Aucune population n'est résistante à l'approche de la mise en production", go: ["conduite"], corriger: "Voir la conduite du changement",
+      si: (p, c) => { const j = p.planning?.methode ? jalonMEP(p) : null; return conduiteDe(p).populations.length && j && !j.atteint && diffJ(c.t, j.date) >= 0 && diffJ(c.t, j.date) <= 30; },
+      pourquoi: "Mettre en production face à une population résistante, c'est risquer le rejet de l'outil : il faut agir ou en parler au sponsor.",
+      f: p => { const L = conduiteDe(p).populations.filter(x => adhesionDe(x) === 1); return L.length ? { constat: `${nbTxt(L.length, "population est encore résistante", "populations sont encore résistantes")} à moins d'un mois de la mise en production`, items: L.map(x => ({ lib: x.nom, k: "page", m: "conduite" })) } : null; } },
+    // ─── Bénéfices
+    { id: "benefDefinis", theme: "benefices", niv: "o", lib: "Les bénéfices à mesurer après la mise en production sont définis", go: ["identite", "benefices"], corriger: "Définir les bénéfices",
+      si: (p, c) => { const R = refBenefices(p); return !!R && diffJ(c.t, R.d) <= 30 && lignes(p.objectifs).length > 0; },
+      pourquoi: "Sans indicateur ni cible, impossible de dire après coup si le projet a apporté ce qu'il promettait.",
+      f: p => beneficesDe(p).lignes.length ? null : { constat: "Aucun bénéfice à mesurer n'est défini, alors que la mise en production approche ou est passée" } },
+    { id: "benefMesures", theme: "benefices", niv: "o", aujourdhui: true, lib: "Les mesures des bénéfices sont faites à temps", go: ["identite", "benefices"], corriger: "Saisir les mesures", si: p => beneficesDe(p).lignes.length,
+      pourquoi: "Une mesure oubliée ne se rattrape pas : les chiffres du moment sont perdus.",
+      f: (p, c) => { const L = mesuresAFaire(p).filter(x => diffJ(x.d, c.t) > 15); return L.length ? { constat: `Mesure M+${L[0].n} des bénéfices en retard de ${diffJ(L[0].d, c.t)} jours` } : null; } },
+    // ─── Fiche et organisation
+    { id: "sponsor", theme: "fiche", niv: "r", lib: "Un sponsor est identifié", go: ["identite", "fiche"], corriger: "Ajouter le sponsor",
+      pourquoi: "Sans sponsor, personne n'arbitre quand le projet bloque : les décisions traînent et le projet perd sa légitimité.",
+      f: p => aRole(p, /sponsor/i) ? null : { constat: "Aucun sponsor n'est identifié parmi les interlocuteurs" } },
+    { id: "objectifs", theme: "fiche", niv: "o", lib: "Les objectifs sont renseignés", go: ["identite", "fiche"], corriger: "Écrire les objectifs",
+      pourquoi: "Des objectifs écrits permettent de dire non aux demandes hors sujet et de savoir, à la fin, si le projet a réussi.",
+      f: p => lignes(p.objectifs).length ? null : { constat: "Les objectifs du projet ne sont pas renseignés" } },
+    { id: "exclu", theme: "fiche", niv: "b", lib: "Le périmètre exclu est précisé", go: ["identite", "fiche"], corriger: "Préciser le périmètre",
+      pourquoi: "Écrire ce qu'on ne fait pas évite bien des malentendus : c'est souvent là que naissent les dérives de périmètre.",
+      f: p => lignes(p.perimetreOut).length ? null : { constat: "Le périmètre exclu (ce que le projet ne fait pas) est vide" } },
+    { id: "raci", theme: "fiche", niv: "o", lib: "Chaque activité du RACI a un valideur et un responsable", go: ["identite", "raci"], corriger: "Compléter le RACI",
+      pourquoi: "Une activité sans valideur (A) ne se termine jamais vraiment ; sans responsable (R), personne ne la fait.",
+      f: p => { const R = raciDe(p); const L = R.activites.filter(a => { const v = Object.values(R.cells[a.id] || {}); return v.filter(x => x === "A").length !== 1 || !v.includes("R"); });
+        return L.length ? { constat: `${nbTxt(L.length, "activité", "activités")} du RACI sans un seul valideur (A) ou sans responsable (R)`, items: L.map(a => ({ lib: a.nom, k: "page", m: "identite", s: "raci" })) } : null; } },
+    { id: "charge", theme: "fiche", niv: "o", lib: "Personne n'est chargé à plus de 100 %", go: ["identite", "charge"], corriger: "Voir la charge", si: p => opt(p, "charge"),
+      pourquoi: "Une personne surchargée finit par prendre du retard partout : mieux vaut lisser ou renforcer l'équipe maintenant.",
+      f: p => { const t = today().slice(0, 7); const M = [t, moisSuivant(t), moisSuivant(moisSuivant(t))]; const L = [];
+        p.interlocuteurs.forEach(i => { const x = personne(i.personneId); if (!x) return; const m = M.find(m => chargeTotale(x.id, m).tot > capacite(x)); if (m) L.push({ lib: `${x.nom} · ${fmtMois(m)} : ${Math.round(chargeTotale(x.id, m).tot / capacite(x) * 100)} %`, k: "page", m: "identite", s: "charge" }); });
+        return L.length ? { constat: `${nbTxt(L.length, "personne chargée", "personnes chargées")} à plus de 100 % dans les 3 prochains mois (tous projets confondus)`, items: L } : null; } },
+    // ─── Planning
+    { id: "jalonDepasse", theme: "planning", niv: "r", lib: "Aucun jalon dépassé sans être atteint", go: ["planif", "jalons"], corriger: "Mettre à jour les jalons", si: (p, c) => c.pl,
+      pourquoi: "Un jalon dépassé non atteint est un retard avéré : il faut le replanifier et le dire au sponsor, plutôt que de le laisser filer.",
+      f: (p, c) => { const L = c.pl.jalons.filter(j => j.date && j.date < c.t && !j.atteint);
+        return L.length ? { constat: `${nbTxt(L.length, "jalon dépassé", "jalons dépassés")} sans être marqué${pl_(L.length)} atteint${pl_(L.length)}`, items: L.map(j => ({ lib: `${j.nom} · prévu le ${fmtDate(j.date)}`, k: "jalon", id: j.id })) } : null; } },
+    { id: "glissement", theme: "planning", niv: "o", lib: "Aucun jalon n'a glissé de plus de 15 jours", go: ["planif", "jalons"], corriger: "Voir les jalons", si: (p, c) => c.pl,
+      pourquoi: "Un glissement important doit être expliqué et validé en copil : sinon la date de fin n'est plus crédible.",
+      f: (p, c) => { const L = c.pl.jalons.filter(j => !j.atteint && glissement(j) > 15).sort((a, b) => glissement(b) - glissement(a));
+        return L.length ? { constat: `${nbTxt(L.length, "jalon a glissé", "jalons ont glissé")} de plus de 15 jours par rapport à la date initiale`, items: L.map(j => ({ lib: `${j.nom} · +${glissement(j)} j`, k: "jalon", id: j.id })) } : null; } },
+    { id: "avreel", theme: "planning", niv: "o", lib: "L'avancement réel suit le prévu", go: ["planif", "jalons"], corriger: "Voir l'avancement", si: (p, c) => c.pl && avancementReel(p),
+      pourquoi: "Un retard de réalisation se rattrape rarement tout seul : c'est le moment d'en chercher la cause et d'ajuster le plan.",
+      f: p => { const A = avancementReel(p); const e = Math.round((A.prevu - A.reel) * 100); return e > 10 ? { constat: `L'avancement réel (${Math.round(A.reel * 100)} %) a ${e} points de retard sur le prévu (${Math.round(A.prevu * 100)} %)` } : null; } },
+    { id: "gonogo", theme: "planning", niv: "r", lib: "Le Go / No-Go est préparé avant la mise en production", go: ["planif", "gonogo"], corriger: "Commencer le Go / No-Go", si: (p, c) => c.pl, aujourdhui: true,
+      pourquoi: "Une mise en production sans Go / No-Go, c'est prendre le risque de livrer un produit que le métier n'est pas prêt à recevoir.",
+      f: (p, c) => { const j = jalonMEP(p); return j && !j.atteint && j.date >= c.t && diffJ(c.t, j.date) <= 10 && !p.gonogo ? { constat: `Mise en production dans ${diffJ(c.t, j.date)} jour(s) et le Go / No-Go n'est pas commencé`, items: [{ lib: `${j.nom} · ${fmtDate(j.date)}`, k: "jalon", id: j.id }] } : null; } },
+    { id: "datefin", theme: "planning", niv: "b", lib: "Le projet a une date de fin", go: ["identite", "fiche"], corriger: "Fixer une date de fin",
+      pourquoi: "Sans date de fin, impossible de mesurer le temps écoulé ou de voir un retard arriver.",
+      f: p => p.dateFin ? null : { constat: "Le projet n'a pas de date de fin" } },
+    { id: "reference", theme: "planning", niv: "b", lib: "Le planning validé au cadrage sert de référence", go: ["planif", "parametres"], corriger: "Figer la référence", si: (p, c) => c.pl && c.finCadrage && c.finCadrage < c.t,
+      pourquoi: "Les écarts de planning se mesurent par rapport à une référence : celle-ci doit être le planning validé au cadrage, pas une première ébauche.",
+      f: (p, c) => c.pl.referenceLe && c.pl.referenceLe < c.finCadrage ? { constat: `La référence du planning (${fmtDate(c.pl.referenceLe)}) date d'avant la fin du cadrage` } : null },
+    // ─── Risques
+    { id: "risqueSansAction", theme: "risques", niv: "r", lib: "Chaque risque élevé ou critique a une action en cours", go: ["risques", "registre"], corriger: "Ajouter des actions",
+      pourquoi: "Un risque élevé sans action, c'est un risque qu'on regarde arriver : il faut au moins une action pour le réduire.",
+      f: (p, c) => { const L = c.ouverts.filter(r => crit(r) >= 6 && !r.actions.some(a => !a.fait));
+        return L.length ? { constat: `${nbTxt(L.length, "risque élevé ou critique", "risques élevés ou critiques")} sans action en cours`, items: L.map(r => ({ lib: `R${p.risques.indexOf(r) + 1} · ${r.titre}`, k: "risque", id: r.id })) } : null; } },
+    { id: "revue", theme: "risques", niv: "o", lib: "Les revues de risques sont à jour", go: ["risques", "registre"], corriger: "Revoir les risques",
+      pourquoi: "Un risque non revu peut avoir changé sans qu'on le sache : la revue régulière est ce qui fait vivre le registre.",
+      f: (p, c) => { const L = c.ouverts.filter(r => r.revue && r.revue < c.t);
+        return L.length ? { constat: `${nbTxt(L.length, "risque dont la revue est dépassée", "risques dont la revue est dépassée")}`, items: L.map(r => ({ lib: `R${p.risques.indexOf(r) + 1} · ${r.titre} · revue prévue le ${fmtDate(r.revue)}`, k: "risque", id: r.id })) } : null; } },
+    { id: "proprio", theme: "risques", niv: "o", lib: "Chaque risque élevé a un propriétaire", go: ["risques", "registre"], corriger: "Nommer les propriétaires",
+      pourquoi: "Un risque sans propriétaire n'est suivi par personne : nommer quelqu'un, c'est s'assurer que les actions avancent.",
+      f: (p, c) => { const L = c.ouverts.filter(r => crit(r) >= 6 && !(r.responsable || "").trim());
+        return L.length ? { constat: `${nbTxt(L.length, "risque élevé ou critique", "risques élevés ou critiques")} sans propriétaire`, items: L.map(r => ({ lib: `R${p.risques.indexOf(r) + 1} · ${r.titre}`, k: "risque", id: r.id })) } : null; } },
+    { id: "probleme", theme: "risques", niv: "o", lib: "Aucun problème ouvert depuis plus de 30 jours", go: ["risques", "problemes"], corriger: "Voir les problèmes",
+      pourquoi: "Un problème qui dure s'installe et coûte de plus en plus cher : s'il ne se règle pas, il faut l'escalader.",
+      f: (p, c) => { const L = problemesOuverts(p).filter(r => r.avereLe && diffJ(r.avereLe, c.t) > 30);
+        return L.length ? { constat: `${nbTxt(L.length, "problème ouvert", "problèmes ouverts")} depuis plus de 30 jours`, items: L.map(r => ({ lib: `${r.titre} · depuis ${diffJ(r.avereLe, c.t)} j`, k: "risque", id: r.id })) } : null; } },
+    { id: "peuRisques", theme: "risques", niv: "b", lib: "Au moins 3 risques sont identifiés", go: ["risques", "catalogue"], corriger: "Parcourir le catalogue", si: (p, c) => c.apresCadrage,
+      pourquoi: "Tous les projets ont des risques : en trouver moins de 3 après le cadrage, c'est souvent qu'on ne les a pas encore cherchés.",
+      f: p => p.risques.length >= 3 ? null : { constat: `Seulement ${p.risques.length} risque${pl_(p.risques.length)} identifié${pl_(p.risques.length)} alors que le cadrage est passé` } },
+    // ─── Actions et décisions
+    { id: "retard", theme: "actions", niv: "o", lib: "Aucune action en retard", go: ["decisions", "actions"], corriger: "Voir les actions", aujourdhui: true,
+      pourquoi: "Les actions en retard s'accumulent vite : relancez, replanifiez ou abandonnez-les, mais ne les laissez pas traîner.",
+      f: (p, c) => { const L = c.actions.filter(x => !x.a.fait && x.a.echeance && x.a.echeance < c.t).sort((a, b) => a.a.echeance.localeCompare(b.a.echeance));
+        if (!L.length) return null; const vieux = L.filter(x => diffJ(x.a.echeance, c.t) > 30).length;
+        return { niv: L.length > 5 || vieux ? "r" : "o", constat: `${nbTxt(L.length, "action en retard", "actions en retard")}${vieux ? `, dont ${vieux} de plus de 30 jours` : ""}`, items: L.map(x => ({ lib: `${x.a.texte} · ${diffJ(x.a.echeance, c.t)} j de retard${x.a.responsable ? ` · ${x.a.responsable}` : ""}`, k: "action", id: x.a.id })) }; } },
+    { id: "actionFloue", theme: "actions", niv: "o", lib: "Chaque action a un responsable et une échéance", go: ["decisions", "actions"], corriger: "Compléter les actions",
+      pourquoi: "Une action sans responsable ou sans date n'est qu'une intention : elle a toutes les chances de ne jamais être faite.",
+      f: (p, c) => { const L = c.actions.filter(x => !x.a.fait && !x.a.auto && (!(x.a.responsable || "").trim() || !x.a.echeance));
+        return L.length ? { constat: `${nbTxt(L.length, "action ouverte", "actions ouvertes")} sans responsable ou sans échéance`, items: L.map(x => ({ lib: `${x.a.texte || "Action sans libellé"} · ${[!(x.a.responsable || "").trim() ? "sans responsable" : "", !x.a.echeance ? "sans échéance" : ""].filter(Boolean).join(", ")}`, k: "action", id: x.a.id })) } : null; } },
+    { id: "decisionAttente", theme: "actions", niv: "o", lib: "Aucune décision en attente depuis plus de 30 jours", go: ["decisions", "decisions"], corriger: "Voir les décisions",
+      pourquoi: "Une décision qui ne vient pas bloque l'équipe : il faut la porter au prochain copil ou la faire remonter au sponsor.",
+      f: (p, c) => { const L = p.decisions.filter(d => d.statut === "attente" && d.date && diffJ(d.date, c.t) > 30);
+        return L.length ? { constat: `${nbTxt(L.length, "décision en attente", "décisions en attente")} depuis plus de 30 jours`, items: L.map(d => ({ lib: `${d.titre} · depuis le ${fmtDate(d.date)}`, k: "decision", id: d.id })) } : null; } },
+    { id: "statuer", theme: "actions", niv: "o", lib: "Les décisions des copils passés sont enregistrées", go: ["decisions", "decisions"], corriger: "Statuer", si: (p, c) => c.pl,
+      pourquoi: "Une décision de copil non tracée finit par être oubliée ou contestée : enregistrez-la tant que tout le monde s'en souvient.",
+      f: (p, c) => { const L = copilsAStatuer(p);
+        return L.length ? { constat: `${nbTxt(L.length, "copil passé", "copils passés")} dont les décisions ne sont pas enregistrées`, items: L.map(r => ({ lib: `${titreReu(r, c.nums)} · ${fmtDate(r.date)}`, k: "statuer", id: r.id })) } : null; } },
+    { id: "changement", theme: "actions", niv: "o", lib: "Les demandes de changement sont arbitrées sous 21 jours", go: ["decisions", "changements"], corriger: "Voir les demandes",
+      pourquoi: "Une demande de changement en suspens crée de l'incertitude : l'équipe ne sait pas si elle doit la prendre en compte.",
+      f: (p, c) => { const L = chgOuverts(p).filter(x => x.date && diffJ(x.date, c.t) > 21);
+        return L.length ? { constat: `${nbTxt(L.length, "demande de changement", "demandes de changement")} non arbitrée${pl_(L.length)} depuis plus de 21 jours`, items: L.map(x => ({ lib: `${numChg(p, x)} · ${x.titre} · depuis le ${fmtDate(x.date)}`, k: "changement", id: x.id })) } : null; } },
+    // ─── Réunions et reporting
+    { id: "crCopil", theme: "reunions", niv: "o", lib: "Chaque copil passé a son compte rendu", go: ["instances", "reunions"], corriger: "Rédiger les comptes rendus", si: (p, c) => c.pl,
+      pourquoi: "Le compte rendu du copil est la trace officielle des décisions et des engagements : sans lui, chacun garde sa version.",
+      f: (p, c) => { const L = c.pl.reunions.filter(r => r.type === "copil" && !r.annulee && r.date <= addJ(c.t, -3) && !realisee(r)).sort((a, b) => b.date.localeCompare(a.date));
+        return L.length ? { constat: `${nbTxt(L.length, "copil passé", "copils passés")} sans compte rendu diffusé`, items: L.map(r => ({ lib: `${titreReu(r, c.nums)} · ${fmtDate(r.date)}`, k: "cr", id: r.id })) } : null; } },
+    { id: "pasDeCopil", theme: "reunions", niv: "o", lib: "Un copil s'est tenu dans les 60 derniers jours", go: ["planif", "reunions"], corriger: "Planifier un copil", si: (p, c) => c.enCours && diffJ(p.dateDebut, c.t) > 60,
+      pourquoi: "Sans copil régulier, le sponsor perd le fil et les arbitrages se font sans lui… ou ne se font pas.",
+      f: (p, c) => { const L = (p.planning?.reunions || []).filter(r => r.type === "copil" && !r.annulee && r.date <= c.t).sort((a, b) => b.date.localeCompare(a.date));
+        return !L.length || diffJ(L[0].date, c.t) > 60 ? { constat: L.length ? `Aucun copil depuis le ${fmtDate(L[0].date)} (${diffJ(L[0].date, c.t)} jours)` : "Aucun copil ne s'est encore tenu" } : null; } },
+    { id: "meteo", theme: "reunions", niv: "b", lib: "La météo est à jour", go: ["cockpit", "flash"], corriger: "Mettre à jour la météo", si: (p, c) => c.enCours && diffJ(p.dateDebut, c.t) > 30,
+      pourquoi: "La météo résume l'état du projet en un coup d'œil pour le sponsor : à jour, elle évite bien des questions.",
+      f: (p, c) => { const m = meteoProjet(p); return !m ? { constat: "La météo du projet n'a jamais été saisie" } : diffJ(m.d, c.t) > 30 ? { constat: `La météo n'a pas été mise à jour depuis le ${fmtDate(m.d)}` } : null; } },
+    { id: "flash", theme: "reunions", niv: "b", lib: "Le flash report est envoyé régulièrement", go: ["cockpit", "flash"], corriger: "Faire le flash report", si: p => p.flashRappel || Object.keys(p.flash || {}).length,
+      pourquoi: "Le flash report tient tout le monde informé sans réunion : sa régularité fait sa valeur.",
+      f: (p, c) => { const L = Object.keys(p.flash || {}).filter(k => p.flash[k]?.envoyeLe).sort(); const dernier = L.length ? p.flash[L[L.length - 1]].envoyeLe : null;
+        return !dernier || diffJ(dernier, c.t) > ((p.flashFreq || 1) > 1 ? 21 : 14) ? { constat: dernier ? `Dernier flash report envoyé le ${fmtDate(dernier)}` : "Aucun flash report marqué comme envoyé" } : null; } },
+    { id: "profil", theme: "fiche", niv: "b", lib: "Le profil du projet est renseigné", go: ["identite", "fiche"], corriger: "Compléter le profil",
+      pourquoi: "Petit ou grand, make ou buy : le profil adapte les étapes, la gouvernance, les livrables et le Go / No-Go au projet.",
+      f: p => profilDe(p).aCompleter ? { constat: "Le profil du projet (taille, make ou buy) n'est pas renseigné" } : null },
+    { id: "attendus", theme: "fiche", niv: "b", lib: "Les interlocuteurs attendus pour ce type de projet sont identifiés", go: ["identite", "fiche"], corriger: "Ajouter les interlocuteurs", si: p => interlocAttendus(p).length,
+      pourquoi: "Un projet buy a besoin d'un acheteur et d'un juriste pour le contrat ; un projet make, d'un architecte et de développeurs.",
+      f: p => { const M = interlocAttendus(p).filter(a => !a.ok); return M.length ? { constat: `Pas encore d'interlocuteur : ${M.map(a => a.lib.toLowerCase()).join(", ")}` } : null; } },
+    // ─── Budget
+    { id: "renouvellement", theme: "budget", niv: "o", lib: "Aucun contrat ni licence n'arrive à échéance sans décision", go: ["budget"], corriger: "Voir les renouvellements", si: p => renouvDe(p).length,
+      pourquoi: "Un contrat reconduit sans y penser coûte cher ; un contrat oublié coupe le service. Le préavis de résiliation se joue souvent des semaines avant l'échéance.",
+      f: p => { const L = renouvAFaire(p); return L.length ? { constat: L.map(x => `${x.libelle} : ${etatRenouv(x).lib.toLowerCase()}`).join(" · ") } : null; } },
+    { id: "depassement", theme: "budget", niv: "o", lib: "L'atterrissage du budget reste dans le prévu", go: ["budget"], corriger: "Voir le budget", si: p => opt(p, "budget") && budgetDe(p).lignes.length,
+      pourquoi: "Un dépassement annoncé tôt se négocie ; découvert à la fin, il devient un problème. Prévenez le sponsor dès maintenant.",
+      f: p => { const T = totauxBudget(p); if (!T.prevu || T.atterrissage <= T.prevu * 1.0001) return null; const e = (T.atterrissage / T.prevu - 1) * 100;
+        return { niv: e > 10 ? "r" : "o", constat: `Le consommé et le reste à faire dépassent le prévu de ${Math.round(e)} % (${fmtB(p, T.ecart)})` }; } },
+    { id: "budgetMaj", theme: "budget", niv: "o", lib: "Le budget a été mis à jour ce mois-ci", go: ["budget"], corriger: "Mettre à jour le budget", si: (p, c) => opt(p, "budget") && budgetDe(p).lignes.length && c.enCours,
+      pourquoi: "Un budget pas mis à jour donne une fausse impression de maîtrise : faites un point au moins une fois par mois.",
+      f: (p, c) => { const P = budgetDe(p).points; const d = P.length ? P.map(x => x.date).sort().pop() : null;
+        return d && diffJ(d, c.t) <= 30 ? null : diffJ(p.dateDebut, c.t) > 30 ? { constat: d ? `Dernier point budgétaire le ${fmtDate(d)}` : "Aucun point budgétaire enregistré" } : null; } },
+    // ─── Livrables
+    { id: "livRetard", theme: "livrables", niv: "o", lib: "Aucun livrable en retard", go: ["livrables", "liste"], corriger: "Voir les livrables",
+      pourquoi: "Un livrable en retard en retarde souvent d'autres : vérifiez ce qui bloque et ajustez l'échéance si besoin.",
+      f: (p, c) => { const L = c.livrables.filter(d => d.echeance && d.echeance < c.t);
+        return L.length ? { constat: `${nbTxt(L.length, "livrable en retard", "livrables en retard")}`, items: L.map(d => ({ lib: `${d.titre} · prévu le ${fmtDate(d.echeance)}`, k: "livrable", id: d.id })) } : null; } },
+    { id: "valideur", theme: "livrables", niv: "b", lib: "Chaque livrable a un valideur", go: ["livrables", "liste"], corriger: "Nommer les valideurs",
+      pourquoi: "Savoir dès le départ qui valide un livrable évite les relectures sans fin et les validations implicites.",
+      f: (p, c) => { const L = c.livrables.filter(d => !(d.valideur || "").trim());
+        return L.length ? { constat: `${nbTxt(L.length, "livrable", "livrables")} sans valideur`, items: L.map(d => ({ lib: d.titre, k: "livrable", id: d.id })) } : null; } },
+    // ─── Backlog
+    { id: "finEstimee", theme: "backlog", niv: "r", lib: "La fin estimée du backlog tient la date de mise en production", go: ["backlog"], corriger: "Voir l'analyse", si: (p, c) => c.backlog,
+      pourquoi: "À la vitesse actuelle, l'équipe ne finira pas à temps : il faut réduire le périmètre, renforcer l'équipe ou décaler la date.",
+      f: (p, c) => { const j = jalonMEP(p); const A = c.backlog; return j && A.dateFinEstimee && A.dateFinEstimee > j.date ? { constat: `Fin estimée du backlog le ${fmtDate(A.dateFinEstimee)}, après la mise en production du ${fmtDate(j.date)}` } : null; } },
+    { id: "bloques", theme: "backlog", niv: "o", lib: "Aucun élément du backlog n'est bloqué", go: ["backlog"], corriger: "Voir les blocages", si: (p, c) => c.backlog,
+      pourquoi: "Un élément bloqué attend souvent une décision ou une personne extérieure : c'est au chef de projet de débloquer.",
+      f: (p, c) => c.backlog.bloques.length ? { constat: `${nbTxt(c.backlog.bloques.length, "élément bloqué", "éléments bloqués")} dans le backlog`, items: c.backlog.bloques.map(x => ({ lib: `${x.k ? x.k + " · " : ""}${x.t}`, k: "page", m: "backlog" })) } : null },
+    { id: "import", theme: "backlog", niv: "b", lib: "Le backlog a été importé il y a moins de 3 semaines", go: ["backlog"], corriger: "Faire un nouvel import", si: (p, c) => c.backlog && c.enCours,
+      pourquoi: "Les chiffres du backlog vieillissent vite : importez-le à chaque fin de sprint pour suivre la vélocité.",
+      f: (p, c) => diffJ(c.backlog.I.date, c.t) > 21 ? { constat: `Dernier import du backlog le ${fmtDate(c.backlog.I.date)}` } : null },
+    // ─── Étape en cours
+    { id: "etapeRetard", theme: "etape", niv: "o", lib: "L'étape en cours est dans ses dates", go: ["identite", "fiche"], corriger: "Voir l'étape", si: (p, c) => c.etape,
+      pourquoi: "Une étape qui déborde décale toutes les suivantes : terminez-la ou replanifiez ses dates.",
+      f: (p, c) => { const n = retardEtape(p, c.etape); return n ? { constat: `L'étape « ${c.etape.nom} » devait se terminer il y a ${n} jour(s)` } : null; } },
+    { id: "criteres", theme: "etape", niv: "b", lib: "Les critères de sortie de l'étape avancent", go: ["identite", "fiche"], corriger: "Voir les critères", si: (p, c) => c.etape,
+      pourquoi: "Les critères de sortie disent ce qui doit être fait pour passer à l'étape suivante : mieux vaut les regarder avant la fin de l'étape.",
+      f: (p, c) => { const d = datesEtape(p, c.etape.id); if (!d.fin || d.fin < c.t || diffJ(c.t, d.fin) > 5) return null; const L = criteresEtape(p, c.etape).filter(x => !x.ok);
+        return L.length ? { constat: `L'étape « ${c.etape.nom} » se termine dans ${diffJ(c.t, d.fin)} jour(s) et ${nbTxt(L.length, "critère n'est pas rempli", "critères ne sont pas remplis")}`, items: L.map(x => ({ lib: x.lib, k: "page", m: "identite", s: "fiche" })) } : null; } },
+  ];
+
+  // ═══════════════ Tolérances et escalade
+  // Au cadrage, le chef de projet convient avec le sponsor de seuils : dedans, il gère seul ; au-delà, il escalade.
+  const AXES_TOL = {
+    delai:     { nom: "Délai", emoji: "⏱️", regle: "Glissement d'un jalon clé", unite: "j ouvrés", impact: "Planning",
+      options: ["Accepter le nouveau calendrier", "Réduire le périmètre pour tenir la date", "Renforcer l'équipe sur le chemin critique"] },
+    budget:    { nom: "Budget", emoji: "💶", regle: "Atterrissage au-dessus du budget prévu", unite: "%", impact: "Budget",
+      options: ["Accepter le dépassement et réviser le budget", "Réduire le périmètre pour rester dans l'enveloppe", "Reporter des dépenses sur une phase suivante"] },
+    perimetre: { nom: "Périmètre", emoji: "📐", regle: "Cumul des changements acceptés", unite: "", impact: "Périmètre",
+      options: ["Valider le nouveau périmètre avec ses impacts", "Geler les demandes de changement jusqu'à la mise en production", "Reporter les demandes dans un lot suivant"] },
+    risques:   { nom: "Risques", emoji: "🎯", regle: "Risque critique (9) ouvert sans action", unite: "jours", impact: "Risques",
+      options: ["Valider et financer un plan de traitement", "Accepter le risque formellement", "Transférer le risque (prestataire, assurance, autre équipe)"] },
+    backlog:   { nom: "Backlog", emoji: "📈", regle: "Fin estimée après la mise en production", unite: "jours", impact: "Planning",
+      options: ["Reporter la mise en production", "Réduire le contenu de la mise en production", "Renforcer l'équipe"] },
+    qualite:   { nom: "Qualité", emoji: "🐞", regle: "Anomalie bloquante ouverte avant la mise en production", unite: "", impact: "Planning",
+      options: ["Corriger en priorité et confirmer la date", "Reporter la mise en production", "Mettre en production avec un contournement validé"] },
+  };
+  function toleranceDe(p) {
+    const k = ["eur"].includes(p.budget?.unite) ? 1000 : 1;
+    const T = p.tolerance = p.tolerance || {};
+    T.actifs = { delai: true, budget: true, perimetre: true, risques: true, backlog: true, qualite: true, ...(T.actifs || {}) };
+    T.delai = { o: 5, r: 10, ...(T.delai || {}) }; T.budget = { o: 3, r: 5, ...(T.budget || {}) };
+    T.perimetre = { oj: 10, ok: 5 * k, rj: 20, rk: 10 * k, ...(T.perimetre || {}) };
+    T.risques = { o: 7, r: 15, ...(T.risques || {}) }; T.backlog = { o: 5, r: 10, ...(T.backlog || {}) }; T.qualite = { jours: 15, ...(T.qualite || {}) };
+    T.qui = T.qui || "sponsor"; T.delaiH = T.delaiH ?? 48; T.escalades = T.escalades || {}; T.vu = T.vu || {};
+    return T;
+  }
+  const ouvresEntre = (a, b) => { if (!a || !b || a === b) return 0; const s = a < b ? 1 : -1; let d = a, n = 0, k = 0; while (d !== b && k++ < 2000) { d = addJ(d, s); if (!nonOuvre(d)) n += s; } return n; };
+  const fmtN = v => new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(v);
+  // Depuis quand un risque est à 9 sans interruption
+  function critiqueDepuis(r) {
+    const H = r.historique || []; let d = null;
+    for (let i = H.length - 1; i >= 0; i--) { if (H[i].p * H[i].g >= 9) d = H[i].date; else break; }
+    return d || r.creeLe || today();
+  }
+  // Évalue chaque axe : [{ axe, niv: "o" | "r", constat, ecart, seuil, go }]
+  function evalTolerance(p) {
+    const T = toleranceDe(p); const t = today(); const R = [];
+    const ajoute = (axe, val, o, r, constat, seuil, go, strict = true) => {
+      const niv = (strict ? val > r : val >= r) ? "r" : o != null && val >= o ? "o" : null;
+      if (niv) R.push({ axe, niv, ecart: val, constat, seuil, go });
+    };
+    const pl = p.planning?.methode ? p.planning : null; const mep = pl ? jalonMEP(p) : null;
+    if (T.actifs.delai && pl) {
+      const J = pl.jalons.filter(j => !j.atteint && j.date && j.dateInitiale && j.date > j.dateInitiale)
+        .map(j => ({ j, n: ouvresEntre(j.dateInitiale, j.date) })).sort((a, b) => b.n - a.n || (b.j === mep) - (a.j === mep));
+      const x = J[0];
+      if (x) ajoute("delai", x.n, num(T.delai.o), num(T.delai.r), `+${x.n} j ouvrés sur « ${x.j.nom} » (prévu le ${fmtJM(x.j.dateInitiale)}, désormais le ${fmtJM(x.j.date)})`, `${T.delai.r} j ouvrés`, ["planif", "jalons"]);
+    }
+    if (T.actifs.budget && opt(p, "budget")) {
+      const B = totauxBudget(p);
+      if (B.prevu && B.ecart > 0) { const pct = Math.round(B.ecart / B.prevu * 1000) / 10;
+        ajoute("budget", pct, num(T.budget.o), num(T.budget.r), `atterrissage à ${fmtB(p, B.atterrissage)} pour ${fmtB(p, B.prevu)} prévus (+${fmtN(pct)} %)`, `+${T.budget.r} %`, ["budget"]); }
+    }
+    if (T.actifs.perimetre) {
+      const A = changementsDe(p).filter(c => c.statut === "acceptee");
+      const j = A.reduce((n, c) => n + Math.max(0, nbr(c.impacts?.delai)), 0), k = A.reduce((n, c) => n + Math.max(0, nbr(c.impacts?.cout)), 0);
+      const P = T.perimetre; const u = uniteBudget(p);
+      const niv = j > num(P.rj) || k > num(P.rk) ? "r" : j >= num(P.oj) || k >= num(P.ok) ? "o" : null;
+      if (niv && A.length) R.push({ axe: "perimetre", niv, ecart: Math.max(j / (num(P.rj) || 1), k / (num(P.rk) || 1)), constat: `${A.length} changement${A.length > 1 ? "s" : ""} accepté${A.length > 1 ? "s" : ""} : +${fmtN(j)} j et +${fmtN(k)} ${u} au total`, seuil: `${P.rj} j ou ${P.rk} ${u}`, go: ["decisions", "changements"] });
+    }
+    if (T.actifs.risques) {
+      const L = p.risques.filter(r => !CLOS.has(r.statut) && crit(r) >= 9 && !r.actions.some(a => !a.fait)).map(r => ({ r, n: diffJ(critiqueDepuis(r), t) })).sort((a, b) => b.n - a.n);
+      const x = L[0];
+      if (x) ajoute("risques", x.n, num(T.risques.o), num(T.risques.r), `R${p.risques.indexOf(x.r) + 1} « ${x.r.titre || "Sans titre"} » est critique sans action depuis ${x.n} jours${L.length > 1 ? ` (et ${L.length - 1} autre${L.length > 2 ? "s" : ""})` : ""}`, `${T.risques.r} jours`, ["risques", "registre"]);
+    }
+    if (T.actifs.backlog && mep && !mep.atteint && backlogDe(p).imports.length) {
+      const A = analyseBacklog(p);
+      if (A?.dateFinEstimee && A.dateFinEstimee > mep.date) { const n = diffJ(mep.date, A.dateFinEstimee);
+        ajoute("backlog", n, num(T.backlog.o), num(T.backlog.r), `fin du backlog estimée le ${fmtDate(A.dateFinEstimee)}, ${n} jours après « ${mep.nom} » (${fmtJM(mep.date)})`, `${T.backlog.r} jours`, ["backlog"]); }
+    }
+    if (T.actifs.qualite && mep && !mep.atteint && p.gonogo?.anomalies) {
+      const n = nbr(p.gonogo.anomalies.bloquantes); const reste = diffJ(t, mep.date);
+      if (n > 0 && reste >= 0 && reste < num(T.qualite.jours)) R.push({ axe: "qualite", niv: "r", ecart: n, constat: `${n} anomalie${n > 1 ? "s" : ""} bloquante${n > 1 ? "s" : ""} ouverte${n > 1 ? "s" : ""} à ${reste} jour${reste > 1 ? "s" : ""} de « ${mep.nom} »`, seuil: "aucune anomalie bloquante", go: ["planif", "gonogo"] });
+    }
+    // Escalades : un axe revenu dans les clous oublie son escalade ; un axe escaladé se tait tant que l'écart ne grossit pas de plus de 50 %
+    const rouges = new Set(R.filter(x => x.niv === "r").map(x => x.axe));
+    Object.keys(T.escalades).forEach(a => { if (!rouges.has(a)) delete T.escalades[a]; });
+    Object.keys(T.vu).forEach(a => { if (!rouges.has(a)) delete T.vu[a]; });
+    R.forEach(x => {
+      if (x.niv !== "r") return;
+      if (!T.vu[x.axe]) T.vu[x.axe] = t;
+      x.depuis = T.vu[x.axe]; x.limite = addJ(x.depuis, Math.ceil(num(T.delaiH) / 24));
+      const e = T.escalades[x.axe];
+      if (e) { x.escalade = e; x.silence = x.ecart <= e.ecart * 1.5; }
+    });
+    const ordre = Object.keys(AXES_TOL); R.sort((a, b) => (a.niv === "r" ? 0 : 1) - (b.niv === "r" ? 0 : 1) || ordre.indexOf(a.axe) - ordre.indexOf(b.axe));
+    return R;
+  }
+  const horsTolerance = p => { try { return evalTolerance(p).filter(x => x.niv === "r"); } catch (e) { console.warn("Tolérances :", e); return []; } };
+  const aEscalader = p => horsTolerance(p).filter(x => !x.silence);
+  // destinataires de l'escalade
+  function destEscalade(p) {
+    const T = toleranceDe(p);
+    const I = p.interlocuteurs.filter(i => T.qui === "copil" ? i.copil : /sponsor/i.test(i.role || ""));
+    const P = I.map(i => personne(i.personneId)).filter(Boolean);
+    return { lib: T.qui === "copil" ? "copil" : "sponsor", noms: P.map(x => x.nom).join(", "), emails: P.map(x => x.email).filter(Boolean) };
+  }
+
+  // Bandeau en haut de la vue d'ensemble
+  function bandeauTolerance(p) {
+    const L = (() => { try { return evalTolerance(p); } catch (e) { return []; } })();
+    const R = L.filter(x => x.niv === "r"), O = L.filter(x => x.niv === "o");
+    if (!R.length && !O.length) return "";
+    const actifs = R.filter(x => !x.silence), calmes = R.filter(x => x.silence);
+    const ligne = x => `<li><b>${AXES_TOL[x.axe].emoji} ${AXES_TOL[x.axe].nom}</b> : ${esc(x.constat)} <span class="muted">· tolérance ${esc(x.seuil)}</span></li>`;
+    if (actifs.length) {
+      const retard = actifs.some(x => x.limite < today());
+      return `<div class="tol-bandeau rouge"><div class="row" style="gap:10px;align-items:flex-start">
+        <span class="tol-ic">🚨</span>
+        <div style="flex:1;min-width:0"><b>Hors tolérance : ${actifs.map(x => AXES_TOL[x.axe].nom).join(", ")}</b>
+          <ul class="tol-liste">${actifs.map(ligne).join("")}</ul>
+          <div class="muted" style="font-size:.82rem">${retard ? "⚠️ Le délai convenu pour escalader est dépassé" : `À escalader au ${destEscalade(p).lib} avant le ${fmtJM(actifs.reduce((m, x) => x.limite < m ? x.limite : m, actifs[0].limite))}`}${calmes.length ? ` · déjà escaladé : ${calmes.map(x => AXES_TOL[x.axe].nom).join(", ")}` : ""}</div></div>
+        <button class="btn danger" data-act="tol-escalade">📣 Préparer l'escalade</button></div></div>`;
+    }
+    if (calmes.length) return `<div class="tol-bandeau calme"><span>⏳</span><span style="flex:1"><b>Hors tolérance, escaladé</b> : ${calmes.map(x => `${AXES_TOL[x.axe].nom} (le ${fmtJM(x.escalade.le)})`).join(", ")} · décision du ${destEscalade(p).lib} en attente</span><span class="link" data-act="module" data-id="decisions">Journal des décisions →</span></div>`;
+    return `<div class="tol-bandeau orange"><span>🟠</span><span style="flex:1"><b>Proche de la limite</b> : ${O.map(x => `${AXES_TOL[x.axe].nom} (${esc(x.constat)})`).join(" · ")}</span></div>`;
+  }
+
+  // Message d'escalade prérempli
+  function messageEscalade(p, L) {
+    const D = destEscalade(p); const T = toleranceDe(p);
+    const bonjour = D.lib === "sponsor" && D.noms ? `Bonjour ${D.noms.split(",")[0].trim().split(/\s+/)[0]},` : "Bonjour à tous,";
+    const opts = [...new Set(L.flatMap(x => AXES_TOL[x.axe].options))].slice(0, 3);
+    const echeance = fmtDate(addJ(today(), Math.max(1, Math.ceil(num(T.delaiH) / 24))));
+    const sujet = `[${p.code || p.nom}] Hors tolérance : ${L.map(x => AXES_TOL[x.axe].nom).join(", ")} · décision attendue`;
+    const corps = [
+      bonjour, "",
+      `Le projet « ${p.nom} » sort des tolérances convenues au cadrage. Je vous sollicite pour une décision.`, "",
+      "📊 Constat",
+      ...L.map(x => `- ${AXES_TOL[x.axe].nom} : ${x.constat} (tolérance : ${x.seuil})`), "",
+      "🔎 Cause", "- [à préciser]", "",
+      "🎯 Impact si rien ne change", "- [à préciser : date, coût, périmètre, utilisateurs]", "",
+      "🧭 Options", ...opts.map((o, i) => `${i + 1}. ${o} : [conséquences]`), "",
+      `✅ Ma recommandation : option [n°], parce que [raison].`, "",
+      `Décision attendue : choix d'une option, si possible avant le ${echeance}.`, "",
+      "Bien cordialement,",
+    ].join("\n");
+    return { sujet, corps, D };
+  }
+  function ouvrirEscalade(p) {
+    const L = aEscalader(p).length ? aEscalader(p) : horsTolerance(p);
+    if (!L.length) { toast("✅ Le projet est dans ses tolérances"); return; }
+    const M = messageEscalade(p, L);
+    openModal(`
+      <div class="modal-head" style="--c:#c0392b"><div class="row"><h2 style="margin:0">📣 Préparer l'escalade</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">
+        <div class="kv"><span class="muted">À</span><b>${M.D.noms ? esc(M.D.noms) : `<span class="txt-danger">Aucun ${M.D.lib === "copil" ? "membre du copil" : "sponsor"} dans la fiche</span>`}</b></div>
+        <div class="field"><label>Objet</label><input type="text" id="esSujet" value="${esc(M.sujet)}"></div>
+        <div class="field"><label>Message</label><textarea id="esCorps" rows="18" style="font-family:inherit">${esc(M.corps)}</textarea>
+          <div class="aide">Complète la cause, l'impact et ta recommandation. Une escalade claire propose des options : le sponsor choisit, il ne cherche pas.</div></div>
+      </div>
+      <div class="modal-foot"><div class="row"><button class="btn ghost" id="esCopier">📋 Copier</button><button class="btn ghost" id="esMail">✉️ Ouvrir dans la messagerie</button></div>
+        <div class="row"><button class="btn ghost" data-act="close-modal">Fermer</button><button class="btn" id="esOk" title="Ajoute une décision « en attente » au journal">✅ Marquer comme escaladé</button></div></div>`);
+    $("#esCopier").onclick = () => { navigator.clipboard?.writeText(`${$("#esSujet").value}\n\n${$("#esCorps").value}`).then(() => toast("📋 Message copié"), () => toast("✋ Copie impossible : sélectionne le texte")); };
+    $("#esMail").onclick = () => { location.href = `mailto:${M.D.emails.join(",")}?subject=${encodeURIComponent($("#esSujet").value)}&body=${encodeURIComponent($("#esCorps").value)}`; };
+    $("#esOk").onclick = () => {
+      const T = toleranceDe(p); const t = today();
+      const d = { id: uid(), titre: `Hors tolérance (${L.map(x => AXES_TOL[x.axe].nom).join(", ")}) : arbitrage demandé au ${M.D.lib}`, date: t, statut: "attente", instance: "", decideur: M.D.lib === "sponsor" ? M.D.noms : "Copil",
+        description: $("#esCorps").value, impacts: [...new Set(L.map(x => AXES_TOL[x.axe].impact).filter(i => IMPACTS.includes(i)))], risques: [], creeLe: t, tolerance: L.map(x => x.axe) };
+      p.decisions.push(d);
+      L.forEach(x => { T.escalades[x.axe] = { le: t, ecart: x.ecart, decisionId: d.id }; });
+      save(); closeModal(); toast("📣 Escalade enregistrée · décision en attente dans le journal"); render();
+    };
+  }
+
+  // Réglages dans la fiche d'identité
+  function blocToleranceFiche(p, lecture) {
+    const T = toleranceDe(p); const u = uniteBudget(p);
+    const n = Object.entries(T.actifs).filter(([a, v]) => v && (a !== "budget" || opt(p, "budget"))).length;
+    const seuils = a => ({
+      delai: [["delai.o", "≥", "j ouvrés"], ["delai.r", ">", "j ouvrés"]],
+      budget: [["budget.o", "≥ +", "%"], ["budget.r", "> +", "%"]],
+      perimetre: [["perimetre.oj", "≥", "j", "perimetre.ok", u], ["perimetre.rj", ">", "j", "perimetre.rk", u]],
+      risques: [["risques.o", "depuis", "jours"], ["risques.r", "plus de", "jours"]],
+      backlog: [["backlog.o", "≥", "jours"], ["backlog.r", ">", "jours"]],
+      qualite: [null, ["qualite.jours", "dès la 1<sup>re</sup>, à moins de", "j de la MEP"]],
+    })[a];
+    const val = k => { const [a, b] = k.split("."); return T[a][b]; };
+    const champ = (k, unite) => lecture ? `<b>${esc(val(k))}</b> ${unite}` : `<input class="inp tol-inp" type="number" min="0" step="any" data-tol="${k}" value="${esc(val(k))}"> ${unite}`;
+    const cel = s => !s ? `<span class="muted">–</span>` : `${s[1]} ${champ(s[0], s[2])}${s[3] ? ` ou ${champ(s[3], s[4])}` : ""}`;
+    const D = destEscalade(p);
+    const lignes = Object.entries(AXES_TOL).filter(([a]) => a !== "budget" || opt(p, "budget")).map(([a, x]) => { const on = T.actifs[a]; const S_ = seuils(a); return `<tr class="${on ? "" : "tol-off"}">
+      <td>${lecture ? (on ? "✅" : "⏸️") : `<input type="checkbox" data-tol-actif="${a}" ${on ? "checked" : ""} title="Activer ce seuil">`}</td>
+      <td><b>${x.emoji} ${x.nom}</b><div class="muted" style="font-size:.8rem">${x.regle}</div></td>
+      <td>${cel(S_[0])}</td><td>${cel(S_[1])}</td></tr>`; }).join("");
+    return `<section class="panel id-wide" ${lecture ? `data-pli="tol-fiche"` : ""}>
+      <h3>🚨 Tolérances et escalade <span class="muted" style="font-weight:400;font-size:.85rem">· ${n} seuil${n > 1 ? "s" : ""} actif${n > 1 ? "s" : ""}</span></h3>
+      <p class="aide-i">Seuils convenus avec le sponsor au cadrage. Dans les tolérances, tu gères seul ; au-delà de la limite 🔴, tu escalades au ${D.lib} sous ${T.delaiH} h. Le cockpit te prévient et prépare le message.</p>
+      <table class="tol-table"><thead><tr><th></th><th>Axe</th><th>🟠 Vigilance</th><th>🔴 Hors tolérance</th></tr></thead><tbody>${lignes}</tbody></table>
+      <div class="row" style="margin-top:10px;gap:14px">
+        ${lecture ? `<span>📣 Escalade : <b>${D.lib === "copil" ? "au copil" : "au sponsor"}</b>${D.noms ? ` (${esc(D.noms)})` : ""} sous <b>${esc(T.delaiH)} h</b></span><span class="spacer"></span><span class="link" data-act="fiche-mode" data-id="saisie">Modifier</span>`
+          : `<label class="row" style="gap:6px">📣 Escalader au <select class="inp" data-tol-qui style="width:auto"><option value="sponsor" ${T.qui === "sponsor" ? "selected" : ""}>sponsor</option><option value="copil" ${T.qui === "copil" ? "selected" : ""}>copil</option></select></label>
+             <label class="row" style="gap:6px">sous <input class="inp tol-inp" type="number" min="1" step="1" data-tol="delaiH" value="${esc(T.delaiH)}"> heures</label>
+             ${D.noms ? `<span class="muted">→ ${esc(D.noms)}</span>` : `<span class="txt-danger" style="font-size:.85rem">Aucun ${D.lib === "copil" ? "membre du copil" : "sponsor"} parmi les interlocuteurs</span>`}`}
+      </div></section>`;
+  }
+  document.addEventListener("change", e => {
+    const el = e.target; const p = proj(); if (!p) return;
+    if (el.matches("[data-tol]")) { const T = toleranceDe(p); const k = el.dataset.tol; const v = el.value === "" ? "" : +el.value;
+      if (k === "delaiH") T.delaiH = v || 48; else { const [a, b] = k.split("."); T[a][b] = v; } save(); }
+    else if (el.matches("[data-tol-actif]")) { toleranceDe(p).actifs[el.dataset.tolActif] = el.checked; save(); render(); }
+    else if (el.matches("[data-tol-qui]")) { toleranceDe(p).qui = el.value; save(); render(); }
+  });
+  document.addEventListener("click", e => { const el = e.target.closest("[data-act=tol-escalade]"); if (el && proj()) { e.preventDefault(); ouvrirEscalade(proj()); } });
+
+  // ═══════════════ Bénéfices après la mise en production
+  const ECH_BEN = [["m1", 1], ["m3", 3], ["m6", 6]];
+  const ETATS_BEN = { ok: { e: "🟢", nom: "Atteint", cls: "ok" }, encours: { e: "🟠", nom: "En progrès", cls: "warn" }, ko: { e: "🔴", nom: "Pas atteint", cls: "danger" } };
+  const addMois = (s, n) => { const d = dJ(s); const j = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n); const fin = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate(); d.setUTCDate(Math.min(j, fin)); return sJ(d); };
+  const vide = v => v == null || String(v).trim() === "";
+  function beneficesDe(p) { const B = p.benefices = p.benefices || {}; B.lignes = B.lignes || []; B.dates = B.dates || {}; return B; }
+  const refBenefices = p => { const j = p.planning?.methode ? jalonMEP(p) : null; return j ? { d: j.date, lib: j.nom } : p.dateFin ? { d: p.dateFin, lib: "Fin du projet" } : null; };
+  function datesBenefices(p) {
+    const B = beneficesDe(p); const R = refBenefices(p);
+    return Object.fromEntries(ECH_BEN.map(([k, n]) => [k, B.dates[k] || (R ? addMois(R.d, n) : "")]));
+  }
+  // état d'une mesure : choisi à la main, sinon calculé (départ → cible)
+  function etatMesure(l, m) {
+    if (!m || vide(m.val)) return null;
+    if (m.etat && ETATS_BEN[m.etat]) return m.etat;
+    if (vide(l.cible) || isNaN(parseFloat(String(m.val).replace(",", ".")))) return null;
+    const v = num(m.val), c = num(l.cible), hausse = l.sens !== "baisse";
+    if (hausse ? v >= c : v <= c) return "ok";
+    if (!vide(l.depart)) { const d = num(l.depart); return (hausse ? v > d : v < d) ? "encours" : "ko"; }
+    return "encours";
+  }
+  function derniereMesure(l) { for (const [k] of [...ECH_BEN].reverse()) { const m = l.mesures?.[k]; if (m && !vide(m.val)) return { k, m, etat: etatMesure(l, m) }; } return null; }
+  const objectifsLibres = p => { const B = beneficesDe(p); return lignes(p.objectifs).filter(o => !B.lignes.some(l => l.objectif === o || l.lib === o)); };
+  // mesures à faire : échéance passée, pas encore de valeur
+  function mesuresAFaire(p) {
+    const B = beneficesDe(p); if (!B.lignes.length) return [];
+    const D = datesBenefices(p); const t = today();
+    return ECH_BEN.filter(([k]) => D[k] && D[k] <= t).map(([k, n]) => ({ k, n, d: D[k], L: B.lignes.filter(l => vide(l.mesures?.[k]?.val)) })).filter(x => x.L.length);
+  }
+
+  function celluleMesure(p, l, k, d, lecture) {
+    const m = l.mesures?.[k]; const e = etatMesure(l, m); const t = today();
+    const att = lecture ? "" : `data-act="bn-ligne" data-id="${l.id}" data-k="${k}"`;
+    if (m && !vide(m.val)) return `<td class="bn-mes clic" ${att} title="${esc(m.com || "")}"><span class="pill ${e ? ETATS_BEN[e].cls : "soft"}">${e ? ETATS_BEN[e].e + " " : ""}${esc(m.val)}${l.unite ? " " + esc(l.unite) : ""}</span>${m.com ? `<div class="muted bn-com">${esc(tronque(m.com, 40))}</div>` : ""}</td>`;
+    if (d && d <= t) return `<td class="bn-mes clic" ${att}><span class="pill warn">⏰ à mesurer</span></td>`;
+    return `<td class="bn-mes clic muted" ${att}>${d ? fmtJM(d) : "—"}</td>`;
+  }
+  function tableauBenefices(p, lecture) {
+    const B = beneficesDe(p); const D = datesBenefices(p);
+    return `<table class="bn-table"><thead><tr><th>Bénéfice attendu</th><th>Départ</th><th>Cible</th>${ECH_BEN.map(([k, n]) => `<th>M+${n}<div class="muted" style="font-weight:400;font-size:.76rem">${D[k] ? fmtCourt(D[k]) : ""}</div></th>`).join("")}<th>État</th></tr></thead>
+      <tbody>${B.lignes.map(l => { const dm = derniereMesure(l); const e = dm?.etat; return `<tr>
+        <td class="${lecture ? "" : "clic"}" ${lecture ? "" : `data-act="bn-ligne" data-id="${l.id}"`}><b>${esc(l.lib) || "Sans titre"}</b><div class="muted" style="font-size:.8rem">${[l.indicateur && "📏 " + esc(l.indicateur), l.responsable && "👤 " + esc(l.responsable)].filter(Boolean).join(" · ")}</div></td>
+        <td>${vide(l.depart) ? "—" : esc(l.depart) + (l.unite ? " " + esc(l.unite) : "")}</td>
+        <td><b>${vide(l.cible) ? "—" : `${l.sens === "baisse" ? "≤" : "≥"} ${esc(l.cible)}${l.unite ? " " + esc(l.unite) : ""}`}</b></td>
+        ${ECH_BEN.map(([k]) => celluleMesure(p, l, k, D[k], lecture)).join("")}
+        <td>${e ? `<span class="pill ${ETATS_BEN[e].cls}">${ETATS_BEN[e].e} ${ETATS_BEN[e].nom}</span>` : `<span class="muted">pas encore mesuré</span>`}</td></tr>`; }).join("")}</tbody></table>`;
+  }
+  function vueBenefices(p) {
+    const B = beneficesDe(p); const R = refBenefices(p); const D = datesBenefices(p); const libres = objectifsLibres(p);
+    const nbE = k => B.lignes.filter(l => etatMesure(l, l.mesures?.[k]) || !vide(l.mesures?.[k]?.val)).length;
+    const bilan = Object.keys(ETATS_BEN).map(k => [k, B.lignes.filter(l => derniereMesure(l)?.etat === k).length]).filter(([, n]) => n);
+    return `
+      <div class="toolbar cp-tools"><h2 style="margin:0">🎯 Bénéfices</h2><span class="muted">${R ? `mesurés après « ${esc(R.lib)} » (${fmtDate(R.d)})` : "après la mise en production"}</span><span class="spacer"></span>
+        ${libres.length ? `<button class="btn ghost small" data-act="bn-objectifs">⤵️ Reprendre les objectifs de la fiche (${libres.length})</button>` : ""}
+        <button class="btn small" data-act="bn-ligne">＋ Bénéfice</button></div>
+      <p class="aide-i">Les objectifs du projet ne valent que s'ils sont mesurés une fois l'outil en service. Pour chaque bénéfice : un indicateur, une valeur de départ et une cible, puis une mesure à M+1, M+3 et M+6 après la mise en production. Le jour d'une mesure, elle apparaît dans « À faire aujourd'hui ».</p>
+      ${!R ? `<div class="alert">⚠️ Aucune date de référence : ajoute un jalon de mise en production dans le planning, ou une date de fin dans la fiche.</div>` : ""}
+      <section class="panel bn-ech"><div class="row" style="gap:18px">${ECH_BEN.map(([k, n]) => `<label class="bn-date"><span><b>M+${n}</b> <span class="muted">${B.lignes.length ? `${nbE(k)} / ${B.lignes.length} mesuré${nbE(k) > 1 ? "s" : ""}` : ""}</span></span>
+          <input class="inp" type="date" data-bn-date="${k}" value="${esc(D[k])}" title="Date de la mesure (modifiable)"></label>`).join("")}
+        ${Object.keys(B.dates).length ? `<span class="link" data-act="bn-dates-defaut" style="font-size:.82rem">Revenir aux dates par défaut</span>` : ""}
+        <span class="spacer"></span>${bilan.map(([k, n]) => `<span class="pill ${ETATS_BEN[k].cls}">${ETATS_BEN[k].e} ${n} ${ETATS_BEN[k].nom.toLowerCase()}</span>`).join("")}</div></section>
+      ${B.lignes.length ? `<section class="panel" style="padding:6px 0;overflow-x:auto">${tableauBenefices(p)}</section>`
+        : `<div class="empty"><span class="big">🎯</span>Aucun bénéfice à mesurer pour l'instant.<br>${libres.length ? `<span class="link" data-act="bn-objectifs">Reprendre les ${libres.length} objectif${libres.length > 1 ? "s" : ""} de la fiche</span> ou ` : ""}<span class="link" data-act="bn-ligne">ajouter un bénéfice</span>.</div>`}`;
+  }
+  function ouvrirBenefice(p, id, focusK) {
+    const B = beneficesDe(p); const nouveau = !id;
+    const l = nouveau ? { id: uid(), lib: "", indicateur: "", unite: "", depart: "", cible: "", sens: "hausse", responsable: "", mesures: {} } : B.lignes.find(x => x.id === id);
+    if (!l) return; l.mesures = l.mesures || {}; const D = datesBenefices(p);
+    openModal(`
+      <div class="modal-head" style="--c:#2f7d5b"><div class="row"><h2 style="margin:0">🎯 ${nouveau ? "Nouveau bénéfice" : "Bénéfice"}</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">
+        <div class="field"><label>Bénéfice attendu *</label><input type="text" id="bnLib" value="${esc(l.lib)}" placeholder="Ex : réduire le délai de traitement des demandes RH"></div>
+        <div class="two"><div class="field"><label>Indicateur (comment on le mesure)</label><input type="text" id="bnInd" value="${esc(l.indicateur)}" placeholder="Ex : délai moyen, en jours"></div>
+          <div class="field"><label>Responsable de la mesure</label><input type="text" id="bnQui" list="dlPersonnes" value="${esc(l.responsable)}"></div></div>
+        <div class="row" style="gap:10px;align-items:flex-end">
+          <div class="field" style="flex:1"><label>Valeur de départ</label><input type="text" id="bnDep" value="${esc(l.depart)}" placeholder="Ex : 10"></div>
+          <div class="field" style="flex:1"><label>Cible</label><input type="text" id="bnCib" value="${esc(l.cible)}" placeholder="Ex : 2"></div>
+          <div class="field" style="flex:1"><label>Unité</label><input type="text" id="bnUni" value="${esc(l.unite)}" placeholder="Ex : jours, %"></div>
+          <div class="field" style="flex:1.3"><label>Objectif</label><select id="bnSens"><option value="hausse" ${l.sens !== "baisse" ? "selected" : ""}>↗ Atteindre ou dépasser</option><option value="baisse" ${l.sens === "baisse" ? "selected" : ""}>↘ Descendre sous la cible</option></select></div>
+        </div>
+        <h3 style="margin:14px 0 6px">📏 Mesures</h3>
+        ${ECH_BEN.map(([k, n]) => { const m = l.mesures[k] || {}; return `<div class="bn-mesure ${focusK === k ? "focus" : ""}">
+          <b>M+${n}</b><span class="muted" style="width:86px">${D[k] ? fmtCourt(D[k]) : "—"}</span>
+          <input class="inp" id="bnV-${k}" value="${esc(m.val || "")}" placeholder="Valeur" style="width:90px">
+          <select class="inp" id="bnE-${k}" style="width:auto"><option value="">État auto</option>${Object.entries(ETATS_BEN).map(([x, E]) => `<option value="${x}" ${m.etat === x ? "selected" : ""}>${E.e} ${E.nom}</option>`).join("")}</select>
+          <input class="inp" id="bnC-${k}" value="${esc(m.com || "")}" placeholder="Commentaire (source, contexte…)" style="flex:1"></div>`; }).join("")}
+        <div class="aide">L'état se calcule tout seul à partir du départ et de la cible (valeurs chiffrées). Pour une mesure qualitative, choisis l'état à la main.</div>
+      </div>
+      <div class="modal-foot">${!nouveau ? `<button class="btn danger" id="bnDel">🗑️ Supprimer</button>` : "<span></span>"}<div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="bnOk">Enregistrer</button></div></div>`);
+    if (focusK) setTimeout(() => $(`#bnV-${focusK}`)?.focus(), 50);
+    $("#bnOk").onclick = () => {
+      const lib = $("#bnLib").value.trim(); if (!lib) { $("#bnLib").focus(); toast("✋ Décris le bénéfice attendu"); return; }
+      Object.assign(l, { lib, indicateur: $("#bnInd").value.trim(), responsable: $("#bnQui").value.trim(), depart: $("#bnDep").value.trim(), cible: $("#bnCib").value.trim(), unite: $("#bnUni").value.trim(), sens: $("#bnSens").value });
+      ECH_BEN.forEach(([k]) => { const val = $(`#bnV-${k}`).value.trim(), etat = $(`#bnE-${k}`).value, com = $(`#bnC-${k}`).value.trim(); const av = l.mesures[k];
+        if (!val && !com && !etat) delete l.mesures[k]; else l.mesures[k] = { val, etat, com, le: av && av.val === val ? av.le || today() : today() }; });
+      if (nouveau) B.lignes.push(l);
+      save(); closeModal(); toast(nouveau ? "🎯 Bénéfice ajouté" : "✅ Bénéfice mis à jour");
+    };
+    $("#bnDel")?.addEventListener("click", () => { if (!confirm(`Supprimer le bénéfice « ${l.lib} » et ses mesures ?`)) return; B.lignes = B.lignes.filter(x => x.id !== l.id); save(); closeModal(); toast("🗑️ Bénéfice supprimé"); });
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act^=bn-]"); const p = proj(); if (!el || !p) return;
+    const a = el.dataset.act;
+    if (a === "bn-ligne") ouvrirBenefice(p, el.dataset.id, el.dataset.k);
+    else if (a === "bn-objectifs") { const L = objectifsLibres(p); L.forEach(o => beneficesDe(p).lignes.push({ id: uid(), lib: o, objectif: o, indicateur: "", unite: "", depart: "", cible: "", sens: "hausse", responsable: nomRole(p, "Sponsor").split(",")[0] || "", mesures: {} })); save(); render(); toast(`🎯 ${L.length} objectif(s) repris : complète l'indicateur, le départ et la cible`); }
+    else if (a === "bn-dates-defaut") { beneficesDe(p).dates = {}; save(); render(); }
+  });
+  document.addEventListener("change", e => { const el = e.target; const p = proj(); if (!p || !el.matches("[data-bn-date]")) return; beneficesDe(p).dates[el.dataset.bnDate] = el.value; save(); render(); });
+
+  // ═══════════════ Conduite du changement
+  const ADHESION = { 1: { e: "🔴", nom: "Résistante" }, 2: { e: "🟠", nom: "Réservée" }, 3: { e: "🟡", nom: "Neutre" }, 4: { e: "🟢", nom: "Adhère" } };
+  const IMPACT_CDC = { fort: { nom: "Fort", cls: "danger" }, moyen: { nom: "Moyen", cls: "warn" }, faible: { nom: "Faible", cls: "soft" } };
+  const TYPES_CDC = { com: { e: "📣", nom: "Communication" }, formation: { e: "🎓", nom: "Formation" }, accomp: { e: "🤝", nom: "Accompagnement" } };
+  function conduiteDe(p) { const C = p.conduite = p.conduite || {}; C.populations = C.populations || []; return C; }
+  const adhesionDe = pop => pop.adhesion?.length ? pop.adhesion[pop.adhesion.length - 1].n : 0;
+  const actionsCdc = (p, popId) => p.actions.filter(a => a.source?.type === "conduite" && (popId === undefined || (a.source.id || "") === popId));
+  const nomPop = (p, id) => conduiteDe(p).populations.find(x => x.id === id)?.nom || "Toutes les populations";
+
+  function ligneActionCdc(p, a) {
+    const T = TYPES_CDC[a.typeCdc] || TYPES_CDC.com; const t = today(); const ret = !a.fait && a.echeance && a.echeance < t;
+    return `<div class="cdc-act ${a.fait ? "fait" : ""}"><button class="check ${a.fait ? "on" : ""}" data-act="cdc-fait" data-id="${a.id}" aria-label="${a.fait ? "Rouvrir" : "Marquer comme faite"}">${a.fait ? "✓" : ""}</button>
+      <span class="clic" data-act="cdc-action" data-id="${a.id}" style="flex:1;min-width:0">${T.e} ${esc(a.texte)}${a.responsable ? ` <span class="muted">· 👤 ${esc(a.responsable)}</span>` : ""}</span>
+      ${a.echeance ? `<span class="pill ${ret ? "danger" : "soft"}">${fmtJM(a.echeance)}</span>` : ""}</div>`;
+  }
+  function carteImpactAdhesion(p) {
+    const P = conduiteDe(p).populations;
+    return `<table class="cdc-carte"><thead><tr><th>Impact ↓ · Adhésion →</th>${[1, 2, 3, 4].map(n => `<th>${ADHESION[n].e} ${ADHESION[n].nom}</th>`).join("")}<th>⚪ Non évaluée</th></tr></thead>
+      <tbody>${Object.entries(IMPACT_CDC).map(([k, I]) => `<tr><th><span class="pill ${I.cls}">${I.nom}</span></th>${[1, 2, 3, 4, 0].map(n => { const L = P.filter(x => (x.impact || "moyen") === k && adhesionDe(x) === n);
+        return `<td class="${k === "fort" && n && n <= 2 ? "cdc-chaud" : ""}">${L.map(x => `<span class="cdc-pop clic" data-act="cdc-pop" data-id="${x.id}">${esc(x.nom)}</span>`).join("")}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+  function syntheseConduite(p, lecture) {
+    const P = conduiteDe(p).populations;
+    return `<table class="bn-table"><thead><tr><th>Population</th><th>Personnes</th><th>Impact</th><th>Adhésion</th><th>Actions</th><th>Prochaine action</th></tr></thead><tbody>
+      ${P.map(x => { const A = actionsCdc(p, x.id); const n = adhesionDe(x); const H = (x.adhesion || []).slice(-4); const pro = A.filter(a => !a.fait && a.echeance).sort((a, b) => a.echeance.localeCompare(b.echeance))[0];
+        return `<tr><td><b>${esc(x.nom)}</b>${x.change && !lecture ? `<div class="muted" style="font-size:.8rem">${esc(tronque(x.change, 90))}</div>` : ""}</td><td>${esc(x.effectif || "—")}</td>
+          <td><span class="pill ${IMPACT_CDC[x.impact || "moyen"].cls}">${IMPACT_CDC[x.impact || "moyen"].nom}</span></td>
+          <td>${n ? `${H.map(h => `<span title="${ADHESION[h.n].nom} · ${fmtDate(h.d)}">${ADHESION[h.n].e}</span>`).join(" → ")}` : "⚪"}</td>
+          <td>${A.filter(a => a.fait).length} / ${A.length}</td><td>${pro ? `${(TYPES_CDC[pro.typeCdc] || TYPES_CDC.com).e} ${esc(pro.texte)} · ${fmtJM(pro.echeance)}` : "—"}</td></tr>`; }).join("")}</tbody></table>`;
+  }
+  function vueConduite() {
+    const p = proj(); const P = conduiteDe(p).populations; const A = actionsCdc(p);
+    const nb = P.reduce((n, x) => n + num(x.effectif), 0);
+    const sansPop = actionsCdc(p, "");
+    const carte = x => { const n = adhesionDe(x); const I = IMPACT_CDC[x.impact || "moyen"]; const AA = actionsCdc(p, x.id).sort((a, b) => (a.fait - b.fait) || (a.echeance || "9").localeCompare(b.echeance || "9")); const H = (x.adhesion || []).slice(-5);
+      return `<section class="panel cdc-pop-carte">
+        <div class="row" style="gap:8px"><h3 style="margin:0" class="clic" data-act="cdc-pop" data-id="${x.id}">${esc(x.nom)}</h3><span class="pill ${I.cls}">Impact ${I.nom.toLowerCase()}</span>${x.effectif ? `<span class="muted">👥 ${esc(x.effectif)} pers.</span>` : ""}${x.relais ? `<span class="muted">· relais : ${esc(x.relais)}</span>` : ""}<span class="spacer"></span><button class="btn ghost small cp-tools" data-act="cdc-pop" data-id="${x.id}">✏️</button></div>
+        ${x.change ? `<p class="cdc-change">${esc(x.change).replace(/\n/g, "<br>")}</p>` : ""}
+        <div class="row cdc-adh"><span class="muted" style="font-size:.84rem">Adhésion :</span>${[1, 2, 3, 4].map(k => `<button class="chip ${n === k ? "on" : ""}" data-act="cdc-adh" data-id="${x.id}" data-n="${k}" title="Noter l'adhésion aujourd'hui">${ADHESION[k].e} ${ADHESION[k].nom}</button>`).join("")}
+          ${H.length > 1 ? `<span class="muted cdc-histo" title="Évolution">${H.map(h => `<span title="${ADHESION[h.n].nom} · ${fmtDate(h.d)}">${ADHESION[h.n].e}</span>`).join(" → ")}</span>` : ""}</div>
+        <div class="cdc-acts">${AA.map(a => ligneActionCdc(p, a)).join("") || `<div class="muted" style="font-size:.85rem">Aucune action pour cette population.</div>`}</div>
+        <span class="link cp-tools" data-act="cdc-action" data-pop="${x.id}" style="font-size:.85rem">＋ Action</span></section>`; };
+    return `
+      <div class="toolbar cp-tools"><h2 style="margin:0">🌱 Conduite du changement</h2><span class="spacer"></span>
+        <button class="btn ghost small" data-act="cdc-action">＋ Action</button><button class="btn small" data-act="cdc-pop">＋ Population</button><button class="btn small" data-act="capture">⛶ Mode capture</button></div>
+      <p class="aide-i">Un outil n'apporte rien s'il n'est pas adopté. Liste les populations touchées par le projet, ce qui change pour elles et leur niveau d'impact ; note leur adhésion au fil du projet, et planifie les actions de communication, de formation et d'accompagnement. Les actions rejoignent le registre des actions.</p>
+      ${P.length ? `
+      <div class="mini-kpis cdc-kpis"><div><b>${P.length}</b><span>population${P.length > 1 ? "s" : ""}</span></div><div><b>${nb || "—"}</b><span>personnes impactées</span></div>
+        <div><b>${A.filter(a => a.fait).length} / ${A.length}</b><span>actions réalisées</span></div>
+        <div class="${P.some(x => adhesionDe(x) === 1) ? "danger" : ""}"><b>${[1, 2, 3, 4].map(n => P.filter(x => adhesionDe(x) === n).length ? `${ADHESION[n].e}${P.filter(x => adhesionDe(x) === n).length}` : "").join(" ") || "⚪"}</b><span>adhésion</span></div></div>
+      <section class="panel" data-pli="cdc-carte" data-pli-ouvert><h3>🗺️ Impact et adhésion</h3><p class="aide-i">En haut à gauche, les populations très impactées et peu convaincues : c'est là qu'il faut mettre l'effort.</p>${carteImpactAdhesion(p)}</section>
+      <div class="cdc-grille">${P.map(carte).join("")}</div>
+      ${sansPop.length ? `<section class="panel"><h3>📋 Actions pour toutes les populations</h3><div class="cdc-acts">${sansPop.map(a => ligneActionCdc(p, a)).join("")}</div></section>` : ""}`
+      : `<div class="empty"><span class="big">🌱</span>Aucune population identifiée pour l'instant.<br>Commence par lister qui est touché par le projet : utilisateurs, managers, support, partenaires…<br><button class="btn" data-act="cdc-pop" style="margin-top:12px">＋ Ajouter une population</button>
+        <div style="margin-top:10px"><span class="link" data-act="cdc-exemples">ou partir de populations types</span></div></div>`}`;
+  }
+  function ouvrirPopulation(p, id) {
+    const C = conduiteDe(p); const nouveau = !id;
+    const x = nouveau ? { id: uid(), nom: "", effectif: "", change: "", impact: "moyen", relais: "", adhesion: [] } : C.populations.find(y => y.id === id);
+    if (!x) return; let imp = x.impact || "moyen";
+    openModal(`
+      <div class="modal-head" style="--c:#2f7d5b"><div class="row"><h2 style="margin:0">🌱 ${nouveau ? "Nouvelle population" : "Population"}</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">
+        <div class="two"><div class="field"><label>Population *</label><input type="text" id="cpNom" value="${esc(x.nom)}" placeholder="Ex : gestionnaires RH, managers, salariés"></div>
+          <div class="field"><label>Nombre de personnes</label><input type="text" id="cpEff" value="${esc(x.effectif)}" placeholder="Ex : 45"></div></div>
+        <div class="field"><label>Ce qui change pour elle</label><textarea id="cpChg" rows="3" placeholder="Nouvel outil, nouvelles tâches, ce qui disparaît…">${esc(x.change)}</textarea></div>
+        <div class="field"><label>Niveau d'impact</label><div class="seg4">${Object.entries(IMPACT_CDC).map(([k, I]) => `<button class="${imp === k ? "on" : ""}" data-imp="${k}">${I.nom}</button>`).join("")}</div></div>
+        <div class="field"><label>Relais (référent, manager…)</label><input type="text" id="cpRel" list="dlPersonnes" value="${esc(x.relais)}"></div>
+      </div>
+      <div class="modal-foot">${!nouveau ? `<button class="btn danger" id="cpDel">🗑️ Supprimer</button>` : "<span></span>"}<div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="cpOk">Enregistrer</button></div></div>`);
+    $$("#modal [data-imp]").forEach(b => b.onclick = () => { imp = b.dataset.imp; $$("#modal [data-imp]").forEach(y => y.classList.toggle("on", y === b)); });
+    $("#cpOk").onclick = () => {
+      const nom = $("#cpNom").value.trim(); if (!nom) { $("#cpNom").focus(); toast("✋ Nomme la population"); return; }
+      Object.assign(x, { nom, effectif: $("#cpEff").value.trim(), change: $("#cpChg").value.trim(), impact: imp, relais: $("#cpRel").value.trim() });
+      if (nouveau) C.populations.push(x); save(); closeModal(); toast(nouveau ? "🌱 Population ajoutée" : "✅ Population mise à jour");
+    };
+    $("#cpDel")?.addEventListener("click", () => {
+      const n = actionsCdc(p, x.id).length;
+      if (!confirm(`Supprimer la population « ${x.nom} » ?${n ? ` Ses ${n} action(s) restent dans le registre, rattachées à « toutes les populations ».` : ""}`)) return;
+      actionsCdc(p, x.id).forEach(a => a.source.id = ""); C.populations = C.populations.filter(y => y.id !== x.id); save(); closeModal(); toast("🗑️ Population supprimée");
+    });
+  }
+  function ouvrirActionCdc(p, id, popId) {
+    const nouveau = !id; const P = conduiteDe(p).populations;
+    const a = nouveau ? { texte: "", responsable: "", echeance: "", typeCdc: "com", source: { type: "conduite", id: popId || "" } } : p.actions.find(y => y.id === id);
+    if (!a) return; let typ = a.typeCdc || "com";
+    openModal(`
+      <div class="modal-head" style="--c:#2f7d5b"><div class="row"><h2 style="margin:0">🌱 ${nouveau ? "Nouvelle action" : "Action"} de conduite du changement</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">
+        <div class="seg4">${Object.entries(TYPES_CDC).map(([k, T]) => `<button class="${typ === k ? "on" : ""}" data-typ="${k}">${T.e} ${T.nom}</button>`).join("")}</div>
+        <div class="field"><label>Action *</label><input type="text" id="caTxt" value="${esc(a.texte)}" placeholder="Ex : session de formation des gestionnaires RH"></div>
+        <div class="three"><div class="field"><label>Population</label><select id="caPop"><option value="">Toutes les populations</option>${P.map(x => `<option value="${x.id}" ${x.id === (a.source?.id || "") ? "selected" : ""}>${esc(x.nom)}</option>`).join("")}</select></div>
+          <div class="field"><label>Responsable</label><input type="text" id="caQui" list="dlPersonnes" value="${esc(a.responsable)}"></div>
+          <div class="field"><label>Échéance</label><input type="date" id="caDate" value="${esc(a.echeance)}"></div></div>
+        <div class="aide">L'action apparaît aussi dans le registre des actions et dans « À faire aujourd'hui » le jour venu.</div>
+      </div>
+      <div class="modal-foot">${!nouveau ? `<button class="btn danger" id="caDel">🗑️ Supprimer</button>` : "<span></span>"}<div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="caOk">Enregistrer</button></div></div>`);
+    $$("#modal [data-typ]").forEach(b => b.onclick = () => { typ = b.dataset.typ; $$("#modal [data-typ]").forEach(y => y.classList.toggle("on", y === b)); });
+    $("#caOk").onclick = () => {
+      const texte = $("#caTxt").value.trim(); if (!texte) { $("#caTxt").focus(); toast("✋ Décris l'action"); return; }
+      const v = { texte, responsable: $("#caQui").value.trim(), echeance: $("#caDate").value };
+      if (nouveau) { const n = ajouterAction(p, { ...v, source: "conduite:" + $("#caPop").value }); n.typeCdc = typ; }
+      else { Object.assign(a, v, { typeCdc: typ }); a.source = { type: "conduite", id: $("#caPop").value }; }
+      save(); closeModal(); toast(nouveau ? "🌱 Action ajoutée" : "✅ Action mise à jour");
+    };
+    $("#caDel")?.addEventListener("click", () => { if (!confirm(`Supprimer l'action « ${a.texte} » ?`)) return; p.actions = p.actions.filter(y => y.id !== a.id); save(); closeModal(); toast("🗑️ Action supprimée"); });
+  }
+  const POPS_TYPES = [["Utilisateurs finaux", "fort", "Nouvel outil au quotidien, nouvelles façons de faire"], ["Managers", "moyen", "Valident, accompagnent leur équipe, nouveaux tableaux de bord"], ["Support / assistance", "moyen", "Répondre aux questions, nouveau circuit des incidents"], ["Direction", "faible", "Suivi des bénéfices, nouveaux indicateurs"]];
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act^=cdc-]"); const p = proj(); if (!el || !p) return;
+    const a = el.dataset.act;
+    if (a === "cdc-pop") ouvrirPopulation(p, el.dataset.id);
+    else if (a === "cdc-action") ouvrirActionCdc(p, el.dataset.id, el.dataset.pop);
+    else if (a === "cdc-fait") { const x = p.actions.find(y => y.id === el.dataset.id); if (x) { x.fait = !x.fait; x.faitLe = x.fait ? today() : ""; save(); render(); } }
+    else if (a === "cdc-adh") { const x = conduiteDe(p).populations.find(y => y.id === el.dataset.id); if (!x) return; const n = +el.dataset.n; x.adhesion = x.adhesion || [];
+      const der = x.adhesion[x.adhesion.length - 1]; if (der && der.d === today()) der.n = n; else x.adhesion.push({ d: today(), n }); save(); render(); }
+    else if (a === "cdc-exemples") { POPS_TYPES.forEach(([nom, impact, change]) => conduiteDe(p).populations.push({ id: uid(), nom, impact, change, effectif: "", relais: "", adhesion: [] })); save(); render(); toast("🌱 4 populations types ajoutées : adapte-les à ton projet"); }
+  });
+
+  // ═══════════════════════════════════════════════════════════════
+  // ═══════════════ Profil du projet : taille (petit / grand) et approche (make / buy / mixte)
+  // ═══════════════════════════════════════════════════════════════
+  const TAILLES = {
+    petit: { nom: "Petit projet", court: "Petit", emoji: "🐣", desc: "Process allégé : 4 étapes (5 en buy ou mixte, avec la contractualisation), un point sponsor de 30 min par mois, un flash toutes les 2 semaines, des livrables courts." },
+    grand: { nom: "Grand projet", court: "Grand", emoji: "🏗️", desc: "Process complet : toutes les étapes, copil, comité opérationnel, budget, charge, RACI, conduite du changement." },
+  };
+  const APPROCHES = {
+    make:  { nom: "Make", emoji: "🛠️", desc: "Développement sur mesure, en interne ou par un prestataire." },
+    buy:   { nom: "Buy", emoji: "🛒", desc: "Achat d'une solution du marché (progiciel, SaaS) à paramétrer." },
+    mixte: { nom: "Mixte", emoji: "🔀", desc: "Une solution du marché complétée par des développements spécifiques." },
+  };
+  // pages qu'un petit projet masque par défaut (réactivables dans la fiche)
+  const MASQUABLES = [["backlog", "📈 Analyse du backlog"], ["conduite", "🌱 Conduite du changement"], ["tendances", "📈 Tendances (vue d'ensemble)"], ["qualite", "🧪 Tests & anomalies"], ["formation", "🧑‍🏫 Formation"], ["mco", "🔧 MCO"]];
+  const ETAPES_PETIT = ["cadrage", "realisation", "recettemep", "cloture"];
+  const GOUV_PETIT = { regle: "mensuel", rang: 1, jourSemaine: 2, duree: 30, libelle: "Point sponsor" };
+  const KICK_PETIT = ["titre", "contexte", "equipe", "planning", "etapes"];
+  // fonctions (et non constantes) : appelées dès le chargement des données
+  function profilDe(p) {
+    if (!p.profil || typeof p.profil !== "object") p.profil = { taille: "grand", approche: "", presta: false, methode: "", aCompleter: true };
+    return p.profil;
+  }
+  function estPetit(p) { return profilDe(p).taille === "petit"; }
+  function approcheDe(p) { return profilDe(p).approche || ""; }
+  function estBuy(p) { return ["buy", "mixte"].includes(approcheDe(p)); }
+  function estMake(p) { return ["make", "mixte"].includes(approcheDe(p)); }
+  function masque(p, id) { return (p.masques || []).includes(id); }
+  function avecContrat(p) { return estBuy(p) || (approcheDe(p) === "make" && !!profilDe(p).presta); }
+  function choixVisible(p) { return avecContrat(p) || !!p.choix?.solutions?.length; }
+
+  // la méthode n'est montrée que tant que le planning n'existe pas (ensuite, elle est déjà affichée à côté)
+  function badgesProfil(p, cls = "pill soft") {
+    const P = profilDe(p); const T = TAILLES[P.taille]; const A = APPROCHES[P.approche];
+    const M = p.planning?.methode ? null : METHODES[P.methode];
+    return [T && `<span class="${cls} pr-badge" title="${esc(T.desc)}">${T.emoji} ${T.court}</span>`,
+      A && `<span class="${cls} pr-badge" title="${esc(A.desc)}">${A.emoji} ${A.nom}${P.approche === "make" && P.presta ? " · prestataire" : ""}</span>`,
+      M && `<span class="${cls} pr-badge">${M.emoji} ${M.nom}</span>`].filter(Boolean).join("");
+  }
+
+  // ─── Suggestion de taille : « petit » si la plupart des repères le disent
+  function suggestionTaille(d) {
+    const C = [];
+    if (d.dateDebut && d.dateFin && d.dateFin > d.dateDebut) { const j = diffJ(d.dateDebut, d.dateFin); C.push({ lib: j < 122 ? "moins de 4 mois" : "4 mois ou plus", petit: j < 122 }); }
+    const m = num(d.budget?.montant);
+    if (m > 0 && d.budget.unite !== "jh") { const k = d.budget.unite === "eur" ? m / 1000 : m; C.push({ lib: k < 50 ? "moins de 50 k€" : "50 k€ ou plus", petit: k < 50 }); }
+    if (d.equipe) C.push({ lib: d.equipe === "petite" ? "5 personnes ou moins" : "plus de 5 personnes", petit: d.equipe === "petite" });
+    if (d.metiers) C.push({ lib: d.metiers === "un" ? "un seul métier" : "plusieurs métiers", petit: d.metiers === "un" });
+    const n = C.filter(c => c.petit).length;
+    return { C, taille: !C.length ? "" : n > C.length / 2 ? "petit" : "grand" };
+  }
+  const tailleRetenue = d => d.tailleChoisie ? d.taille : (suggestionTaille(d).taille || d.taille || "grand");
+
+  // formulaire commun à l'assistant de création et à la fenêtre « Compléter le profil »
+  function formProfil(d) {
+    d.taille = tailleRetenue(d);
+    const sg = suggestionTaille(d);
+    const seg = (k, L) => `<div class="seg2 pr-seg">${L.map(([v, l]) => `<button class="${(d[k] || "") === v ? "on" : ""}" data-prf="${k}" data-v="${v}">${l}</button>`).join("")}</div>`;
+    const carte = (k, v, X) => `<button class="pr-carte ${d[k] === v ? "on" : ""}" data-prf="${k}" data-v="${v}"><b>${X.emoji} ${X.nom}</b><span>${X.desc}</span></button>`;
+    return `<div class="field"><label>Méthode envisagée</label>${seg("methode", [...Object.entries(METHODES).map(([k, M]) => [k, `${M.emoji} ${M.nom}`]), ["", "Je ne sais pas encore"]])}</div>
+      <div class="field"><label>Approche</label><div class="pr-cartes">${Object.entries(APPROCHES).map(([v, X]) => carte("approche", v, X)).join("")}</div>
+        ${d.approche === "make" ? `<label class="type-row"><input type="checkbox" data-prf-presta ${d.presta ? "checked" : ""}><span>🤝 Réalisé par un prestataire<div class="muted" style="font-size:.78rem">Ajoute l'étape « Consultation & contractualisation » : cahier des charges, choix du prestataire, contrat.</div></span></label>` : ""}</div>
+      <div class="field"><label>Taille</label>
+        <div class="two"><div><div class="muted" style="font-size:.8rem;margin-bottom:4px">Équipe projet</div>${seg("equipe", [["petite", "5 personnes ou moins"], ["grande", "Plus de 5"]])}</div>
+          <div><div class="muted" style="font-size:.8rem;margin-bottom:4px">Métiers concernés</div>${seg("metiers", [["un", "Un seul"], ["plusieurs", "Plusieurs"]])}</div></div>
+        ${sg.taille ? `<div class="pr-sugg">💡 Suggestion : <b>${TAILLES[sg.taille].emoji} ${TAILLES[sg.taille].nom}</b> <span class="muted">(${sg.C.map(c => `${c.petit ? "✓" : "✗"} ${c.lib}`).join(" · ")})</span></div>` : `<div class="pr-sugg muted">💡 Indique les dates, le budget ou l'équipe pour obtenir une suggestion.</div>`}
+        <div class="pr-cartes deux">${Object.entries(TAILLES).map(([v, X]) => carte("taille", v, X)).join("")}</div></div>`;
+  }
+  function brancherFormProfil(m, d, redraw) {
+    $$("[data-prf]", m).forEach(b => b.onclick = () => { const k = b.dataset.prf; d[k] = b.dataset.v; if (k === "taille") d.tailleChoisie = true; if (k === "approche" && b.dataset.v !== "make") d.presta = false; redraw(); });
+    const c = $("[data-prf-presta]", m); if (c) c.onchange = () => { d.presta = c.checked; redraw(); };
+  }
+
+  // ─── Ce que le profil change : étapes, pages, gouvernance, flash, Go / No-Go. Rien n'est supprimé.
+  function etapesCible(p) {
+    const L = estPetit(p) ? ETAPES_PETIT.slice() : ETAPES.filter(e => e.defaut).map(e => e.id);
+    if (avecContrat(p)) L.push("contrat");
+    if (!estPetit(p) && approcheDe(p)) L.push("conception");
+    return ETAPES.map(e => e.id).filter(id => L.includes(id));
+  }
+  const libMasquable = id => MASQUABLES.find(x => x[0] === id)?.[1] || id;
+  // tailleChangee : on ne repropose « toutes les pages d'un grand projet » que si la taille vient de changer (ou à la demande)
+  function adaptationsProfil(p, { creation = false, tailleChangee = true } = {}) {
+    const X = []; const E = etapesDe(p); const petit = estPetit(p); p.options = p.options || {};
+    const cible = etapesCible(p);
+    // un grand projet garde les étapes choisies en plus ; seule l'étape propre aux petits projets est retirée
+    const plus = cible.filter(id => !E.actives.includes(id)), moins = E.actives.filter(id => petit ? !cible.includes(id) : ETAPE[id]?.petit);
+    if (plus.length || moins.length) X.push({ id: "etapes", lib: "🧭 Étapes du projet", det: [plus.length && `ajouter ${plus.map(id => ETAPE[id].court).join(", ")}`, moins.length && `retirer ${moins.map(id => ETAPE[id].court).join(", ")}`].filter(Boolean).join(" · ") + (creation ? "" : " (les dates saisies sont gardées)"), faire: () => { E.actives = cible.slice(); } });
+    const aMasquer = petit ? MASQUABLES.map(x => x[0]).filter(id => !masque(p, id)) : [];
+    if (aMasquer.length) X.push({ id: "masquer", lib: "🙈 Des onglets plus légers", det: `masquer ${aMasquer.map(libMasquable).join(", ")}${opt(p, "charge") ? " et le suivi de la charge" : ""} : réactivables dans la fiche, rien n'est effacé`, faire: () => { p.masques = [...new Set([...(p.masques || []), ...aMasquer])]; p.options.charge = false; } });
+    if (!petit && !creation && tailleChangee && ((p.masques || []).length || !opt(p, "budget") || !opt(p, "charge"))) X.push({ id: "montrer", lib: "👀 Toutes les pages d'un grand projet", det: [(p.masques || []).length && `réafficher ${(p.masques || []).map(libMasquable).join(", ")}`, !opt(p, "budget") && "activer le budget", !opt(p, "charge") && "activer le suivi de la charge"].filter(Boolean).join(" · "), faire: () => { p.masques = []; p.options.budget = true; p.options.charge = true; } });
+    if (petit && !creation && estBuy(p) && !opt(p, "budget")) X.push({ id: "budget", lib: "💶 Suivre le budget", det: "licences, intégrateur, coûts de run et rappel avant le renouvellement des contrats", faire: () => { p.options.budget = true; } });
+    const pl = p.planning?.methode ? p.planning : null;
+    if (pl) {
+      const c = typesComplets(pl).copil;
+      if (petit && (c.libelle !== GOUV_PETIT.libelle || c.regle !== "mensuel")) X.push({ id: "gouv", lib: "🏛️ Une gouvernance légère", det: "un point sponsor de 30 min par mois à la place du copil (le calendrier des réunions est recalculé)", faire: () => { Object.assign(c, GOUV_PETIT, { actif: true, depuis: today() }); genererPlanning(p, pl); } });
+      if (!petit && c.libelle) X.push({ id: "gouv", lib: "🏛️ La gouvernance complète", det: "le point sponsor mensuel redevient un copil de 1 h 30", faire: () => { delete c.libelle; delete c.duree; c.depuis = today(); genererPlanning(p, pl); } });
+    }
+    const fq = petit ? 2 : 1;
+    if ((p.flashFreq || 1) !== fq) X.push({ id: "flash", lib: "📰 Flash report", det: petit ? "toutes les 2 semaines au lieu de chaque semaine" : "chaque semaine", faire: () => { p.flashFreq = fq; } });
+    if (p.gonogo) {
+      const g = p.gonogo; const voulus = criteresGNG(p); const evalues = g.criteres.some(c => c.statut);
+      const standard = new Set(CRITERES_GNG.map(x => x[1]));
+      const manquants = voulus.filter(([, lib]) => !g.criteres.some(c => c.libelle === lib));
+      const enTrop = g.criteres.filter(c => standard.has(c.libelle) && !voulus.some(([, lib]) => lib === c.libelle));
+      if (!evalues && (manquants.length || enTrop.length)) X.push({ id: "gng", lib: "🚦 Critères du Go / No-Go", det: `reprendre la liste adaptée à ce profil (${voulus.length} critères ; vos critères personnels sont gardés)`, faire: () => { g.criteres = [...voulus.map(critGNG), ...g.criteres.filter(c => !standard.has(c.libelle))]; } });
+      else if (evalues && manquants.length) X.push({ id: "gng", lib: "🚦 Critères du Go / No-Go", det: `ajouter ${manquants.length} critère(s) : ${manquants.slice(0, 2).map(x => x[1]).join(" ; ")}${manquants.length > 2 ? "…" : ""} (les critères déjà évalués sont gardés)`, faire: () => { g.criteres.push(...manquants.map(critGNG)); } });
+    }
+    return X;
+  }
+  function proposerAdaptations(p, opts = {}) {
+    const X = adaptationsProfil(p, opts);
+    if (!X.length) { render(); toast("🧬 Profil enregistré"); return; }
+    openModal(`
+      <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">🧬 Adapter le projet à son profil</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div>
+        <div class="row" style="gap:6px;margin-top:8px">${badgesProfil(p)}</div></div>
+      <div class="modal-body"><p style="margin-top:0">Voici ce que je te propose de changer pour que le process colle au profil. Décoche ce que tu préfères garder tel quel.</p>
+        ${X.map(x => `<label class="type-row pr-adapt"><input type="checkbox" data-adapt="${x.id}" checked><span><b>${x.lib}</b><div class="muted" style="font-size:.84rem">${esc(x.det)}</div></span></label>`).join("")}
+        <div class="aide">Aucune donnée n'est supprimée : une page masquée garde son contenu, une étape retirée garde ses dates.</div></div>
+      <div class="modal-foot"><span></span><div class="row"><button class="btn ghost" id="adNon">Ne rien changer</button><button class="btn" id="adOk">Appliquer</button></div></div>`);
+    $("#adNon").onclick = () => { closeModal(); render(); };
+    $("#adOk").onclick = () => { X.filter(x => $(`#modal [data-adapt="${x.id}"]`)?.checked).forEach(x => x.faire()); save(); closeModal(); render(); toast("🧬 Projet adapté à son profil"); };
+  }
+  // à la création : on applique sans demander (rien à préserver)
+  function appliquerProfilCreation(p) { adaptationsProfil(p, { creation: true }).forEach(x => x.faire()); }
+
+  function ouvrirProfil(p) {
+    const P = profilDe(p);
+    const d = { taille: P.taille || "grand", approche: P.approche || "", presta: !!P.presta, methode: P.methode || p.planning?.methode || "", equipe: P.equipe || "", metiers: P.metiers || "", dateDebut: p.dateDebut, dateFin: p.dateFin, budget: opt(p, "budget") ? p.budget : null, tailleChoisie: !P.aCompleter };
+    const draw = () => {
+      openModal(`
+        <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">🧬 Profil du projet</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+        <div class="modal-body">${formProfil(d)}</div>
+        <div class="modal-foot"><span></span><div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="prOk">Enregistrer →</button></div></div>`);
+      brancherFormProfil($("#modal"), d, draw);
+      $("#prOk").onclick = () => {
+        const avant = P.taille;
+        Object.assign(P, { taille: tailleRetenue(d), approche: d.approche, presta: d.approche === "make" && d.presta, methode: d.methode, equipe: d.equipe, metiers: d.metiers, aCompleter: false });
+        save(); closeModal(); proposerAdaptations(p, { tailleChangee: P.taille !== avant });
+      };
+    };
+    draw();
+  }
+
+  // ─── Interlocuteurs attendus selon l'approche
+  const ATTENDUS = {
+    make: [["Architecte", /architecte/i], ["Développeur(s)", /développeur|\bMOE\b|équipe projet/i]],
+    buy: [["Éditeur ou intégrateur", /éditeur|intégrateur|fournisseur|prestataire/i], ["Acheteur", /achet|achat/i], ["Juriste", /juris|juridique/i]],
+  };
+  function interlocAttendus(p) {
+    const L = [...(estMake(p) ? ATTENDUS.make : []), ...(estBuy(p) ? ATTENDUS.buy : [])];
+    if (approcheDe(p) === "make" && profilDe(p).presta) L.push(["Prestataire", /fournisseur|prestataire/i]);
+    return L.map(([lib, re]) => ({ lib, ok: p.interlocuteurs.some(i => re.test(i.role || "") || re.test(personne(i.personneId)?.fonction || "")) }));
+  }
+
+  // ─── Fiche d'identité : bandeau des anciens projets, bloc « Profil du projet »
+  function bandeauProfil(p) {
+    if (!profilDe(p).aCompleter || ui.prPlusTard?.[p.id]) return "";
+    return `<div class="pr-bandeau"><span class="pr-bandeau-ic">🧬</span><div style="flex:1;min-width:0"><b>Nouveau : le profil du projet</b>
+      <div class="muted" style="font-size:.85rem">Petit ou grand projet, make ou buy : le process s'adapte (étapes, gouvernance, livrables, Go / No-Go, risques suggérés). En attendant, ce projet est traité comme un grand projet.</div></div>
+      <button class="btn small" data-act="prf-completer">Compléter le profil</button><button class="btn ghost small" data-act="prf-plustard">Plus tard</button></div>`;
+  }
+  function blocProfilFiche(p) {
+    const P = profilDe(p);
+    const sg = suggestionTaille({ dateDebut: p.dateDebut, dateFin: p.dateFin, budget: opt(p, "budget") ? p.budget : null, equipe: P.equipe, metiers: P.metiers });
+    const seg = (k, L) => `<div class="seg2 pr-seg">${L.map(([v, l]) => `<button class="${(P[k] || "") === v ? "on" : ""}" data-act="prf-set" data-k="${k}" data-id="${v}">${l}</button>`).join("")}</div>`;
+    const att = interlocAttendus(p);
+    return `<section class="panel">
+      <h3>🧬 Profil du projet</h3>
+      <div class="field"><label>Taille</label>${seg("taille", Object.entries(TAILLES).map(([k, X]) => [k, `${X.emoji} ${X.court}`]))}
+        ${sg.taille && sg.taille !== P.taille ? `<div class="aide">💡 D'après les repères (${sg.C.map(c => c.lib).join(", ")}), ce projet ressemble plutôt à un <b>${TAILLES[sg.taille].nom.toLowerCase()}</b>.</div>` : ""}</div>
+      <div class="field"><label>Approche</label>${seg("approche", [...Object.entries(APPROCHES).map(([k, X]) => [k, `${X.emoji} ${X.nom}`]), ["", "Non précisée"]])}
+        ${P.approche === "make" ? `<label class="type-row"><input type="checkbox" data-act="prf-presta" ${P.presta ? "checked" : ""}><span>🤝 Réalisé par un prestataire</span></label>` : ""}</div>
+      <div class="two"><div class="field"><label>Équipe projet</label>${seg("equipe", [["petite", "≤ 5"], ["grande", "> 5"]])}</div><div class="field"><label>Métiers concernés</label>${seg("metiers", [["un", "Un seul"], ["plusieurs", "Plusieurs"]])}</div></div>
+      ${att.length ? `<div class="field"><label>Interlocuteurs attendus</label><div class="pr-att">${att.map(a => `<span class="${a.ok ? "ok" : ""}" title="${a.ok ? "Présent parmi les interlocuteurs" : "À ajouter aux interlocuteurs"}">${a.ok ? "✓" : "○"} ${esc(a.lib)}</span>`).join("")}</div></div>` : ""}
+      <div class="field"><label>Pages affichées</label>
+        <label class="type-row"><input type="checkbox" data-act="set-opt" data-id="budget" ${opt(p, "budget") ? "checked" : ""}><span>💶 Budget</span></label>
+        <label class="type-row"><input type="checkbox" data-act="set-opt" data-id="charge" ${opt(p, "charge") ? "checked" : ""}><span>📊 Charge des parties prenantes</span></label>
+        ${MASQUABLES.map(([id, lib]) => `<label class="type-row"><input type="checkbox" data-act="prf-masque" data-id="${id}" ${masque(p, id) ? "" : "checked"}><span>${lib}</span></label>`).join("")}
+        <div class="aide">Masquer une page ne supprime rien.${estBuy(p) && !opt(p, "budget") ? " 💡 En buy, le budget suit aussi les licences et rappelle les renouvellements de contrat." : ""}</div></div>
+      <span class="link" data-act="prf-adapter" style="font-size:.85rem">🧬 Revoir les adaptations proposées pour ce profil</span>
+    </section>`;
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act^='prf-']"); if (!el) return;
+    const p = proj(); if (!p) return; const P = profilDe(p); const { act, id, k } = el.dataset;
+    if (act === "prf-completer") ouvrirProfil(p);
+    else if (act === "prf-plustard") { ui.prPlusTard = { ...(ui.prPlusTard || {}), [p.id]: true }; render(); }
+    else if (act === "prf-adapter") proposerAdaptations(p);
+    else if (act === "prf-set") {
+      if ((P[k] || "") === id) return;
+      P[k] = id; if (k === "approche" && id !== "make") P.presta = false;
+      if (k === "taille" || k === "approche") { P.aCompleter = false; save(); proposerAdaptations(p, { tailleChangee: k === "taille" }); } else { save(); render(); }
+    }
+  });
+  document.addEventListener("change", e => {
+    const el = e.target; if (!el.dataset?.act?.startsWith("prf-")) return;
+    const p = proj(); if (!p) return;
+    if (el.dataset.act === "prf-presta") { profilDe(p).presta = el.checked; profilDe(p).aCompleter = false; save(); proposerAdaptations(p, { tailleChangee: false }); }
+    else if (el.dataset.act === "prf-masque") { const id = el.dataset.id; p.masques = el.checked ? (p.masques || []).filter(x => x !== id) : [...new Set([...(p.masques || []), id])]; save(); render(); toast(el.checked ? "Page affichée" : "Page masquée (les données sont conservées)"); }
+  });
+
+  // ─── Go / No-Go selon le profil
+  // 4e élément de CRITERES_GNG : « p » = gardé pour un petit projet ; « make » / « buy » = selon l'approche ; « nobuy » = pas pour du buy pur
+  function criteresGNG(p) {
+    const petit = estPetit(p), a = approcheDe(p);
+    return CRITERES_GNG.filter(([, , , t = ""]) => {
+      const T = t.split(" ");
+      if (petit && !T.includes("p")) return false;
+      if (T.includes("make") && !estMake(p)) return false;
+      if (T.includes("buy") && !estBuy(p)) return false;
+      if (T.includes("nobuy") && a === "buy") return false;
+      return true;
+    });
+  }
+  function critGNG([cat, libelle, bloquant]) { return { id: uid(), cat, libelle, bloquant, statut: "", commentaire: "" }; }
+
+  // ─── Coach : 3 ou 4 pas par étape pour un petit projet, pas propres au make ou au buy
+  const COACH_PETIT = { cadrage: ["objectifs", "perimetre", "risques", "note"], contrat: ["cahier", "grille", "choix", "contrat"], conception: ["specs", "valide", "backlog"], realisation: ["risques", "actions", "flash", "demo"], recette: ["plan", "pv", "verdict"], deploiement: ["mep", "doc", "annonce"], cloture: ["retex", "bilan", "actions", "merci"] };
+  function coachPas(p, e) {
+    const C = COACH[e.id]; if (!C) return [];
+    let L = C.pas.filter(x => !x[4] || (x[4] === "make" ? estMake(p) : x[4] === "buy" ? estBuy(p) : true));
+    if (estPetit(p) && COACH_PETIT[e.id]) L = COACH_PETIT[e.id].map(k => L.find(x => x[0] === k)).filter(Boolean).map(x => x[0] === "flash" ? [x[0], x[1].replace("chaque semaine", "toutes les 2 semaines"), ...x.slice(2)] : x);
+    return L;
+  }
+
+  // ─── Templates : versions courtes pour un petit projet, livrables make / buy
+  function tplEtape(p, e) {
+    let L = e.tpl.slice();
+    if (estPetit(p)) L = L.map(id => ({ cadrage: "cadrage-court", "pv-recette": "pv-simple", cloture: "bilan-court" }[id] || id)).filter(id => id !== "raci");
+    if (e.id === "contrat") L = estBuy(p) ? ["cdc", "offres", "nda", "sla"] : ["cdc", "offres", "nda"];
+    if (e.id === "conception" && estMake(p)) L.push("archi");
+    if (["deploiement", "recettemep"].includes(e.id) && estMake(p)) L.push("exploit");
+    return [...new Set(L)];
+  }
+
+  // ─── Risques typiques selon l'approche (catalogue)
+  const RISQUES_APPROCHE = {
+    make: ["Accumulation de dette technique", "Compétences rares sur la technologie retenue", "Performances insuffisantes", "Cyberattaque / intrusion", "Exigences non fonctionnelles oubliées", "Documentation absente ou obsolète"],
+    buy: ["Dépendance forte à un éditeur (vendor lock-in)", "Réversibilité non prévue", "Hébergement des données hors UE (SaaS)", "Roadmap de l'éditeur divergente", "Coûts récurrents des licences sous-estimés", "Paramétrage poussé vers le spécifique", "Défaillance d'un fournisseur"],
+  };
+  function blocRisquesApproche(p) {
+    const a = approcheDe(p); if (!a) return "";
+    const titres = [...(estMake(p) ? RISQUES_APPROCHE.make : []), ...(estBuy(p) ? RISQUES_APPROCHE.buy : [])];
+    const deja = new Set(p.risques.map(r => r.refId));
+    const L = titres.map(t => window.CATALOGUE.find(r => r.titre === t)).filter(r => r && !deja.has(r.id));
+    if (!L.length) return "";
+    const A = APPROCHES[a];
+    if (!ui.raOuvert) return `<div class="rr-bloc rr-ferme" data-act="ra-ouvrir"><b>${A.emoji} ${L.length} risque${L.length > 1 ? "s" : ""} typique${L.length > 1 ? "s" : ""} d'un projet ${A.nom}</b><span class="spacer"></span><span class="link">Voir →</span></div>`;
+    return `<div class="rr-bloc">
+      <div class="row" style="margin-bottom:6px"><b>${A.emoji} Risques typiques d'un projet ${A.nom}</b><span class="pill soft">${L.length}</span><span class="spacer"></span><span class="link" data-act="ra-ouvrir">Réduire</span></div>
+      ${L.map(r => `<div class="rr-item"><span title="${esc(CAT[r.cat].nom)}">${CAT[r.cat].emoji}</span><div style="flex:1;min-width:0"><b>${esc(r.titre)}</b><div class="muted" style="font-size:.8rem">${esc(r.description)}</div></div>
+        <button class="btn small" data-act="ra-ajout" data-id="${r.id}">＋ Ajouter</button></div>`).join("")}
+    </div>`;
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act='ra-ouvrir'], [data-act='ra-ajout']"); if (!el) return;
+    if (el.dataset.act === "ra-ouvrir") ui.raOuvert = !ui.raOuvert; else ajouterDepuisRef(el.dataset.id);
+    render();
+  });
+
+  // ═══════════════ Contrats et licences à renouveler (onglet Budget)
+  const PREAVIS_DEF = 30;
+  const TYPES_RENOUV = { licence: ["💿", "Licence / abonnement"], contrat: ["📜", "Contrat (maintenance, support, prestation)"], autre: ["📦", "Autre"] };
+  function renouvDe(p) { p.renouvellements = p.renouvellements || []; return p.renouvellements; }
+  function etatRenouv(x, t = today()) {
+    if (x.arrete) return { k: "arrete", lib: "Non renouvelé", cls: "soft" };
+    if (!x.echeance) return { k: "sans", lib: "Échéance à saisir", cls: "soft" };
+    const j = diffJ(t, x.echeance);
+    if (j < 0) return { k: "echu", lib: `Échu depuis ${-j} j`, cls: "danger", j };
+    if (j <= (x.preavis === "" || x.preavis == null ? PREAVIS_DEF : num(x.preavis))) return { k: "bientot", lib: `Échéance dans ${j} j`, cls: "warn", j };
+    return { k: "ok", lib: "À jour", cls: "ok", j };
+  }
+  const renouvAFaire = p => renouvDe(p).filter(x => ["echu", "bientot"].includes(etatRenouv(x).k));
+  function blocRenouvellements(p) {
+    const L = renouvDe(p).slice().sort((a, b) => (a.echeance || "9").localeCompare(b.echeance || "9"));
+    return `<section class="panel" style="margin-bottom:16px" data-pli="bu-renouv" ${L.length || estBuy(p) ? "data-pli-ouvert" : ""}>
+      <div class="row" style="margin-bottom:6px"><h3 style="margin:0">🔁 Contrats et licences à renouveler</h3><span class="spacer"></span><button class="btn small ghost" data-act="rn-ajout">＋ Contrat ou licence</button></div>
+      <p class="aide-i muted" style="font-size:.85rem;margin:0 0 8px">Un rappel apparaît dans « À faire aujourd'hui » un mois avant l'échéance (délai réglable) : le temps de décider s'il faut renouveler, renégocier ou arrêter.</p>
+      ${L.length ? `<div class="rn-liste">${L.map(x => { const e = etatRenouv(x); const T = TYPES_RENOUV[x.type] || TYPES_RENOUV.autre; return `<div class="rn-ligne clic" data-act="rn-ouvrir" data-id="${x.id}"><span class="rn-ic">${T[0]}</span>
+        <div style="flex:1;min-width:0"><b>${esc(x.libelle)}</b><div class="muted" style="font-size:.8rem">${[x.fournisseur && esc(x.fournisseur), x.echeance && `échéance le ${fmtDate(x.echeance)}`, `rappel ${x.preavis === "" || x.preavis == null ? PREAVIS_DEF : num(x.preavis)} j avant`, x.montant && `${esc(x.montant)} ${UNITES[budgetDe(p).unite] || ""} par an`].filter(Boolean).join(" · ")}</div></div>
+        <span class="pill ${e.cls}">${e.lib}</span>${["echu", "bientot"].includes(e.k) ? `<button class="btn small" data-act="rn-renouvele" data-id="${x.id}">✅ Renouvelé</button>` : ""}</div>`; }).join("")}</div>`
+        : `<p class="muted" style="margin:0">Aucun contrat ni licence suivi.${estBuy(p) ? " En buy, pense aux licences ou à l'abonnement, au contrat de maintenance et au contrat de l'intégrateur." : ""}</p>`}
+    </section>`;
+  }
+  function ouvrirRenouv(p, id) {
+    const x = id ? renouvDe(p).find(y => y.id === id) : null; if (id && !x) return;
+    openModal(`
+      <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">🔁 ${x ? "Contrat ou licence" : "Nouveau contrat ou licence"}</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">
+        <div class="two"><div class="field"><label>Libellé *</label><input type="text" id="rnLib" value="${esc(x?.libelle || "")}" placeholder="Ex : Abonnement SaaS, contrat de maintenance…"></div>
+          <div class="field"><label>Type</label><select id="rnType">${Object.entries(TYPES_RENOUV).map(([k, [e, l]]) => `<option value="${k}" ${(x?.type || (estBuy(p) ? "licence" : "contrat")) === k ? "selected" : ""}>${e} ${l}</option>`).join("")}</select></div></div>
+        <div class="two"><div class="field"><label>Fournisseur</label><input type="text" id="rnFour" value="${esc(x?.fournisseur || "")}" placeholder="Éditeur, intégrateur…"></div>
+          <div class="field"><label>Montant annuel (${UNITES[budgetDe(p).unite] || "k€"})</label><input type="text" id="rnMont" value="${esc(x?.montant || "")}" inputmode="decimal"></div></div>
+        <div class="two"><div class="field"><label>Échéance *</label><input type="date" id="rnEch" value="${esc(x?.echeance || "")}"></div>
+          <div class="field"><label>Rappel (jours avant l'échéance)</label><input type="number" min="0" id="rnPre" value="${esc(x?.preavis ?? PREAVIS_DEF)}"><div class="aide">Pense au préavis de résiliation du contrat : le rappel doit tomber avant.</div></div></div>
+        <div class="field"><label>Notes</label><textarea id="rnNotes" placeholder="Conditions de renouvellement, préavis, contact…">${esc(x?.notes || "")}</textarea></div>
+        ${x ? `<label class="type-row"><input type="checkbox" id="rnArr" ${x.arrete ? "checked" : ""}><span>⏹️ Ne pas renouveler (plus de rappel)</span></label>` : ""}
+        ${x?.historique?.length ? `<div class="field"><label>Renouvellements</label>${x.historique.slice().reverse().map(h => `<div class="kv"><span>${fmtDate(h.le)} : ${fmtDate(h.ancienne)} → ${fmtDate(h.nouvelle)}</span><span class="muted">${esc(h.commentaire || "")}</span></div>`).join("")}</div>` : ""}
+      </div>
+      <div class="modal-foot">${x ? `<button class="btn danger" id="rnDel">🗑️ Supprimer</button>` : "<span></span>"}<div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="rnOk">${x ? "Enregistrer" : "Ajouter"}</button></div></div>`);
+    $("#rnOk").onclick = () => {
+      const libelle = $("#rnLib").value.trim(); if (!libelle) { $("#rnLib").focus(); toast("✋ Donne un libellé"); return; }
+      if (!$("#rnEch").value) { $("#rnEch").focus(); toast("✋ Indique l'échéance"); return; }
+      const v = { libelle, type: $("#rnType").value, fournisseur: $("#rnFour").value.trim(), montant: $("#rnMont").value.trim(), echeance: $("#rnEch").value, preavis: $("#rnPre").value === "" ? PREAVIS_DEF : num($("#rnPre").value), notes: $("#rnNotes").value, arrete: !!$("#rnArr")?.checked };
+      if (x) Object.assign(x, v); else renouvDe(p).push({ id: uid(), ...v, historique: [] });
+      save(); closeModal(); render(); toast(x ? "✅ Enregistré" : "🔁 Ajouté : rappel avant l'échéance");
+    };
+    $("#rnDel")?.addEventListener("click", () => { if (!confirm(`Supprimer « ${x.libelle} » ?`)) return; p.renouvellements = renouvDe(p).filter(y => y !== x); save(); closeModal(); render(); toast("🗑️ Supprimé"); });
+  }
+  function ouvrirRenouvele(p, id) {
+    const x = renouvDe(p).find(y => y.id === id); if (!x) return;
+    openModal(`
+      <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">✅ Renouvelé : ${esc(x.libelle)}</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">
+        <div class="two"><div class="field"><label>Nouvelle échéance</label><input type="date" id="rvEch" value="${esc(addMois(x.echeance || today(), 12))}"></div>
+          <div class="field"><label>Montant annuel (${UNITES[budgetDe(p).unite] || "k€"})</label><input type="text" id="rvMont" value="${esc(x.montant || "")}" inputmode="decimal"></div></div>
+        <div class="field"><label>Commentaire</label><input type="text" id="rvCom" placeholder="Ex : renégocié -10 %, passage à 50 utilisateurs…"></div>
+      </div>
+      <div class="modal-foot"><span></span><div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="rvOk">Enregistrer</button></div></div>`);
+    $("#rvOk").onclick = () => {
+      const n = $("#rvEch").value; if (!n) { toast("✋ Indique la nouvelle échéance"); return; }
+      x.historique = x.historique || []; x.historique.push({ le: today(), ancienne: x.echeance, nouvelle: n, commentaire: $("#rvCom").value.trim() });
+      x.echeance = n; x.montant = $("#rvMont").value.trim(); x.arrete = false;
+      save(); closeModal(); render(); toast(`🔁 Prochaine échéance : ${fmtDate(n)}`);
+    };
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act^='rn-']"); if (!el) return;
+    const p = proj(); if (!p) return; e.stopPropagation();
+    if (el.dataset.act === "rn-ajout") ouvrirRenouv(p);
+    else if (el.dataset.act === "rn-ouvrir") ouvrirRenouv(p, el.dataset.id);
+    else if (el.dataset.act === "rn-renouvele") ouvrirRenouvele(p, el.dataset.id);
+  });
+
+  // ═══════════════ Grille de choix de la solution (buy, mixte, ou make par un prestataire)
+  const CRITERES_CHOIX = [["Couverture fonctionnelle", 30], ["Adéquation technique (intégration, sécurité)", 20], ["Coût total sur 3 ans", 25], ["Solidité de l'éditeur ou du prestataire", 15], ["Réversibilité", 10]];
+  function choixDe(p) {
+    if (!p.choix) p.choix = { criteres: CRITERES_CHOIX.map(([nom, poids]) => ({ id: uid(), nom, poids })), solutions: [], retenue: "", decisionId: "" };
+    return p.choix;
+  }
+  const noteVide = v => v === undefined || v === null || v === "";
+  function scoresChoix(p) {
+    const C = choixDe(p); const tot = C.criteres.reduce((n, c) => n + num(c.poids), 0);
+    const L = C.solutions.map(s => {
+      const nb = C.criteres.filter(c => !noteVide(s.notes?.[c.id])).length;
+      const score = tot ? C.criteres.reduce((n, c) => n + num(c.poids) * num(s.notes?.[c.id]) / 5, 0) / tot * 100 : 0;
+      return { s, score, nb, complet: nb === C.criteres.length };
+    });
+    const tri = L.slice().sort((a, b) => b.score - a.score); tri.forEach((x, i) => { x.rang = i + 1; });
+    return { L, tri, tot };
+  }
+  const medaille = r => ["🥇", "🥈", "🥉"][r - 1] || `${r}e`;
+  function grilleChoix(p, lecture) {
+    const C = choixDe(p); const { L, tot } = scoresChoix(p); const ret = C.retenue;
+    const cl = s => s.id === ret ? "gc-ret" : "";
+    return `<div class="gc-wrap"><table class="gc-table">
+      <thead><tr><th>Critère</th><th class="gc-poids">Poids</th>${L.map(x => `<th class="${cl(x.s)}">${lecture ? esc(x.s.nom || "Solution") : `<div class="row" style="flex-wrap:nowrap;gap:4px"><input class="inp" data-gc-sol="${x.s.id}" data-gcf="nom" value="${esc(x.s.nom)}" placeholder="Solution"><button class="x-btn" data-act="gc-suppr-sol" data-id="${x.s.id}" title="Retirer cette solution">✕</button></div>`}</th>`).join("")}</tr></thead>
+      <tbody>${C.criteres.map(c => `<tr><td>${lecture ? esc(c.nom) : `<div class="row" style="flex-wrap:nowrap;gap:4px"><input class="inp" data-gc-crit="${c.id}" data-gcf="nom" value="${esc(c.nom)}"><button class="x-btn" data-act="gc-suppr-crit" data-id="${c.id}" title="Retirer ce critère">✕</button></div>`}</td>
+        <td class="gc-poids">${lecture ? `${num(c.poids)} %` : `<input class="inp num" data-gc-crit="${c.id}" data-gcf="poids" value="${esc(c.poids)}" inputmode="decimal">`}</td>
+        ${L.map(x => { const v = x.s.notes?.[c.id]; return `<td class="${cl(x.s)}">${lecture ? (noteVide(v) ? "–" : `<span class="gc-n n${v}">${v}</span>`) : `<select class="inp gc-note n${noteVide(v) ? "" : v}" data-gc-note="${x.s.id}" data-c="${c.id}"><option value="">–</option>${[0, 1, 2, 3, 4, 5].map(n => `<option value="${n}" ${!noteVide(v) && +v === n ? "selected" : ""}>${n}</option>`).join("")}</select>`}</td>`; }).join("")}</tr>`).join("")}</tbody>
+      <tfoot><tr><td><b>Score pondéré</b>${Math.round(tot) !== 100 ? `<div class="txt-danger" style="font-size:.75rem;font-weight:400">poids total : ${Math.round(tot)} % (100 % conseillé)</div>` : ""}</td><td></td>
+        ${L.map(x => `<td class="${cl(x.s)}"><b class="gc-score">${Math.round(x.score)}</b><span class="muted"> / 100</span><div class="gc-rang">${medaille(x.rang)}${x.s.id === ret ? " ✅ retenue" : ""}</div>${!x.complet ? `<div class="muted" style="font-size:.72rem">${x.nb} / ${C.criteres.length} notés</div>` : ""}</td>`).join("")}</tr></tfoot>
+    </table></div>`;
+  }
+  function vueChoix(p) {
+    const C = choixDe(p); const ret = C.solutions.find(s => s.id === C.retenue); const dec = p.decisions.find(d => d.id === C.decisionId);
+    return `<div class="toolbar"><h2 style="margin:0">🧮 Choix de la solution</h2><span class="muted">grille pondérée, notes de 0 à 5</span><span class="spacer"></span>
+        <button class="btn ghost small" data-act="gc-crit">＋ Critère</button><button class="btn ghost small" data-act="gc-sol">＋ Solution</button>
+        ${C.solutions.length ? `<button class="btn small" data-act="gc-acter">⚖️ Acter le choix</button>` : ""}</div>
+      ${ret ? `<div class="gc-acte">✅ Solution retenue : <b>${esc(ret.nom)}</b>${dec ? ` · décision du ${fmtDate(dec.date)} · <span class="link" data-act="gc-decision">voir la décision →</span>` : ""}</div>` : ""}
+      <p class="aide-i muted" style="font-size:.86rem;margin-top:0">Note chaque solution (produit d'un éditeur, offre d'un prestataire) de 0 (pas du tout) à 5 (parfaitement) sur chaque critère. Le score tient compte des poids : la meilleure solution n'est pas forcément la moins chère.</p>
+      ${C.solutions.length ? `<section class="panel" style="margin-bottom:16px">${grilleChoix(p, false)}</section>
+        <section class="panel" data-pli="gc-comm" data-pli-ouvert><h3>📝 Points forts et points de vigilance</h3><div class="gc-comms">${C.solutions.map(s => `<div class="field"><label>${esc(s.nom || "Solution")}</label><textarea data-gc-sol="${s.id}" data-gcf="commentaire" placeholder="Points forts, points de vigilance, conditions négociées…">${esc(s.commentaire || "")}</textarea></div>`).join("")}</div></section>`
+        : `<div class="empty"><span class="big">🧮</span>Ajoute les solutions à comparer (au moins deux), puis note-les sur les 5 critères proposés, modifiables.<div style="margin-top:12px"><button class="btn" data-act="gc-sol">＋ Solution</button></div></div>`}`;
+  }
+  function acterChoix(p) {
+    const C = choixDe(p); const { tri } = scoresChoix(p); if (!tri.length) return;
+    let sel = C.retenue || tri[0].s.id;
+    const draw = () => {
+      const x = tri.find(y => y.s.id === sel);
+      openModal(`
+        <div class="modal-head" style="--c:#7b5ea7"><div class="row"><h2 style="margin:0">⚖️ Acter le choix de la solution</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+        <div class="modal-body">
+          <div class="field"><label>Solution retenue</label>${tri.map(y => `<label class="type-row"><input type="radio" name="gcSel" value="${y.s.id}" ${y.s.id === sel ? "checked" : ""}><span>${medaille(y.rang)} <b>${esc(y.s.nom || "Solution")}</b> <span class="muted">· ${Math.round(y.score)} / 100</span></span></label>`).join("")}</div>
+          ${x.rang > 1 ? `<div class="alert">Ce n'est pas la solution la mieux notée : explique pourquoi dans la justification.</div>` : ""}
+          <div class="field"><label>Justification</label><textarea id="gcJust" rows="4">${esc(`Grille de choix : ${tri.map(y => `${y.s.nom || "Solution"} ${Math.round(y.score)}/100`).join(", ")}.${x.s.commentaire ? `\n${x.s.commentaire}` : ""}`)}</textarea></div>
+          <div class="field"><label>Décideur</label><input type="text" id="gcQui" list="dlPersonnes" value="${esc(nomRole(p, "Sponsor"))}"></div>
+          <div class="aide">La décision est ajoutée au journal des décisions (statut « validée »).</div>
+        </div>
+        <div class="modal-foot"><span></span><div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="gcOk">⚖️ Acter</button></div></div>`);
+      $$("#modal [name=gcSel]").forEach(r => r.onchange = () => { sel = r.value; draw(); });
+      $("#gcOk").onclick = () => {
+        const s = C.solutions.find(y => y.id === sel);
+        const v = { titre: `Choix de la solution : ${s.nom || "solution retenue"}`, statut: "validee", date: today(), decideur: $("#gcQui").value.trim(), description: $("#gcJust").value };
+        let d = p.decisions.find(y => y.id === C.decisionId);
+        if (d) Object.assign(d, v); else { d = { id: uid(), instance: "", impacts: [], risques: [], creeLe: today(), ...v }; p.decisions.push(d); }
+        C.retenue = sel; C.decisionId = d.id; save(); closeModal(); render(); toast("⚖️ Choix acté dans le journal des décisions");
+      };
+    };
+    draw();
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act^='gc-']"); if (!el) return;
+    const p = proj(); if (!p) return; const C = choixDe(p); const id = el.dataset.id;
+    switch (el.dataset.act) {
+      case "gc-sol": C.solutions.push({ id: uid(), nom: `Solution ${String.fromCharCode(65 + C.solutions.length % 26)}`, notes: {}, commentaire: "" }); break;
+      case "gc-crit": C.criteres.push({ id: uid(), nom: "Nouveau critère", poids: 0 }); break;
+      case "gc-suppr-sol": { const s = C.solutions.find(x => x.id === id); if (!s || !confirm(`Retirer « ${s.nom} » de la grille ?`)) return; C.solutions = C.solutions.filter(x => x !== s); if (C.retenue === id) C.retenue = ""; break; }
+      case "gc-suppr-crit": { const c = C.criteres.find(x => x.id === id); if (!c || !confirm(`Retirer le critère « ${c.nom} » ?`)) return; C.criteres = C.criteres.filter(x => x !== c); break; }
+      case "gc-acter": acterChoix(p); return;
+      case "gc-decision": ouvrirDecision(C.decisionId); return;
+      default: return;
+    }
+    save(); render();
+  });
+  document.addEventListener("input", e => {
+    const el = e.target; const p = proj(); if (!p || !(el.dataset?.gcSol || el.dataset?.gcCrit) || el.dataset.gcf === "poids") return;
+    const C = choixDe(p);
+    const o = el.dataset.gcSol ? C.solutions.find(x => x.id === el.dataset.gcSol) : C.criteres.find(x => x.id === el.dataset.gcCrit);
+    if (o) { o[el.dataset.gcf] = el.value; save(); }
+  });
+  document.addEventListener("change", e => {
+    const el = e.target; const p = proj(); if (!p) return;
+    if (el.dataset?.gcNote) { const s = choixDe(p).solutions.find(x => x.id === el.dataset.gcNote); if (!s) return; s.notes = s.notes || {}; if (el.value === "") delete s.notes[el.dataset.c]; else s.notes[el.dataset.c] = +el.value; save(); render(); }
+    else if (el.dataset?.gcCrit && el.dataset.gcf === "poids") { const c = choixDe(p).criteres.find(x => x.id === el.dataset.gcCrit); if (!c) return; c.poids = el.value === "" ? 0 : num(el.value); save(); render(); }
+    else if (el.dataset?.gcSol && el.dataset.gcf === "nom") render();
+  });
+
+  // ─── Bilan de santé d'un petit projet : les contrôles essentiels 🔴 / 🟠, plus tous les conseils 🔵
+  const SANTE_ESSENTIELS = new Set(["tolerance", "toleranceProche", "sponsor", "objectifs", "jalonDepasse", "gonogo", "risqueSansAction", "revue", "probleme", "retard", "decisionAttente", "crCopil", "pasDeCopil", "depassement", "livRetard", "etapeRetard", "benefDefinis", "renouvellement"]);
+  const THEME_MODULE = { conduite: "conduite", backlog: "backlog" };
+  function controleApplicable(p, k) {
+    if (THEME_MODULE[k.theme] && !moduleActif(p, THEME_MODULE[k.theme])) return false;
+    if (estPetit(p) && k.niv !== "b" && !SANTE_ESSENTIELS.has(k.id)) return false;
+    return true;
+  }
+  // ─── Portefeuille : filtre par taille et par approche
+  const filtrePf = p => (!ui.pfTaille || profilDe(p).taille === ui.pfTaille) && (!ui.pfAppr || approcheDe(p) === ui.pfAppr);
+  function filtresPortefeuille() {
+    if (S.projets.length < 2 || ["frise", "rapport"].includes(ui.pfVue)) return "";
+    return `<select class="inp pf-filtre" data-pf-filtre="pfTaille" aria-label="Filtrer par taille"><option value="">Toutes tailles</option>${Object.entries(TAILLES).map(([k, X]) => `<option value="${k}" ${ui.pfTaille === k ? "selected" : ""}>${X.emoji} ${X.nom}s</option>`).join("")}</select>
+      <select class="inp pf-filtre" data-pf-filtre="pfAppr" aria-label="Filtrer par approche"><option value="">Make et buy</option>${Object.entries(APPROCHES).map(([k, X]) => `<option value="${k}" ${ui.pfAppr === k ? "selected" : ""}>${X.emoji} ${X.nom}</option>`).join("")}</select>`;
+  }
+  document.addEventListener("change", e => { const k = e.target.dataset?.pfFiltre; if (!k) return; ui[k] = e.target.value; render(); });
+
+  // ═══════════════════════════════════════════════════════════════
+  // ═══════════════ Journal de bord, mise en production, tests & anomalies, formation, MCO
+  // ═══════════════════════════════════════════════════════════════
+  const urlOk = u => { u = String(u || "").trim(); return !u ? "" : /^(https?:|mailto:)/i.test(u) ? u : "https://" + u; };
+  const lienExt = (u, txt) => u ? `<a href="${esc(urlOk(u))}" target="_blank" rel="noopener">${esc(txt || u)} ↗</a>` : "";
+  function csvDl(p, nom, cols, rows) {
+    const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    telecharger(`${nom}-${nomFichier(p)}-${today()}.csv`, "﻿" + [cols.map(q).join(";"), ...rows.map(r => r.map(q).join(";"))].join("\n"), "text/csv;charset=utf-8");
+    toast("📊 Export CSV téléchargé");
+  }
+  const maintenantHM = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, "0")}h${String(d.getMinutes()).padStart(2, "0")}`; };
+  const fmtLong = d => d ? new Date(d + "T00:00").toLocaleDateString(localeTag(), { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "";
+  const texteHtml = s => esc(s || "").replace(/\n/g, "<br>");
+  const decalOuvres = (d, n) => { if (n >= 0) return n ? addOuvres(d, n) : d; let x = d, k = 0; while (n < 0 && k++ < 400) { x = addJ(x, -1); if (!nonOuvre(x)) n++; } return x; };
+  Object.assign(ui, { jnQ: "", jnEdit: null, vueQa: "tests", qaCamp: "", qaFiltre: "ouvertes", qaGrav: "", fmSel: null });
+
+  // ─────────────── 📓 Journal de bord : une note par jour, datée automatiquement
+  function journalDe(p) {
+    const t = today();
+    p.journal = (Array.isArray(p.journal) ? p.journal : []).filter(x => x.date === t || (x.texte || "").trim() || x.captures?.length);
+    return p.journal;
+  }
+  function noteDuJour(p, d = today()) {
+    const J = journalDe(p); let x = J.find(y => y.date === d);
+    if (!x) { x = { id: uid(), date: d, texte: "", captures: [], majLe: "" }; J.push(x); }
+    return x;
+  }
+  function vueJournalBord(p) {
+    const t = today(); const auj = noteDuJour(p); const q = (ui.jnQ || "").trim().toLowerCase();
+    const L = journalDe(p).filter(x => x.date !== t).sort((a, b) => b.date.localeCompare(a.date)).filter(x => !q || (x.texte || "").toLowerCase().includes(q) || fmtLong(x.date).includes(q));
+    const nb = journalDe(p).filter(x => (x.texte || "").trim()).length;
+    const entree = x => { const ed = ui.jnEdit === x.id;
+      return `<section class="panel jn-note"><div class="row"><h3 style="margin:0">${fmtLong(x.date).replace(/^./, c => c.toUpperCase())}</h3><span class="spacer"></span>
+          <button class="btn ghost small cp-tools" data-act="jn-edit" data-id="${x.id}">${ed ? "✓ Terminé" : "✏️ Modifier"}</button></div>
+        ${ed ? `<textarea class="inp jn-txt" rows="6" data-jn-txt="${x.id}" data-capt="${x.id}">${esc(x.texte)}</textarea>` : `<div class="jn-texte">${texteHtml(x.texte) || `<span class="muted">Captures seulement</span>`}</div>`}
+        ${ed || x.captures?.length ? zoneCaptures(x) : ""}</section>`; };
+    return `<div class="toolbar cp-tools"><h2 style="margin:0">📓 Journal de bord</h2><span class="muted">${nbTxt(nb, "jour noté", "jours notés")}</span><span class="spacer"></span>
+        <input class="inp jn-q" type="search" data-jn-q placeholder="🔍 Chercher dans le journal" value="${esc(ui.jnQ || "")}">
+        <button class="btn ghost small" data-act="jn-autre">＋ Autre date</button><button class="btn ghost small" data-act="jn-export">⬇️ Exporter</button><button class="btn small" data-act="capture">⛶ Mode capture</button></div>
+      <p class="aide-i">Ta mémoire du projet : ce qui s'est passé dans la journée, un appel du sponsor, une information de couloir, un engagement pris à l'oral. Une note par jour, datée automatiquement et enregistrée au fil de la frappe. Tu peux y coller des captures d'écran.</p>
+      <section class="panel jn-auj"><div class="row"><h3 style="margin:0">✍️ Aujourd'hui · ${fmtLong(t)}</h3><span class="spacer"></span>
+          <button class="btn ghost small cp-tools" data-act="jn-heure" data-id="${auj.id}" title="Commencer une ligne par l'heure">🕒 Horodater</button></div>
+        <textarea class="inp jn-txt" rows="7" data-jn-txt="${auj.id}" data-capt="${auj.id}" placeholder="Ce qui s'est passé aujourd'hui sur le projet…">${esc(auj.texte)}</textarea>${zoneCaptures(auj)}</section>
+      ${L.length ? L.map(entree).join("") : `<p class="muted" style="text-align:center">${q ? "Aucune note ne correspond à la recherche." : "Les notes des jours précédents s'afficheront ici."}</p>`}`;
+  }
+  function ouvrirNoteAutreDate(p) {
+    openModal(`
+      <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">📓 Note pour une autre date</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body"><div class="field"><label>Date</label><input type="date" id="jnDate" value="${addJ(today(), -1)}"></div>
+        <div class="field"><label>Note</label><textarea id="jnTxt" rows="6" placeholder="Ce qui s'est passé ce jour-là…"></textarea></div>
+        <div class="aide">S'il existe déjà une note à cette date, le texte est ajouté à la suite.</div></div>
+      <div class="modal-foot"><span></span><div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="jnOk">Ajouter</button></div></div>`);
+    $("#jnOk").onclick = () => {
+      const d = $("#jnDate").value, txt = $("#jnTxt").value.trim(); if (!d || !txt) { toast("✋ Indique la date et la note"); return; }
+      const x = noteDuJour(p, d); x.texte = [x.texte, txt].filter(s => (s || "").trim()).join("\n"); x.majLe = new Date().toISOString(); save(); closeModal(); toast(`📓 Note du ${fmtDate(d)} enregistrée`);
+    };
+  }
+  function exporterJournal(p) {
+    const L = journalDe(p).filter(x => (x.texte || "").trim()).sort((a, b) => a.date.localeCompare(b.date));
+    if (!L.length) { toast("Le journal est vide"); return; }
+    const txt = [`Journal de bord · ${p.nom}`, "", ...L.flatMap(x => [`── ${fmtLong(x.date)} ──`, x.texte.trim(), ""])].join("\n");
+    telecharger(`journal-${nomFichier(p)}-${today()}.txt`, "﻿" + txt, "text/plain;charset=utf-8"); toast("⬇️ Journal exporté");
+  }
+
+  // ─────────────── 🚀 Plan de mise en production : fenêtre, intervenants, déroulé heure par heure
+  function mepDe(p) {
+    const M = p.mep = p.mep || {};
+    M.intervenants = M.intervenants || []; M.taches = M.taches || [];
+    ["jalonId", "debut", "fin", "nonRetour", "hypercareFin", "retour", "comm"].forEach(k => { if (M[k] == null) M[k] = ""; });
+    return M;
+  }
+  const jalonDeMep = p => { const M = mepDe(p); return (M.jalonId && p.planning?.jalons?.find(j => j.id === M.jalonId)) || jalonMEP(p); };
+  const STATUTS_MEP = { "": ["⚪", "À faire"], encours: ["⏳", "En cours"], fait: ["✅", "Fait"], ko: ["❌", "Problème"] };
+  const tachesMep = M => M.taches.slice().sort((a, b) => (a.date || "9").localeCompare(b.date || "9") || heureOk(a.heure).localeCompare(heureOk(b.heure)));
+  const nomInterv = (M, id) => M.intervenants.find(x => x.id === id)?.nom || "";
+  // [jours ouvrés par rapport au jour J, heure, durée (min), tâche, point de décision ?]
+  const DEROULE_TYPE = [
+    [-10, "09:00", 30, "Geler les changements (code, paramétrage) jusqu'à la bascule"],
+    [-5, "10:00", 30, "Envoyer la communication de mise en production aux utilisateurs"],
+    [-3, "14:00", 120, "Répétition de la bascule (à blanc), vérification des accès de production"],
+    [-1, "17:00", 60, "Sauvegarde complète de l'existant"],
+    [0, "08:00", 15, "Go final : équipe présente, prérequis vérifiés", true],
+    [0, "08:30", 30, "Mise en maintenance de l'ancien système, message aux utilisateurs"],
+    [0, "09:00", 120, "Déploiement de la nouvelle version"],
+    [0, "11:00", 120, "Reprise des données et contrôles de réconciliation"],
+    [0, "13:30", 60, "Tests de vérification par l'équipe projet"],
+    [0, "14:30", 15, "Point de non-retour : on ouvre ou on revient en arrière ?", true],
+    [0, "15:00", 90, "Tests par les utilisateurs clés"],
+    [0, "17:00", 30, "Ouverture aux utilisateurs et communication de lancement"],
+    [1, "09:00", 30, "Point hypercare quotidien : incidents, questions, décisions"],
+    [5, "16:00", 60, "Bilan de la première semaine"],
+  ];
+  function vueMep(p) {
+    const M = mepDe(p); const j = jalonDeMep(p); const J = j?.date || ""; const t = today(); const T = tachesMep(M);
+    const V = p.gonogo?.verdict ? VERDICTS_GNG[p.gonogo.verdict.v] : null;
+    const nbF = T.filter(x => x.statut === "fait").length, nbKo = T.filter(x => x.statut === "ko").length;
+    const optI = sel => `<option value="">—</option>${M.intervenants.map(x => `<option value="${x.id}" ${x.id === sel ? "selected" : ""}>${esc(x.nom || "?")}</option>`).join("")}`;
+    const ligne = x => `<tr class="${x.decision ? "mep-dec" : ""} ${x.date === t ? "mep-auj" : ""} ${x.statut === "fait" ? "mep-fait" : ""}">
+        <td><input type="date" class="inp" data-mept="${x.id}" data-k="date" value="${esc(x.date)}"></td>
+        <td><input class="inp mep-h" data-mept="${x.id}" data-k="heure" value="${esc(x.heure)}" placeholder="09:00"></td>
+        <td><input class="inp mep-d" data-mept="${x.id}" data-k="duree" value="${esc(x.duree)}" inputmode="numeric" title="Durée en minutes"></td>
+        <td><div class="row" style="flex-wrap:nowrap;gap:4px">${x.decision ? `<span title="Point de décision">🚦</span>` : ""}<input class="inp" data-mept="${x.id}" data-k="lib" value="${esc(x.lib)}" placeholder="Tâche"></div></td>
+        <td><select class="inp" data-mept="${x.id}" data-k="qui">${optI(x.qui)}</select></td>
+        <td class="mep-st">${Object.entries(STATUTS_MEP).map(([k, [e, l]]) => `<button class="chip ${(x.statut || "") === k ? "on" : ""}" data-act="mep-st" data-id="${x.id}" data-v="${k}" title="${l}">${e}</button>`).join("")}</td>
+        <td><input class="inp" data-mept="${x.id}" data-k="com" value="${esc(x.com || "")}" placeholder="Commentaire"></td>
+        <td class="cp-tools"><button class="x-btn" data-act="mep-suppr" data-id="${x.id}" title="Supprimer">✕</button></td></tr>`;
+    const groupes = J ? [["⏮️ Avant la bascule", T.filter(x => x.date && x.date < J)], [`🚀 Jour J · ${fmtLong(J)}`, T.filter(x => x.date === J || !x.date)], ["🛟 Après : hypercare", T.filter(x => x.date > J)]] : [["Déroulé", T]];
+    const champ = (k, lib, type = "datetime-local", aide = "") => `<div class="field"><label>${lib}</label><input class="inp" type="${type}" data-mepf="${k}" value="${esc(M[k])}">${aide ? `<div class="aide">${aide}</div>` : ""}</div>`;
+    const J_ = J ? diffJ(t, J) : null;
+    return `<div class="toolbar cp-tools"><h2 style="margin:0">🚀 Plan de mise en production</h2>
+        <select class="inp" style="max-width:280px" data-mepf="jalonId" title="Jalon de mise en production"><option value="">${j ? `◆ ${esc(j.nom)} (détecté)` : "Choisir le jalon de mise en production"}</option>${(p.planning?.jalons || []).filter(x => x.date).map(x => `<option value="${x.id}" ${x.id === M.jalonId ? "selected" : ""}>◆ ${esc(x.nom)} · ${fmtJM(x.date)}</option>`).join("")}</select>
+        ${V ? `<span class="pill ${V.cls}">${V.emoji} ${V.nom}</span>` : `<span class="pill soft clic" data-act="pl-vue" data-id="gonogo">🚦 Go / No-Go à prononcer</span>`}
+        <span class="spacer"></span><button class="btn ghost small" data-act="tpl-apercu" data-id="mep">🧩 Template</button><button class="btn ghost small" data-act="mep-imprimer">🖨️ Imprimer</button><button class="btn ghost small" data-act="mep-csv">📊 CSV</button><button class="btn small" data-act="capture">⛶ Mode capture</button></div>
+      <p class="aide-i">Le Go / No-Go dit « on y va » ; ce plan dit comment : qui fait quoi, à quelle heure, le point de non-retour et le retour arrière. Le jour J, coche les étapes au fur et à mesure : elles apparaissent aussi dans « À faire aujourd'hui ».</p>
+      <div class="mini-kpis mep-kpis"><div><b>${J ? (J_ > 0 ? `J-${J_}` : J_ === 0 ? "Jour J" : `J+${-J_}`) : "—"}</b><span>${J ? fmtDate(J) : "pas de date de mise en production"}</span></div>
+        <div><b>${nbF} / ${T.length}</b><span>étapes faites</span></div><div class="${nbKo ? "danger" : ""}"><b>${nbKo}</b><span>problème${pl_(nbKo)}</span></div>
+        <div><b>${M.intervenants.length}</b><span>intervenant${pl_(M.intervenants.length)}${M.intervenants.some(x => x.astreinte) ? ` · ${M.intervenants.filter(x => x.astreinte).length} d'astreinte` : ""}</span></div></div>
+      <section class="panel"><h3>🕒 Fenêtre de bascule</h3><div class="mep-fenetre">${champ("debut", "Début de la bascule")}${champ("nonRetour", "Point de non-retour", "datetime-local", "Après ce moment, on ne revient plus en arrière.")}${champ("fin", "Fin prévue (ouverture aux utilisateurs)")}${champ("hypercareFin", "Fin de l'hypercare", "date", "Support renforcé après l'ouverture.")}</div></section>
+      <section class="panel"><div class="row" style="margin-bottom:8px"><h3 style="margin:0">👥 Intervenants</h3><span class="spacer"></span>
+          <button class="btn ghost small cp-tools" data-act="mep-equipe">＋ Depuis l'équipe projet</button><button class="btn ghost small cp-tools" data-act="mep-interv">＋ Intervenant</button></div>
+        ${M.intervenants.length ? `<div class="l8-scroll"><table class="l8-table"><thead><tr><th>Nom</th><th>Rôle pendant la bascule</th><th>Organisation</th><th>Téléphone</th><th>E-mail</th><th title="Joignable en dehors des heures ouvrées">Astreinte</th><th></th></tr></thead><tbody>
+          ${M.intervenants.map(x => `<tr>${["nom", "role", "orga", "tel", "email"].map(k => `<td><input class="inp" data-mepi="${x.id}" data-k="${k}" value="${esc(x[k] || "")}"${k === "nom" ? ` list="dlPersonnes"` : ""}></td>`).join("")}
+            <td style="text-align:center"><input type="checkbox" data-mepi="${x.id}" data-k="astreinte" ${x.astreinte ? "checked" : ""}></td><td class="cp-tools"><button class="x-btn" data-act="mep-interv-suppr" data-id="${x.id}" title="Retirer">✕</button></td></tr>`).join("")}</tbody></table></div>`
+          : `<p class="muted" style="margin:0">Qui est mobilisé pour la bascule : équipe projet, éditeur, exploitation, utilisateurs clés pour les tests, support.</p>`}</section>
+      <section class="panel"><div class="row" style="margin-bottom:8px"><h3 style="margin:0">📋 Déroulé heure par heure</h3><span class="spacer"></span>
+          ${J && !T.length ? `<button class="btn small cp-tools" data-act="mep-type">✨ Partir d'un déroulé type</button>` : ""}<button class="btn ghost small cp-tools" data-act="mep-tache" data-dec="1">＋ Point de décision</button><button class="btn ghost small cp-tools" data-act="mep-tache">＋ Étape</button></div>
+        ${T.length ? `<div class="l8-scroll"><table class="l8-table mep-table"><thead><tr><th>Date</th><th>Heure</th><th title="minutes">Durée</th><th>Étape</th><th>Qui</th><th>Statut</th><th>Commentaire</th><th></th></tr></thead>
+          ${groupes.filter(([, L]) => L.length).map(([nom, L]) => `<tbody><tr class="mep-groupe"><td colspan="8">${nom}</td></tr>${L.map(ligne).join("")}</tbody>`).join("")}</table></div>`
+          : `<p class="muted" style="margin:0">${J ? "Aucune étape pour l'instant : pars du déroulé type (14 étapes, du gel des changements au bilan de la première semaine) et adapte-le." : "Choisis d'abord le jalon de mise en production (en haut), ou ajoute les étapes une par une."}</p>`}</section>
+      <div class="two"><section class="panel"><h3>↩️ Retour arrière</h3><textarea class="inp" rows="5" data-mepf="retour" placeholder="Dans quels cas on revient en arrière, qui décide, comment (restauration de la sauvegarde, réactivation de l'ancien système), combien de temps ça prend.">${esc(M.retour)}</textarea></section>
+        <section class="panel"><h3>📣 Communication</h3><textarea class="inp" rows="5" data-mepf="comm" placeholder="Qui prévenir, quand, par quel canal : annonce aux utilisateurs, message de maintenance, message d'ouverture, contacts du support.">${esc(M.comm)}</textarea></section></div>`;
+  }
+  function htmlImpressionMep(p) {
+    const M = mepDe(p); const j = jalonDeMep(p);
+    const champ = (lib, v) => v ? `<p><b>${lib} :</b> ${esc(String(v).replace("T", " à "))}</p>` : "";
+    return `<h1>🚀 Plan de mise en production · ${esc(p.nom)}</h1>${j ? `<p><b>Mise en production :</b> ${esc(j.nom)} · ${fmtLong(j.date)}</p>` : ""}
+      ${champ("Début de la bascule", M.debut)}${champ("Point de non-retour", M.nonRetour)}${champ("Fin prévue", M.fin)}${M.hypercareFin ? champ("Fin de l'hypercare", fmtDate(M.hypercareFin)) : ""}
+      <h2>Intervenants</h2><table class="l8-table imp"><tr><th>Nom</th><th>Rôle</th><th>Organisation</th><th>Téléphone</th><th>E-mail</th><th>Astreinte</th></tr>${M.intervenants.map(x => `<tr><td>${esc(x.nom)}</td><td>${esc(x.role || "")}</td><td>${esc(x.orga || "")}</td><td>${esc(x.tel || "")}</td><td>${esc(x.email || "")}</td><td>${x.astreinte ? "oui" : ""}</td></tr>`).join("")}</table>
+      <h2>Déroulé</h2><table class="l8-table imp"><tr><th>Date</th><th>Heure</th><th>Durée</th><th>Étape</th><th>Qui</th><th>Fait</th></tr>${tachesMep(M).map(x => `<tr><td>${fmtJM(x.date)}</td><td>${esc(x.heure || "")}</td><td>${x.duree ? esc(x.duree) + " min" : ""}</td><td>${x.decision ? "🚦 " : ""}${esc(x.lib)}</td><td>${esc(nomInterv(M, x.qui))}</td><td>☐</td></tr>`).join("")}</table>
+      ${M.retour ? `<h2>Retour arrière</h2><p>${texteHtml(M.retour)}</p>` : ""}${M.comm ? `<h2>Communication</h2><p>${texteHtml(M.comm)}</p>` : ""}`;
+  }
+
+  // ─────────────── 🧪 Tests & anomalies (facultatif : peut être géré dans un autre outil ou dans le backlog)
+  function qualiteDe(p) {
+    const Q = p.qualite = p.qualite || {};
+    Q.tests = Object.assign({ mode: "ici", outil: "", lien: "" }, Q.tests || {}); Q.tests.resume = Object.assign({ total: "", joues: "", ok: "", ko: "", majLe: "" }, Q.tests.resume || {});
+    Q.anomalies = Object.assign({ mode: "ici", outil: "", lien: "" }, Q.anomalies || {});
+    Q.campagnes = Q.campagnes || []; Q.cas = Q.cas || []; Q.anos = Q.anos || [];
+    return Q;
+  }
+  const ST_CAS = { "": ["⚪", "Non joué"], ok: ["✅", "OK"], ko: ["❌", "KO"], bloque: ["⛔", "Bloqué"] };
+  const GRAV_ANO = { bloquante: ["Bloquante", "danger"], majeure: ["Majeure", "warn"], mineure: ["Mineure", "soft"] };
+  const ST_ANO = { nouvelle: "🆕 Nouvelle", encours: "🛠️ En correction", corrigee: "🔎 Corrigée, à vérifier", fermee: "✅ Fermée", reportee: "📦 Reportée au prochain lot", rejetee: "🚫 Rejetée" };
+  const ENV_ANO = ["Recette", "Préproduction", "Production"];
+  const anoOuverte = a => ["nouvelle", "encours", "corrigee"].includes(a.statut);
+  const anosAuto = p => moduleActif(p, "qualite") && qualiteDe(p).anomalies.mode === "ici" && qualiteDe(p).anos.length > 0;
+  function anosVersGNG(p) { // le Go / No-Go reprend le compteur d'anomalies quand elles sont suivies ici
+    if (!anosAuto(p) || !p.gonogo) return;
+    const O = qualiteDe(p).anos.filter(anoOuverte); const g = p.gonogo;
+    let chg = false;
+    ["bloquante", "majeure", "mineure"].forEach(k => { const v = String(O.filter(a => a.gravite === k).length); if (g.anomalies[k + "s"] !== v) { g.anomalies[k + "s"] = v; chg = true; } });
+    if (chg || !g.anomalies.majLe) g.anomalies.majLe = today();
+  }
+  const modeQa = (k, modes) => `<div class="seg4 qa-mode cp-tools">${modes.map(([v, l]) => `<button class="${qualiteDe(proj())[k].mode === v ? "on" : ""}" data-act="qa-mode" data-k="${k}" data-v="${v}">${l}</button>`).join("")}</div>`;
+  const blocOutilExterne = (k, ex) => { const C = qualiteDe(proj())[k];
+    return `<section class="panel"><div class="two"><div class="field"><label>Outil</label><input class="inp" data-qaf="${k}" data-k="outil" value="${esc(C.outil)}" placeholder="${ex}"></div>
+      <div class="field"><label>Lien</label><input class="inp" data-qaf="${k}" data-k="lien" value="${esc(C.lien)}" placeholder="https://…"></div></div>
+      ${C.lien ? `<a class="btn" href="${esc(urlOk(C.lien))}" target="_blank" rel="noopener">Ouvrir ${esc(C.outil || "l'outil")} ↗</a>` : ""}</section>`; };
+  function vueQualite() { const p = proj(); return ui.vueQa === "anomalies" ? vueAnomalies(p) : vueTests(p); }
+  function vueTests(p) {
+    const Q = qualiteDe(p); const C = Q.tests;
+    const tete = `<div class="toolbar cp-tools"><h2 style="margin:0">🧪 Tests</h2><span class="spacer"></span>${C.mode === "ici" ? `<button class="btn ghost small" data-act="im-ouvrir" data-id="tests">📥 Importer (Squash, Excel)</button><button class="btn ghost small" data-act="qa-coller">📋 Coller une liste</button><button class="btn ghost small" data-act="qa-csv-cas">📊 CSV</button><button class="btn small" data-act="qa-cas">＋ Cas de test</button>` : ""}</div>
+      ${modeQa("tests", [["ici", "📋 Suivis ici"], ["externe", "🔗 Dans un autre outil (Squash, Xray…)"]])}`;
+    if (C.mode === "externe") { const R = C.resume;
+      return tete + `<p class="aide-i">Les cas de test et les campagnes vivent dans votre outil de test. Gardez ici le lien, et reportez le résumé avant chaque point d'avancement ou copil.</p>${blocOutilExterne("tests", "Ex : Squash TM")}
+        <section class="panel"><h3>📊 Résumé à date</h3><div class="qa-resume">${[["total", "Cas de test"], ["joues", "Joués"], ["ok", "OK"], ["ko", "KO"]].map(([k, l]) => `<label><input type="number" min="0" class="inp" data-qar="${k}" value="${esc(R[k])}" placeholder="0"><span>${l}</span></label>`).join("")}</div>
+        <small class="muted">${R.majLe ? `mis à jour le ${fmtDate(R.majLe)}` : "à reporter depuis l'outil de test"}</small></section>`; }
+    const camp = Q.campagnes.find(c => c.id === ui.qaCamp); const L = Q.cas.filter(c => !camp || c.campagneId === camp.id);
+    const n = k => L.filter(c => (c.statut || "") === k).length; const joues = L.length - n("");
+    const pc = v => L.length ? v / L.length * 100 : 0;
+    const ano = id => Q.anos.find(a => a.id === id);
+    return tete + `<p class="aide-i">Les cas de test de la recette, regroupés par campagne. Importe-les (avec leurs résultats) depuis Squash ou Excel, ou saisis-les ici. Pendant les tests, clique sur ✅ ❌ ⛔ ; un cas KO peut créer directement une anomalie.</p>
+      <div class="row qa-camps"><button class="chip ${!camp ? "on" : ""}" data-act="qa-camp" data-id="">Toutes (${Q.cas.length})</button>${Q.campagnes.map(c => `<button class="chip ${camp?.id === c.id ? "on" : ""}" data-act="qa-camp" data-id="${c.id}">${esc(c.nom)} (${Q.cas.filter(x => x.campagneId === c.id).length})${c.debut ? ` · ${fmtJM(c.debut)}${c.fin ? ` → ${fmtJM(c.fin)}` : ""}` : ""}</button>`).join("")}
+        ${camp ? `<span class="link cp-tools" data-act="qa-camp-edit" data-id="${camp.id}">✏️ Modifier</span>` : ""}<span class="link cp-tools" data-act="qa-camp-edit">＋ Campagne</span></div>
+      ${L.length ? `<div class="mini-kpis qa-kpis"><div><b>${L.length}</b><span>cas de test</span></div><div><b>${Math.round(pc(joues))} %</b><span>joués (${joues})</span></div><div class="${n("ko") ? "danger" : ""}"><b>${n("ok")} ✅ · ${n("ko")} ❌</b><span>OK · KO</span></div><div><b>${n("bloque")}</b><span>bloqué${pl_(n("bloque"))}</span></div></div>
+        <div class="qa-barre" title="OK · KO · bloqués · non joués"><i class="ok" style="width:${pc(n("ok"))}%"></i><i class="ko" style="width:${pc(n("ko"))}%"></i><i class="bl" style="width:${pc(n("bloque"))}%"></i></div>
+        <div class="panel" style="padding:0"><div class="l8-scroll"><table class="l8-table"><thead><tr><th>Réf.</th><th>Cas de test</th><th>Campagne</th><th>Testeur</th><th>Résultat</th><th>Joué le</th><th>Anomalie</th></tr></thead><tbody>
+          ${L.map(c => { const a = ano(c.anoId); return `<tr><td class="muted">${esc(c.ref || "")}</td><td><span class="clic" data-act="qa-cas" data-id="${c.id}"><b>${esc(c.titre)}</b></span>${c.fonction ? `<div class="muted" style="font-size:.78rem">${esc(c.fonction)}</div>` : ""}</td>
+            <td class="muted">${esc(Q.campagnes.find(x => x.id === c.campagneId)?.nom || "")}</td><td>${esc(c.testeur || "")}</td>
+            <td class="mep-st">${Object.entries(ST_CAS).map(([k, [e, l]]) => `<button class="chip ${(c.statut || "") === k ? "on" : ""}" data-act="qa-st" data-id="${c.id}" data-v="${k}" title="${l}">${e}</button>`).join("")}</td>
+            <td class="muted">${c.joueLe ? fmtJM(c.joueLe) : ""}</td>
+            <td>${a ? `<span class="pill ${GRAV_ANO[a.gravite]?.[1] || "soft"} clic" data-act="qa-ano" data-id="${a.id}">A${a.num} · ${esc(ST_ANO[a.statut].split(" ")[0])}</span>` : c.statut === "ko" ? `<button class="btn ghost small cp-tools" data-act="qa-ano-depuis" data-id="${c.id}">＋ Anomalie</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div></div>`
+        : `<div class="empty"><span class="big">🧪</span>${camp ? "Aucun cas de test dans cette campagne." : "Aucun cas de test pour l'instant."}<br>Importe-les depuis Squash ou Excel, ajoute-les un par un, ou colle une liste.<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-act="im-ouvrir" data-id="tests">📥 Importer</button><button class="btn ghost" data-act="qa-cas">＋ Cas de test</button><button class="btn ghost" data-act="qa-coller">📋 Coller une liste</button></div></div>`}`;
+  }
+  function vueAnomalies(p) {
+    const Q = qualiteDe(p); const C = Q.anomalies;
+    const tete = `<div class="toolbar cp-tools"><h2 style="margin:0">🐞 Anomalies</h2><span class="spacer"></span>${C.mode !== "externe" ? `<button class="btn ghost small" data-act="im-ouvrir" data-id="anos">📥 Importer (Jira, ClickUp)</button>` : ""}${C.mode === "ici" ? `<button class="btn ghost small" data-act="qa-csv-ano">📊 CSV</button><button class="btn small" data-act="qa-ano">＋ Anomalie</button>` : ""}</div>
+      ${modeQa("anomalies", [["ici", "📋 Suivies ici"], ["backlog", "📈 Dans le backlog"], ["externe", "🔗 Dans un autre outil"]])}`;
+    if (C.mode !== "ici") {
+      const I = p.backlog?.imports?.slice(-1)[0]; const bugs = I ? I.items.filter(x => /bug|anomal|d[ée]faut|defect|incident/i.test(x.type || "") && x.cat !== "fait") : null;
+      const g = gonogoDe(p);
+      return tete + `<p class="aide-i">${C.mode === "backlog" ? "Les anomalies sont des éléments du backlog (type Bug ou Anomalie). Reportez le compteur ci-dessous : il alimente le Go / No-Go." : "Les anomalies vivent dans votre outil de suivi. Gardez ici le lien et reportez le compteur : il alimente le Go / No-Go."}</p>
+        ${C.mode === "externe" ? blocOutilExterne("anomalies", "Ex : Jira, Mantis, Squash") : ""}
+        ${C.mode === "backlog" && bugs ? `<div class="hl-banner" style="--k:#5a9fc9;margin-bottom:12px"><span>📈 Dernier import du backlog (${fmtDate(I.date)}) : <b>${nbTxt(bugs.length, "anomalie ouverte", "anomalies ouvertes")}</b> (éléments de type Bug ou Anomalie non terminés).</span><span class="spacer"></span><span class="link" data-act="module" data-id="backlog">Voir le backlog →</span></div>` : ""}
+        <section class="panel"><h3>🐞 Anomalies ouvertes</h3><div class="gng-ano-grid">${[["bloquantes", "Bloquantes", "danger"], ["majeures", "Majeures", "warn"], ["mineures", "Mineures", "soft"]].map(([k, lib, cls]) => `<label class="${cls}"><input type="number" min="0" class="inp" data-gna="${k}" value="${esc(g.anomalies[k])}" placeholder="0"><span>${lib}</span></label>`).join("")}</div>
+          <small class="muted">${g.anomalies.majLe ? `mis à jour le ${fmtDate(g.anomalies.majLe)}` : "le même compteur que dans le Go / No-Go"}</small></section>`;
+    }
+    const O = Q.anos.filter(anoOuverte); const n = k => O.filter(a => a.gravite === k).length;
+    const L = Q.anos.filter(a => (ui.qaFiltre !== "ouvertes" || anoOuverte(a)) && (!ui.qaGrav || a.gravite === ui.qaGrav)).sort((a, b) => (anoOuverte(b) - anoOuverte(a)) || ["bloquante", "majeure", "mineure"].indexOf(a.gravite) - ["bloquante", "majeure", "mineure"].indexOf(b.gravite) || b.num - a.num);
+    const cas = id => Q.cas.find(c => c.id === id);
+    return tete + `<p class="aide-i">Les anomalies trouvées en recette (et après la mise en production). Le compteur des anomalies ouvertes alimente automatiquement le Go / No-Go. Une anomalie non bloquante peut être reportée au backlog du prochain lot (onglet MCO).</p>
+      <div class="mini-kpis qa-kpis"><div class="${O.length ? "" : "ok"}"><b>${O.length}</b><span>ouverte${pl_(O.length)}</span></div><div class="${n("bloquante") ? "danger" : ""}"><b>${n("bloquante")}</b><span>bloquante${pl_(n("bloquante"))}</span></div><div><b>${n("majeure")} · ${n("mineure")}</b><span>majeures · mineures</span></div><div><b>${Q.anos.filter(a => a.statut === "corrigee").length}</b><span>à vérifier</span></div></div>
+      <div class="row qa-filtres"><button class="chip ${ui.qaFiltre === "ouvertes" ? "on" : ""}" data-act="qa-filtre" data-id="ouvertes">Ouvertes</button><button class="chip ${ui.qaFiltre !== "ouvertes" ? "on" : ""}" data-act="qa-filtre" data-id="toutes">Toutes (${Q.anos.length})</button><span class="muted">·</span>
+        <button class="chip ${!ui.qaGrav ? "on" : ""}" data-act="qa-grav" data-id="">Toutes gravités</button>${Object.entries(GRAV_ANO).map(([k, [l]]) => `<button class="chip ${ui.qaGrav === k ? "on" : ""}" data-act="qa-grav" data-id="${k}">${l}</button>`).join("")}</div>
+      ${L.length ? `<div class="panel" style="padding:0"><div class="l8-scroll"><table class="l8-table"><thead><tr><th>N°</th><th>Anomalie</th><th>Gravité</th><th>Statut</th><th>Détectée</th><th>Assignée à</th><th>Cas de test</th><th></th></tr></thead><tbody>
+        ${L.map(a => `<tr class="${anoOuverte(a) ? "" : "qa-close"}"><td class="muted">A${a.num}</td><td><span class="clic" data-act="qa-ano" data-id="${a.id}"><b>${esc(a.titre)}</b></span>${a.env ? `<div class="muted" style="font-size:.78rem">${esc(a.env)}${a.lien ? ` · ${lienExt(a.lien, "ticket")}` : ""}</div>` : ""}</td>
+          <td><span class="pill ${GRAV_ANO[a.gravite]?.[1] || "soft"}">${GRAV_ANO[a.gravite]?.[0] || ""}</span></td>
+          <td><select class="inp" data-qa-ano-st="${a.id}">${Object.entries(ST_ANO).map(([k, l]) => `<option value="${k}" ${a.statut === k ? "selected" : ""}>${l}</option>`).join("")}</select></td>
+          <td class="muted">${a.detecteeLe ? fmtJM(a.detecteeLe) : ""}${a.par ? ` · ${esc(a.par)}` : ""}</td><td>${esc(a.assigne || "")}</td><td class="muted">${esc(cas(a.casId)?.ref || cas(a.casId)?.titre || "")}</td>
+          <td class="cp-tools">${anoOuverte(a) && a.gravite !== "bloquante" ? `<button class="btn ghost small" data-act="qa-ano-lot" data-id="${a.id}" title="Reporter au backlog du prochain lot (MCO)">📦 Prochain lot</button>` : ""}</td></tr>`).join("")}</tbody></table></div></div>`
+        : `<div class="empty"><span class="big">🐞</span>${Q.anos.length ? "Aucune anomalie ne correspond au filtre." : "Aucune anomalie enregistrée."}${Q.anos.length ? "" : `<div style="margin-top:12px"><button class="btn" data-act="qa-ano">＋ Anomalie</button></div>`}</div>`}`;
+  }
+  function ouvrirCas(p, id) {
+    const Q = qualiteDe(p); const nouveau = !id;
+    const c = nouveau ? { id: uid(), ref: "", titre: "", fonction: "", campagneId: ui.qaCamp || "", testeur: "", etapes: "", attendu: "", statut: "", joueLe: "", commentaire: "", captures: [] } : Q.cas.find(x => x.id === id);
+    if (!c) return;
+    openModal(`
+      <div class="modal-head" style="--c:#2f7d5b"><div class="row"><h2 style="margin:0">🧪 ${nouveau ? "Nouveau cas de test" : "Cas de test"}</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">
+        <div class="three"><div class="field"><label>Réf.</label><input type="text" id="caRef" value="${esc(c.ref)}" placeholder="Ex : CT-012"></div>
+          <div class="field" style="grid-column:span 2"><label>Cas de test *</label><input type="text" id="caTit" value="${esc(c.titre)}" placeholder="Ex : saisir une note de frais avec photo"></div></div>
+        <div class="three"><div class="field"><label>Fonction testée</label><input type="text" id="caFon" value="${esc(c.fonction)}"></div>
+          <div class="field"><label>Campagne</label><select id="caCamp"><option value="">—</option>${Q.campagnes.map(x => `<option value="${x.id}" ${x.id === c.campagneId ? "selected" : ""}>${esc(x.nom)}</option>`).join("")}</select></div>
+          <div class="field"><label>Testeur</label><input type="text" id="caTes" list="dlPersonnes" value="${esc(c.testeur)}"></div></div>
+        <div class="two"><div class="field"><label>Étapes</label><textarea id="caEta" rows="4">${esc(c.etapes)}</textarea></div><div class="field"><label>Résultat attendu</label><textarea id="caAtt" rows="4">${esc(c.attendu)}</textarea></div></div>
+        <div class="field"><label>Commentaire</label><textarea id="caCom" data-capt="${c.id}">${esc(c.commentaire)}</textarea>${zoneCaptures(c)}</div>
+      </div>
+      <div class="modal-foot">${!nouveau ? `<button class="btn danger" id="caDel">🗑️ Supprimer</button>` : "<span></span>"}<div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="caOk">Enregistrer</button></div></div>`);
+    $("#caOk").onclick = () => {
+      const titre = $("#caTit").value.trim(); if (!titre) { $("#caTit").focus(); toast("✋ Décris le cas de test"); return; }
+      Object.assign(c, { ref: $("#caRef").value.trim(), titre, fonction: $("#caFon").value.trim(), campagneId: $("#caCamp").value, testeur: $("#caTes").value.trim(), etapes: $("#caEta").value, attendu: $("#caAtt").value, commentaire: $("#caCom").value });
+      if (nouveau) Q.cas.push(c); save(); closeModal(); toast(nouveau ? "🧪 Cas de test ajouté" : "✅ Enregistré");
+    };
+    $("#caDel")?.addEventListener("click", () => { if (!confirm(`Supprimer le cas de test « ${c.titre} » ?`)) return; Q.cas = Q.cas.filter(x => x !== c); save(); closeModal(); toast("🗑️ Cas de test supprimé"); });
+  }
+  function ouvrirCampagne(p, id) {
+    const Q = qualiteDe(p); const nouveau = !id; const c = nouveau ? { id: uid(), nom: "", debut: "", fin: "" } : Q.campagnes.find(x => x.id === id); if (!c) return;
+    openModal(`
+      <div class="modal-head" style="--c:#2f7d5b"><div class="row"><h2 style="margin:0">🧪 ${nouveau ? "Nouvelle campagne" : "Campagne de test"}</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body"><div class="field"><label>Campagne *</label><input type="text" id="cgNom" value="${esc(c.nom)}" placeholder="Ex : Recette fonctionnelle, non-régression, recette utilisateurs"></div>
+        <div class="two"><div class="field"><label>Début</label><input type="date" id="cgDeb" value="${esc(c.debut)}"></div><div class="field"><label>Fin</label><input type="date" id="cgFin" value="${esc(c.fin)}"></div></div></div>
+      <div class="modal-foot">${!nouveau ? `<button class="btn danger" id="cgDel">🗑️ Supprimer</button>` : "<span></span>"}<div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="cgOk">Enregistrer</button></div></div>`);
+    $("#cgOk").onclick = () => { const nom = $("#cgNom").value.trim(); if (!nom) { $("#cgNom").focus(); return; }
+      Object.assign(c, { nom, debut: $("#cgDeb").value, fin: $("#cgFin").value }); if (nouveau) { Q.campagnes.push(c); ui.qaCamp = c.id; } save(); closeModal(); };
+    $("#cgDel")?.addEventListener("click", () => { if (!confirm(`Supprimer la campagne « ${c.nom} » ? Ses cas de test sont gardés, sans campagne.`)) return; Q.cas.forEach(x => { if (x.campagneId === c.id) x.campagneId = ""; }); Q.campagnes = Q.campagnes.filter(x => x !== c); ui.qaCamp = ""; save(); closeModal(); });
+  }
+  function collerCas(p) {
+    const Q = qualiteDe(p);
+    openModal(`
+      <div class="modal-head" style="--c:#2f7d5b"><div class="row"><h2 style="margin:0">📋 Coller une liste de cas de test</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body"><div class="aide">Un cas par ligne. Copiez des colonnes depuis Excel dans cet ordre : <b>réf., cas de test, fonction</b> (ou seulement le titre).</div>
+        <textarea id="clTxt" rows="10" placeholder="CT-001	Se connecter avec son compte Windows	Connexion&#10;CT-002	Saisir une note de frais avec photo	Saisie"></textarea>
+        <div class="field"><label>Campagne</label><select id="clCamp"><option value="">—</option>${Q.campagnes.map(x => `<option value="${x.id}" ${x.id === ui.qaCamp ? "selected" : ""}>${esc(x.nom)}</option>`).join("")}</select></div></div>
+      <div class="modal-foot"><span></span><div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="clOk">Ajouter</button></div></div>`);
+    $("#clOk").onclick = () => {
+      const L = $("#clTxt").value.split(/\r?\n/).map(l => l.split(/\t|;/).map(s => s.trim())).filter(c => c.some(Boolean));
+      L.forEach(c => { const [ref, titre, fonction] = c.length === 1 ? ["", c[0], ""] : c; Q.cas.push({ id: uid(), ref, titre: titre || ref, fonction: fonction || "", campagneId: $("#clCamp").value, testeur: "", etapes: "", attendu: "", statut: "", joueLe: "", commentaire: "" }); });
+      save(); closeModal(); toast(`🧪 ${nbTxt(L.length, "cas de test ajouté", "cas de test ajoutés")}`);
+    };
+  }
+  function ouvrirAnomalie(p, id, depuisCas) {
+    const Q = qualiteDe(p); const nouveau = !id; const cas = depuisCas ? Q.cas.find(x => x.id === depuisCas) : null;
+    const a = nouveau ? { id: uid(), num: Q.anos.reduce((n, x) => Math.max(n, x.num || 0), 0) + 1, titre: cas ? `KO : ${cas.titre}` : "", description: "", gravite: "majeure", statut: "nouvelle", env: "Recette", detecteeLe: today(), par: cas?.testeur || "", assigne: "", casId: cas?.id || "", lien: "", corrigeeLe: "", captures: [] } : Q.anos.find(x => x.id === id);
+    if (!a) return; let grav = a.gravite;
+    openModal(`
+      <div class="modal-head" style="--c:#c9605a"><div class="row"><h2 style="margin:0">🐞 ${nouveau ? "Nouvelle anomalie" : `Anomalie A${a.num}`}</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">
+        <div class="field"><label>Anomalie *</label><input type="text" id="anTit" value="${esc(a.titre)}" placeholder="Ce qui ne marche pas, en une phrase"></div>
+        <div class="field"><label>Gravité</label><div class="seg4">${Object.entries(GRAV_ANO).map(([k, [l]]) => `<button class="${grav === k ? "on" : ""}" data-grav="${k}">${l}</button>`).join("")}</div><div class="aide">Bloquante : empêche la mise en production. Majeure : gêne importante, contournement possible. Mineure : gêne légère.</div></div>
+        <div class="field"><label>Description (comment la reproduire, ce qui est attendu)</label><textarea id="anDesc" rows="4" data-capt="${a.id}">${esc(a.description)}</textarea>${zoneCaptures(a)}</div>
+        <div class="three"><div class="field"><label>Statut</label><select id="anSt">${Object.entries(ST_ANO).map(([k, l]) => `<option value="${k}" ${a.statut === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+          <div class="field"><label>Environnement</label><select id="anEnv">${ENV_ANO.map(e => `<option ${a.env === e ? "selected" : ""}>${e}</option>`).join("")}</select></div>
+          <div class="field"><label>Cas de test</label><select id="anCas"><option value="">—</option>${Q.cas.map(x => `<option value="${x.id}" ${x.id === a.casId ? "selected" : ""}>${esc([x.ref, x.titre].filter(Boolean).join(" · "))}</option>`).join("")}</select></div></div>
+        <div class="three"><div class="field"><label>Détectée le</label><input type="date" id="anDate" value="${esc(a.detecteeLe)}"></div>
+          <div class="field"><label>Par</label><input type="text" id="anPar" list="dlPersonnes" value="${esc(a.par)}"></div>
+          <div class="field"><label>Assignée à</label><input type="text" id="anAss" list="dlPersonnes" value="${esc(a.assigne)}"></div></div>
+        <div class="field"><label>Lien vers le ticket (éditeur, Jira…)</label><input type="text" id="anLien" value="${esc(a.lien)}" placeholder="https://…"></div>
+      </div>
+      <div class="modal-foot">${!nouveau ? `<button class="btn danger" id="anDel">🗑️ Supprimer</button>` : "<span></span>"}<div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="anOk">Enregistrer</button></div></div>`);
+    $$("#modal [data-grav]").forEach(b => b.onclick = () => { grav = b.dataset.grav; $$("#modal [data-grav]").forEach(y => y.classList.toggle("on", y === b)); });
+    $("#anOk").onclick = () => {
+      const titre = $("#anTit").value.trim(); if (!titre) { $("#anTit").focus(); toast("✋ Décris l'anomalie"); return; }
+      const st = $("#anSt").value; if (["corrigee", "fermee"].includes(st) && !a.corrigeeLe) a.corrigeeLe = today();
+      Object.assign(a, { titre, gravite: grav, description: $("#anDesc").value, statut: st, env: $("#anEnv").value, casId: $("#anCas").value, detecteeLe: $("#anDate").value, par: $("#anPar").value.trim(), assigne: $("#anAss").value.trim(), lien: $("#anLien").value.trim() });
+      if (nouveau) { Q.anos.push(a); if (cas) cas.anoId = a.id; }
+      save(); closeModal(); toast(nouveau ? `🐞 Anomalie A${a.num} enregistrée` : "✅ Enregistré");
+    };
+    $("#anDel")?.addEventListener("click", () => { if (!confirm(`Supprimer l'anomalie A${a.num} ?`)) return; Q.anos = Q.anos.filter(x => x !== a); Q.cas.forEach(x => { if (x.anoId === a.id) x.anoId = ""; }); save(); closeModal(); toast("🗑️ Anomalie supprimée"); });
+  }
+
+  // ─────────────── 🧑‍🏫 Plan de formation : sessions, inscrits, présences, évaluation, ressources
+  function formationDe(p) { const F = p.formation = p.formation || {}; F.sessions = F.sessions || []; F.ressources = F.ressources || []; return F; }
+  const TYPES_RES = { manuel: ["📗", "Manuel utilisateur"], tuto: ["🎬", "Tutoriel"], faq: ["❓", "FAQ"], autre: ["🔗", "Autre lien"] };
+  const presencesASaisir = s => s.date && s.date < today() && s.inscrits?.length && s.inscrits.some(i => i.present == null);
+  const moyenne = L => L.length ? L.reduce((n, v) => n + v, 0) / L.length : null;
+  const notesSession = s => (s.inscrits || []).map(i => +i.note).filter(v => v > 0);
+  const etoiles = v => v == null ? "—" : `${v.toFixed(1).replace(".", ",")} ★`;
+  function ressourcesFormation(p) {
+    const F = formationDe(p);
+    const liv = (p.livrables || []).filter(d => ["manuel", "tuto", "support"].includes(d.cat)).map(d => ({ e: d.cat === "manuel" ? "📗" : d.cat === "tuto" ? "🎬" : "🛟", type: d.cat === "support" ? "autre" : d.cat, titre: d.titre, lien: d.lien, src: "livrable", livId: d.id, statut: d.statut }));
+    const tk = mcoDe(p).liens.ticketing ? [{ e: "🎫", titre: "Outil de ticketing (signaler un problème)", lien: mcoDe(p).liens.ticketing, src: "mco" }] : [];
+    return [...liv, ...F.ressources.map(r => ({ e: (TYPES_RES[r.type] || TYPES_RES.autre)[0], type: ["manuel", "tuto"].includes(r.type) ? r.type : "autre", titre: r.titre, lien: r.lien, id: r.id })), ...tk];
+  }
+  function vueFormation() {
+    const p = proj(); const F = formationDe(p); const t = today();
+    const S = F.sessions.slice().sort((a, b) => (a.date || "9").localeCompare(b.date || "9"));
+    const venir = S.filter(s => !s.date || s.date >= t), passees = S.filter(s => s.date && s.date < t).reverse();
+    const inscrits = S.reduce((n, s) => n + (s.inscrits?.length || 0), 0);
+    const P = passees.flatMap(s => s.inscrits || []).filter(i => i.present != null); const pres = P.filter(i => i.present).length;
+    const moy = moyenne(S.flatMap(notesSession));
+    const R = ressourcesFormation(p); const RL = R.filter(r => r.lien); const pops = conduiteDe(p).populations;
+    const ligneRes = r => `<div class="fm-res-l"><span>${r.e}</span><div class="fm-res-c">${r.lien ? lienExt(r.lien, r.titre) : `<span>${esc(r.titre)}</span>`}${r.src === "livrable" ? `<span class="pill ${STATUTS_DOC[r.statut]?.[1] || "soft"}" style="font-size:.72rem">${STATUTS_DOC[r.statut]?.[0] || ""}</span>${r.lien ? "" : `<span class="link cp-tools" data-act="fm-liv" data-id="${r.livId}">＋ ajouter le lien</span>`}` : r.src === "mco" ? `<span class="muted" style="font-size:.78rem">· depuis l'onglet MCO</span>` : ""}</div>${r.src === "livrable" ? `<button class="x-btn cp-tools" data-act="fm-liv" data-id="${r.livId}" title="Ouvrir le livrable">✏️</button>` : r.id ? `<button class="x-btn cp-tools" data-act="fm-res-suppr" data-id="${r.id}" title="Retirer">✕</button>` : ""}</div>`;
+    const carte = s => { const I = s.inscrits || []; const ouvert = ui.fmSel === s.id; const m = moyenne(notesSession(s)); const pass = s.date && s.date < t; const pp = I.filter(i => i.present).length;
+      return `<section class="panel fm-session ${ouvert ? "ouvert" : ""}">
+        <div class="row fm-tete clic" data-act="fm-ouvrir" data-id="${s.id}"><div class="fm-date"><b>${s.date ? new Date(s.date + "T00:00").getDate() : "?"}</b><span>${s.date ? new Date(s.date + "T00:00").toLocaleDateString(localeTag(), { month: "short" }) : ""}</span></div>
+          <div style="flex:1;min-width:0"><h3 style="margin:0">${esc(s.titre)}</h3><div class="muted" style="font-size:.82rem">${[s.date && `${fmtCourt(s.date)}${s.heure ? ` · ${heureOk(s.heure).replace(":", "h")}` : ""}${s.duree ? ` · ${s.duree} min` : ""}`, s.lieu && `📍 ${esc(s.lieu)}`, s.formateur && `🧑‍🏫 ${esc(s.formateur)}`, s.populationId && pops.find(x => x.id === s.populationId) && `👥 ${esc(pops.find(x => x.id === s.populationId).nom)}`].filter(Boolean).join(" · ")}</div></div>
+          <span class="pill soft">${I.length}${s.capacite ? ` / ${esc(s.capacite)}` : ""} inscrit${pl_(I.length)}</span>${pass ? `<span class="pill ${presencesASaisir(s) ? "warn" : "ok"}">${presencesASaisir(s) ? "présences à saisir" : `${pp} présent${pl_(pp)}`}</span>` : ""}${m != null ? `<span class="pill soft">${etoiles(m)}</span>` : ""}<span class="muted">${ouvert ? "▴" : "▾"}</span></div>
+        ${ouvert ? `<div class="fm-detail">
+          <div class="row cp-tools" style="gap:6px;margin-bottom:10px"><button class="btn ghost small" data-act="fm-session" data-id="${s.id}">✏️ Modifier</button><button class="btn ghost small" data-act="fm-convoc" data-id="${s.id}">✉️ Convoquer</button><button class="btn ghost small" data-act="fm-ics" data-id="${s.id}">📅 Outlook</button><button class="btn ghost small" data-act="fm-emarg" data-id="${s.id}">🖨️ Feuille d'émargement</button></div>
+          ${I.length ? `<table class="l8-table"><thead><tr><th>Participant</th><th>E-mail</th><th>Présent</th><th>Évaluation</th><th>Commentaire</th><th></th></tr></thead><tbody>${I.map(i => `<tr><td><b>${esc(i.nom)}</b></td><td class="muted">${esc(i.email || "")}</td>
+            <td class="mep-st"><button class="chip ${i.present === true ? "on" : ""}" data-act="fm-pres" data-s="${s.id}" data-id="${i.id}" data-v="1" title="Présent">✅</button><button class="chip ${i.present === false ? "on" : ""}" data-act="fm-pres" data-s="${s.id}" data-id="${i.id}" data-v="0" title="Absent">❌</button></td>
+            <td><select class="inp" data-fm-note="${s.id}" data-id="${i.id}"><option value="">—</option>${[5, 4, 3, 2, 1].map(n => `<option value="${n}" ${+i.note === n ? "selected" : ""}>${"★".repeat(n)}</option>`).join("")}</select></td>
+            <td><input class="inp" data-fm-com="${s.id}" data-id="${i.id}" value="${esc(i.com || "")}" placeholder="Retour du participant"></td><td class="cp-tools"><button class="x-btn" data-act="fm-desinscrire" data-s="${s.id}" data-id="${i.id}" title="Retirer">✕</button></td></tr>`).join("")}</tbody></table>` : `<p class="muted" style="margin:0 0 8px">Aucun inscrit pour l'instant.</p>`}
+          <div class="row cp-tools fm-ajout"><textarea class="inp" rows="1" data-fm-ajout="${s.id}" placeholder="Inscrire : un nom par ligne, avec l'e-mail si besoin (Nom <e-mail>). Tu peux coller une liste."></textarea><button class="btn small" data-act="fm-inscrire" data-id="${s.id}">＋ Inscrire</button></div>
+          ${s.notes ? `<p class="muted" style="margin:8px 0 0">${texteHtml(s.notes)}</p>` : ""}</div>` : ""}</section>`; };
+    return `<div class="toolbar cp-tools"><h2 style="margin:0">🧑‍🏫 Plan de formation</h2><span class="spacer"></span><button class="btn ghost small" data-act="fm-csv">📊 CSV</button><button class="btn small" data-act="fm-session">＋ Session</button><button class="btn small" data-act="capture">⛶ Mode capture</button></div>
+      <p class="aide-i">Les sessions de formation des utilisateurs : qui est inscrit, qui était présent, ce qu'ils en ont pensé. Les ressources (manuels, tutos, ticketing) sont à transmettre aux participants avec la convocation.</p>
+      <div class="mini-kpis fm-kpis"><div><b>${S.length}</b><span>session${pl_(S.length)} · ${venir.length} à venir</span></div><div><b>${inscrits}</b><span>inscrit${pl_(inscrits)}</span></div>
+        <div><b>${P.length ? Math.round(pres / P.length * 100) + " %" : "—"}</b><span>de présence${P.length ? ` (${pres} / ${P.length})` : ""}</span></div><div><b>${etoiles(moy)}</b><span>satisfaction moyenne</span></div></div>
+      <section class="panel" data-pli="fm-ress" data-pli-ouvert><div class="row" style="margin-bottom:8px"><h3 style="margin:0">🔗 Ressources pour les utilisateurs</h3><span class="spacer"></span>${RL.length ? `<button class="btn ghost small cp-tools" data-act="fm-copier">📋 Copier les liens</button>` : ""}</div>
+        <div class="fm-groupes">${[["manuel", "📗 Manuels utilisateur", "＋ Manuel", "manuel"], ["tuto", "🎬 Tutoriels", "＋ Tutoriel", ""], ["autre", "🔗 FAQ, support et autres liens", "＋ Lien", ""]].map(([k, nom, aj, tpl]) => { const L = R.filter(r => r.type === k);
+          return `<div class="fm-groupe"><div class="row fm-g-tete"><b>${nom}</b><span class="spacer"></span><button class="btn ghost small cp-tools" data-act="fm-res" data-id="${k}">${aj}</button></div>
+            ${L.length ? L.map(ligneRes).join("") : `<p class="muted" style="margin:2px 0 0;font-size:.85rem">${k === "manuel" ? `Aucun manuel. <span class="link cp-tools" data-act="tpl-apercu" data-id="manuel">🧩 Partir du template</span>` : k === "tuto" ? "Aucun tutoriel : une courte vidéo ou un pas-à-pas illustré par tâche courante." : "FAQ, fiches how-to du support…"}</p>`}</div>`; }).join("")}</div>
+        <div class="row" style="margin-top:10px;gap:6px"><span class="muted" style="font-size:.85rem">🎫 Outil de ticketing :</span><input class="inp" style="max-width:360px" data-mcol="ticketing" value="${esc(mcoDe(p).liens.ticketing)}" placeholder="https://… (le même lien que dans l'onglet MCO)"></div>
+        <p class="aide-i">Les manuels et tutoriels sont des livrables : ils apparaissent aussi dans Livrables & docs, avec leur statut. Seuls ceux qui ont un lien sont envoyés dans la convocation.</p></section>
+      ${S.length ? `${venir.length ? `<h3 class="fm-h">📅 À venir</h3>${venir.map(carte).join("")}` : ""}${passees.length ? `<h3 class="fm-h">✔️ Passées</h3>${passees.map(carte).join("")}` : ""}`
+        : `<div class="empty"><span class="big">🧑‍🏫</span>Aucune session de formation planifiée.<div style="margin-top:12px"><button class="btn" data-act="fm-session">＋ Session</button></div></div>`}`;
+  }
+  function ouvrirSession(p, id) {
+    const F = formationDe(p); const nouveau = !id; const pops = conduiteDe(p).populations;
+    const s = nouveau ? { id: uid(), titre: "", date: "", heure: "14:00", duree: "90", lieu: "", formateur: "", populationId: "", capacite: "", notes: "", inscrits: [] } : F.sessions.find(x => x.id === id);
+    if (!s) return;
+    openModal(`
+      <div class="modal-head" style="--c:#2f7d5b"><div class="row"><h2 style="margin:0">🧑‍🏫 ${nouveau ? "Nouvelle session" : "Session de formation"}</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">
+        <div class="field"><label>Session *</label><input type="text" id="fsTit" value="${esc(s.titre)}" placeholder="Ex : Prise en main pour les managers"></div>
+        <div class="three"><div class="field"><label>Date</label><input type="date" id="fsDate" value="${esc(s.date)}"></div><div class="field"><label>Heure</label><input type="text" id="fsH" value="${esc(s.heure)}" placeholder="14:00"></div><div class="field"><label>Durée (min)</label><input type="text" id="fsDur" value="${esc(s.duree)}" inputmode="numeric"></div></div>
+        <div class="three"><div class="field"><label>Lieu ou lien visio</label><input type="text" id="fsLieu" value="${esc(s.lieu)}"></div><div class="field"><label>Formateur</label><input type="text" id="fsForm" list="dlPersonnes" value="${esc(s.formateur)}"></div><div class="field"><label>Places</label><input type="text" id="fsCap" value="${esc(s.capacite)}" inputmode="numeric"></div></div>
+        ${pops.length ? `<div class="field"><label>Population (conduite du changement)</label><select id="fsPop"><option value="">—</option>${pops.map(x => `<option value="${x.id}" ${x.id === s.populationId ? "selected" : ""}>${esc(x.nom)}</option>`).join("")}</select></div>` : ""}
+        <div class="field"><label>Notes (programme, prérequis)</label><textarea id="fsNotes" rows="3">${esc(s.notes)}</textarea></div>
+      </div>
+      <div class="modal-foot">${!nouveau ? `<button class="btn danger" id="fsDel">🗑️ Supprimer</button>` : "<span></span>"}<div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="fsOk">Enregistrer</button></div></div>`);
+    $("#fsOk").onclick = () => {
+      const titre = $("#fsTit").value.trim(); if (!titre) { $("#fsTit").focus(); toast("✋ Nomme la session"); return; }
+      Object.assign(s, { titre, date: $("#fsDate").value, heure: $("#fsH").value.trim(), duree: $("#fsDur").value.trim(), lieu: $("#fsLieu").value.trim(), formateur: $("#fsForm").value.trim(), capacite: $("#fsCap").value.trim(), populationId: $("#fsPop")?.value || "", notes: $("#fsNotes").value });
+      if (nouveau) { F.sessions.push(s); ui.fmSel = s.id; } save(); closeModal(); toast(nouveau ? "🧑‍🏫 Session ajoutée" : "✅ Enregistré");
+    };
+    $("#fsDel")?.addEventListener("click", () => { if (!confirm(`Supprimer la session « ${s.titre} » et ses ${s.inscrits.length} inscrit(s) ?`)) return; F.sessions = F.sessions.filter(x => x !== s); save(); closeModal(); toast("🗑️ Session supprimée"); });
+  }
+  function ouvrirRessource(p, type0 = "autre") {
+    openModal(`
+      <div class="modal-head" style="--c:#2f7d5b"><div class="row"><h2 style="margin:0">🔗 Nouvelle ressource</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body"><div class="two"><div class="field"><label>Type</label><select id="frType">${Object.entries(TYPES_RES).map(([k, [e, l]]) => `<option value="${k}" ${k === type0 ? "selected" : ""}>${e} ${l}</option>`).join("")}</select></div><div class="field"><label>Titre *</label><input type="text" id="frTit" placeholder="Ex : Guide de démarrage"></div></div>
+        <div class="field"><label>Lien</label><input type="text" id="frLien" placeholder="https://… (SharePoint, intranet, vidéo…)"></div>
+        <div class="aide">Un manuel ou un tutoriel est aussi ajouté aux <b>Livrables & docs</b> (statut « Diffusé » s'il a un lien, sinon « À produire »).</div></div>
+      <div class="modal-foot"><span></span><div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="frOk">Ajouter</button></div></div>`);
+    $("#frOk").onclick = () => { const titre = $("#frTit").value.trim(), lien = $("#frLien").value.trim(), type = $("#frType").value;
+      if (!titre) { toast("✋ Donne un titre"); return; }
+      if (["manuel", "tuto"].includes(type)) { livrablesDe(p).push({ id: uid(), titre, cat: type, statut: lien ? "diffuse" : "afaire", responsable: "", valideur: "", echeance: "", version: "", lien, jalonId: "", notes: "", fichier: null }); save(); closeModal(); toast(type === "manuel" ? "📗 Manuel ajouté (aussi dans Livrables & docs)" : "🎬 Tutoriel ajouté (aussi dans Livrables & docs)"); return; }
+      if (!lien) { toast("✋ Indique le lien"); return; }
+      formationDe(p).ressources.push({ id: uid(), type, titre, lien }); save(); closeModal(); toast("🔗 Ressource ajoutée"); };
+  }
+  function inscrire(p, s, texte) {
+    const L = texte.split(/\r?\n/).map(l => l.trim()).filter(Boolean); let n = 0;
+    L.forEach(l => {
+      let nom = l, email = "";
+      const m = l.match(/^(.*?)\s*<([^>]+)>$/) || l.match(/^(.*?)\s*[;\t]\s*(\S+@\S+)$/);
+      if (m) { nom = m[1].trim(); email = m[2].trim(); } else if (/^\S+@\S+$/.test(l)) { email = l; nom = l.split("@")[0].replace(/[._]/g, " ").replace(/\b\w/g, c => c.toUpperCase()); }
+      const pa = S.annuaire.find(x => x.nom.toLowerCase() === nom.toLowerCase()); if (pa && !email) email = pa.email || "";
+      if (s.inscrits.some(i => i.nom.toLowerCase() === nom.toLowerCase())) return;
+      s.inscrits.push({ id: uid(), nom, email, present: null, note: "", com: "" }); n++;
+    });
+    return n;
+  }
+  function icsSession(p, s) {
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z"; const h = heureOk(s.heure); const fin = plusMinutes(s.date, h, +s.duree || 60);
+    const RL = ressourcesFormation(p).filter(r => r.lien); const desc = [s.notes, RL.length ? "Ressources :\n" + RL.map(r => `${r.titre} : ${urlOk(r.lien)}`).join("\n") : ""].filter(Boolean).join("\n\n");
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Cockpit Projet//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", ...VTZ, "BEGIN:VEVENT", `UID:${s.id}@cockpit-projet`, `DTSTAMP:${stamp}`,
+      `DTSTART;TZID=Europe/Paris:${icsDate(s.date, h)}`, `DTEND;TZID=Europe/Paris:${icsDate(fin.d, fin.h)}`, `SUMMARY:${icsTxt(`[${p.code || p.nom}] Formation : ${s.titre}`)}`, `LOCATION:${icsTxt(s.lieu || "")}`, `DESCRIPTION:${icsTxt(desc)}`,
+      ...s.inscrits.filter(i => i.email).map(i => `ATTENDEE;CN=${icsTxt(i.nom)};ROLE=REQ-PARTICIPANT:mailto:${i.email}`), "END:VEVENT", "END:VCALENDAR"];
+    telecharger(`formation-${nomFichier(p)}-${s.date || "session"}.ics`, L.map(plier).join("\r\n"), "text/calendar;charset=utf-8"); toast("📅 Session exportée : ouvre le fichier pour l'ajouter à Outlook");
+  }
+  function convoquer(p, s) {
+    const dest = s.inscrits.map(i => i.email).filter(Boolean);
+    const corps = [`Bonjour,`, ``, `Vous êtes inscrit(e) à la formation « ${s.titre} » (projet ${p.nom}) :`, `• ${s.date ? fmtLong(s.date) : "date à confirmer"}${s.heure ? ` à ${heureOk(s.heure).replace(":", "h")}` : ""}${s.duree ? ` (${s.duree} min)` : ""}`, s.lieu ? `• Lieu : ${s.lieu}` : "",
+      ...(ressourcesFormation(p).some(r => r.lien) ? [``, `Pour aller plus loin :`, ...ressourcesFormation(p).filter(r => r.lien).map(r => `• ${r.titre} : ${urlOk(r.lien)}`)] : []), ``, `Bonne journée,`].filter(x => x !== "").join("\n").replace("Bonjour,\n", "Bonjour,\n\n").replace("\nBonne", "\n\nBonne");
+    location.href = `mailto:?bcc=${encodeURIComponent(dest.join(";"))}&subject=${encodeURIComponent(`Formation : ${s.titre}`)}&body=${encodeURIComponent(corps)}`;
+    toast(dest.length ? `✉️ Message préparé pour ${dest.length} participant(s), rien n'est envoyé sans toi` : "✉️ Message préparé : ajoute les destinataires");
+  }
+  function emargement(p, s) {
+    imprimerHTML(`Émargement · ${s.titre}`, `<h1>Feuille d'émargement</h1><p><b>${esc(s.titre)}</b> · projet ${esc(p.nom)}</p><p>${s.date ? fmtLong(s.date) : ""}${s.heure ? ` à ${heureOk(s.heure).replace(":", "h")}` : ""}${s.lieu ? ` · ${esc(s.lieu)}` : ""}${s.formateur ? ` · formateur : ${esc(s.formateur)}` : ""}</p>
+      <table class="l8-table imp fm-emarg"><tr><th>Nom</th><th>Signature</th><th>Évaluation (1 à 5)</th></tr>${[...s.inscrits, ...Array(3).fill({ nom: "" })].map(i => `<tr><td>${esc(i.nom)}</td><td></td><td></td></tr>`).join("")}</table>`);
+  }
+
+  // ─────────────── 🔧 MCO : support, outils du run, backlog du prochain lot
+  function mcoDe(p) {
+    const M = p.mco = p.mco || {};
+    M.liens = Object.assign({ ticketing: "", stats: "", supervision: "", doc: "", backlog: "" }, M.liens || {});
+    M.support = Object.assign({ n1: "", n2: "", editeur: "", horaires: "", escalade: "" }, M.support || {});
+    M.lot = Object.assign({ nom: "Prochain lot", date: "" }, M.lot || {}); M.backlog = M.backlog || [];
+    return M;
+  }
+  const LIENS_MCO = [["ticketing", "🎫", "Outil de ticketing", "Là où les utilisateurs signalent un problème"], ["stats", "📊", "Statistiques d'utilisation", "Connexions, utilisateurs actifs, usage des fonctions"], ["supervision", "🖥️", "Supervision", "Disponibilité, alertes, performances"], ["doc", "📘", "Documentation d'exploitation", "Procédures, architecture, contacts"], ["backlog", "📦", "Backlog du prochain lot (Jira, ClickUp…)", "Si le backlog vit dans un autre outil"]];
+  const SUPPORT_MCO = [["n1", "Support de niveau 1", "Qui répond aux utilisateurs (centre de services, référent…)"], ["n2", "Support de niveau 2 / TMA", "Qui analyse et corrige"], ["editeur", "Support de l'éditeur", "Contact, contrat, numéro de client"], ["horaires", "Horaires et délais", "Ex : jours ouvrés 8h-18h, prise en charge en 4 h"], ["escalade", "Procédure d'escalade", "Qui prévenir quand un incident est bloquant"]];
+  const TYPES_BL = { evolution: ["✨", "Évolution"], correctif: ["🐞", "Correctif"], amelioration: ["💡", "Amélioration"], dette: ["🧹", "Dette technique"] };
+  const ST_BL = { idee: "💭 À étudier", retenu: "👍 Retenu", planifie: "📅 Planifié dans le lot", livre: "✅ Livré", abandonne: "🚫 Abandonné" };
+  const PRIO_MCO = { haute: ["Haute", "danger"], moyenne: ["Moyenne", "warn"], basse: ["Basse", "soft"] };
+  const SRC_BL = { utilisateur: "Utilisateurs", support: "Support", anomalie: "Anomalie", retex: "Retex", metier: "Métier", autre: "Autre" };
+  function vueMco() {
+    const p = proj(); const M = mcoDe(p); const B = M.backlog; const mep = jalonDeMep(p); const hc = mepDe(p).hypercareFin;
+    const ordre = Object.keys(ST_BL), op = Object.keys(PRIO_MCO);
+    const L = B.slice().sort((a, b) => ordre.indexOf(a.statut) - ordre.indexOf(b.statut) || op.indexOf(a.priorite) - op.indexOf(b.priorite));
+    const dansLot = B.filter(x => ["retenu", "planifie"].includes(x.statut)); const charge = dansLot.reduce((n, x) => n + num(x.estimation), 0);
+    const anoRep = moduleActif(p, "qualite") ? qualiteDe(p).anos.filter(a => a.statut === "reportee" && !B.some(x => x.sourceId === a.id)) : [];
+    const renouv = renouvDe(p);
+    return `<div class="toolbar cp-tools"><h2 style="margin:0">🔧 MCO · maintien en conditions opérationnelles</h2><span class="spacer"></span><button class="btn ghost small" data-act="im-ouvrir" data-id="mco">📥 Importer le backlog (Jira, ClickUp)</button><button class="btn ghost small" data-act="mco-csv">📊 CSV</button><button class="btn small" data-act="capture">⛶ Mode capture</button></div>
+      <p class="aide-i">La vie de l'application après la mise en production : qui assure le support, où sont les outils du run (ticketing, statistiques, supervision) et ce qui attend dans le backlog du prochain lot.</p>
+      ${mep || hc || renouv.length ? `<div class="hl-banner" style="--k:#5a9fc9;margin-bottom:12px"><span>${[mep && `🚀 Mise en production : ${fmtDate(mep.date)}${mep.atteint ? " ✓" : ""}`, hc && `🛟 Fin de l'hypercare : ${fmtDate(hc)}`, renouv.length && `🔁 ${nbTxt(renouv.length, "contrat ou licence suivi", "contrats ou licences suivis")}`].filter(Boolean).join(" · ")}</span>${renouv.length && moduleActif(p, "budget") ? `<span class="spacer"></span><span class="link" data-act="module" data-id="budget">Renouvellements →</span>` : ""}</div>` : ""}
+      <div class="two mco-haut"><section class="panel"><h3>🔗 Outils du run</h3>${LIENS_MCO.map(([k, e, l, aide]) => `<div class="mco-lien"><span class="mco-ic">${e}</span><div style="flex:1;min-width:0"><label>${l}</label><input class="inp" data-mcol="${k}" value="${esc(M.liens[k])}" placeholder="${aide}"></div>${M.liens[k] ? `<a class="btn ghost small" href="${esc(urlOk(M.liens[k]))}" target="_blank" rel="noopener">Ouvrir ↗</a>` : ""}</div>`).join("")}</section>
+        <section class="panel"><h3>🛟 Organisation du support</h3>${SUPPORT_MCO.map(([k, l, aide]) => `<div class="field"><label>${l}</label>${k === "escalade" ? `<textarea class="inp" rows="2" data-mcos="${k}" placeholder="${aide}">${esc(M.support[k])}</textarea>` : `<input class="inp" data-mcos="${k}" value="${esc(M.support[k])}" placeholder="${aide}">`}</div>`).join("")}</section></div>
+      <section class="panel"><div class="row" style="margin-bottom:8px;gap:8px"><h3 style="margin:0">📦 Backlog du</h3><input class="inp mco-lot" data-mcolot="nom" value="${esc(M.lot.nom)}"><span class="muted">prévu le</span><input type="date" class="inp" style="max-width:160px" data-mcolot="date" value="${esc(M.lot.date)}"><span class="spacer"></span>
+          ${anoRep.length ? `<button class="btn ghost small cp-tools" data-act="mco-anos">＋ ${nbTxt(anoRep.length, "anomalie reportée", "anomalies reportées")}</button>` : ""}<button class="btn small cp-tools" data-act="mco-item">＋ Élément</button></div>
+        <div class="mini-kpis mco-kpis"><div><b>${dansLot.length}</b><span>retenu${pl_(dansLot.length)} pour le lot</span></div><div><b>${charge ? String(Math.round(charge * 10) / 10).replace(".", ",") + " j" : "—"}</b><span>charge estimée</span></div><div><b>${B.filter(x => x.statut === "idee").length}</b><span>à étudier</span></div><div><b>${B.filter(x => x.type === "correctif" && !["livre", "abandonne"].includes(x.statut)).length}</b><span>correctif${pl_(B.filter(x => x.type === "correctif" && !["livre", "abandonne"].includes(x.statut)).length)} en attente</span></div></div>
+        ${L.length ? `<div class="l8-scroll"><table class="l8-table"><thead><tr><th>Élément</th><th>Type</th><th>Source</th><th>Priorité</th><th title="jours">Estimation</th><th>Statut</th></tr></thead><tbody>
+          ${L.map(x => `<tr class="${["livre", "abandonne"].includes(x.statut) ? "qa-close" : ""}"><td><span class="clic" data-act="mco-item" data-id="${x.id}"><b>${esc(x.titre)}</b></span>${x.demandeur ? `<div class="muted" style="font-size:.78rem">demandé par ${esc(x.demandeur)}</div>` : ""}</td>
+            <td>${(TYPES_BL[x.type] || TYPES_BL.evolution).join(" ")}</td><td class="muted">${SRC_BL[x.source] || ""}</td>
+            <td><select class="inp" data-mcob="${x.id}" data-k="priorite">${Object.entries(PRIO_MCO).map(([k, [l]]) => `<option value="${k}" ${x.priorite === k ? "selected" : ""}>${l}</option>`).join("")}</select></td>
+            <td><input class="inp mep-d" data-mcob="${x.id}" data-k="estimation" value="${esc(x.estimation || "")}" inputmode="decimal" placeholder="j"></td>
+            <td><select class="inp" data-mcob="${x.id}" data-k="statut">${Object.entries(ST_BL).map(([k, l]) => `<option value="${k}" ${x.statut === k ? "selected" : ""}>${l}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div>`
+          : `<p class="muted" style="margin:0">Les demandes d'évolution des utilisateurs, les correctifs reportés, les améliorations notées au RETEX : tout ce qui pourrait entrer dans le prochain lot.</p>`}</section>`;
+  }
+  function ouvrirItemMco(p, id, init) {
+    const M = mcoDe(p); const nouveau = !id;
+    const x = nouveau ? { id: uid(), titre: "", type: "evolution", source: "utilisateur", sourceId: "", priorite: "moyenne", estimation: "", statut: "idee", demandeur: "", notes: "", creeLe: today(), ...(init || {}) } : M.backlog.find(y => y.id === id);
+    if (!x) return;
+    openModal(`
+      <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">📦 ${nouveau ? "Nouvel élément" : "Élément du backlog"}</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">
+        <div class="field"><label>Élément *</label><input type="text" id="mbTit" value="${esc(x.titre)}" placeholder="Ex : export PDF des notes de frais"></div>
+        <div class="three"><div class="field"><label>Type</label><select id="mbType">${Object.entries(TYPES_BL).map(([k, [e, l]]) => `<option value="${k}" ${x.type === k ? "selected" : ""}>${e} ${l}</option>`).join("")}</select></div>
+          <div class="field"><label>Source</label><select id="mbSrc">${Object.entries(SRC_BL).map(([k, l]) => `<option value="${k}" ${x.source === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+          <div class="field"><label>Demandeur</label><input type="text" id="mbDem" list="dlPersonnes" value="${esc(x.demandeur)}"></div></div>
+        <div class="three"><div class="field"><label>Priorité</label><select id="mbPrio">${Object.entries(PRIO_MCO).map(([k, [l]]) => `<option value="${k}" ${x.priorite === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+          <div class="field"><label>Estimation (jours)</label><input type="text" id="mbEst" value="${esc(x.estimation)}" inputmode="decimal"></div>
+          <div class="field"><label>Statut</label><select id="mbSt">${Object.entries(ST_BL).map(([k, l]) => `<option value="${k}" ${x.statut === k ? "selected" : ""}>${l}</option>`).join("")}</select></div></div>
+        <div class="field"><label>Notes</label><textarea id="mbNotes" rows="3">${esc(x.notes)}</textarea></div>
+      </div>
+      <div class="modal-foot">${!nouveau ? `<button class="btn danger" id="mbDel">🗑️ Supprimer</button>` : "<span></span>"}<div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="mbOk">Enregistrer</button></div></div>`);
+    $("#mbOk").onclick = () => {
+      const titre = $("#mbTit").value.trim(); if (!titre) { $("#mbTit").focus(); toast("✋ Décris l'élément"); return; }
+      Object.assign(x, { titre, type: $("#mbType").value, source: $("#mbSrc").value, demandeur: $("#mbDem").value.trim(), priorite: $("#mbPrio").value, estimation: $("#mbEst").value.trim(), statut: $("#mbSt").value, notes: $("#mbNotes").value });
+      if (nouveau) M.backlog.push(x); save(); closeModal(); toast(nouveau ? "📦 Ajouté au backlog du prochain lot" : "✅ Enregistré");
+    };
+    $("#mbDel")?.addEventListener("click", () => { if (!confirm(`Supprimer « ${x.titre} » ?`)) return; M.backlog = M.backlog.filter(y => y !== x); save(); closeModal(); toast("🗑️ Supprimé"); });
+  }
+  const itemDepuisAno = a => ({ id: uid(), titre: a.titre, type: "correctif", source: "anomalie", sourceId: a.id, priorite: a.gravite === "majeure" ? "haute" : "moyenne", estimation: "", statut: "retenu", demandeur: a.par || "", notes: `Anomalie A${a.num} reportée (${GRAV_ANO[a.gravite]?.[0] || ""}).`, creeLe: today() });
+
+  // ─────────────── Évènements
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act]"); if (!el) return; const a = el.dataset.act;
+    if (!/^(jn|mep|qa|fm|mco)-/.test(a)) return;
+    const p = proj(); if (!p) return; const id = el.dataset.id;
+    // journal
+    if (a === "jn-edit") { ui.jnEdit = ui.jnEdit === id ? null : id; render(); return; }
+    if (a === "jn-autre") { ouvrirNoteAutreDate(p); return; }
+    if (a === "jn-export") { exporterJournal(p); return; }
+    if (a === "jn-heure") { const ta = $(`[data-jn-txt="${id}"]`); if (!ta) return; const v = ta.value; ta.value = v + (v && !v.endsWith("\n") ? "\n" : "") + `${maintenantHM()} · `; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); ta.dispatchEvent(new Event("input", { bubbles: true })); return; }
+    // mise en production
+    const M = mepDe(p);
+    if (a === "mep-st") { const x = M.taches.find(y => y.id === id); if (x) { x.statut = el.dataset.v; if (x.statut === "fait" && !x.faitA) x.faitA = new Date().toISOString(); save(); render(); } return; }
+    if (a === "mep-suppr") { const x = M.taches.find(y => y.id === id); if (x && confirm(`Supprimer l'étape « ${x.lib || "sans titre"} » ?`)) { M.taches = M.taches.filter(y => y !== x); save(); render(); } return; }
+    if (a === "mep-tache") { const j = jalonDeMep(p); M.taches.push({ id: uid(), date: j?.date || today(), heure: "", duree: "", lib: el.dataset.dec ? "Point de décision : " : "", qui: "", statut: "", com: "", decision: !!el.dataset.dec }); save(); render(); return; }
+    if (a === "mep-type") { const j = jalonDeMep(p); if (!j) return; DEROULE_TYPE.forEach(([n, heure, duree, lib, dec]) => M.taches.push({ id: uid(), date: decalOuvres(j.date, n), heure, duree: String(duree), lib, qui: "", statut: "", com: "", decision: !!dec })); save(); render(); toast("✨ 14 étapes ajoutées : adapte-les et affecte un intervenant à chacune"); return; }
+    if (a === "mep-interv") { M.intervenants.push({ id: uid(), nom: "", role: "", orga: "", tel: "", email: "", astreinte: false }); save(); render(); return; }
+    if (a === "mep-interv-suppr") { M.intervenants = M.intervenants.filter(y => y.id !== id); save(); render(); return; }
+    if (a === "mep-equipe") { let n = 0; p.interlocuteurs.forEach(i => { const pe = personne(i.personneId); if (!pe || M.intervenants.some(x => x.nom === pe.nom)) return; M.intervenants.push({ id: uid(), nom: pe.nom, role: i.role || "", orga: pe.entite || "", tel: pe.tel || "", email: pe.email || "", astreinte: false }); n++; }); save(); render(); toast(n ? `👥 ${nbTxt(n, "intervenant ajouté", "intervenants ajoutés")} : retire ceux qui ne participent pas` : "Toute l'équipe projet est déjà dans la liste"); return; }
+    if (a === "mep-imprimer") { imprimerHTML(`Plan de mise en production · ${p.nom}`, htmlImpressionMep(p)); return; }
+    if (a === "mep-csv") { csvDl(p, "mise-en-production", ["Date", "Heure", "Durée (min)", "Étape", "Point de décision", "Qui", "Statut", "Commentaire"], tachesMep(M).map(x => [x.date, x.heure, x.duree, x.lib, x.decision ? "oui" : "", nomInterv(M, x.qui), STATUTS_MEP[x.statut || ""][1], x.com || ""])); return; }
+    // tests & anomalies
+    const Q = qualiteDe(p);
+    if (a === "qa-vue") { ui.vueQa = id; render(); window.scrollTo(0, 0); return; }
+    if (a === "qa-mode") { Q[el.dataset.k].mode = el.dataset.v; save(); render(); return; }
+    if (a === "qa-camp") { ui.qaCamp = id || ""; render(); return; }
+    if (a === "qa-camp-edit") { ouvrirCampagne(p, id); return; }
+    if (a === "qa-cas") { ouvrirCas(p, id); return; }
+    if (a === "qa-coller") { collerCas(p); return; }
+    if (a === "qa-st") { const c = Q.cas.find(y => y.id === id); if (c) { c.statut = el.dataset.v; c.joueLe = c.statut ? today() : ""; save(); render(); if (c.statut === "ko" && !c.anoId) toast("❌ Cas KO : « ＋ Anomalie » pour la déclarer"); } return; }
+    if (a === "qa-ano") { ouvrirAnomalie(p, id); return; }
+    if (a === "qa-ano-depuis") { ouvrirAnomalie(p, null, id); return; }
+    if (a === "qa-filtre") { ui.qaFiltre = id; render(); return; }
+    if (a === "qa-grav") { ui.qaGrav = id || ""; render(); return; }
+    if (a === "qa-ano-lot") { const x = Q.anos.find(y => y.id === id); if (!x) return; x.statut = "reportee"; mcoDe(p).backlog.push(itemDepuisAno(x)); save(); render(); toast(`📦 A${x.num} reportée au backlog du prochain lot (onglet MCO)`); return; }
+    if (a === "qa-csv-cas") { csvDl(p, "cas-de-test", ["Réf.", "Cas de test", "Fonction", "Campagne", "Testeur", "Résultat", "Joué le", "Anomalie", "Commentaire"], Q.cas.map(c => [c.ref, c.titre, c.fonction, Q.campagnes.find(x => x.id === c.campagneId)?.nom || "", c.testeur, ST_CAS[c.statut || ""][1], c.joueLe, Q.anos.find(x => x.id === c.anoId) ? "A" + Q.anos.find(x => x.id === c.anoId).num : "", c.commentaire])); return; }
+    if (a === "qa-csv-ano") { csvDl(p, "anomalies", ["N°", "Anomalie", "Gravité", "Statut", "Environnement", "Détectée le", "Par", "Assignée à", "Corrigée le", "Lien", "Description"], Q.anos.map(x => ["A" + x.num, x.titre, GRAV_ANO[x.gravite]?.[0], ST_ANO[x.statut], x.env, x.detecteeLe, x.par, x.assigne, x.corrigeeLe, x.lien, x.description])); return; }
+    // formation
+    const F = formationDe(p); const sess = sid => F.sessions.find(y => y.id === sid);
+    if (a === "fm-ouvrir-tuile") { ui.fmSel = id; allerA("projet", "formation"); render(); window.scrollTo(0, 0); return; }
+    if (a === "fm-ouvrir") { ui.fmSel = ui.fmSel === id ? null : id; render(); return; }
+    if (a === "fm-session") { ouvrirSession(p, id); return; }
+    if (a === "fm-res") { ouvrirRessource(p, id || "autre"); return; }
+    if (a === "fm-liv") { ouvrirLivrable(id); return; }
+    if (a === "fm-res-suppr") { F.ressources = F.ressources.filter(y => y.id !== id); save(); render(); return; }
+    if (a === "fm-copier") { const t = ressourcesFormation(p).filter(r => r.lien).map(r => `${r.titre} : ${urlOk(r.lien)}`).join("\n"); navigator.clipboard?.writeText(t).then(() => toast("📋 Liens copiés : colle-les dans ton message"), () => toast("Copie impossible")); return; }
+    if (a === "fm-inscrire") { const s = sess(id); const ta = $(`[data-fm-ajout="${id}"]`); if (!s || !ta?.value.trim()) { toast("✋ Écris un nom (ou colle une liste)"); return; } const n = inscrire(p, s, ta.value); save(); render(); toast(n ? `🧑‍🎓 ${nbTxt(n, "inscrit ajouté", "inscrits ajoutés")}` : "Déjà inscrit(s)"); return; }
+    if (a === "fm-pres") { const s = sess(el.dataset.s); const i = s?.inscrits.find(y => y.id === id); if (i) { const v = el.dataset.v === "1"; i.present = i.present === v ? null : v; save(); render(); } return; }
+    if (a === "fm-desinscrire") { const s = sess(el.dataset.s); if (s) { s.inscrits = s.inscrits.filter(y => y.id !== id); save(); render(); } return; }
+    if (a === "fm-ics") { const s = sess(id); if (s?.date) icsSession(p, s); else toast("✋ Indique d'abord la date de la session"); return; }
+    if (a === "fm-convoc") { const s = sess(id); if (s) convoquer(p, s); return; }
+    if (a === "fm-emarg") { const s = sess(id); if (s) emargement(p, s); return; }
+    if (a === "fm-csv") { csvDl(p, "formation", ["Session", "Date", "Heure", "Lieu", "Formateur", "Participant", "E-mail", "Présent", "Évaluation (1-5)", "Commentaire"], F.sessions.flatMap(s => (s.inscrits.length ? s.inscrits : [{}]).map(i => [s.titre, s.date, s.heure, s.lieu, s.formateur, i.nom || "", i.email || "", i.present == null ? "" : i.present ? "oui" : "non", i.note || "", i.com || ""]))); return; }
+    // MCO
+    const MC = mcoDe(p);
+    if (a === "mco-item") { ouvrirItemMco(p, id); return; }
+    if (a === "mco-anos") { const L = qualiteDe(p).anos.filter(x => x.statut === "reportee" && !MC.backlog.some(y => y.sourceId === x.id)); L.forEach(x => MC.backlog.push(itemDepuisAno(x))); save(); render(); toast(`📦 ${nbTxt(L.length, "anomalie ajoutée", "anomalies ajoutées")} au backlog`); return; }
+    if (a === "mco-csv") { csvDl(p, "backlog-prochain-lot", ["Élément", "Type", "Source", "Demandeur", "Priorité", "Estimation (j)", "Statut", "Notes"], MC.backlog.map(x => [x.titre, (TYPES_BL[x.type] || TYPES_BL.evolution)[1], SRC_BL[x.source] || "", x.demandeur, PRIO_MCO[x.priorite]?.[0], x.estimation, ST_BL[x.statut], x.notes])); return; }
+  });
+  document.addEventListener("input", e => {
+    const d = e.target.dataset || {}; if (!(d.jnTxt || d.jnQ !== undefined || d.qar)) return;
+    const p = proj(); if (!p) return;
+    if (d.jnTxt) { const x = journalDe(p).find(y => y.id === d.jnTxt); if (x) { x.texte = e.target.value; x.majLe = new Date().toISOString(); save(); } return; }
+    if (d.jnQ !== undefined) { ui.jnQ = e.target.value; const pos = e.target.selectionStart; render(); const q = $("[data-jn-q]"); if (q) { q.focus(); q.setSelectionRange(pos, pos); } return; }
+    if (d.qar) { const R = qualiteDe(p).tests.resume; R[d.qar] = e.target.value; R.majLe = today(); save(); return; }
+  });
+  document.addEventListener("change", e => {
+    const d = e.target.dataset || {}; const p = proj(); if (!p) return;
+    const v = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+    if (d.mept) { const x = mepDe(p).taches.find(y => y.id === d.mept); if (x) { x[d.k] = v; save(); if (["date", "heure", "qui"].includes(d.k)) render(); } }
+    else if (d.mepi) { const x = mepDe(p).intervenants.find(y => y.id === d.mepi); if (x) { x[d.k] = v; if (d.k === "nom" && !x.email) { const pe = S.annuaire.find(y => y.nom === v); if (pe) { x.email = pe.email || ""; x.tel = x.tel || pe.tel || ""; x.orga = x.orga || pe.entite || ""; } } save(); render(); } }
+    else if (d.mepf) { mepDe(p)[d.mepf] = v; save(); if (d.mepf === "jalonId") render(); }
+    else if (d.qaf) { qualiteDe(p)[d.qaf][d.k] = v.trim(); save(); render(); }
+    else if (d.qaAnoSt) { const x = qualiteDe(p).anos.find(y => y.id === d.qaAnoSt); if (x) { x.statut = v; if (["corrigee", "fermee"].includes(v) && !x.corrigeeLe) x.corrigeeLe = today(); save(); render(); } }
+    else if (d.fmNote || d.fmCom) { const s = formationDe(p).sessions.find(y => y.id === (d.fmNote || d.fmCom)); const i = s?.inscrits.find(y => y.id === d.id); if (i) { if (d.fmNote) i.note = v; else i.com = v; save(); if (d.fmNote) render(); } }
+    else if (d.mcol) { mcoDe(p).liens[d.mcol] = v.trim(); save(); render(); }
+    else if (d.mcos) { mcoDe(p).support[d.mcos] = v; save(); }
+    else if (d.mcolot) { mcoDe(p).lot[d.mcolot] = v; save(); }
+    else if (d.mcob) { const x = mcoDe(p).backlog.find(y => y.id === d.mcob); if (x) { x[d.k] = v; save(); render(); } }
+  });
+
+  // ─────────────── Branchements : étapes, coach, bilan de santé
+  [["recette", [PG("🧪", "Tests", "qualite", "tests"), PG("🐞", "Anomalies", "qualite", "anomalies")]],
+   ["recettemep", [PG("🧪", "Tests & anomalies", "qualite", "tests"), PG("🚀", "Plan de mise en production", "planif", "mep"), PG("🧑‍🏫", "Formation", "formation")]],
+   ["deploiement", [PG("🚀", "Plan de mise en production", "planif", "mep"), PG("🧑‍🏫", "Formation", "formation"), PG("🐞", "Anomalies", "qualite", "anomalies"), PG("🔧", "MCO", "mco")]],
+   ["accompagnement", [PG("🧑‍🏫", "Formation", "formation"), PG("🐞", "Anomalies", "qualite", "anomalies"), PG("🔧", "MCO", "mco")]],
+   ["cloture", [PG("🔧", "MCO (transfert, prochain lot)", "mco")]],
+   ["realisation", [PG("📓", "Journal de bord", "cockpit", "journal")]]].forEach(([id, L]) => { if (ETAPE[id]) ETAPE[id].pages.push(...L); });
+  (() => {
+    const pas = (etape, cle) => COACH[etape]?.pas.find(x => x[0] === cle);
+    let x = pas("deploiement", "planmep"); if (x) { const f = x[2]; x[2] = p => mepDe(p).taches.length >= 3 || (f ? f(p) : false); x[3] = ["page", "planif", "mep"]; }
+    x = pas("deploiement", "formation"); if (x) { x[2] = p => formationDe(p).sessions.some(s => s.date && s.date <= today() && s.inscrits?.some(i => i.present)); x[3] = ["page", "formation", ""]; }
+    if (COACH.recette) COACH.recette.pas.splice(1, 0, ["tests", "Suivre les tests et les anomalies de recette", p => qualiteDe(p).cas.some(c => c.statut) || !!qualiteDe(p).tests.lien || qualiteDe(p).anos.length > 0, ["page", "qualite", "tests"]]);
+    x = pas("accompagnement", "renfort"); if (x) { x[2] = p => !!(mcoDe(p).support.n1 || mcoDe(p).liens.ticketing); x[3] = ["page", "mco", ""]; }
+    x = pas("accompagnement", "anomalies"); if (x) { x[2] = p => anosAuto(p) ? !qualiteDe(p).anos.some(a => anoOuverte(a) && a.gravite !== "mineure") : null; x[3] = ["page", "qualite", "anomalies"]; }
+    x = pas("accompagnement", "adoption"); if (x) { x[3] = ["page", "mco", ""]; }
+    x = pas("cloture", "transfert"); if (x) { x[2] = p => !!((mcoDe(p).support.n1 || mcoDe(p).support.n2) && mcoDe(p).liens.ticketing); x[3] = ["page", "mco", ""]; }
+    if (COACH.cloture && !pas("cloture", "lot")) COACH.cloture.pas.push(["lot", "Préparer le backlog du prochain lot (évolutions, correctifs reportés)", p => mcoDe(p).backlog.length > 0, ["page", "mco", ""]]);
+  })();
+  Object.assign(THEMES_SANTE, { qualite: "🧪 Tests et anomalies", formation: "🧑‍🏫 Formation", mco: "🔧 MCO" });
+  Object.assign(THEME_MODULE, { qualite: "qualite", formation: "formation", mco: "mco" });
+  ["mepPlan", "anoBloquante", "mcoPret"].forEach(k => SANTE_ESSENTIELS.add(k));
+  CONTROLES_SANTE.push(
+    { id: "mepPlan", theme: "planning", niv: "o", lib: "Le plan de mise en production est prêt avant la bascule", go: ["planif", "mep"], corriger: "Préparer le plan",
+      si: (p, c) => { const j = p.planning?.methode && jalonDeMep(p); return !!j && !j.atteint && diffJ(c.t, j.date) >= 0 && diffJ(c.t, j.date) <= 15; },
+      pourquoi: "Une bascule sans déroulé écrit, sans intervenants identifiés ni point de non-retour, c'est l'improvisation le jour où tout le monde est sous pression.",
+      f: (p, c) => { const M = mepDe(p); const j = jalonDeMep(p); const L = [M.taches.length < 3 && "le déroulé heure par heure", !M.intervenants.length && "les intervenants", !M.retour.trim() && "le retour arrière"].filter(Boolean);
+        return L.length ? { constat: `Mise en production dans ${diffJ(c.t, j.date)} j : il manque ${L.join(", ")}` } : null; } },
+    { id: "anoBloquante", theme: "qualite", niv: "o", lib: "Aucune anomalie bloquante ouverte à l'approche de la mise en production", go: ["qualite", "anomalies"], corriger: "Voir les anomalies",
+      si: p => anosAuto(p), pourquoi: "Une anomalie bloquante ouverte, c'est un No-Go annoncé : elle doit être corrigée ou requalifiée avant la décision.",
+      f: (p, c) => { const L = qualiteDe(p).anos.filter(a => anoOuverte(a) && a.gravite === "bloquante"); if (!L.length) return null; const j = p.planning?.methode ? jalonDeMep(p) : null; const n = j && !j.atteint ? diffJ(c.t, j.date) : null; const proche = n != null && n <= 10;
+        return { niv: proche ? "r" : "o", constat: `${nbTxt(L.length, "anomalie bloquante ouverte", "anomalies bloquantes ouvertes")}${n == null || n > 10 ? "" : n >= 0 ? ` à ${n} j de la mise en production` : `, mise en production prévue le ${fmtDate(j.date)}`}`, items: L.map(a => ({ lib: `A${a.num} · ${a.titre}`, k: "page", m: "qualite", s: "anomalies" })) }; } },
+    { id: "formationPresence", theme: "formation", niv: "b", lib: "Les présences et les évaluations des formations passées sont saisies", go: ["formation"], corriger: "Saisir les présences",
+      si: p => formationDe(p).sessions.length > 0, pourquoi: "Savoir qui a été formé (et qui ne l'a pas été) permet de relancer les absents avant qu'ils n'appellent le support.",
+      f: p => { const L = formationDe(p).sessions.filter(presencesASaisir); return L.length ? { constat: `${nbTxt(L.length, "session passée", "sessions passées")} sans présences saisies`, items: L.map(s => ({ lib: `${s.titre} · ${fmtDate(s.date)}`, k: "page", m: "formation", s: "" })) } : null; } },
+    { id: "mcoPret", theme: "mco", niv: "o", lib: "Le support est organisé pour l'après mise en production", go: ["mco"], corriger: "Organiser le MCO",
+      si: (p, c) => { const j = p.planning?.methode && jalonDeMep(p); return !!j && (j.atteint || diffJ(c.t, j.date) <= 15); },
+      pourquoi: "Dès l'ouverture, les utilisateurs doivent savoir à qui s'adresser, et le support doit savoir quoi faire d'un incident bloquant.",
+      f: p => { const M = mcoDe(p); const L = [!(M.support.n1 || M.support.n2) && "qui assure le support", !M.liens.ticketing && "l'outil de ticketing"].filter(Boolean); return L.length ? { constat: `Après la mise en production : il manque ${L.join(" et ")}` } : null; } },
+  );
+
+  // ─────────────── « À faire aujourd'hui » : étapes de bascule et formations du jour, présences à saisir
+  function aFaireLot8(p) {
+    const t = today(); const out = { mep: [], form: [], pres: [] };
+    if (p.mep?.taches?.length) out.mep = tachesMep(mepDe(p)).filter(x => x.date === t && x.statut !== "fait");
+    if (p.formation?.sessions?.length && moduleActif(p, "formation")) {
+      out.form = p.formation.sessions.filter(s => s.date === t);
+      out.pres = p.formation.sessions.filter(s => presencesASaisir(s) && s.date >= addJ(t, -30));
+    }
+    return out;
+  }
+
+  // ─────────────── 📥 Imports : cas de test et résultats (Squash, Excel), anomalies et backlog MCO (Jira, ClickUp)
+  // Lecture d'un classeur .xlsx (zip de fichiers XML) : une liste de feuilles { nom, rows }
+  async function lireXlsx(buf) {
+    const F = await lireZip(buf); const dec = new TextDecoder(); const dp = new DOMParser();
+    const xml = n => { const f = F.find(x => x.nom === n); return f ? dp.parseFromString(dec.decode(f.data), "application/xml") : null; };
+    const tags = (d, t) => d ? [...d.getElementsByTagName(t)] : [];
+    const ss = tags(xml("xl/sharedStrings.xml"), "si").map(si => tags(si, "t").map(t => t.textContent).join(""));
+    const rels = {}; tags(xml("xl/_rels/workbook.xml.rels"), "Relationship").forEach(r => { rels[r.getAttribute("Id")] = "xl/" + r.getAttribute("Target").replace(/^\/?xl\//, ""); });
+    let feuilles = tags(xml("xl/workbook.xml"), "sheet").map(s => ({ nom: s.getAttribute("name"), fichier: rels[s.getAttribute("r:id")] || "" })).filter(s => s.fichier);
+    if (!feuilles.length) feuilles = F.filter(f => /^xl\/worksheets\/sheet\d+\.xml$/.test(f.nom)).map((f, i) => ({ nom: "Feuille " + (i + 1), fichier: f.nom }));
+    const col = ref => [...ref.replace(/\d+/g, "")].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0) - 1;
+    return feuilles.map(s => {
+      const rows = tags(xml(s.fichier), "row").map(r => { const L = []; tags(r, "c").forEach((c, k) => {
+        const t = c.getAttribute("t"); const v = tags(c, "v")[0]?.textContent ?? "";
+        L[c.getAttribute("r") ? col(c.getAttribute("r")) : k] = t === "s" ? (ss[+v] ?? "") : t === "inlineStr" ? tags(c, "t").map(e => e.textContent).join("") : v; });
+        return Array.from(L, x => x ?? ""); });
+      return { nom: s.nom, rows: rows.filter(r => r.some(x => String(x).trim())) };
+    }).filter(s => s.rows.length);
+  }
+  // Date venant d'Excel (numéro de série) ou d'un export texte
+  const dateImport = (v, fmt) => /^\d{5}(\.\d+)?$/.test(String(v).trim()) ? new Date(Date.UTC(1899, 11, 30) + Math.round(+v * 86400000)).toISOString().slice(0, 10) : parseDateBl(v, fmt);
+  // Lit un fichier choisi : CSV / texte, ou classeur .xlsx (feuilles)
+  function lireFichierImport(f, suite) {
+    const ext = (f.name.split(".").pop() || "").toLowerCase();
+    if (ext === "xls") { toast("✋ Ancien format Excel (.xls) : ouvre-le et enregistre-le en .xlsx ou en .csv"); return; }
+    const rd = new FileReader();
+    if (ext === "xlsx" || ext === "xlsm") { rd.onload = async () => { try { const S_ = await lireXlsx(rd.result); if (!S_.length) { toast("✋ Le classeur est vide"); return; } suite(S_); } catch (e) { console.warn(e); toast("✋ Classeur illisible : enregistre-le en .csv"); } }; rd.readAsArrayBuffer(f); }
+    else { rd.onload = () => suite([{ nom: f.name, rows: parseCSV(rd.result) }]); rd.readAsText(f); }
+  }
+  function devinerChamps(entetes, champs) {
+    const H = entetes.map(normTxt); const M = {};
+    champs.forEach(([k, , motifs]) => { let i = -1;
+      for (const m of motifs) { i = H.findIndex(h => h === m); if (i >= 0) break; }
+      if (i < 0) for (const m of motifs) { i = H.findIndex(h => h.includes(m)); if (i >= 0) break; }
+      M[k] = i >= 0 ? entetes[i] : ""; });
+    return M;
+  }
+
+  // Les trois imports partagent la même fenêtre : 1) fichier ou texte collé, 2) correspondance des colonnes et des valeurs, aperçu, import
+  const CIBLES_IMPORT = {
+    tests: { titre: "Importer des cas de test et des résultats", couleur: "#2f7d5b", source: "Squash TM, Xray, Excel…",
+      aide: "<b>Squash TM</b> : exportez les cas de test (Espace Cas de test › Exporter, format .xlsx) ou les résultats d'une campagne (Espace Campagnes › Exporter, « complet »). <b>Excel</b> : une ligne par cas de test, ou par pas de test (les pas sont regroupés). Un cas déjà présent (même référence, sinon même titre) est mis à jour : son résultat et sa date sont remplacés.",
+      champs: [["ref", "Référence", ["tc_reference", "reference", "ref", "reference du cas", "tc_id", "id", "identifiant", "cle", "key"]],
+        ["titre", "Cas de test", ["tc_name", "nom du cas de test", "cas de test", "test case", "nom", "name", "titre", "title", "summary", "intitule"]],
+        ["fonction", "Fonction / dossier", ["tc_path", "chemin", "path", "dossier", "folder", "fonction", "fonctionnalite", "exigence", "requirement", "module", "composant"]],
+        ["campagne", "Campagne / itération", ["cpg_name", "campagne", "campaign", "iteration", "it_name", "test plan", "plan de test", "suite"]],
+        ["testeur", "Testeur", ["exec_user", "execute par", "executed by", "testeur", "tester", "assigned to", "assigne", "utilisateur"]],
+        ["statut", "Résultat", ["exec_status", "statut d'execution", "execution status", "resultat", "result", "test status", "verdict", "statut", "status"]],
+        ["date", "Date d'exécution", ["exec_date", "date d'execution", "execution date", "date de derniere execution", "last execution", "executed on", "date"]],
+        ["etapes", "Étapes / action", ["tc_step_action", "action", "etapes", "steps", "step", "pas de test"]],
+        ["attendu", "Résultat attendu", ["tc_step_expected_result", "resultat attendu", "expected result", "expected", "attendu"]]],
+      cle: "titre", valeurs: "statut", cibles: { "": "⚪ Non joué", ok: "✅ OK", ko: "❌ KO", bloque: "⛔ Bloqué" },
+      deviner: s => { const x = normTxt(s); return /(success|succes|passed|^pass|^ok|reussi|conforme|valide)/.test(x) && !/non conforme/.test(x) ? "ok" : /(fail|echec|^ko|non conforme|defect|error|erreur)/.test(x) ? "ko" : /(block|bloqu|untestable|non testable)/.test(x) ? "bloque" : ""; } },
+    anos: { titre: "Importer les anomalies", couleur: "#c9605a", source: "Jira, ClickUp…",
+      aide: "Exportez le backlog en CSV (Jira : Filtres › Exporter › CSV tous les champs ; ClickUp : ⋯ › Export › CSV), ou repartez du dernier import de l'<b>Analyse du backlog</b>. Seuls les types cochés sont importés. Une anomalie déjà importée (même identifiant) est mise à jour.",
+      champs: CHAMPS_BL.filter(([k]) => ["k", "t", "type", "st", "prio", "qui", "cree", "resolu"].includes(k)),
+      cle: "t", valeurs: "st", cibles: Object.fromEntries(Object.entries(ST_ANO)),
+      deviner: s => ({ afaire: "nouvelle", encours: "encours", bloque: "encours", fait: "fermee" })[catStatut(s)],
+      typeOk: t => /bug|anomal|d[ée]faut|defect|incident|probl/i.test(t || "") },
+    mco: { titre: "Importer le backlog du prochain lot", couleur: "var(--primary)", source: "Jira, ClickUp…",
+      aide: "Exportez le backlog en CSV (Jira : Filtres › Exporter › CSV tous les champs ; ClickUp : ⋯ › Export › CSV), ou repartez du dernier import de l'<b>Analyse du backlog</b>. Seuls les types cochés sont importés. Un élément déjà importé (même identifiant) est mis à jour.",
+      champs: CHAMPS_BL.filter(([k]) => ["k", "t", "type", "st", "prio", "qui", "pts"].includes(k)),
+      cle: "t", valeurs: "st", cibles: ST_BL,
+      deviner: s => ({ afaire: "idee", encours: "planifie", bloque: "retenu", fait: "livre" })[catStatut(s)],
+      typeOk: t => !/bug|anomal|d[ée]faut|defect|incident/i.test(t || "") },
+  };
+  const gravDe = prio => { const x = normTxt(prio); return /(block|bloqu|highest|critique|critical|urgent|p0|bloquant)/.test(x) ? "bloquante" : /(high|haut|major|majeur|elev|p1)/.test(x) ? "majeure" : "mineure"; };
+  const prioDe = prio => { const x = normTxt(prio); return /(block|highest|critique|critical|urgent|high|haut|elev|major|p0|p1)/.test(x) ? "haute" : /(low|bas|minor|mineur|p3|p4)/.test(x) ? "basse" : "moyenne"; };
+  const typeMcoDe = t => { const x = normTxt(t); return /(bug|anomal|defaut|defect|incident)/.test(x) ? "correctif" : /(dette|debt|tech|refacto)/.test(x) ? "dette" : /(amelio|improv|task|tache)/.test(x) ? "amelioration" : "evolution"; };
+
+  function ouvrirImport(p, cible) {
+    const C = CIBLES_IMPORT[cible]; const memo = cible === "tests" ? qualiteDe(p) : cible === "anos" ? qualiteDe(p).anomalies : mcoDe(p);
+    const st = { feuilles: null, f: 0, nom: "", M: null, items: null, types: null };
+    const bl = cible !== "tests" ? dernierImport(p) : null;
+    const tete = sous => `<div class="modal-head" style="--c:${C.couleur}"><div class="row"><h2 style="margin:0">📥 ${C.titre}</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div>${sous ? `<div class="muted" style="font-size:.85rem;margin-top:4px">${sous}</div>` : ""}</div>`;
+    const etape1 = () => {
+      openModal(`${tete(`Depuis ${C.source}`)}
+        <div class="modal-body"><div class="aide-box">${C.aide}</div>
+          ${bl?.items?.length ? `<button class="btn ghost" id="imBl" style="width:100%;justify-content:flex-start">📈 Reprendre le dernier import de l'Analyse du backlog <span class="muted">· ${fmtDate(bl.date)} · ${nbTxt(bl.items.length, "élément", "éléments")}</span></button>` : ""}
+          <div class="field"><label>Fichier (.xlsx ou .csv)</label><input type="file" id="imFile" accept=".csv,.xlsx,.xlsm,.xls,.txt,text/csv"></div>
+          <div class="field"><label>… ou collez les lignes (copiées depuis Excel, avec la ligne d'en-têtes)</label><textarea id="imTxt" rows="4"></textarea></div></div>
+        <div class="modal-foot"><span></span><div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="imSuite">Suivant →</button></div></div>`);
+      $("#imFile").onchange = e => { const f = e.target.files[0]; if (!f) return; st.nom = f.name; lireFichierImport(f, F => { st.feuilles = F; st.f = 0; preparer(); }); };
+      $("#imSuite").onclick = () => { const t = $("#imTxt").value.trim(); if (!t) { toast("✋ Choisissez un fichier ou collez les lignes"); return; } st.nom = "texte collé"; st.feuilles = [{ nom: "", rows: parseCSV(t) }]; st.f = 0; preparer(); };
+      $("#imBl")?.addEventListener("click", () => { st.nom = `import du backlog du ${fmtDate(bl.date)}`; st.items = bl.items.map(x => ({ ...x })); st.feuilles = null; st.M = { champs: {}, valeurs: { ...(memo.importMap?.valeurs || {}) }, dateFmt: "jm" }; etape2(); });
+    };
+    const preparer = () => {
+      const rows = st.feuilles[st.f].rows; if (rows.length < 2) { toast("✋ Pas de lignes à importer (il faut une ligne d'en-têtes)"); return; }
+      const prec = memo.importMap; const auto = devinerChamps(rows[0], C.champs);
+      st.M = { champs: {}, valeurs: { ...(prec?.valeurs || {}) }, dateFmt: prec?.dateFmt || "jm" };
+      C.champs.forEach(([k]) => { st.M.champs[k] = prec?.champs?.[k] && rows[0].includes(prec.champs[k]) ? prec.champs[k] : auto[k]; });
+      st.items = null; etape2();
+    };
+    // lignes → éléments normalisés
+    const lignes = () => {
+      if (st.items) return st.items;
+      const [H, ...L] = st.feuilles[st.f].rows;
+      return L.map(r => { const o = {}; C.champs.forEach(([k]) => { o[k] = valeurCol(H, r, st.M.champs[k]); }); return o; }).filter(o => o[C.cle] || o.ref || o.k);
+    };
+    const elements = () => {
+      let L = lignes();
+      if (cible === "tests") { // une ligne par pas de test → regroupées par cas
+        const G = new Map();
+        L.forEach(o => { const k = o.ref || o.titre; if (!k) return; const g = G.get(k);
+          if (!g) G.set(k, { ...o, etapes: o.etapes ? [o.etapes] : [], attendu: o.attendu ? [o.attendu] : [] });
+          else { if (o.etapes) g.etapes.push(o.etapes); if (o.attendu) g.attendu.push(o.attendu); ["titre", "fonction", "campagne", "testeur", "statut", "date"].forEach(f => { if (!g[f] && o[f]) g[f] = o[f]; }); } });
+        L = [...G.values()].map(g => ({ ...g, etapes: g.etapes.map((x, i) => g.etapes.length > 1 ? `${i + 1}. ${x}` : x).join("\n"), attendu: g.attendu.map((x, i) => g.attendu.length > 1 ? `${i + 1}. ${x}` : x).join("\n") }));
+      } else {
+        if (!st.types) { const T = [...new Set(L.map(o => o.type || ""))]; st.types = Object.fromEntries(T.map(t => [t, C.typeOk(t) || (T.length === 1)])); }
+        L = L.filter(o => st.types[o.type || ""]);
+      }
+      return L;
+    };
+    const etape2 = () => {
+      const brutes = lignes(); const E = elements();
+      const vals = [...new Set(E.map(o => o[C.valeurs]).filter(Boolean))].sort();
+      vals.forEach(v => { if (st.M.valeurs[v] == null) st.M.valeurs[v] = C.deviner(v); });
+      const H = st.feuilles ? [...new Set(st.feuilles[st.f].rows[0])] : [];
+      const opts = sel => `<option value="">—</option>${H.map(h => `<option ${h === sel ? "selected" : ""}>${esc(h)}</option>`).join("")}`;
+      const ex = calculer(E, true);
+      openModal(`${tete(`${nbTxt(brutes.length, "ligne lue", "lignes lues")} dans ${esc(st.nom)}`)}
+        <div class="modal-body">
+          ${st.feuilles && st.feuilles.length > 1 ? `<div class="field"><label>Feuille du classeur</label><select class="inp" id="imFeuille">${st.feuilles.map((f, i) => `<option value="${i}" ${i === st.f ? "selected" : ""}>${esc(f.nom)} (${f.rows.length - 1} lignes)</option>`).join("")}</select></div>` : ""}
+          ${st.feuilles ? `<div class="field"><label>Colonnes reconnues (corrigez si besoin)</label><div class="bl-map">${C.champs.map(([k, lib]) => `<label><span>${lib}</span><select class="inp" data-imc="${k}">${opts(st.M.champs[k])}</select></label>`).join("")}</div></div>` : ""}
+          ${st.types ? `<div class="field"><label>Types à importer</label><div class="row" style="gap:6px;flex-wrap:wrap">${Object.keys(st.types).map(t => `<label class="chip ${st.types[t] ? "on" : ""}" style="cursor:pointer"><input type="checkbox" data-imt="${esc(t)}" ${st.types[t] ? "checked" : ""} hidden>${esc(t || "(sans type)")} <span class="muted">(${lignes().filter(o => (o.type || "") === t).length})</span></label>`).join("")}</div></div>` : ""}
+          ${vals.length ? `<div class="field"><label>${cible === "tests" ? "Résultats" : "Statuts"} : correspondance</label><div class="bl-stats">${vals.map(v => `<label><span>${esc(v)} <span class="muted">(${E.filter(o => o[C.valeurs] === v).length})</span></span><select class="inp" data-imv="${esc(v)}">${Object.entries(C.cibles).map(([k, l]) => `<option value="${k}" ${st.M.valeurs[v] === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>`).join("")}</div></div>` : ""}
+          <div class="hl-banner" style="--k:${C.couleur}"><span>${ex.nouveaux ? `<b>${ex.nouveaux}</b> nouveau${ex.nouveaux > 1 ? "x" : ""}` : "aucun nouveau"} · ${ex.maj ? `<b>${ex.maj}</b> mis à jour` : "aucun mis à jour"}${cible === "tests" && ex.joues ? ` · ${ex.joues} résultat${pl_(ex.joues)}` : ""}</span></div>
+          <div class="field"><label>Aperçu</label><div class="bl-apercu"><table><tbody>${E.slice(0, 5).map(o => `<tr>${(cible === "tests" ? [o.ref, o.titre, o.campagne, o.statut] : [o.k, o.t, o.type, o.st, o.prio]).map(v => `<td>${esc(tronque(v || "", 60))}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
+        </div>
+        <div class="modal-foot"><button class="btn ghost" id="imRetour">← Autre fichier</button><div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="imOk" ${E.length ? "" : "disabled"}>Importer ${E.length}</button></div></div>`);
+      $("#imFeuille")?.addEventListener("change", e => { st.f = +e.target.value; st.types = null; preparer(); });
+      $$("#modal [data-imc]").forEach(s => s.onchange = () => { st.M.champs[s.dataset.imc] = s.value; st.types = null; etape2(); });
+      $$("#modal [data-imt]").forEach(s => s.onchange = () => { st.types[s.dataset.imt] = s.checked; etape2(); });
+      $$("#modal [data-imv]").forEach(s => s.onchange = () => { st.M.valeurs[s.dataset.imv] = s.value; etape2(); });
+      $("#imRetour").onclick = etape1;
+      $("#imOk").onclick = () => { const r = calculer(elements(), false); memo.importMap = st.M; save(); closeModal(); render();
+        toast(`📥 ${r.nouveaux} ajouté${r.nouveaux > 1 ? "s" : ""}, ${r.maj} mis à jour`); };
+    };
+    // simulation (aperçu) ou import réel
+    const calculer = (E, simu) => {
+      const r = { nouveaux: 0, maj: 0, joues: 0 }; const val = v => st.M.valeurs[v] ?? C.deviner(v);
+      if (cible === "tests") {
+        const Q = qualiteDe(p);
+        E.forEach(o => {
+          let c = (o.ref && Q.cas.find(x => x.ref && normTxt(x.ref) === normTxt(o.ref))) || (!o.ref && o.titre && Q.cas.find(x => normTxt(x.titre) === normTxt(o.titre)));
+          const statut = o.statut ? val(o.statut) : null; if (statut) r.joues++;
+          if (c) r.maj++; else r.nouveaux++;
+          if (simu) return;
+          let camp = "";
+          if (o.campagne) { let k = Q.campagnes.find(x => normTxt(x.nom) === normTxt(o.campagne)); if (!k) { k = { id: uid(), nom: o.campagne, debut: "", fin: "" }; Q.campagnes.push(k); } camp = k.id; }
+          if (!c) { c = { id: uid(), ref: o.ref || "", titre: o.titre || o.ref, fonction: "", campagneId: "", testeur: "", etapes: "", attendu: "", statut: "", joueLe: "", commentaire: "", source: "import" }; Q.cas.push(c); }
+          if (o.titre) c.titre = o.titre; if (o.fonction) c.fonction = o.fonction.replace(/^\/+/, "").split("/").filter(Boolean).slice(-1)[0] || o.fonction;
+          if (camp) c.campagneId = camp; if (o.testeur) c.testeur = o.testeur; if (o.etapes) c.etapes = o.etapes; if (o.attendu) c.attendu = o.attendu;
+          if (statut != null && o.statut) { c.statut = statut; c.joueLe = statut ? (dateImport(o.date, st.M.dateFmt) || today()) : ""; }
+        });
+      } else if (cible === "anos") {
+        const Q = qualiteDe(p);
+        E.forEach(o => {
+          let a = o.k && Q.anos.find(x => x.ext === o.k);
+          if (a) r.maj++; else r.nouveaux++;
+          if (simu) return;
+          if (!a) { a = { id: uid(), num: Q.anos.reduce((n, x) => Math.max(n, x.num || 0), 0) + 1, titre: "", description: "", gravite: gravDe(o.prio), statut: "nouvelle", env: "Recette", detecteeLe: "", par: "", assigne: "", casId: "", lien: "", corrigeeLe: "", captures: [], ext: o.k || "" }; Q.anos.push(a); }
+          a.titre = o.t || o.k || a.titre; if (o.prio) a.gravite = gravDe(o.prio); if (o.qui) a.assigne = o.qui;
+          if (o.st) { a.statut = val(o.st) || a.statut; if (["corrigee", "fermee"].includes(a.statut) && !a.corrigeeLe) a.corrigeeLe = dateImport(o.resolu, st.M.dateFmt) || today(); }
+          const d = o.cree && (/^\d{4}-\d{2}-\d{2}$/.test(o.cree) ? o.cree : dateImport(o.cree, st.M.dateFmt)); if (d) a.detecteeLe = d; else if (!a.detecteeLe) a.detecteeLe = today();
+          if (!a.lien && o.k && /jira|atlassian/i.test(backlogDe(p).url || "") ) a.lien = backlogDe(p).url.replace(/\/(browse|jira).*$/, "").replace(/\/$/, "") + "/browse/" + o.k;
+        });
+        if (!simu) Q.anomalies.mode = "ici";
+      } else {
+        const M = mcoDe(p);
+        E.forEach(o => {
+          let x = o.k && M.backlog.find(y => y.ext === o.k);
+          if (x) r.maj++; else r.nouveaux++;
+          if (simu) return;
+          if (!x) { x = { id: uid(), titre: "", type: typeMcoDe(o.type), source: "autre", sourceId: "", priorite: prioDe(o.prio), estimation: "", statut: "idee", demandeur: "", notes: o.k ? `Importé (${o.k})` : "", creeLe: today(), ext: o.k || "" }; M.backlog.push(x); }
+          x.titre = o.t || o.k || x.titre; if (o.type) x.type = typeMcoDe(o.type); if (o.prio) x.priorite = prioDe(o.prio);
+          if (o.st) x.statut = val(o.st) || x.statut; if (o.pts != null && o.pts !== "" && isFinite(parseFloat(String(o.pts).replace(",", ".")))) x.estimation = String(o.pts).replace(".", ",");
+          if (o.qui && !x.demandeur) x.demandeur = o.qui;
+        });
+      }
+      return r;
+    };
+    etape1();
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act=im-ouvrir]"); if (!el) return; const p = proj(); if (!p) return;
+    if (el.dataset.id === "anos" && qualiteDe(p).anomalies.mode !== "ici") { qualiteDe(p).anomalies.mode = "ici"; save(); render(); }
+    ouvrirImport(p, el.dataset.id);
+  });
+
+  function santeDe(p) { p.sante = p.sante || {}; p.sante.acceptees = p.sante.acceptees || {}; return p.sante; }
+  // Lance tous les contrôles ; une alerte acceptée dont la date de réexamen est passée redevient active
+  function bilanSante(p) {
+    const t = today(); const pl = p.planning?.methode ? p.planning : null;
+    const tl = enTimeline(p); const A = tl ? etapesActives(p) : [];
+    const etape = tl && A.length && rangCourant(p, A) < A.length ? etapeCourante(p) : null;
+    const finCadrage = (tl && etapesDe(p).actives.includes("cadrage") && datesEtape(p, "cadrage").fin) || "";
+    const c = { t, pl, nums: pl ? numerosCopil(pl) : new Map(), ouverts: p.risques.filter(r => !CLOS.has(r.statut)), actions: actionsToutes(p),
+      livrables: livrablesDe(p).filter(d => !["valide", "diffuse"].includes(d.statut)), backlog: backlogDe(p).imports.length ? analyseBacklog(p) : null,
+      etape, finCadrage, apresCadrage: finCadrage ? finCadrage < t : !!(p.dateDebut && diffJ(p.dateDebut, t) > 30),
+      enCours: !!(p.dateDebut && p.dateDebut <= t && (!p.dateFin || p.dateFin >= t)) };
+    const acc = santeDe(p).acceptees; const alertes = [], acceptees = [], ok = [], na = [];
+    CONTROLES_SANTE.forEach(k => {
+      if (!controleApplicable(p, k)) return;
+      let r = null;
+      try { if (k.si && !k.si(p, c)) { na.push(k); return; } r = k.f(p, c); } catch (e) { console.warn("Bilan de santé :", k.id, e); na.push(k); return; }
+      if (!r) { ok.push(k); return; }
+      const a = { ...k, ...r, niv: r.niv || k.niv, items: r.items || [] };
+      const x = acc[k.id];
+      if (x && (!x.revoirLe || x.revoirLe > t)) acceptees.push({ ...a, acc: x }); else alertes.push(a);
+    });
+    const ordre = { r: 0, o: 1, b: 2 }; alertes.sort((a, b) => ordre[a.niv] - ordre[b.niv]);
+    // score : part des contrôles applicables qui passent, chaque contrôle pesant selon sa gravité (🔴 15, 🟠 6, 🔵 2)
+    const poidsMax = [...ok, ...alertes, ...acceptees].reduce((n, k) => n + NIV_SANTE[CONTROLES_SANTE.find(x => x.id === k.id).niv].poids, 0);
+    const perte = alertes.reduce((n, a) => n + NIV_SANTE[a.niv].poids, 0);
+    const score = poidsMax ? Math.max(0, Math.round(100 * (1 - perte / poidsMax))) : 100;
+    const nb = niv => alertes.filter(a => a.niv === niv).length;
+    return { score, alertes, acceptees, ok, na, r: nb("r"), o: nb("o"), b: nb("b"), niveau: score >= 80 ? "bon" : score >= 60 ? "moyen" : "faible" };
+  }
+  const LIB_SCORE = { bon: window.I18N?.translateText("Bonne santé") || "Bonne santé", moyen: window.I18N?.translateText("À surveiller") || "À surveiller", faible: window.I18N?.translateText("En difficulté") || "En difficulté" };
+  const pastilleSante = (B, titre = true) => `<span class="sante-pill ${B.niveau}" ${titre ? `title="Bilan de santé : ${B.score}/100 · ${B.r} à traiter, ${B.o} à surveiller, ${B.b} conseil(s)"` : ""}>🩺 ${B.score}</span>`;
+
+  function carteAlerte(p, a, acceptee) {
+    const N = NIV_SANTE[a.niv]; const max = 5;
+    const lien = it => `<span class="link" data-act="sa-go" data-k="${it.k}" data-id="${esc(it.id || "")}" data-m="${esc(it.m || "")}" data-s="${esc(it.s || "")}">${esc(tronque(it.lib, 90))}</span>`;
+    return `<div class="sante-alerte ${a.niv} ${acceptee ? "acceptee" : ""}">
+      <span class="sante-niv" title="${N.nom}">${N.emoji}</span>
+      <div style="flex:1;min-width:0">
+        <b>${esc(window.I18N?.translateText(a.constat) || a.constat)}</b>
+        <div class="sante-pourquoi">💡 ${esc(a.pourquoi)}</div>
+        ${a.items.length ? `<ul class="sante-items">${a.items.slice(0, max).map(it => `<li>${lien(it)}</li>`).join("")}${a.items.length > max ? `<li class="muted">… et ${a.items.length - max} autre(s)</li>` : ""}</ul>` : ""}
+        ${acceptee ? `<div class="sante-acc">✋ Acceptée le ${fmtDate(a.acc.le)}${a.acc.motif ? ` : « ${esc(a.acc.motif)} »` : ""}${a.acc.revoirLe ? ` · à réexaminer le ${fmtDate(a.acc.revoirLe)}` : ""}</div>` : ""}
+      </div>
+      <div class="sante-btns">
+        ${acceptee ? `<button class="btn ghost small" data-act="sa-reactiver" data-id="${a.id}">↩︎ Réactiver</button>`
+          : `<button class="btn small" data-act="sa-go" data-k="page" data-m="${a.go[0]}" data-s="${a.go[1] || ""}">${esc(a.corriger)} →</button>
+             <button class="btn ghost small" data-act="sa-accepter" data-id="${a.id}" title="Cette alerte est voulue ou ne peut pas être corrigée pour l'instant">✋ Accepter</button>`}
+      </div></div>`;
+  }
+
+  function vueSante(p) {
+    const B = bilanSante(p);
+    const ind = INDICATEURS.find(i => i.id === "sante");
+    const conseils = B.alertes.filter(a => a.niv === "b");
+    const themes = Object.keys(THEMES_SANTE).map(th => ({ th, L: B.alertes.filter(a => a.theme === th && a.niv !== "b") })).filter(x => x.L.length)
+      .sort((x, y) => Math.min(...x.L.map(a => "rob".indexOf(a.niv))) - Math.min(...y.L.map(a => "rob".indexOf(a.niv))));
+    const nbControles = CONTROLES_SANTE.filter(k => controleApplicable(p, k)).length - B.na.length;
+    return `
+      <div class="toolbar cp-tools"><h2 style="margin:0">🩺 Bilan de santé</h2><span class="muted">${nbControles} contrôles sur ce projet${estPetit(p) ? " (petit projet : l'essentiel et les conseils)" : ""} · mis à jour à chaque modification</span><span class="spacer"></span>
+        <button class="btn small" data-act="capture">⛶ Mode capture</button></div>
+      <button class="btn ghost small cp-exit" data-act="quit-capture">✕ Quitter le mode capture (Échap)</button>
+      <div class="sante-tete">
+        <div class="sante-score ${B.niveau}"><b>${B.score}</b><span>/ 100</span><small>${LIB_SCORE[B.niveau]}</small></div>
+        <div class="sante-compte">
+          <div class="${B.r ? "danger" : ""}"><b>${B.r}</b><span>🔴 à traiter</span></div>
+          <div class="${B.o ? "warn" : ""}"><b>${B.o}</b><span>🟠 à surveiller</span></div>
+          <div><b>${B.b}</b><span>🔵 conseil${pl_(B.b)}</span></div>
+          <div><b>${B.ok.length}</b><span>✅ contrôle${pl_(B.ok.length)} réussi${pl_(B.ok.length)}</span></div>
+        </div>
+        <div class="sante-courbe"><div class="muted" style="font-size:.78rem;margin-bottom:2px">Évolution semaine après semaine</div>${ind ? courbeTendance(p, ind, 220, 56) : ""}</div>
+      </div>
+      ${B.alertes.length ? themes.map(({ th, L }) => `<section class="sante-theme"><h3>${THEMES_SANTE[th]}</h3>${L.map(a => carteAlerte(p, a)).join("")}</section>`).join("")
+        + (conseils.length ? `<section class="sante-theme" data-pli="sa-conseils"><h3>🔵 ${conseils.length} conseil${conseils.length > 1 ? "s" : ""} de bonne pratique</h3>${conseils.map(a => carteAlerte(p, a)).join("")}</section>` : "")
+        : `<div class="empty"><span class="big">🌤️</span>Aucune alerte : le projet est bien tenu. Continue comme ça !</div>`}
+      ${B.acceptees.length ? `<section class="sante-theme" data-pli="sa-acceptees"><h3>✋ Alertes acceptées (${B.acceptees.length})</h3><p class="aide-i muted" style="font-size:.84rem;margin:-4px 0 8px">Elles ne comptent pas dans le score jusqu'à leur date de réexamen.</p>${B.acceptees.map(a => carteAlerte(p, a, true)).join("")}</section>` : ""}
+      <details class="sante-ok cp-tools"><summary>✅ ${B.ok.length} contrôle${pl_(B.ok.length)} réussi${pl_(B.ok.length)}${B.na.length ? ` · ${B.na.length} sans objet pour ce projet` : ""}</summary>
+        <ul>${B.ok.map(k => `<li>✅ ${esc(k.lib)}</li>`).join("")}${B.na.map(k => `<li class="muted">— ${esc(k.lib)} <small>(sans objet : module, planning ou donnée absents)</small></li>`).join("")}</ul></details>
+      <p class="aide-i muted cp-tools" style="font-size:.8rem">Le score est la part des contrôles réussis, chacun pesant selon sa gravité (🔴 compte 15, 🟠 6, 🔵 2) : 100 = aucune alerte. Bonne santé à partir de 80, à surveiller entre 60 et 79. Une alerte acceptée ne compte plus jusqu'à sa date de réexamen.</p>`;
+  }
+
+  function tuileSante(p) {
+    const B = bilanSante(p);
+    return titreTuile("🩺", "Santé du projet", lienTuile("Bilan", `data-act="ck-vue" data-id="sante" data-module="cockpit"`))
+      + `<div class="row" style="gap:12px;align-items:center;margin-bottom:8px"><div class="sante-score mini ${B.niveau}"><b>${B.score}</b><span>/100</span></div>
+          <div style="font-size:.84rem"><b>${LIB_SCORE[B.niveau]}</b><div class="muted">${B.r} 🔴 · ${B.o} 🟠 · ${B.b} 🔵</div></div></div>`
+      + (B.alertes.length ? B.alertes.slice(0, 3).map(a => `<div class="tu-ligne clic" data-act="sa-go" data-k="page" data-m="${a.go[0]}" data-s="${a.go[1] || ""}"><span>${NIV_SANTE[a.niv].emoji}</span><span style="flex:1;min-width:0"><b>${esc(window.I18N?.translateText(a.constat) || a.constat)}</b></span></div>`).join("")
+        : `<p class="muted" style="margin:0">🌤️ Aucune alerte.</p>`)
+      + (() => { const e = etapeCoachCourante(p); const x = e && prochainPas(p, e); return x ? `<div class="tu-next clic" data-act="co-ouvrir" data-id="${e.id}"><span>👉</span><span style="flex:1;min-width:0"><small>Prochaine chose à faire · ${e.emoji} ${esc(e.court)}</small><b>${esc(x.lib)}</b></span><span class="muted">›</span></div>` : ""; })();
+  }
+
+  function ouvrirAccepterAlerte(p, id) {
+    const k = CONTROLES_SANTE.find(x => x.id === id); if (!k) return;
+    openModal(`
+      <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">✋ Accepter l'alerte</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
+      <div class="modal-body">
+        <p style="margin:0"><b>${esc(k.lib)}</b></p>
+        <div class="field"><label>Pourquoi l'accepter ?</label><textarea id="saMotif" rows="3" placeholder="Ex : pas de budget suivi sur ce projet, c'est voulu"></textarea></div>
+        <div class="field"><label>À réexaminer le</label><input type="date" id="saRevoir" value="${addJ(today(), 30)}"></div>
+        <div class="aide">L'alerte ne compte plus dans le score. À la date de réexamen, elle revient si le problème est toujours là. Laisse la date vide pour l'accepter définitivement.</div>
+      </div>
+      <div class="modal-foot"><span></span><div class="row"><button class="btn ghost" data-act="close-modal">Annuler</button><button class="btn" id="saOk">✋ Accepter</button></div></div>`);
+    setTimeout(() => $("#saMotif")?.focus(), 30);
+    $("#saOk").onclick = () => { santeDe(p).acceptees[id] = { motif: $("#saMotif").value.trim(), le: today(), revoirLe: $("#saRevoir").value || "" }; save(); closeModal(); toast("✋ Alerte acceptée"); };
+  }
+
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act]"); if (!el || !el.dataset.act.startsWith("sa-")) return;
+    const p = proj(); if (!p) return; const { act, id, k, m, s } = el.dataset;
+    if (act === "sa-accepter") { ouvrirAccepterAlerte(p, id); return; }
+    if (act === "sa-reactiver") { delete santeDe(p).acceptees[id]; save(); render(); toast("↩︎ Alerte réactivée"); return; }
+    if (act !== "sa-go") return;
+    document.body.classList.remove("capture");
+    if (k === "page") { allerPage(m, s); if (!s) render(); window.scrollTo(0, 0); return; }
+    if (k === "risque") ouvrirRisque(id);
+    else if (k === "action") { const x = actionsToutes(p).find(y => y.a.id === id); if (x?.r) ouvrirRisque(x.r.id); else ouvrirAction(id); }
+    else if (k === "jalon") ouvrirJalon(id);
+    else if (k === "decision") ouvrirDecision(id);
+    else if (k === "changement") { allerPage("decisions", "changements"); ouvrirChangement(id); }
+    else if (k === "statuer") { allerPage("decisions", "decisions"); ouvrirStatuer(id); }
+    else if (k === "livrable") { allerPage("livrables", "liste"); ouvrirLivrable(id); }
+    else if (k === "cr") { const r = p.planning.reunions.find(y => y.id === id); allerPage("instances", "reunions"); ui.crSel = id; if (r) { crDe(p, r); save(); } render(); window.scrollTo(0, 0); }
+  });
+
   // ─── Tendances : une photo des indicateurs par semaine (p.tendances[lundi]), mise à jour tant que la semaine dure
   const NOTE_METEO = { soleil: 4, nuage: 3, pluie: 2, orage: 1 };
   const METEO_NOTE = { 4: "soleil", 3: "nuage", 2: "pluie", 1: "orage" };
   const INDICATEURS = [
+    { id: "sante", emoji: "🩺", nom: "Score de santé", sens: 1, f: p => bilanSante(p).score },
     { id: "meteo", emoji: "🌤️", nom: "Météo générale", sens: 1, f: p => { const F = p.flash?.[lundiDe(today())]; const g = F?.meteo?.global || (p.planning?.reunions || []).filter(r => r.type === "copil" && r.prep?.meteo?.global).sort((a, b) => b.date.localeCompare(a.date))[0]?.prep.meteo.global; return g ? NOTE_METEO[g] : null; } },
     { id: "reel", emoji: "📊", nom: "Avancement réel", unite: "%", sens: 1, f: p => { const A = avancementReel(p); return A ? Math.round(A.reel * 100) : null; } },
     { id: "temps", emoji: "⏳", nom: "Temps écoulé", unite: "%", sens: 0, f: p => { const A = avancementTemps(p); return A ? Math.round(A.pct * 100) : null; } },
@@ -4299,7 +7364,7 @@
       <div class="copil">
         <div class="cp-head"><div class="project-emoji" style="width:44px;height:44px;font-size:1.5rem" data-mono="${esc(monoProjet(p))}">${esc(p.emoji)}</div><div><div class="cp-proj">${esc(p.nom)} — Tendances</div><div class="muted">${n} semaine(s) suivie(s)${debut ? ` depuis le ${fmtDate(debut)}` : ""} · situation au ${fmtDate(today())}</div></div></div>
         <div class="td-grille">${INDICATEURS.map(i => carteTendance(p, i)).join("")}</div>
-        <p class="muted" style="font-size:.8rem;margin:10px 0 0">Vert : ça s'améliore · rouge : ça se dégrade, par rapport à la semaine précédente. La photo de la semaine en cours se met à jour jusqu'au dimanche.</p>
+        <p class="aide-i muted" style="font-size:.8rem;margin:10px 0 0">Vert : ça s'améliore · rouge : ça se dégrade, par rapport à la semaine précédente. La photo de la semaine en cours se met à jour jusqu'au dimanche.</p>
       </div>`;
   }
   const lundiDe = d => addJ(d, -((jSem(d) + 6) % 7));
@@ -4396,7 +7461,7 @@
   // ═══════════════════════════════════════════════════════════════
   // ═══════════════ Livrables & documentation
   // ═══════════════════════════════════════════════════════════════
-  const CATS_DOC = { doc: "📘 Documentation projet", specs: "📐 Spécifications", crreu: "📝 CR de réunion", crcopil: "🏛️ CR de copil", manuel: "📗 Manuel utilisateur", tuto: "🎬 Tutoriels", support: "🛟 How-to support", contrat: "📜 Contrat", nda: "🔏 NDA", retex: "🎓 CR de Retex / rétrospective", autre: "📦 Autre" };
+  const CATS_DOC = { doc: "📘 Documentation projet", specs: "📐 Spécifications", crreu: "📝 CR de réunion", crcopil: "🏛️ CR de copil", manuel: "📗 Manuel utilisateur", tuto: "🎬 Tutoriels", support: "🛟 How-to support", contrat: "📜 Contrat", nda: "🔏 NDA", retex: "🎓 CR de Retex / rétrospective", cdc: "📋 Cahier des charges", sla: "🤝 Contrat de service (SLA)", archi: "🏗️ Dossier d'architecture", exploit: "⚙️ Doc d'exploitation", autre: "📦 Autre" };
   const STATUTS_DOC = { afaire: ["À produire", "soft"], redaction: ["En rédaction", "soft"], relecture: ["En relecture", "warn"], valide: ["Validé", "ok"], diffuse: ["Diffusé", "ok"] };
   const livrablesDe = p => (p.livrables = p.livrables || []);
   // Documents produits automatiquement par l'outil : comptes rendus, CR de RETEX
@@ -4612,6 +7677,73 @@
         ["Signatures", tTab(["Partie", "Nom et fonction", "Date", "Signature"], [["Partie 1", "", "", ""], ["Partie 2", "", "", ""]])],
       ] },
   ];
+  // modèles ajoutés avec le profil du projet : make / buy, et versions courtes pour un petit projet
+  TEMPLATES.push(
+    { id: "cdc", phase: "contrat", cat: "cdc", emoji: "📋", nom: "Cahier des charges", desc: "Le besoin à soumettre aux éditeurs ou aux prestataires : ce qu'on attend, les contraintes et la façon dont les offres seront jugées.",
+      corps: c => [
+        ["1. Contexte et objectifs", (c.description ? `<p>${c.description}</p>` : tC("Présentez l'entreprise, le contexte et ce qui motive la consultation.")) + ouA(c.objectifs, "Les objectifs du projet, mesurables.")],
+        ["2. Périmètre", `<h3>Inclus</h3>${ouA(c.dedans, "Processus, utilisateurs, sites concernés.")}<h3>Exclu</h3>${ouA(c.dehors, "Ce qui n'est pas demandé.")}`],
+        ["3. Exigences fonctionnelles", tTab(["N°", "Exigence", "Priorité (indispensable / souhaitable)", "Réponse du fournisseur"], [], 5)],
+        ["4. Exigences techniques et de sécurité", tUl(["Hébergement (UE, SaaS ou sur site) et localisation des données", "Authentification (SSO) et gestion des droits", "Interfaces avec les autres applications", "Disponibilité attendue, sauvegardes, plan de reprise", "Conformité RGPD et sécurité (questionnaire à joindre)"])],
+        ["5. Exigences de service", tUl(["Niveaux de service (SLA) : disponibilité, délais de prise en charge et de résolution", "Support : horaires, langue, canaux", "Formation et documentation", "Réversibilité en fin de contrat"])],
+        ["6. Planning et modalités de réponse", tKv([["Date limite de réponse", ""], ["Soutenances / démonstrations", ""], ["Choix du fournisseur", ""], ["Démarrage souhaité", c.debut], ["Mise en service souhaitée", c.fin], ["Contact", c.chef]])],
+        ["7. Critères de choix", tTab(["Critère", "Poids"], [["Couverture fonctionnelle", "30 %"], ["Adéquation technique (intégration, sécurité)", "20 %"], ["Coût total sur 3 ans", "25 %"], ["Solidité de l'éditeur ou du prestataire", "15 %"], ["Réversibilité", "10 %"]]) + tC("Les mêmes critères que la grille de choix du Cockpit (Décisions & actions › Choix de la solution).")],
+      ] },
+    { id: "sla", phase: "contrat", cat: "sla", emoji: "🤝", nom: "Contrat de service (SLA)", desc: "Les engagements de service de l'éditeur ou du prestataire : disponibilité, support, délais, pénalités. À faire relire par le juriste et l'acheteur.",
+      corps: c => [
+        ["Avertissement", tC("Trame de départ : à faire relire et valider par le service juridique et les achats avant signature.")],
+        ["1. Objet et périmètre", `<p>Niveaux de service applicables à la solution retenue pour le projet <b>${c.nom}</b>.</p>` + tKv([["Fournisseur", ""], ["Service couvert", ""], ["Utilisateurs concernés", ""], ["Durée", ""]])],
+        ["2. Disponibilité", tKv([["Taux de disponibilité mensuel", "≥ 99,5 %"], ["Plages de service", "jours ouvrés, 8 h – 19 h"], ["Maintenances planifiées", "prévenues 5 jours avant, hors plages de service"]])],
+        ["3. Support et délais", tTab(["Priorité", "Définition", "Prise en charge", "Résolution ou contournement"], [["P1 bloquant", "Service indisponible pour tous", "1 h", "4 h"], ["P2 majeur", "Fonction importante dégradée", "4 h", "2 jours ouvrés"], ["P3 mineur", "Gêne sans blocage", "1 jour ouvré", "10 jours ouvrés"]])],
+        ["4. Suivi", tUl(["Rapport mensuel des niveaux de service", "Comité de suivi trimestriel", "Interlocuteur nommé chez le fournisseur"])],
+        ["5. Pénalités", tC("Pénalités si les engagements ne sont pas tenus (par exemple un avoir de X % de la redevance mensuelle par point de disponibilité manquant), avec un plafond.")],
+        ["6. Données et réversibilité", tUl(["Localisation des données (UE)", "Sauvegardes : fréquence, durée de conservation, tests de restauration", "Restitution des données en fin de contrat : format, délai, coût"])],
+        ["Signatures", tSign(["Client", "Fournisseur"])],
+      ] },
+    { id: "archi", phase: "conception", cat: "archi", emoji: "🏗️", nom: "Dossier d'architecture", desc: "Les choix techniques du développement et leurs raisons : composants, interfaces, sécurité, exploitation.",
+      corps: c => [
+        ["1. Contexte et exigences", tC("Rappel du besoin et des exigences non fonctionnelles : volumes, performances, disponibilité, sécurité.")],
+        ["2. Vue d'ensemble", tC("Schéma des composants et des flux (à insérer).")],
+        ["3. Choix techniques", tTab(["Sujet", "Choix", "Pourquoi", "Alternatives écartées"], [["Langage / framework", "", "", ""], ["Base de données", "", "", ""], ["Hébergement", "", "", ""]], 2)],
+        ["4. Interfaces", tTab(["Application", "Sens", "Données échangées", "Protocole / fréquence"], [], 3)],
+        ["5. Sécurité", tUl(["Authentification et droits", "Données personnelles (RGPD)", "Chiffrement, journalisation"])],
+        ["6. Exploitation", tUl(["Environnements (développement, recette, production)", "Déploiement", "Supervision et sauvegardes"])],
+        ["7. Validation", tSign(["Architecte", "Responsable sécurité", "Chef de projet"])],
+      ] },
+    { id: "exploit", phase: "deploiement", cat: "exploit", emoji: "⚙️", nom: "Documentation d'exploitation", desc: "Ce qu'il faut à l'équipe d'exploitation pour faire tourner l'application : installation, supervision, sauvegardes, incidents.",
+      corps: c => [
+        ["1. Présentation", tKv([["Application", c.nom], ["Responsable applicatif", ""], ["Plages d'utilisation", ""], ["Criticité", ""]])],
+        ["2. Architecture et environnements", tTab(["Environnement", "Serveurs / URL", "Accès"], [["Production", "", ""], ["Recette", "", ""]])],
+        ["3. Installation et mises à jour", tC("Procédure pas à pas pour déployer une nouvelle version, et pour revenir en arrière.")],
+        ["4. Supervision", tTab(["Indicateur", "Seuil d'alerte", "Action"], [], 3)],
+        ["5. Sauvegardes et restauration", tKv([["Fréquence", ""], ["Durée de conservation", ""], ["Procédure de restauration", ""], ["Dernier test de restauration", ""]])],
+        ["6. Incidents connus", tTab(["Symptôme", "Cause", "Solution"], [], 3)],
+        ["7. Contacts", tTab(["Rôle", "Nom", "Contact"], [["Support niveau 2", "", ""], ["Équipe de développement", "", ""]])],
+      ] },
+    { id: "cadrage-court", phase: "cadrage", cat: "doc", emoji: "🧭", nom: "Note de cadrage (1 page)", desc: "Version courte pour un petit projet : pourquoi, quoi, qui, quand, combien, sur une page.",
+      corps: c => [
+        ["Pourquoi", (c.enjeu ? `<p>${c.enjeu}</p>` : tC("Le problème à résoudre et ce qu'on y gagne, en 2 ou 3 lignes.")) + ouA(c.objectifs, "2 ou 3 objectifs mesurables.")],
+        ["Quoi", `<h3>Inclus</h3>${ouA(c.dedans, "Ce que le projet livre.")}<h3>Exclu</h3>${ouA(c.dehors, "Ce qu'il ne fera pas.")}`],
+        ["Qui, quand, combien", tKv([["Sponsor", c.sponsor], ["Chef de projet", c.chef], ["Dates", c.debut ? `${c.debut} → ${c.fin || "…"}` : ""], ["Budget", c.budget], ["Point sponsor", "30 min par mois"]])],
+        ["Principaux risques", c.risques.length ? tTab(["Risque", "Criticité", "Action"], c.risques.slice(0, 3)) : tTab(["Risque", "Action"], [], 3)],
+        ["Validation", tSign(["Sponsor", "Chef de projet"])],
+      ] },
+    { id: "pv-simple", phase: "recette", cat: "doc", emoji: "✅", nom: "PV de recette simplifié", desc: "Une demi-page pour acter la recette d'un petit projet, avec ou sans réserves.",
+      corps: c => [
+        ["Objet", `<p>Recette du projet <b>${c.nom}</b>${c.code ? ` (${c.code})` : ""}, réalisée du … au …</p>`],
+        ["Décision", tUl(["☐ Recette <b>prononcée sans réserve</b>", "☐ Recette <b>prononcée avec réserves</b> (ci-dessous)", "☐ Recette <b>refusée</b>"])],
+        ["Réserves", tTab(["Réserve", "Levée prévue le"], [], 2)],
+        ["Signatures", tSign(["Référent métier", "Chef de projet"])],
+      ] },
+    { id: "bilan-court", phase: "cloture", cat: "doc", emoji: "🏁", nom: "Bilan de clôture (½ page)", desc: "Version courte pour un petit projet : objectifs atteints, écarts, enseignements, suite.",
+      corps: c => [
+        ["Objectifs", tTab(["Objectif", "Atteint ?"], c.objectifs.length ? c.objectifs.map(o => [o, ""]) : [], c.objectifs.length ? 0 : 3)],
+        ["Délais et budget", tKv([["Dates prévues", c.debut ? `${c.debut} → ${c.fin}` : ""], ["Dates réelles", ""], ["Budget prévu / réel", c.budget ? `${c.budget} / …` : ""]])],
+        ["Ce qu'on retient", c.retex.length ? tTab(["Constat", "Recommandation"], c.retex.slice(0, 3)) : tTab(["Constat", "Recommandation"], [], 2)],
+        ["Suite", tKv([["Repris par (support, maintenance)", ""], ["Évolutions restantes", ""]])],
+        ["Clôture", tSign(["Sponsor", "Chef de projet"])],
+      ] },
+  );
   const CSS_TPL = `body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#1d2433;line-height:1.45;max-width:800px;margin:0 auto}
     h1{color:#1f4e79;font-size:20pt;margin:0 0 4pt} h2{color:#1f4e79;font-size:13.5pt;border-bottom:1.5pt solid #1f4e79;padding-bottom:2pt;margin:18pt 0 6pt} h3{font-size:11.5pt;color:#2b3a55;margin:10pt 0 4pt}
     .sous{color:#5b6475;margin:0 0 12pt} table{border-collapse:collapse;width:100%;margin:4pt 0 8pt} th,td{border:1px solid #b8c2d3;padding:4pt 6pt;text-align:left;vertical-align:top;font-size:10pt}
@@ -4898,8 +8030,7 @@
       const late = d.echeance && d.echeance < t && !["valide", "diffuse"].includes(d.statut) && !d.auto;
       const [lib, cls] = STATUTS_DOC[d.statut] || STATUTS_DOC.afaire;
       return `<div class="doc-row ${d.auto ? "auto" : ""}">
-        <div class="clic" style="min-width:0" data-act="${d.auto ? "dl-auto" : "dl-edit"}" data-k="${d.auto || ""}" data-id="${d.id}"><b>${esc(d.titre)}</b>${d.version ? ` <span class="muted">v${esc(d.version)}</span>` : ""}${d.auto ? ` <span class="pill soft" title="Produit par Cockpit Projet">auto</span>` : ""}
-          <div class="muted" style="font-size:.78rem">${CATS_DOC[d.cat] || d.cat}${d.responsable ? ` · 👤 ${esc(d.responsable)}` : ""}${d.valideur ? ` · valideur ${esc(d.valideur)}` : ""}</div></div>
+        <div class="clic" style="min-width:0" data-act="${d.auto ? "dl-auto" : "dl-edit"}" data-k="${d.auto || ""}" data-id="${d.id}"><b>${esc(d.titre)}</b>${d.version ? ` <span class="muted">v${esc(d.version)}</span>` : ""}${d.auto ? ` <span class="pill soft" title="Produit par Cockpit Projet">auto</span>` : ""}${d.responsable || d.valideur ? `<span class="muted doc-pers">${d.responsable ? `👤 ${esc(d.responsable)}` : ""}${d.responsable && d.valideur ? " · " : ""}${d.valideur ? `valideur ${esc(d.valideur)}` : ""}</span>` : ""}</div>
         <span class="pill ${cls}">${lib}</span>
         <span class="${late ? "txt-danger" : "muted"}" style="font-size:.84rem;white-space:nowrap">${d.echeance ? fmtJM(d.echeance) : "—"}</span>
         <span class="row" style="gap:4px;flex-wrap:nowrap;justify-content:flex-end">
@@ -5317,13 +8448,13 @@
   // ═══════════════ Thèmes : intermédiaire (par défaut), sobre, fun
   // Le choix est enregistré dans _commun.json (S.theme) et recopié dans le navigateur pour s'appliquer dès l'ouverture.
   const THEMES = {
-    inter: { nom: "⚖️ Intermédiaire", emoji: "", desc: "Professionnel, bleu marine, boutons arrondis, emojis, un peu de couleur pour l'information et des cartes et boutons qui bougent au survol.", key: "balanced" },
-    sobre: { nom: "🏛️ Sobre", emoji: "", desc: "Très professionnel et strict : tons bleu foncé, peu de couleur, angles à peine arrondis, sans emojis ni animations.", key: "minimal" },
-    fun: { nom: "🎉 Fun", emoji: "", desc: "Ludique et joyeux : plein de couleurs, formes rondes, petites animations et confettis quand une tâche est terminée.", key: "playful" },
+    inter: { nom: "Intermédiaire", emoji: "⚖️", desc: "Professionnel, bleu marine, boutons arrondis, emojis, un peu de couleur pour l'information et des cartes et boutons qui bougent au survol.", key: "balanced" },
+    sobre: { nom: "Sobre", emoji: "🏛️", desc: "Très professionnel et strict : tons bleu foncé, peu de couleur, angles à peine arrondis, sans emojis ni animations.", key: "minimal" },
+    fun: { nom: "Fun", emoji: "🎉", desc: "Ludique et joyeux : plein de couleurs, formes rondes, petites animations et confettis quand une tâche est terminée.", key: "playful" },
   };
   const CLE_THEME = "cockpit-theme";
   let themeApplique = null;
-  const themeVoulu = () => { let t = S.theme; if (!DEMO_MODE && !t) { try { t = localStorage.getItem(CLE_THEME); } catch (e) {} } return THEMES[t] ? t : "inter"; };
+  const themeVoulu = () => { let t = S.theme; if (!t) { try { t = localStorage.getItem(CLE_THEME); } catch (e) {} } return THEMES[t] ? t : "inter"; };
   const brandOrigine = $(".brand")?.innerHTML;
   function syncTheme() {
     const t = themeVoulu(); if (t === themeApplique) return;
@@ -5457,7 +8588,7 @@
       <div class="chips cp-tools" style="margin-bottom:12px">${chip("ouvertes", "En cours", chgOuverts(p).length)}${Object.entries(STATUTS_CHG).map(([k, x]) => chip(k, `${x.emoji} ${x.nom}`, C.filter(c => c.statut === k).length)).join("")}${chip("toutes", "Toutes", C.length)}</div>
       ${L.length ? `<div class="chg-grid">${L.map(carte).join("")}</div>`
         : `<div class="empty"><span class="big">🔄</span>${C.length ? "Aucune demande pour ce filtre." : "Aucune demande de changement. Dès qu'on vous demande d'ajouter, retirer ou décaler quelque chose, enregistrez-le ici : impacts évalués, puis arbitrage en copil."}<br><button class="btn" style="margin-top:12px" data-act="chg-nouveau">＋ Nouvelle demande</button></div>`}
-      <p class="muted" style="font-size:.82rem;margin-top:12px">L'arbitrage crée la décision dans le journal, et peut décaler les jalons impactés et ajouter le surcoût au budget.</p>`;
+      <p class="aide-i muted" style="font-size:.82rem;margin-top:12px">L'arbitrage crée la décision dans le journal, et peut décaler les jalons impactés et ajouter le surcoût au budget.</p>`;
   }
 
   function ouvrirChangement(id) {
@@ -5555,20 +8686,25 @@
   // ═══════════════════════════════════════════════════════════════
   // ═══════════════ Go / No-Go de mise en production
   // ═══════════════════════════════════════════════════════════════
+  // 4e élément : « p » = gardé pour un petit projet ; « make » / « buy » = selon l'approche ; « nobuy » = pas pour du buy pur
   const CRITERES_GNG = [
-    ["Recette", "La recette fonctionnelle est validée par le métier", true],
-    ["Recette", "Aucune anomalie bloquante n'est ouverte", true],
-    ["Recette", "Le PV de recette est signé", false],
-    ["Technique", "Les tests de performance et de charge sont concluants", false],
+    ["Recette", "La recette fonctionnelle est validée par le métier", true, "p"],
+    ["Recette", "Aucune anomalie bloquante n'est ouverte", true, "p"],
+    ["Recette", "Le PV de recette est signé", false, "p"],
+    ["Technique", "Les tests de performance et de charge sont concluants", false, "nobuy"],
     ["Technique", "La sécurité et les droits d'accès sont validés", false],
-    ["Technique", "Le plan de retour arrière est prêt et testé", true],
+    ["Technique", "Le plan de retour arrière est prêt et testé", true, "p"],
     ["Technique", "Les sauvegardes et la restauration sont vérifiées", false],
-    ["Exploitation & support", "Le support est formé et connaît la procédure d'escalade", true],
+    ["Technique", "La documentation d'exploitation est livrée", false, "make"],
+    ["Contrat & éditeur", "Le contrat de service (SLA) et le support de l'éditeur sont signés", false, "buy"],
+    ["Contrat & éditeur", "La reprise des données est validée par le métier", true, "buy p"],
+    ["Contrat & éditeur", "Le plan de réversibilité est rédigé", false, "buy"],
+    ["Exploitation & support", "Le support est formé et connaît la procédure d'escalade", true, "p"],
     ["Exploitation & support", "Les procédures d'exploitation et la supervision sont en place", false],
-    ["Utilisateurs", "Les utilisateurs clés sont formés", false],
-    ["Utilisateurs", "La documentation utilisateur est disponible", false],
+    ["Utilisateurs", "Les utilisateurs clés sont formés", false, "p"],
+    ["Utilisateurs", "La documentation utilisateur est disponible", false, "p"],
     ["Utilisateurs", "La communication de lancement est prête", false],
-    ["Organisation", "La date et le créneau de bascule sont validés par le sponsor", true],
+    ["Organisation", "La date et le créneau de bascule sont validés par le sponsor", true, "p"],
     ["Organisation", "L'équipe est mobilisée pour la bascule et l'hypercare (J à J+5)", false],
   ];
   const VERDICTS_GNG = {
@@ -5577,7 +8713,7 @@
     nogo:    { nom: "No-Go", emoji: "⛔", cls: "danger", texte: "Mise en production reportée" },
   };
   function gonogoDe(p) {
-    if (!p.gonogo) p.gonogo = { jalonId: "", criteres: CRITERES_GNG.map(([cat, libelle, bloquant]) => ({ id: uid(), cat, libelle, bloquant, statut: "", commentaire: "" })), anomalies: { bloquantes: "", majeures: "", mineures: "", majLe: "" }, verdict: null };
+    if (!p.gonogo) p.gonogo = { jalonId: "", criteres: criteresGNG(p).map(critGNG), anomalies: { bloquantes: "", majeures: "", mineures: "", majLe: "" }, verdict: null };
     return p.gonogo;
   }
   const RX_MEP = /production|\bmep\b|mise en service|bascule|d[ée]ploiement|go.?live|livraison/i;
@@ -5586,7 +8722,7 @@
     return (g?.jalonId && J.find(j => j.id === g.jalonId)) || J.filter(j => RX_MEP.test(j.nom)).sort((a, b) => a.date.localeCompare(b.date)).find(j => !j.atteint) || J.filter(j => RX_MEP.test(j.nom)).pop() || null;
   }
   function evalGoNoGo(p) {
-    const g = gonogoDe(p); const C = g.criteres.filter(c => c.statut !== "na");
+    const g = gonogoDe(p); anosVersGNG(p); const C = g.criteres.filter(c => c.statut !== "na");
     const ok = C.filter(c => c.statut === "ok"), ko = C.filter(c => c.statut === "ko"), vides = C.filter(c => !c.statut);
     const koBloq = ko.filter(c => c.bloquant), videsBloq = vides.filter(c => c.bloquant);
     const anoB = nbr(g.anomalies.bloquantes), anoM = nbr(g.anomalies.majeures);
@@ -5624,7 +8760,7 @@
         <label>Mesure actuelle<input class="inp" data-gno="${esc(o.cle)}" data-k="actuel" value="${esc(o.actuel)}" placeholder="ex. 70 %"></label>
         <div class="seg3 gng-seg">${Object.entries(ETATS_OBJ).map(([v, [ic, lib]]) => `<button class="${o.statut === v ? "on " + v : ""}" data-act="gn-obj" data-id="${esc(o.cle)}" data-v="${v}" title="${lib}">${ic}</button>`).join("")}</div>
       </div>`).join("")}</div>
-      <p class="muted cp-tools" style="font-size:.8rem;margin:4px 0 0">Les objectifs viennent de la fiche d'identité. À mettre à jour avant la décision, puis au bilan de clôture.</p>`;
+      <p class="aide-i muted cp-tools" style="font-size:.8rem;margin:4px 0 0">Les objectifs viennent de la fiche d'identité. À mettre à jour avant la décision, puis au bilan de clôture.</p>`;
   }
   function vueGoNoGo(p, pl) {
     const E = evalGoNoGo(p); const g = E.g; const j = jalonMEP(p); const t = today();
@@ -5647,22 +8783,22 @@
           <div class="gng-score"><span class="muted">Critères remplis</span><b>${E.ok.length} / ${E.C.length}</b><div class="progress"><div style="width:${E.pct * 100}%"></div></div>
             <small>${E.koBloq.length ? `<span class="txt-danger">${E.koBloq.length} bloquant(s) KO</span> · ` : ""}${E.vides.length} à évaluer</small></div>
           <div class="gng-ano"><span class="muted">🐞 Anomalies de recette ouvertes</span>
-            <div class="gng-ano-grid">${[["bloquantes", "Bloquantes", "danger"], ["majeures", "Majeures", "warn"], ["mineures", "Mineures", "soft"]].map(([k, lib, cls]) => `<label class="${cls}"><input type="number" min="0" class="inp" data-gna="${k}" value="${esc(g.anomalies[k])}" placeholder="0"><span>${lib}</span></label>`).join("")}</div>
-            <small class="muted">${g.anomalies.majLe ? `mis à jour le ${fmtDate(g.anomalies.majLe)}` : "à reporter depuis votre outil de recette"}</small></div>
+            <div class="gng-ano-grid">${[["bloquantes", "Bloquantes", "danger"], ["majeures", "Majeures", "warn"], ["mineures", "Mineures", "soft"]].map(([k, lib, cls]) => `<label class="${cls}"><input type="number" min="0" class="inp" data-gna="${k}" value="${esc(g.anomalies[k])}" placeholder="0" ${anosAuto(p) ? "disabled" : ""}><span>${lib}</span></label>`).join("")}</div>
+            <small class="muted">${anosAuto(p) ? `calculé depuis <span class="link" data-act="qa-vue" data-id="anomalies" data-module="qualite">Tests & anomalies</span>` : g.anomalies.majLe ? `mis à jour le ${fmtDate(g.anomalies.majLe)}` : "à reporter depuis votre outil de recette"}</small></div>
         </div>
         ${E.critiques.length ? `<div class="hl-banner" style="--k:#c9605a;margin:10px 0"><span>⚠️ ${E.critiques.length} risque(s) critique(s) encore ouvert(s) : ${E.critiques.map(r => esc(r.titre)).join(", ")}</span></div>` : ""}
         ${blocObjectifsGNG(p)}
-        ${cats.map(cat => `<h3 style="margin:16px 0 6px">${esc(cat)}</h3><div class="gng-liste">${g.criteres.filter(c => c.cat === cat).map(c => `
+        ${cats.map(cat => { const LC = g.criteres.filter(c => c.cat === cat); const okC = LC.filter(c => c.statut && c.statut !== "ko").length; return `<div class="gng-cat" data-pli="gng-${esc(cat)}" ${okC < LC.length ? "data-pli-ouvert" : ""}><h3 style="margin:16px 0 6px">${esc(cat)} <span class="pill ${okC === LC.length ? "ok" : "soft"}">${okC} / ${LC.length}</span></h3><div class="gng-liste">${LC.map(c => `
           <div class="gng-crit ${c.statut || "vide"}">
             ${seg(c)}
             <div style="flex:1;min-width:0"><b>${esc(c.libelle)}</b>${c.bloquant ? ` <span class="pill danger" title="Si ce critère n'est pas rempli, le No-Go est recommandé">bloquant</span>` : ""}
               ${indiceGNG(p, c) ? `<div class="muted" style="font-size:.8rem">${indiceGNG(p, c)}</div>` : ""}
               <input class="inp gng-com" data-gnc="${c.id}" value="${esc(c.commentaire)}" placeholder="Commentaire, preuve, réserve…"></div>
             <button class="x-btn cp-tools" data-act="gn-suppr" data-id="${c.id}" title="Retirer ce critère">✕</button>
-          </div>`).join("")}</div>`).join("")}
+          </div>`).join("")}</div></div>`; }).join("")}
         <div class="row cp-tools" style="margin-top:14px;flex-wrap:nowrap"><select class="inp" id="gnCat" style="width:auto">${[...new Set([...cats, "Autre"])].map(x => `<option>${esc(x)}</option>`).join("")}</select><input class="inp" id="gnNouv" placeholder="Ajouter un critère…"><label class="row" style="gap:4px;white-space:nowrap;font-size:.86rem"><input type="checkbox" id="gnBloq"> bloquant</label><button class="btn small" data-act="gn-ajout">＋</button></div>
       </div>
-      <p class="muted cp-tools" style="font-size:.82rem;margin-top:10px">Évaluez chaque critère (✅ rempli, ❌ non rempli, ➖ sans objet). Un critère <b>bloquant</b> non rempli, ou une anomalie bloquante, entraîne une recommandation de No-Go. La décision finale est ajoutée au journal des décisions.</p>`;
+      <p class="aide-i muted cp-tools" style="font-size:.82rem;margin-top:10px">Évaluez chaque critère (✅ rempli, ❌ non rempli, ➖ sans objet). Un critère <b>bloquant</b> non rempli, ou une anomalie bloquante, entraîne une recommandation de No-Go. La décision finale est ajoutée au journal des décisions.</p>`;
   }
 
   function ouvrirVerdictGNG(v) {
@@ -5805,6 +8941,7 @@
       <tr class="clic" data-act="ouvrir-projet" data-id="${x.p.id}">
         <td><b>${esc(x.p.nom)}</b><small>${[x.p.code, nomRole(x.p, "Sponsor") || nomRole(x.p, "Chef de projet")].filter(Boolean).map(esc).join(" · ")}</small></td>
         <td class="rp2-meteo" title="${m ? `${m[1]} · ${fmtDate(x.meteo.d)}` : "Météo non renseignée"}">${m ? m[0] : `<span class="muted">—</span>`}</td>
+        <td>${pastilleSante(bilanSante(x.p))}</td>
         <td>${x.av ? `<div class="rp2-barre"><i style="width:${Math.round(x.av.pct * 100)}%"></i></div><small>${Math.round(x.av.pct * 100)} % du temps</small>` : `<span class="muted">—</span>`}</td>
         <td>${x.prochain ? `${esc(tronque(x.prochain.nom, 30))}<small>${fmtDate(x.prochain.date)}${glissement(x.prochain) > 0 ? ` <span class="rp2-rouge">· +${glissement(x.prochain)} j</span>` : ""}</small>` : `<span class="muted">—</span>`}</td>
         <td>${x.V.length ? `<ul class="rp2-pts">${x.V.map(([c, txt]) => `<li class="${c}">${txt}</li>`).join("")}</ul>` : `<span class="rp2-ok">Rien à signaler</span>`}</td>
@@ -5820,7 +8957,7 @@
           ${chiffre(P.reduce((n, x) => n + x.att, 0), "arbitrages attendus", false)}
           ${budg.length ? `<div><b class="${tot("ecart") > 0.005 ? "rp2-alerte" : ""}">${Math.round(tot("consomme") / (tot("prevu") || 1) * 100)} %</b><span>budget consommé${tot("ecart") > 0.005 ? ` · atterrissage +${nbf(tot("ecart"))}${new Set(budg.map(x => x.p.budget.unite)).size === 1 ? " " + uniteBudget(budg[0].p) : ""}` : ""}</span></div>` : ""}
         </div>
-        <table class="rp2-table"><thead><tr><th>Projet</th><th>Météo</th><th>Avancement</th><th>Prochain jalon</th><th>Points de vigilance</th><th>Mise en production</th></tr></thead><tbody>${P.map(ligne).join("")}</tbody></table>
+        <table class="rp2-table"><thead><tr><th>Projet</th><th>Météo</th><th>Santé</th><th>Avancement</th><th>Prochain jalon</th><th>Points de vigilance</th><th>Mise en production</th></tr></thead><tbody>${P.map(ligne).join("")}</tbody></table>
         <div class="rp2-bas">
           <section><h4>Prochains jalons</h4>${jalons.length ? jalons.map(({ x, j }) => `<div class="rp2-item"><span class="rp2-date">${fmtJM(j.date)}</span><span>${esc(j.nom)}${glissement(j) > 0 ? ` <span class="rp2-rouge">+${glissement(j)} j</span>` : ""}<small>${nomCourt(x)}</small></span></div>`).join("") : `<p class="muted">Aucun jalon dans les 3 prochains mois.</p>`}</section>
           <section><h4>Risques à surveiller</h4>${risques.length ? risques.map(({ x, r }) => `<div class="rp2-item"><span class="rp2-score ${niveau(crit(r))}">${crit(r)}</span><span>${esc(r.titre)}<small>${nomCourt(x)}${r.responsable ? ` · ${esc(r.responsable)}` : ""}</small></span></div>`).join("") : `<p class="muted">Aucun risque élevé ou critique.</p>`}</section>
@@ -5849,11 +8986,12 @@
     if (p.captures?.length) capObjets.set(p.id, p);
     return `
       <div class="toolbar cp-tools"><h2 style="margin:0">🪪 Fiche d'identité</h2>${basculeFiche()}<span class="spacer"></span><button class="btn small" data-act="capture">⛶ Mode capture</button></div>
+      ${bandeauProfil(p)}
       <div class="idl">
         <section class="idl-tete" style="--c:${p.couleur}">
           <div class="project-emoji" style="width:64px;height:64px;font-size:2.1rem" data-mono="${esc(monoProjet(p))}">${esc(p.emoji)}</div>
           <div style="flex:1;min-width:0">
-            <div class="row" style="gap:10px"><h2 class="idl-nom">${esc(p.nom)}</h2>${p.code ? `<span class="code-pill">${esc(p.code)}</span>` : ""}</div>
+            <div class="row" style="gap:10px"><h2 class="idl-nom">${esc(p.nom)}</h2>${p.code ? `<span class="code-pill">${esc(p.code)}</span>` : ""}${badgesProfil(p)}</div>
             <div class="idl-meta">
               <span>📅 ${p.dateDebut ? `${fmtDate(p.dateDebut)} → ${p.dateFin ? `${fmtDate(p.dateFin)} <span class="muted">(${p.finFerme ? "date ferme" : "date estimée"}${duree ? ` · ${duree}` : ""})</span>` : "fin non fixée"}` : "Dates à préciser"}</span>
               ${opt(p, "budget") && fmtMontant(p.budget) ? `<span>💶 ${fmtMontant(p.budget)}</span>` : ""}
@@ -5889,6 +9027,7 @@
           </div>
         </div>
 
+        ${blocToleranceFiche(p, true)}
         <section class="panel"><h3>👥 Interlocuteurs <span class="muted" style="font-weight:400;font-size:.85rem">· ${p.interlocuteurs.length} personne(s), ${p.interlocuteurs.filter(i => i.copil).length} au copil</span></h3>
           ${inter.length ? `<div class="idl-gens">${inter.map(i => { const x = personne(i.personneId) || { nom: "(personne supprimée)" }; return `
             <div class="idl-pers">
@@ -5912,6 +9051,7 @@
   // ═══════════════ Vue d'ensemble personnalisable : catalogue de tuiles
   // Choix et ordre enregistrés dans _commun.json (S.tuiles), communs à tous les projets.
   const TUILES = [
+    { id: "sante", brique: "cockpit", emoji: "🩺", nom: "Santé du projet", desc: "Score sur 100 et les alertes les plus importantes du bilan de santé" },
     { id: "avancement", brique: "planif", emoji: "⏳", nom: "Avancement calendaire", desc: "Temps écoulé, sprint en cours, prochain jalon, backlog, Go / No-Go" },
     { id: "jalons", brique: "planif", emoji: "◆", nom: "Prochains jalons", desc: "Les 5 prochains jalons et leur glissement" },
     { id: "fiche", brique: "identite", emoji: "🪪", nom: "Le projet en bref", desc: "Enjeu et objectifs mesurables" },
@@ -5929,7 +9069,7 @@
     { id: "livrables", brique: "livrables", emoji: "📚", nom: "Livrables & docs", desc: "Avancement, retards et prochaines échéances" },
     { id: "budget", brique: "budget", emoji: "💶", nom: "Budget", desc: "Consommé, atterrissage et écart" },
     { id: "retex", brique: "retex", emoji: "🎓", nom: "Retex", desc: "Derniers enseignements" },
-    { id: "aujourdhui", brique: "cockpit", emoji: "📌", nom: "À faire aujourd'hui", desc: "Actions en retard ou du jour, réunions, jalons et revues du jour pour ce projet" },
+    { id: "aujourdhui", brique: "cockpit", emoji: "📌", nom: "À faire aujourd'hui", desc: "Seulement ce qui arrive à échéance aujourd'hui ou qui est en retard" },
     { id: "echeances", brique: "cockpit", emoji: "📅", nom: "Prochaines échéances", desc: "Actions, réunions, jalons et revues à venir" },
     { id: "flash", brique: "cockpit", emoji: "📰", nom: "Flash report de la semaine", desc: "Météo de la semaine et envoi" },
     { id: "tendances", brique: "cockpit", emoji: "📈", nom: "Tendances", desc: "Évolution semaine après semaine des risques, retards et avancement" },
@@ -5939,11 +9079,25 @@
     { id: "objectifs", brique: "identite", emoji: "🎯", nom: "Objectifs du projet", desc: "Cible, mesure actuelle et atteinte de chaque objectif" },
     { id: "temps", brique: "identite", emoji: "⏱️", nom: "Temps passé", desc: "Jours passés comparés au prévu (module Charge)" },
     { id: "preparation", brique: "instances", emoji: "✅", nom: "Réunions à préparer", desc: "Les réunions des 15 prochains jours : à préparer, en préparation, prêtes" },
+    { id: "radar", brique: "risques", emoji: "🎯", nom: "Risques et problèmes", desc: "Chiffres clés, mini-matrice, top 3 et problèmes ouverts" },
+    { id: "agenda", brique: "cockpit", emoji: "📅", nom: "Jalons et échéances", desc: "Les prochains jalons, réunions, actions et revues, en une liste" },
+    { id: "meteoflash", brique: "cockpit", emoji: "🌤️", nom: "Météo et flash report", desc: "Dernière météo du copil et flash report de la semaine" },
+    { id: "coach", brique: "cockpit", emoji: "🧭", nom: "Coach : prochaines choses à faire", desc: "Les prochaines étapes conseillées par le coach pour l'étape en cours, à cocher" },
+    { id: "journal", brique: "cockpit", emoji: "📓", nom: "Journal de bord", desc: "La note du jour, à écrire directement depuis la vue d'ensemble" },
+    { id: "mep", brique: "planif", emoji: "🚀", nom: "Mise en production", desc: "Compte à rebours, étapes faites, intervenants, étapes du jour" },
+    { id: "qualite", brique: "qualite", emoji: "🧪", nom: "Tests & anomalies", desc: "Cas de test joués, anomalies ouvertes et bloquantes" },
+    { id: "formation", brique: "formation", emoji: "🧑‍🏫", nom: "Formation", desc: "Présence, satisfaction et prochaines sessions" },
+    { id: "mco", brique: "mco", emoji: "🔧", nom: "MCO", desc: "Liens vers les statistiques et le ticketing, backlog du prochain lot" },
   ];
-  const TUILES_DEFAUT = ["avancement", "risques", "echeances", "meteo", "decisions", "interlocuteurs"];
+  const TUILES_DEFAUT = ["sante", "coach", "radar", "meteoflash", "aujourdhui", "agenda", "budget"];
   Object.assign(ui, { ckPerso: false });
   const tuileValide = id => TUILES.some(t => t.id === id);
   function dispoTuiles() {
+    // la tuile Santé est ajoutée une fois en tête des dispositions déjà personnalisées
+    if (S.tuiles && !Array.isArray(S.tuiles) && !S.tuiles.sante) { S.tuiles.sante = true; if (!(S.tuiles.cols || []).flat().includes("sante")) (S.tuiles.cols[0] = S.tuiles.cols[0] || []).unshift("sante"); save(); }
+    if (S.tuiles && !Array.isArray(S.tuiles) && !S.tuiles.epure) { const cols = [[], [], []]; TUILES_DEFAUT.forEach((id, i) => cols[i % 3].push(id)); S.tuiles = { n: 3, cols, sante: true, epure: true, coach: true }; save(); }
+    // la tuile Coach est ajoutée une fois, sous « À faire aujourd'hui » (ou en tête), aux dispositions déjà personnalisées
+    if (S.tuiles && !Array.isArray(S.tuiles) && !S.tuiles.coach) { S.tuiles.coach = true; const cols = S.tuiles.cols = S.tuiles.cols || [[]]; if (!cols.flat().includes("coach")) { const c = cols.find(x => (x || []).includes("aujourdhui")); if (c) c.splice(c.indexOf("aujourdhui") + 1, 0, "coach"); else (cols[0] = cols[0] || []).unshift("coach"); } save(); }
     let T = S.tuiles;
     if (!T || Array.isArray(T)) { const L = (Array.isArray(T) ? T : TUILES_DEFAUT).filter(tuileValide); const cols = [[], [], []]; L.forEach((id, i) => cols[i % 3].push(id)); T = { n: 3, cols }; }
     const n = Math.min(4, Math.max(1, +T.n || 3)); const cols = Array.from({ length: n }, (_, i) => (T.cols?.[i] || []).filter(tuileValide));
@@ -5951,8 +9105,8 @@
     return { n, cols };
   }
   const tuilesChoisies = () => dispoTuiles().cols.flat();
-  const enregistrerDispo = T => { S.tuiles = T; save(); };
-  const titreTuile = (emoji, nom, lien = "") => `<div class="row" style="margin-bottom:8px"><h3 style="margin:0">${emoji} ${nom}</h3><span class="spacer"></span>${lien}</div>`;
+  const enregistrerDispo = T => { S.tuiles = { n: T.n, cols: T.cols, sante: true, epure: true, coach: true }; save(); };
+  const titreTuile = (emoji, nom, lien = "") => { const titre = !String(nom).includes("<") ? (window.I18N?.translateText(String(nom)) ?? nom) : nom; return `<div class="row" style="margin-bottom:8px"><h3 style="margin:0">${emoji} ${titre}</h3><span class="spacer"></span>${lien}</div>`; };
   const lienTuile = (txt, attrs) => `<span class="link" ${attrs}>${txt} →</span>`;
 
   function tuilesEnPlus(p) {
@@ -5960,7 +9114,7 @@
     const T = {};
     // ◆ Prochains jalons
     T.jalons = () => { const J = pl ? pl.jalons.filter(j => j.date && !j.atteint && j.date >= t).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5) : [];
-      return titreTuile("◆", window.I18N.t("dashboard.milestones.title"), lienTuile("Planning", `data-act="pl-vue" data-id="jalons" data-module="planif"`)) + (J.length ? J.map(j => `<div class="av-ligne"><span class="av-lib">${fmtDate(j.date)}</span><span class="av-val"><b>${esc(j.nom)}</b>${glissement(j) ? `<small><span class="${glissement(j) > 0 ? "txt-danger" : "txt-ok"}">${glissement(j) > 0 ? "+" : ""}${glissement(j)} ${dayAbbr()}</span> ${window.I18N.t("dashboard.milestones.variancePrefix")}</small>` : ""}</span></div>`).join("") : `<p class="muted">${pl ? "Aucun jalon à venir." : "Pas encore de planning."}</p>`); };
+      return titreTuile("◆", "Prochains jalons", lienTuile("Planning", `data-act="pl-vue" data-id="jalons" data-module="planif"`)) + (J.length ? J.map(j => `<div class="av-ligne"><span class="av-lib">${fmtDate(j.date)}</span><span class="av-val"><b>${esc(j.nom)}</b>${glissement(j) ? `<small><span class="${glissement(j) > 0 ? "txt-danger" : "txt-ok"}">${glissement(j) > 0 ? "+" : ""}${glissement(j)} j</span> par rapport à la date initiale</small>` : ""}</span></div>`).join("") : `<p class="muted">${pl ? "Aucun jalon à venir." : "Pas encore de planning."}</p>`); };
     // 🪪 Le projet en bref
     T.fiche = () => titreTuile("🪪", "Le projet en bref", lienTuile("Fiche", `data-act="module" data-id="identite"`))
       + (p.enjeu?.trim() ? `<div class="tu-enjeu">${esc(p.enjeu)}</div>` : `<p class="muted">Enjeu non renseigné.</p>`)
@@ -5969,13 +9123,13 @@
     T.backlog = () => { const A = analyseBacklog(p);
       if (!A) return titreTuile("📈", "Backlog") + `<p class="muted">Aucun import. <span class="link" data-act="module" data-id="backlog">Importer un export CSV</span></p>`;
       const mep = jalonMEP(p);
-      return titreTuile("📈", "Backlog", lienTuile(window.I18N.t("dashboard.backlog.analyse"), `data-act="module" data-id="backlog"`))
-        + `<div class="mini-kpis"><div><b>${Math.round(A.pct * 100)} %</b><span>${window.I18N.t("dashboard.backlog.completeLabel")}</span></div><div><b>${A.velocite ? Math.round(A.velocite * 10) / 10 : "—"}</b><span>${window.I18N.t("dashboard.backlog.velocityLabel")}</span></div><div class="${A.bloques.length ? "danger" : ""}"><b>${A.bloques.length}</b><span>bloqué(s)</span></div></div>`
+      return titreTuile("📈", "Backlog", lienTuile("Analyse", `data-act="module" data-id="backlog"`))
+        + `<div class="mini-kpis"><div><b>${Math.round(A.pct * 100)} %</b><span>terminé</span></div><div><b>${A.velocite ? Math.round(A.velocite * 10) / 10 : "—"}</b><span>vélocité / sprint</span></div><div class="${A.bloques.length ? "danger" : ""}"><b>${A.bloques.length}</b><span>bloqué(s)</span></div></div>`
         + `<div class="progress"><div style="width:${A.pct * 100}%"></div></div>`
-        + `<p class="muted" style="font-size:.84rem;margin:8px 0 0">${A.dateFinEstimee ? `${window.I18N.t("dashboard.backlog.forecastPrefix")} <b class="${mep && A.dateFinEstimee > mep.date ? "txt-danger" : ""}">${fmtDate(A.dateFinEstimee)}</b>${mep ? ` · ${window.I18N.t("dashboard.backlog.goLivePrefix")} ${fmtDate(mep.date)}` : ""}` : "Fin estimée : vélocité insuffisante"} · ${window.I18N.t("dashboard.backlog.snapshotPrefix")} ${fmtDate(A.I.date)}</p>`; };
+        + `<p class="muted" style="font-size:.84rem;margin:8px 0 0">${A.dateFinEstimee ? `Fin estimée le <b class="${mep && A.dateFinEstimee > mep.date ? "txt-danger" : ""}">${fmtDate(A.dateFinEstimee)}</b>${mep ? ` · mise en production le ${fmtDate(mep.date)}` : ""}` : "Fin estimée : vélocité insuffisante"} · photo du ${fmtDate(A.I.date)}</p>`; };
     // ⚠️ Top risques
     T.toprisques = () => { const R = p.risques.filter(r => !CLOS.has(r.statut)).sort((a, b) => crit(b) - crit(a)).slice(0, 5);
-      return titreTuile("⚠️", window.I18N.t("dashboard.risks.top"), lienTuile("Registre", `data-act="vue" data-id="registre" data-module="risques"`)) + (R.length ? R.map(r => `<div class="tu-ligne clic" data-act="open" data-id="${r.id}"><span class="crit ${niveau(crit(r))}">${crit(r)}</span><span style="flex:1;min-width:0"><b>${esc(r.titre)}</b><small>${esc(window.I18N.translateText(STATUT[r.statut].nom))}${r.responsable ? ` · ${esc(r.responsable)}` : ""}</small></span></div>`).join("") : `<p class="muted">Aucun risque ouvert.</p>`); };
+      return titreTuile("⚠️", "Top risques", lienTuile("Registre", `data-act="vue" data-id="registre" data-module="risques"`)) + (R.length ? R.map(r => `<div class="tu-ligne clic" data-act="open" data-id="${r.id}"><span class="crit ${niveau(crit(r))}">${crit(r)}</span><span style="flex:1;min-width:0"><b>${esc(r.titre)}</b><small>${STATUT[r.statut].nom}${r.responsable ? ` · ${esc(r.responsable)}` : ""}</small></span></div>`).join("") : `<p class="muted">Aucun risque ouvert.</p>`); };
     // 🏛️ Prochain copil
     T.copil = () => { const r = pl ? pl.reunions.filter(x => x.type === "copil" && !x.annulee && x.date >= t).sort((a, b) => a.date.localeCompare(b.date))[0] : null;
       if (!r) return titreTuile("🏛️", "Prochain copil") + `<p class="muted">Aucun copil à venir.</p>`;
@@ -6002,7 +9156,7 @@
     // ⏰ Actions en retard
     T.retard = () => { const R = actionsToutes(p).filter(x => !x.a.fait && x.a.echeance && x.a.echeance < t).sort((a, b) => a.a.echeance.localeCompare(b.a.echeance));
       return titreTuile("⏰", `Actions en retard${R.length ? ` <span class="pill danger">${R.length}</span>` : ""}`, lienTuile("Registre", `data-act="dc-vue" data-id="actions" data-module="decisions"`))
-        + (R.length ? R.slice(0, 6).map(x => `<div class="tu-ligne"><button class="check" data-act="dc-fait" data-id="${x.a.id}" aria-label="Marquer comme faite"></button><span class="clic" style="flex:1;min-width:0" data-act="dc-edit" data-id="${x.a.id}"><b>${esc(x.a.texte)}</b><small>${x.a.responsable ? esc(x.a.responsable) + " · " : ""}<span class="txt-danger">${window.I18N.t("time.overdueDays", { days: diffJ(x.a.echeance, t) })}</span></small></span></div>`).join("") + (R.length > 6 ? `<p class="muted" style="font-size:.8rem;margin:6px 0 0">… et ${R.length - 6} autre(s)</p>` : "") : `<p class="rp2-ok">Aucune action en retard 👍</p>`); };
+        + (R.length ? R.slice(0, 6).map(x => `<div class="tu-ligne"><button class="check" data-act="dc-fait" data-id="${x.a.id}" aria-label="Marquer comme faite"></button><span class="clic" style="flex:1;min-width:0" data-act="dc-edit" data-id="${x.a.id}"><b>${esc(x.a.texte)}</b><small>${x.a.responsable ? esc(x.a.responsable) + " · " : ""}<span class="txt-danger">${diffJ(x.a.echeance, t)} j de retard</span></small></span></div>`).join("") + (R.length > 6 ? `<p class="muted" style="font-size:.8rem;margin:6px 0 0">… et ${R.length - 6} autre(s)</p>` : "") : `<p class="rp2-ok">Aucune action en retard 👍</p>`); };
     // 🔄 Demandes de changement
     T.changements = () => { const C = changementsDe(p); const O = chgOuverts(p);
       return titreTuile("🔄", "Demandes de changement", lienTuile("Ouvrir", `data-act="dc-vue" data-id="changements" data-module="decisions"`))
@@ -6019,22 +9173,23 @@
     T.budget = () => { const B = budgetDe(p); if (!B.lignes.length) return titreTuile("💶", "Budget") + `<p class="muted">Aucun poste budgétaire. <span class="link" data-act="module" data-id="budget">Saisir le budget</span></p>`;
       const X = totauxBudget(p);
       return titreTuile("💶", "Budget", lienTuile("Suivi", `data-act="module" data-id="budget"`))
-        + `<div class="av-tete"><b>${Math.round(X.conso * 100)} %</b><span>${window.I18N.t("dashboard.budget.consumedLabel")}</span><span class="spacer"></span><span class="av-reste">${fmtB(p, X.consomme)} / ${fmtB(p, X.prevu)}</span></div>`
+        + `<div class="av-tete"><b>${Math.round(X.conso * 100)} %</b><span>consommé</span><span class="spacer"></span><span class="av-reste">${fmtB(p, X.consomme)} / ${fmtB(p, X.prevu)}</span></div>`
         + `<div class="progress"><div style="width:${Math.min(100, X.conso * 100)}%"></div></div>`
-        + `<div class="av-ligne" style="margin-top:8px"><span class="av-lib">Atterrissage</span><span class="av-val"><b>${fmtB(p, X.atterrissage)}</b><small class="${X.ecart > 0.005 ? "txt-danger" : "txt-ok"}">${X.ecart > 0.005 ? window.I18N.t("dashboard.budget.overrun", { amount: fmtB(p, X.ecart) }) : X.ecart < -0.005 ? window.I18N.t("dashboard.budget.saving", { amount: fmtB(p, -X.ecart) }) : window.I18N.t("dashboard.budget.onTrack")}</small></span></div>`; };
+        + `<div class="av-ligne" style="margin-top:8px"><span class="av-lib">Atterrissage</span><span class="av-val"><b>${fmtB(p, X.atterrissage)}</b><small class="${X.ecart > 0.005 ? "txt-danger" : "txt-ok"}">${X.ecart > 0.005 ? `dépassement de ${fmtB(p, X.ecart)}` : X.ecart < -0.005 ? `économie de ${fmtB(p, -X.ecart)}` : "conforme au prévu"}</small></span></div>`; };
     // 🎓 Retex
     T.tendances = () => titreTuile("📈", "Tendances", lienTuile("Tout voir", `data-act="ck-vue" data-id="tendances"`))
       + `<div class="td-mini">${INDICATEURS.filter(i => ["reel", "critiques", "problemes", "retard"].includes(i.id)).map(i => carteTendance(p, i)).join("") || `<p class="muted">Les tendances se construisent semaine après semaine.</p>`}</div>`;
     // 🧭 Étape du projet
     T.etape = () => {
       const A = etapesActives(p);
-      if (!A.length) return titreTuile("🧭", window.I18N.t("dashboard.phase.title")) + `<p class="muted">Aucune étape choisie. <span class="link" data-act="module" data-id="identite">Les choisir dans la fiche d'identité →</span></p>`;
+      if (!A.length) return titreTuile("🧭", "Étape du projet") + `<p class="muted">Aucune étape choisie. <span class="link" data-act="module" data-id="identite">Les choisir dans la fiche d'identité →</span></p>`;
       const r = rangCourant(p, A); const e = etapeCourante(p); const d = datesEtape(p, e.id); const C = criteresEtape(p, e); const ok = C.filter(c => c.ok).length; const ret = r < A.length ? retardEtape(p, e) : 0;
-      return titreTuile("🧭", window.I18N.t("dashboard.phase.title"), enTimeline(p) ? `<span class="link" data-act="et-voir" data-id="${e.id}">${window.I18N.t("dashboard.phase.detail")}</span>` : lienTuile("Réglages", `data-act="module" data-id="identite"`))
-        + (r >= A.length ? `<p style="margin:0"><b>🏁 ${window.I18N.t("dashboard.phase.closed")}</b> : ${window.I18N.t("dashboard.phase.allComplete")}</p>` : `<div class="tu-etape"><span class="tu-etape-ic">${e.emoji}</span><div><b>${esc(window.I18N.translateText(e.nom))}</b><small>${window.I18N.t("dashboard.phase.progress", { current: r + 1, total: A.length })} · ${libDates(d)}${d.debut && d.fin && d.debut <= t && t <= d.fin ? ` · J${diffJ(d.debut, t) + 1}/${diffJ(d.debut, d.fin) + 1}` : ""}${ret ? ` · <span class="txt-danger">⏰ +${ret} ${dayAbbr()}</span>` : ""}</small></div></div>`)
+      return titreTuile("🧭", "Étape du projet", enTimeline(p) ? `<span class="link" data-act="et-voir" data-id="${e.id}">Détail →</span>` : lienTuile("Réglages", `data-act="module" data-id="identite"`))
+        + (r >= A.length ? `<p style="margin:0"><b>🏁 Projet clos</b> : toutes les étapes sont terminées.</p>` : `<div class="tu-etape"><span class="tu-etape-ic">${e.emoji}</span><div><b>${esc(e.nom)}</b><small>${window.I18N?.t("dashboard.phasePosition", { current: r + 1, total: A.length }) || `étape ${r + 1} sur ${A.length}`} · ${libDates(d)}${d.debut && d.fin && d.debut <= t && t <= d.fin ? ` · J${diffJ(d.debut, t) + 1}/${diffJ(d.debut, d.fin) + 1}` : ""}${ret ? ` · <span class="txt-danger">⏰ +${ret} j</span>` : ""}</small></div></div>`)
         + `<div class="pf-etapes" style="margin:8px 0">${A.map((x, k) => `<span class="${k < r ? "fini" : k === r ? "cours" : ""}" title="${esc(x.nom)}"></span>`).join("")}</div>`
-        + (r < A.length && C.length ? `<div class="muted" style="font-size:.82rem;margin-bottom:4px">${window.I18N.t("dashboard.phase.toComplete", { done: ok, total: C.length })}</div>${C.map(c => `<div class="tu-crit ${c.ok ? "ok" : ""}">${c.ok ? "✅" : "⬜"} ${esc(window.I18N.translateText(c.lib))}</div>`).join("")}` : "")
-        + (A[r + 1] ? `<div class="muted" style="font-size:.8rem;margin-top:6px">${window.I18N.t("dashboard.phase.next")} ${A[r + 1].emoji} ${esc(window.I18N.translateText(A[r + 1].nom))}</div>` : "");
+        + (r < A.length && C.length ? `<div class="muted" style="font-size:.82rem;margin-bottom:4px">${window.I18N?.t("dashboard.toCompletePhase") || "Pour la terminer"} : ${ok} / ${C.length} ${window.I18N?.t("dashboard.criteria") || "critère(s)"}</div>${C.map(c => `<div class="tu-crit ${c.ok ? "ok" : ""}">${c.ok ? "✅" : "⬜"} ${esc(window.I18N?.translateText(c.lib) || c.lib)}</div>`).join("")}` : "")
+        + (r < A.length ? (() => { const x = prochainPas(p, e); return x ? `<div class="tu-next clic" data-act="co-ouvrir" data-id="${e.id}"><span>👉</span><span style="flex:1;min-width:0"><small>${window.I18N?.t("dashboard.nextStep") || "Prochaine chose à faire"}</small><b>${esc(x.lib)}</b></span><span class="muted">›</span></div>` : ""; })() : "")
+        + (A[r + 1] ? `<div class="muted" style="font-size:.8rem;margin-top:6px">Ensuite : ${A[r + 1].emoji} ${esc(A[r + 1].nom)}</div>` : "");
     };
     // 💥 Problèmes
     T.problemes = () => { const O = problemesOuverts(p).sort((x, y) => crit(y) - crit(x)); const res = p.risques.filter(r => estProbleme(r) && r.resoluLe).length;
@@ -6085,30 +9240,96 @@
         + `<div class="mini-kpis" style="grid-template-columns:1fr 1fr"><div><b>${R.filter(x => x.nature === "positif").length}</b><span>bien marché</span></div><div><b>${R.filter(x => x.nature !== "positif").length}</b><span>à améliorer</span></div></div>`
         + (R.length ? R.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 3).map(x => `<div class="tu-ligne"><span>${x.nature === "positif" ? "👍" : "🔧"}</span><span style="flex:1;min-width:0"><b>${esc(x.constat)}</b><small>${esc(x.categorie)}</small></span></div>`).join("") : `<p class="muted" style="margin:0">Aucun enseignement pour l'instant.</p>`); };
     // 📌 À faire aujourd'hui (pour ce projet)
+    T.sante = () => tuileSante(p);
     T.aujourdhui = () => {
       const X = aFaireAujourdhui().find(x => x.p.id === p.id);
       const go = (k, id) => `data-act="aj-go" data-p="${p.id}" data-k="${k}" data-id="${id}"`;
       const ligne = (k, id, ic, txt, sous, pill = "") => `<div class="tu-ligne clic" ${go(k, id)}><span>${ic}</span><span style="flex:1;min-width:0"><b>${txt}</b>${sous ? `<small>${sous}</small>` : ""}</span>${pill}</div>`;
-      const action = x => `<div class="tu-ligne"><button class="check" data-act="dc-fait" data-id="${x.a.id}" aria-label="Marquer comme faite"></button><span class="clic" style="flex:1;min-width:0" data-act="dc-edit" data-id="${x.a.id}"><b>${esc(x.a.texte)}</b><small>${x.a.responsable ? esc(x.a.responsable) + " · " : ""}${x.a.echeance < t ? `<span class="txt-danger">${window.I18N.t("time.overdueDays", { days: diffJ(x.a.echeance, t) })}</span>` : "aujourd'hui"}</small></span></div>`;
+      const action = x => `<div class="tu-ligne"><button class="check" data-act="dc-fait" data-id="${x.a.id}" aria-label="Marquer comme faite"></button><span class="clic" style="flex:1;min-width:0" data-act="dc-edit" data-id="${x.a.id}"><b>${esc(x.a.texte)}</b><small>${x.a.responsable ? esc(x.a.responsable) + " · " : ""}${x.a.echeance < t ? `<span class="txt-danger">${diffJ(x.a.echeance, t)} j de retard</span>` : "aujourd'hui"}</small></span></div>`;
       const L = X ? [
         ...X.reunions.map(({ r, titre }) => ligne("reunion", r.id, (TYPES_REU[r.type] || TYPES_REU.libre).emoji, `${heureOk(r.heure).replace(":", "h")} · ${esc(titre)}`, "Réunion aujourd'hui")),
         ...X.jalons.map(j => ligne("jalon", j.id, "◆", esc(j.nom), "Jalon prévu aujourd'hui")),
+        ...(pl ? pl.jalons.filter(j => j.date && j.date < t && !j.atteint).sort((a, b) => a.date.localeCompare(b.date)).map(j => ligne("jalon", j.id, "◆", esc(j.nom), `Prévu le ${fmtDate(j.date)} : est-il atteint ?`, `<span class="pill danger">${diffJ(j.date, t)} j</span>`)) : []),
+        ...X.l8.mep.map(x => ligne("mep", x.id, "🚀", `${x.heure ? heureOk(x.heure).replace(":", "h") + " · " : ""}${esc(x.lib)}`, "Mise en production")),
+        ...X.l8.form.map(s => ligne("formation", s.id, "🧑‍🏫", `Formation : ${esc(s.titre)}`, nbTxt(s.inscrits.length, "inscrit", "inscrits"))),
+        ...X.l8.pres.map(s => ligne("formation", s.id, "✍️", `Saisir les présences : ${esc(s.titre)}`, `Session du ${fmtDate(s.date)}`)),
         ...X.retard.map(action), ...X.jour.map(action),
         ...X.crs.map(({ r, titre }) => ligne("cr", r.id, "📝", `${r.cr ? "Finaliser" : "Rédiger"} le CR · ${esc(titre)}`, `Réunion du ${fmtDate(r.date)}`)),
         ...X.statuer.map(({ r, titre }) => ligne("statuer", r.id, "⚖️", `Statuer sur le ${esc(titre)}`, "")),
-        ...X.gng.map(j => ligne("gonogo", j.id, "🚦", "Préparer le Go / No-Go", `Mise en production le ${fmtDate(j.date)}`)),
         ...X.flash.map(() => ligne("flash", "x", "📰", "Envoyer le flash report", "Rappel du vendredi")),
+        ...X.renouv.filter(x => x.echeance && x.echeance <= t).map(x => ligne("renouv", x.id, "🔁", `Renouveler : ${esc(x.libelle)}`, `Échéance le ${fmtDate(x.echeance)}`)),
         ...X.docs.map(d => ligne("livrable", d.id, "📚", esc(d.titre), STATUTS_DOC[d.statut]?.[0] || "")),
         ...X.revues.map(r => ligne("risque", r.id, "🔁", `Revoir le risque ${esc(r.titre)}`, `Revue prévue le ${fmtDate(r.revue)}`)),
       ] : [];
       return titreTuile("📌", `À faire aujourd'hui${L.length ? ` <span class="pill danger">${L.length}</span>` : ""}`, `<span class="muted" style="font-size:.8rem">${fmtCourt(t)}</span>`)
-        + (L.length ? L.slice(0, 8).join("") + (L.length > 8 ? `<p class="muted" style="font-size:.8rem;margin:6px 0 0">${window.I18N.t("dashboard.today.moreCount", { count: L.length - 8 })} · <span class="link" data-act="aujourdhui">${window.I18N.t("dashboard.today.viewAll")}</span></p>` : "") : `<p class="rp2-ok">Rien d'urgent aujourd'hui sur ce projet 🌤️</p>`);
+        + (L.length ? L.slice(0, 6).join("") + (L.length > 6 ? `<p class="muted" style="font-size:.8rem;margin:6px 0 0">… et ${L.length - 6} autre(s) · <span class="link" data-act="aujourdhui">tout voir</span></p>` : "") : `<p class="rp2-ok">Rien n'arrive à échéance aujourd'hui, rien en retard 🌤️</p>`);
     };
+    // 🧭 Coach : les prochaines choses à faire de l'étape en cours
+    T.coach = () => { const A = etapesActives(p); const clos = enTimeline(p) && A.length && rangCourant(p, A) >= A.length; const e = clos ? null : etapeCoachCourante(p);
+      const lien = lienTuile(window.I18N?.t("dashboard.coachAll") || "Tout le coach", `data-act="ck-vue" data-id="coach"`);
+      if (!e) return titreTuile("🧭", "Coach", lien) + `<p class="muted">${clos ? "Projet clos : toutes les étapes sont terminées 🏁" : "Pas d'étape en cours."}</p>`;
+      const P = pasCoach(p, e); const R = P.filter(x => !x.fait); const nF = P.length - R.length;
+      return titreTuile("🧭", `Coach · ${e.emoji} ${esc(e.court || e.nom)}`, lien)
+        + `<div class="tu-coach-av"><div class="progress"><div style="width:${P.length ? nF / P.length * 100 : 0}%"></div></div><small class="muted">${nF} / ${P.length} fait${pl_(nF)}</small></div>`
+        + (R.length ? R.slice(0, 4).map((x, i) => `<div class="tu-ligne ${i === 0 ? "tu-coach-1" : ""}"><input type="checkbox" data-act="co-check" data-id="${esc(x.cle)}" title="C'est fait"><span style="flex:1;min-width:0"><b>${esc(x.lib)}</b>${i === 0 ? `<small>👉 ${window.I18N?.t("dashboard.nextStep") || "Prochaine chose à faire"}</small>` : ""}</span>${x.lien ? lienCoach(x.lien, x.lien[0] === "tpl" ? "Template" : "Ouvrir") : ""}</div>`).join("")
+          + (R.length > 4 ? `<p class="muted" style="font-size:.8rem;margin:6px 0 0">… et ${R.length - 4} autre(s) · <span class="link" data-act="ck-vue" data-id="coach">voir le coach</span></p>` : "")
+          : `<p class="rp2-ok">Tout est fait pour cette étape ✅</p>`); };
+    // 📓 Journal de bord : la note du jour, écrite depuis la vue d'ensemble
+    T.journal = () => { const x = noteDuJour(p); const D = journalDe(p).filter(y => y.date !== t && (y.texte || "").trim()).sort((a, b) => b.date.localeCompare(a.date))[0];
+      return titreTuile("📓", "Journal de bord", lienTuile("Tout le journal", `data-act="ck-vue" data-id="journal"`))
+        + `<textarea class="inp tu-journal" rows="4" data-jn-txt="${x.id}" placeholder="La note du jour : un appel, une info, un engagement pris à l'oral…">${esc(x.texte)}</textarea>`
+        + (D ? `<small class="muted">Dernière note : ${fmtDate(D.date)} · ${esc(tronque(D.texte.replace(/\n/g, " "), 70))}</small>` : ""); };
+    // 🚀 Mise en production
+    T.mep = () => { const M = mepDe(p); const j = jalonDeMep(p); const L = tachesMep(M); const auj = L.filter(x => x.date === t); const n = j ? diffJ(t, j.date) : null;
+      return titreTuile("🚀", "Mise en production", lienTuile("Plan", `data-act="pl-vue" data-id="mep" data-module="planif"`))
+        + (j ? `<div class="av-tete"><b>${n > 0 ? `J-${n}` : n === 0 ? "Jour J" : `J+${-n}`}</b><span>${esc(j.nom)} · ${fmtDate(j.date)}</span></div>` : `<p class="muted">Aucun jalon de mise en production.</p>`)
+        + `<div class="av-ligne"><span class="av-lib">Étapes faites</span><span class="av-val"><b>${L.filter(x => x.statut === "fait").length} / ${L.length}</b></span></div><div class="av-ligne"><span class="av-lib">Intervenants</span><span class="av-val"><b>${M.intervenants.length}</b></span></div>`
+        + auj.slice(0, 4).map(x => `<div class="tu-ligne"><span>${STATUTS_MEP[x.statut || ""][0]}</span><span style="flex:1;min-width:0"><b>${x.heure ? esc(x.heure) + " · " : ""}${esc(x.lib)}</b></span></div>`).join(""); };
+    // 🧪 Tests & anomalies
+    T.qualite = () => { const Q = qualiteDe(p); const lien = lienTuile("Voir", `data-act="module" data-id="qualite"`);
+      const ext = [Q.tests.mode === "externe" && Q.tests.lien && lienExt(Q.tests.lien, `🧪 ${Q.tests.outil || "Outil de test"}`), Q.anomalies.mode === "externe" && Q.anomalies.lien && lienExt(Q.anomalies.lien, `🐞 ${Q.anomalies.outil || "Suivi des anomalies"}`)].filter(Boolean).map(x => `<div class="tu-ligne">${x}</div>`).join("");
+      const C = Q.cas; const R = Q.tests.resume; const O = Q.anos.filter(anoOuverte); const b = O.filter(a => a.gravite === "bloquante").length; const g = p.gonogo?.anomalies;
+      const tests = Q.tests.mode === "ici" ? (C.length ? `<b>${C.filter(c => c.statut).length} / ${C.length}</b> · ${C.filter(c => c.statut === "ok").length} ✅ ${C.filter(c => c.statut === "ko").length} ❌` : "—") : (R.total ? `<b>${R.joues || 0} / ${R.total}</b>` : "—");
+      const anos = anosAuto(p) ? `<b>${O.length}</b>${b ? ` · <span class="txt-danger">${b} bloquante${pl_(b)}</span>` : ""}` : g?.majLe ? `<b>${nbr(g.bloquantes) + nbr(g.majeures) + nbr(g.mineures)}</b>${nbr(g.bloquantes) ? ` · <span class="txt-danger">${nbr(g.bloquantes)} bloquante${pl_(nbr(g.bloquantes))}</span>` : ""}` : "—";
+      return titreTuile("🧪", "Tests & anomalies", lien) + `<div class="av-ligne"><span class="av-lib">Cas de test joués</span><span class="av-val">${tests}</span></div><div class="av-ligne"><span class="av-lib">Anomalies ouvertes</span><span class="av-val">${anos}</span></div>` + ext; };
+    // 🧑‍🏫 Formation
+    T.formation = () => { const F = formationDe(p); const L = F.sessions.filter(s => s.date >= t).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+      const P = F.sessions.filter(s => s.date && s.date < t).flatMap(s => s.inscrits || []).filter(i => i.present != null); const m = moyenne(F.sessions.flatMap(notesSession));
+      return titreTuile("🧑‍🏫", "Formation", lienTuile("Plan de formation", `data-act="module" data-id="formation"`))
+        + `<div class="av-ligne"><span class="av-lib">Présence</span><span class="av-val"><b>${P.length ? Math.round(P.filter(i => i.present).length / P.length * 100) + " %" : "—"}</b></span></div><div class="av-ligne"><span class="av-lib">Satisfaction</span><span class="av-val"><b>${etoiles(m)}</b></span></div>`
+        + (L.length ? L.map(s => `<div class="tu-ligne clic" data-act="fm-ouvrir-tuile" data-id="${s.id}"><span>📅</span><span style="flex:1;min-width:0"><b>${esc(s.titre)}</b><small>${fmtCourt(s.date)} · ${nbTxt(s.inscrits.length, "inscrit", "inscrits")}</small></span></div>`).join("") : `<p class="muted" style="margin:6px 0 0">Aucune session à venir.</p>`); };
+    // 🔧 MCO
+    T.mco = () => { const M = mcoDe(p); const B = M.backlog.filter(x => ["retenu", "planifie"].includes(x.statut));
+      return titreTuile("🔧", "MCO", lienTuile("Voir", `data-act="module" data-id="mco"`))
+        + [["stats", "📊", "Statistiques d'utilisation"], ["ticketing", "🎫", "Outil de ticketing"], ["supervision", "🖥️", "Supervision"]].filter(([k]) => M.liens[k]).map(([k, e, l]) => `<div class="tu-ligne"><span>${e}</span>${lienExt(M.liens[k], l)}</div>`).join("")
+        + `<div class="av-ligne"><span class="av-lib">${esc(M.lot.nom)}${M.lot.date ? ` · ${fmtDate(M.lot.date)}` : ""}</span><span class="av-val"><b>${B.length}</b> retenu${pl_(B.length)}</span></div>`; };
     // 📰 Flash report
     T.flash = () => { const L = lundiDe(t); const F = p.flash?.[L]; const m = F?.meteo?.global;
       return titreTuile("📰", "Flash report", lienTuile(F?.envoyeLe ? "Voir" : "Préparer", `data-act="ck-vue" data-id="flash"`))
         + `<div class="av-tete"><b>${m ? METEO[m][0] : "—"}</b><span>${m ? METEO[m][1] : "Météo de la semaine à renseigner"}</span></div>`
         + `<p style="margin:6px 0 0;font-size:.88rem">${F?.envoyeLe ? `<span class="rp2-ok">✓ Envoyé le ${fmtDate(F.envoyeLe)}</span>` : `<span class="muted">Semaine du ${fmtDate(L)} · pas encore envoyé${p.flashRappel ? " · rappel le vendredi" : ""}</span>`}</p>`; };
+    // 🎯 Risques et problèmes (fusion : risques, top risques, problèmes)
+    T.radar = () => { const st = statsRisques(p); const R = st.ouverts.slice().sort((a, b) => crit(b) - crit(a)).slice(0, 3); const O = problemesOuverts(p);
+      return titreTuile("🎯", "Risques et problèmes", lienTuile("Registre", `data-act="vue" data-id="registre" data-module="risques"`))
+        + `<div class="mini-kpis"><div><b>${st.ouverts.length}</b><span>ouverts</span></div><div class="${st.critiques.length ? "warn" : ""}"><b>${st.critiques.length}</b><span>élevés ou critiques</span></div><div class="${O.length ? "danger" : ""}"><b>${O.length}</b><span>problème(s)</span></div></div>`
+        + (st.ouverts.length ? miniMatrice(st.ouverts) : `<p class="muted">Aucun risque ouvert. <span class="link" data-act="vue-risques" data-id="catalogue">Ouvrir le catalogue</span></p>`)
+        + R.map(x => `<div class="tu-ligne clic" data-act="open" data-id="${x.id}"><span class="crit ${niveau(crit(x))}">${crit(x)}</span><span style="flex:1;min-width:0"><b>${esc(x.titre)}</b></span></div>`).join("")
+        + O.slice(0, 2).map(x => `<div class="tu-ligne clic" data-act="open" data-id="${x.id}"><span>💥</span><span style="flex:1;min-width:0"><b>${esc(x.titre || "Problème")}</b><small>${x.avereLe ? `ouvert depuis ${diffJ(x.avereLe, t)} j` : "problème ouvert"}</small></span></div>`).join(""); };
+    // 📅 Jalons et échéances (fusion)
+    T.agenda = () => {
+      const L = [
+        ...(pl ? pl.jalons.filter(j => j.date && !j.atteint && j.date >= t).map(j => ({ d: j.date, ic: "◆", txt: j.nom, sous: glissement(j) ? `<span class="${glissement(j) > 0 ? "txt-danger" : "txt-ok"}">${glissement(j) > 0 ? "+" : ""}${glissement(j)} j</span>` : "jalon", attrs: `data-act="pl-vue" data-id="jalons" data-module="planif"`, jalon: true })) : []),
+        ...prochainsPlanning(p).filter(e => e.type !== "jalon" && !TYPES_REU[e.type]?.agile).map(e => ({ ...e, attrs: e.planif ? `data-act="pl-open" data-k="${e.planif}" data-id="${e.id}"` : `data-act="open" data-id="${e.id}"` })),
+        ...actionsToutes(p).filter(x => !x.a.fait && x.a.echeance && x.a.echeance >= t).map(x => ({ d: x.a.echeance, ic: x.r ? "🛠️" : "✅", txt: x.a.texte, sous: x.lib, attrs: `data-act="dc-edit" data-id="${x.a.id}"` })),
+        ...p.risques.filter(x => !CLOS.has(x.statut) && x.revue && x.revue >= t).map(x => ({ d: x.revue, ic: "🔁", txt: `Revue du risque R${numero(x)}`, sous: x.titre, attrs: `data-act="open" data-id="${x.id}"` })),
+      ].sort((a, b) => a.d.localeCompare(b.d) || (b.jalon ? 1 : 0) - (a.jalon ? 1 : 0)).slice(0, 6);
+      return titreTuile("📅", "Jalons et échéances", lienTuile("Planning", `data-act="module" data-id="planif"`))
+        + (L.length ? L.map(e => `<div class="tu-ligne clic ${e.jalon ? "tu-jalon" : ""}" ${e.attrs}><span class="tu-date">${fmtCourt(e.d)}</span><span>${e.ic}</span><span style="flex:1;min-width:0"><b>${esc(e.txt || "")}</b>${e.sous ? `<small>${e.jalon ? e.sous : esc(String(e.sous).replace(/<[^>]+>/g, ""))}</small>` : ""}</span></div>`).join("") : `<p class="muted">Rien à venir.</p>`); };
+    // 🌤️ Météo et flash report (fusion)
+    T.meteoflash = () => { const H = pl ? histoMeteo(pl) : []; const der = H[H.length - 1]; const L = lundiDe(t); const F = p.flash?.[L]; const mf = F?.meteo?.global; const m = mf || der?.m?.global;
+      return titreTuile("🌤️", "Météo et flash report", lienTuile(F?.envoyeLe ? "Flash" : "Préparer le flash", `data-act="ck-vue" data-id="flash"`))
+        + `<div class="row" style="gap:10px;margin-bottom:6px"><span style="font-size:2rem">${m ? METEO[m][0] : "—"}</span><div><b>${m ? METEO[m][1] : "Météo à renseigner"}</b><div class="muted" style="font-size:.8rem">${mf ? "météo de la semaine" : der ? `copil du ${fmtDate(der.date || der.r?.date || "") || "dernier copil"}` : "elle se saisit au copil ou dans le flash"}</div></div></div>`
+        + `<p style="margin:0;font-size:.86rem">${F?.envoyeLe ? `<span class="rp2-ok">✓ Flash envoyé le ${fmtDate(F.envoyeLe)}</span>` : `<span class="muted">📰 Flash de la semaine pas encore envoyé</span>`}</p>`; };
     return T;
   }
 
@@ -6122,12 +9343,12 @@
     const tuile = (id, ci, k, nb) => html(id).replace(/^\s*<div class="panel"/, `<div class="panel tuile ${ui.ckPerso ? "tuile-edit" : ""}" data-tuile="${id}" ${ui.ckPerso ? `draggable="true"` : ""}`).replace(/^([^>]*>)/, `$1${ctrl(id, ci, k, nb)}`);
     const nbVisibles = D.cols.flat().filter(visible).length;
     return `
-      <div class="row cp-tools" style="margin:-4px 0 12px;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+      ${ui.ckPerso ? `<div class="row cp-tools" style="margin:-4px 0 12px;justify-content:flex-end;gap:8px;flex-wrap:wrap">
         ${ui.ckPerso ? `<span class="muted" style="font-size:.84rem;margin-right:auto">Glissez une tuile (poignée ⠿) où vous voulez, dans n'importe quelle colonne, ou utilisez ‹ ˄ ˅ ›.</span>
           <span class="row" style="gap:6px;font-size:.84rem">Colonnes <span class="seg2 tu-nbcols">${[1, 2, 3, 4].map(n => `<button class="${D.n === n ? "on" : ""}" data-act="tu-cols" data-id="${n}">${n}</button>`).join("")}</span></span>
           <button class="btn ghost small" data-act="tu-defaut">↺ Par défaut</button><button class="btn ghost small" data-act="tu-ajout">＋ Ajouter une tuile</button><button class="btn small" data-act="tu-perso">✓ Terminé</button>`
-          : `<button class="btn ghost small" data-act="tu-rapport" title="Un fichier HTML en lecture seule, à envoyer au sponsor ou à déposer sur Teams">📤 Rapport à partager</button><button class="btn ghost small" data-act="tu-perso">⚙️ Personnaliser</button>`}
-      </div>
+          : ""}
+      </div>` : ""}
       ${nbVisibles || ui.ckPerso ? `<div class="dash-cols ${ui.ckPerso ? "edit" : ""}" style="--n:${D.n}">${D.cols.map((col, ci) => { const V = col.filter(visible); return `<div class="dash-col" data-col="${ci}">${V.map((id, k) => tuile(id, ci, k, V.length)).join("")}${ui.ckPerso ? `<div class="dash-col-fin">${V.length ? "" : "Déposez une tuile ici"}</div>` : ""}</div>`; }).join("")}</div>` : ""}
       ${ui.ckPerso || !nbVisibles ? `<button class="panel tuile-plus" data-act="tu-ajout" style="width:100%;margin-top:16px"><span>＋</span>Ajouter une tuile</button>` : ""}`;
   }
@@ -6185,7 +9406,7 @@
     openModal(`
       <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">＋ Ajouter une tuile</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
       <div class="modal-body">
-        <p class="muted" style="margin:0">Au moins une tuile par brique du cockpit. Les tuiles s'ajoutent à la fin ; déplacez-les ensuite avec ‹ ›.</p>
+        <p class="muted" style="margin:0">Les tuiles sont rangées par brique du cockpit. Une tuile ajoutée se place en bas de la colonne la plus courte ; glissez-la ensuite où vous voulez (poignée ⠿).</p>
         ${groupes.map(({ m, L }) => `<div><h4 class="tu-cat">${m.emoji} ${m.nom}${moduleActif(p, m.id) ? "" : ` <span class="muted" style="font-weight:400">· module désactivé pour ce projet</span>`}</h4>
           ${L.map(t => { const on = choisies.includes(t.id); return `<div class="tu-choix ${on ? "on" : ""}"><span class="tu-ic">${t.emoji}</span><div style="flex:1;min-width:0"><b>${t.nom}</b><div class="muted" style="font-size:.8rem">${t.desc}</div></div>
             ${on ? `<button class="btn ghost small" data-act="tu-suppr" data-id="${t.id}" data-modal="1">✓ Affichée · retirer</button>` : `<button class="btn small" data-act="tu-plus" data-id="${t.id}">＋ Ajouter</button>`}</div>`; }).join("")}</div>`).join("")}
@@ -6213,7 +9434,7 @@
         });
         enregistrerDispo(dispoDeLaGrille()); setTimeout(render, 300); return;
       }
-      case "tu-defaut": if (!confirm("Revenir aux 6 tuiles par défaut, sur 3 colonnes ?")) return; S.tuiles = null; enregistrerDispo(dispoTuiles()); render(); return;
+      case "tu-defaut": if (!confirm("Revenir aux 7 tuiles par défaut, sur 3 colonnes ?")) return; S.tuiles = null; enregistrerDispo(dispoTuiles()); render(); return;
     }
   }, true);
 
@@ -6287,9 +9508,9 @@
         </div>`;
       }
     }
-    h += `<div></div>` + [1, 2, 3].map(g => `<div class="mm-axis" title="Gravité ${GRAV[g][0]}">${severityCode()}${g}</div>`).join("");
+    h += `<div></div>` + [1, 2, 3].map(g => `<div class="mm-axis" title="Gravité ${GRAV[g][0]}">G${g}</div>`).join("");
     return `<div class="mini-matrix">${h}</div>
-      <div class="muted" style="font-size:.78rem;margin-top:6px">Probabilité ↑ × Gravité → · clique sur une pastille pour ouvrir le risque</div>`;
+      <div class="aide-i muted" style="font-size:.78rem;margin-top:6px">Probabilité ↑ × Gravité → · clique sur une pastille pour ouvrir le risque</div>`;
   }
 
   // ═══════════════ Vue : Catalogue
@@ -6308,6 +9529,8 @@
             <div class="chips-track" id="catChips">${chips}</div>
             <button class="chips-arrow right" data-act="chips-scroll" data-id="1" aria-label="Catégories suivantes">›</button>
           </div>
+          ${blocRetexRisques(p)}
+          ${blocRisquesApproche(p)}
           <div id="catList"></div>
         </section>
         <aside class="dropzone" id="dropzone">
@@ -6346,12 +9569,12 @@
         <div class="cards">
           ${items.map(r => {
             const n = dejaRefs.get(r.id) || 0;
-            return `<div class="rcard ${n ? "added" : ""}" draggable="true" data-ref="${r.id}" style="--c:${c.couleur}">
+            return `<div class="rcard ${n ? "added" : ""}" draggable="true" data-ref="${r.id}" style="--c:${c.couleur}" title="${esc(r.description)}">
               <div class="rcard-title">${esc(r.titre)}</div>
               <div class="rcard-desc">${esc(r.description)}</div>
               <div class="rcard-foot">
                 <span class="mini-score" title="Probabilité suggérée">P${r.p}</span>
-                <span class="mini-score" title="Gravité suggérée">${severityCode()}${r.g}</span>
+                <span class="mini-score" title="Gravité suggérée">G${r.g}</span>
                 <span class="crit ${niveau(r.p * r.g)}" style="width:26px;height:26px;font-size:.85rem;border-radius:8px">${r.p * r.g}</span>
                 <span class="spacer"></span>
                 ${n ? `<span class="pill" style="background:#dcfce7;color:#166534">✓ ${n > 1 ? n + "×" : "ajouté"}</span>` : ""}
@@ -6476,7 +9699,7 @@
         </div>`;
       }
     }
-    cells += `<div></div>` + [1, 2, 3].map(g => `<div class="axis-x">${GRAV[g][1]} ${GRAV[g][0]}<small>${severityCode()}${g}</small></div>`).join("");
+    cells += `<div></div>` + [1, 2, 3].map(g => `<div class="axis-x">${GRAV[g][1]} ${GRAV[g][0]}<small>G${g}</small></div>`).join("");
 
     const legende = [...rs].sort((a, b) => numero(a) - numero(b));
     return `
@@ -6513,7 +9736,7 @@
   function ouvrirRapportPartage(p) {
     const parties = [["fiche", "🪪 Fiche d'identité et étapes", true], ["planning", "🗓️ Planning (frise)", !!p.planning?.methode], ["tendances", "📈 Tendances", Object.keys(p.tendances || {}).length > 0],
       ["risques", "🎯 Risques", p.risques.length > 0], ["problemes", "💥 Problèmes", p.risques.some(estProbleme)], ["decisions", "⚖️ Décisions", p.decisions.length > 0],
-      ["actions", "✅ Actions ouvertes", actionsToutes(p).some(x => !x.a.fait)], ["livrables", "📚 Livrables", (p.livrables || []).length > 0], ["gonogo", "🚦 Go / No-Go", !!p.gonogo && !!p.planning?.methode]];
+      ["actions", "✅ Actions ouvertes", actionsToutes(p).some(x => !x.a.fait)], ["livrables", "📚 Livrables", (p.livrables || []).length > 0], ["gonogo", "🚦 Go / No-Go", !!p.gonogo && !!p.planning?.methode], ["conduite", "🌱 Conduite du changement", conduiteDe(p).populations.length > 0], ["benefices", "🎯 Bénéfices", beneficesDe(p).lignes.length > 0]];
     openModal(`
       <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">📤 Rapport à partager</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
       <div class="modal-body">
@@ -6537,6 +9760,8 @@
       if (choix.has("actions")) S2.push(sec("✅ Actions ouvertes", tableau(["Action", "Origine", "Responsable", "Échéance"], actionsToutes(p).filter(x => !x.a.fait).sort((x, y) => (x.a.echeance || "9").localeCompare(y.a.echeance || "9")).map(x => [esc(x.a.texte), esc(x.lib || ""), esc(x.a.responsable || ""), x.a.echeance ? `<span class="${x.a.echeance < t ? "txt-danger" : ""}">${fmtDate(x.a.echeance)}</span>` : "—"]))));
       if (choix.has("livrables")) S2.push(sec("📚 Livrables", tableau(["Livrable", "Catégorie", "Statut", "Responsable", "Échéance"], (p.livrables || []).map(d => [`<b>${esc(d.titre)}</b>${d.version ? ` v${esc(d.version)}` : ""}`, CATS_DOC[d.cat] || "", (STATUTS_DOC[d.statut] || STATUTS_DOC.afaire)[0], esc(d.responsable || ""), d.echeance ? fmtDate(d.echeance) : "—"]))));
       if (choix.has("gonogo")) S2.push(sec("🚦 Go / No-Go", vueGoNoGo(p, p.planning)));
+      if (choix.has("conduite")) S2.push(sec("🌱 Conduite du changement", carteImpactAdhesion(p) + `<div style="margin-top:12px">${syntheseConduite(p, true)}</div>`));
+      if (choix.has("benefices")) S2.push(sec("🎯 Bénéfices", tableauBenefices(p, true)));
       const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(p.nom)} · rapport du ${fmtDate(t)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>${css}
 body{background:#f4f6f9;margin:0} .rp{max-width:1180px;margin:0 auto;padding:24px}
@@ -6680,13 +9905,15 @@ ${S2.join("\n")}
   // ═══════════════ Modale : assistant de création de projet (3 étapes)
   function assistantProjet() {
     const d = { nom: "", code: "", description: "", enjeu: "", emoji: EMOJIS[0], couleur: COLORS[0], dateDebut: today(), dateFin: "", finFerme: false, budget: { montant: "", unite: "keur" }, options: { budget: false, charge: false } };
+    const dp = { taille: "", approche: "", presta: false, methode: "", equipe: "", metiers: "", tailleChoisie: false };
     let etape = 1; let cree = null;
     const garder = () => $$("#modal [data-w]").forEach(el => {
       const k = el.dataset.w;
       if (k === "montant" || k === "unite") d.budget[k] = el.value; else d[k] = el.value;
     });
-    const etapes = ["L'essentiel", "Dates et budget", "Interlocuteurs"];
+    const etapes = ["L'essentiel", "Dates et budget", "Profil", "Interlocuteurs"];
     const draw = () => {
+      Object.assign(dp, { dateDebut: d.dateDebut, dateFin: d.dateFin, budget: d.options.budget ? d.budget : null });
       const corps = {
         1: `<div class="two"><div class="field"><label>Nom du projet *</label><input type="text" data-w="nom" value="${esc(d.nom)}" placeholder="Ex : Refonte du portail client"></div>
               <div class="field"><label>Code projet</label><input type="text" data-w="code" value="${esc(d.code)}" placeholder="Facultatif"></div></div>
@@ -6702,25 +9929,27 @@ ${S2.join("\n")}
               <select class="inp" data-w="unite">${Object.entries(UNITES).map(([k, v]) => `<option value="${k}" ${k === d.budget.unite ? "selected" : ""}>${v}</option>`).join("")}</select></div></div>` : ""}
             <label class="type-row"><input type="checkbox" data-opt="charge" ${d.options.charge ? "checked" : ""}><span>📊 Suivre la charge des parties prenantes</span></label>
             <div class="aide">Tout reste modifiable ensuite dans la fiche d'identité.</div>`,
-        3: cree ? `<p class="muted" style="margin:0">Le projet est créé ✅. Ajoute maintenant les personnes impliquées (tu peux aussi le faire plus tard).</p>${blocInterlocuteurs(cree)}` : "",
+        3: `<p class="muted" style="margin-top:0">Le profil adapte le process : étapes, gouvernance, livrables, Go / No-Go et risques suggérés. Il reste modifiable dans la fiche d'identité.</p>${formProfil(dp)}`,
+        4: cree ? `<p class="muted" style="margin:0">Le projet est créé ✅. Ajoute maintenant les personnes impliquées (tu peux aussi le faire plus tard).</p>${blocInterlocuteurs(cree)}` : "",
       }[etape];
       openModal(`
         <div class="modal-head" style="--c:${d.couleur}">
           <div class="row"><h2 style="margin:0">🚀 Nouveau projet</h2><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div>
-          <div class="wizard-steps">${etapes.map((e, i) => `<span class="${i + 1 === etape ? "on" : i + 1 < etape ? "done" : ""}">${i + 1 < etape ? "✓" : i + 1}. ${e}</span>`).join("")}</div>
+          <div class="wizard-steps">${etapes.map((e, i) => `<span class="${i + 1 === etape ? "on" : i + 1 < etape ? "done" : ""}">${i + 1 < etape ? "✓" : `${i + 1}.`} ${e}</span>`).join("")}</div>
         </div>
         <div class="modal-body">${corps}</div>
         <div class="modal-foot">
-          <div>${etape === 2 ? `<button class="btn ghost" id="wPrev">← Retour</button>` : ""}</div>
-          <div class="row">${etape < 3 ? `<button class="btn ghost" data-act="close-modal">Annuler</button>` : ""}
-            <button class="btn" id="wNext">${etape === 1 ? "Suivant →" : etape === 2 ? "Créer le projet →" : "Terminer"}</button></div>
+          <div>${etape === 2 || etape === 3 ? `<button class="btn ghost" id="wPrev">← Retour</button>` : ""}</div>
+          <div class="row">${etape < 4 ? `<button class="btn ghost" data-act="close-modal">Annuler</button>` : ""}
+            <button class="btn" id="wNext">${etape <= 2 ? "Suivant →" : etape === 3 ? "Créer le projet →" : "Terminer"}</button></div>
         </div>`, () => { modalRedraw = null; });
       const m = $("#modal");
       $$("[data-emoji]", m).forEach(b => b.onclick = () => { garder(); d.emoji = b.dataset.emoji; draw(); });
       $$("[data-color]", m).forEach(b => b.onclick = () => { garder(); d.couleur = b.dataset.color; draw(); });
       $$("[data-ferme]", m).forEach(b => b.onclick = () => { garder(); d.finFerme = b.dataset.ferme === "1"; draw(); });
       $$("[data-opt]", m).forEach(c => c.onchange = () => { garder(); d.options[c.dataset.opt] = c.checked; draw(); });
-      $("#wPrev")?.addEventListener("click", () => { garder(); etape = 1; draw(); });
+      if (etape === 3) brancherFormProfil(m, dp, draw);
+      $("#wPrev")?.addEventListener("click", () => { garder(); etape -= 1; draw(); });
       $("#wNext").onclick = () => {
         garder();
         if (etape === 1) {
@@ -6729,9 +9958,13 @@ ${S2.join("\n")}
         } else if (etape === 2) {
           if (!d.dateDebut) { $("[data-w=dateDebut]", m).focus(); toast("✋ Indique la date de début"); return; }
           if (d.dateFin && d.dateFin < d.dateDebut) { toast("✋ La date de fin doit être après le début"); return; }
-          cree = creerProjet({ ...d, nom: d.nom.trim(), code: d.code.trim() });
+          etape = 3; draw();
+        } else if (etape === 3) {
+          const { approche, presta, methode, equipe, metiers } = dp;
+          cree = creerProjet({ ...d, nom: d.nom.trim(), code: d.code.trim(), profil: { taille: tailleRetenue(dp), approche, presta: approche === "make" && presta, methode, equipe, metiers, aCompleter: false } });
+          appliquerProfilCreation(cree); save();
           ui.ecran = "projet"; ui.module = "cockpit";
-          etape = 3; modalRedraw = draw; draw(); render();
+          etape = 4; modalRedraw = draw; draw(); render();
           toast("🎉 Projet créé");
         } else { closeModal(); }
       };
@@ -6816,7 +10049,7 @@ ${S2.join("\n")}
                 <div class="crit ${niveau(cv)} ${r.critForce ? "forced" : ""}">${cv}</div>
                 <div>
                   <div class="eval-niv">${NIV_NOM[niveau(cv)]} ${tendance(r)}</div>
-                  <div class="muted">${r.critForce ? "valeur forcée" : `P${r.p} × ${severityCode()}${r.g}`}</div>
+                  <div class="muted">${r.critForce ? "valeur forcée" : `P${r.p} × G${r.g}`}</div>
                 </div>
               </div>
               <label class="eval-force"><input type="checkbox" id="rForce" ${r.critForce ? "checked" : ""}> Forcer la criticité
@@ -6973,7 +10206,7 @@ ${S2.join("\n")}
       case "clear-hl": ui.surligne = null; render(); break;
       case "vue": case "vue-risques":
         ui.surligne = null; ui.vue = id; ui.ecran = "projet"; ui.module = "risques";
-        if (!DEMO_MODE) try { localStorage.setItem(KEY + "-vue", id); localStorage.setItem(KEY + "-module", "risques"); } catch (_) {}
+        try { localStorage.setItem(KEY + "-vue", id); localStorage.setItem(KEY + "-module", "risques"); } catch (_) {}
         render(); window.scrollTo(0, 0); break;
       case "new-projet": assistantProjet(); break;
       case "edit-projet": allerA("projet", "identite"); break;
@@ -7138,50 +10371,35 @@ ${S2.join("\n")}
     document.querySelectorAll("button, [data-act]").forEach(el => {
       const safe = DEMO_NAV_ACTIONS.has(el.dataset.act) || ["rClose", "rOk"].includes(el.id) || el.matches(".nav-fleche");
       if (safe) return;
-      if (el.tagName === "BUTTON") el.hidden = true;
-      else el.classList.add("demo-inert");
+      if (el.tagName === "BUTTON") el.hidden = true; else el.classList.add("demo-inert");
     });
     document.querySelectorAll("input, textarea, select").forEach(el => {
-      const safeInput = DEMO_FILTER_IDS.has(el.id);
-      const safeSelect = DEMO_CHANGE_IDS.has(el.id);
-      if (!safeInput && !safeSelect) el.disabled = true;
+      if (!DEMO_FILTER_IDS.has(el.id) && !DEMO_CHANGE_IDS.has(el.id)) el.disabled = true;
     });
-    document.querySelectorAll('[contenteditable="true"]').forEach(el => { el.setAttribute("contenteditable", "false"); });
+    document.querySelectorAll('[contenteditable="true"]').forEach(el => el.setAttribute("contenteditable", "false"));
   }
   window.I18N.ready.then(() => {
-  if (DEMO_MODE) {
+    if (!DEMO_MODE) { render(); initFichier(); return; }
     document.title = window.I18N.t("demo.title");
-    const sousTitre = $(".brand-sub"); if (sousTitre) sousTitre.textContent = "Vitrine en lecture seule";
+    const sousTitre = $(".brand-sub"); if (sousTitre) sousTitre.textContent = window.I18N.t("demo.readOnly");
     new MutationObserver(appliquerVerrouDemo).observe(document.body, { childList: true, subtree: true });
     appliquerVerrouDemo();
-    async function initDemo() {
+    (async () => {
       try {
-        const [communR, demoR, signR] = await Promise.all([
-          fetch("_commun.json"),
-          fetch("DEMO%20-%20Portail%20RH%20en%20ligne.json"),
-          fetch("SIGN%20-%20Signature%20%C3%A9lectronique%20des%20contrats.json")
-        ]);
-        if (![communR, demoR, signR].every(r => r.ok)) throw new Error("Fichiers de démonstration introuvables");
-        const [commun, demo, sign] = await Promise.all([communR.json(), demoR.json(), signR.json()]);
-        const projets = [demo, sign].filter(d => d.type === "projet" && d.projet?.id).map(d => ({ p: d.projet, nom: `${d.projet.code} - ${d.projet.nom}.json` }));
-        const personnes = [demo, sign].flatMap(d => Array.isArray(d.personnes) ? d.personnes : []);
-        if (projets.length !== 2) throw new Error("Les deux projets de démonstration ne sont pas disponibles");
+        const names = ["_commun.json", "DEMO - Portail RH en ligne.json", "SIGN - Signature électronique des contrats.json", "NDF - Notes de frais dématérialisées.json"];
+        const responses = await Promise.all(names.map(name => fetch(encodeURI(name))));
+        if (!responses.every(r => r.ok)) throw new Error("Fichiers des projets de démonstration introuvables");
+        const [commun, ...entries] = await Promise.all(responses.map(r => r.json()));
+        const projets = entries.filter(d => d.type === "projet" && d.projet?.id).map(d => ({ p: d.projet, nom: `${d.projet.code} - ${d.projet.nom}.json` }));
+        const personnes = entries.flatMap(d => Array.isArray(d.personnes) ? d.personnes : []);
+        if (projets.length !== 3) throw new Error("Les trois projets de démonstration ne sont pas disponibles");
         chargerDepuisDossier({ projets, personnes, commun });
-        fichier.etat = "ok";
-        ui.ecran = "portefeuille";
-        ui.module = "cockpit";
-        ui.vue = "dashboard";
-        render();
-        appliquerVerrouDemo();
-      } catch (e) {
-        console.error(e);
-        $("#main").innerHTML = `<div class="connexion"><span class="hero">🧭</span><h1>Vitrine momentanément indisponible</h1><p class="muted">Les fichiers des projets de démonstration n'ont pas pu être chargés.</p></div>`;
+        fichier.etat = "ok"; ui.ecran = "portefeuille"; ui.module = "cockpit"; ui.vue = "dashboard";
+        render(); appliquerVerrouDemo();
+      } catch (error) {
+        console.error(error);
+        $("#main").innerHTML = `<div class="connexion"><span class="hero">🧭</span><h1>${window.I18N.t("demo.unavailableTitle")}</h1><p class="muted">${window.I18N.t("demo.unavailableBody")}</p></div>`;
       }
-    }
-    initDemo();
-  } else {
-    render();
-    initFichier();
-  }
+    })();
   });
 })();

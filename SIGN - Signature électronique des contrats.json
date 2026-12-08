@@ -379,10 +379,13 @@
         },
         "copil": {
           "actif": true,
-          "regle": "sprints",
+          "regle": "mensuel",
           "tousLes": 2,
           "rang": 1,
-          "jourSemaine": 2
+          "jourSemaine": 2,
+          "duree": 30,
+          "libelle": "Point sponsor",
+          "depuis": "2026-12-07"
         },
         "cloture": {
           "actif": true
@@ -1349,21 +1352,6 @@
     },
     "actions": [
       {
-        "id": "nowa19q8w2ma",
-        "auto": true,
-        "cle": "75hsefsew2m6:xpe24a9ew2ma",
-        "texte": "📝 Rédiger la synthèse de l'entretien",
-        "responsable": "",
-        "echeance": "2026-11-20",
-        "fait": false,
-        "creeLe": "2026-11-19",
-        "source": {
-          "type": "reunion",
-          "id": "75hsefsew2m6"
-        },
-        "notes": ""
-      },
-      {
         "id": "qywupebhw2ma",
         "auto": true,
         "cle": "i0t3lbksw2m6:7p8duriow2ma",
@@ -1379,81 +1367,6 @@
         "notes": "",
         "faitLe": "2026-11-19",
         "faitParPrep": true
-      },
-      {
-        "id": "fu0lvwlkw2ma",
-        "auto": true,
-        "cle": "i0t3lbksw2m6:xpe24a9ew2ma",
-        "texte": "📝 Rédiger la synthèse de l'entretien",
-        "responsable": "",
-        "echeance": "2026-11-27",
-        "fait": false,
-        "creeLe": "2026-11-19",
-        "source": {
-          "type": "reunion",
-          "id": "i0t3lbksw2m6"
-        },
-        "notes": ""
-      },
-      {
-        "id": "7pztkufnw2ma",
-        "auto": true,
-        "cle": "s0ft4x2ww2m6:rqxx8njfw2ma",
-        "texte": "✉️ Envoyer l'invitation",
-        "responsable": "",
-        "echeance": "2026-11-20",
-        "fait": false,
-        "creeLe": "2026-11-19",
-        "source": {
-          "type": "reunion",
-          "id": "s0ft4x2ww2m6"
-        },
-        "notes": ""
-      },
-      {
-        "id": "cgiypo1bw2ma",
-        "auto": true,
-        "cle": "s0ft4x2ww2m6:fv452s1tw2ma",
-        "texte": "🏛️ Préparer le copil (météo, faits marquants, décisions attendues)",
-        "responsable": "",
-        "echeance": "2026-11-25",
-        "fait": false,
-        "creeLe": "2026-11-19",
-        "source": {
-          "type": "reunion",
-          "id": "s0ft4x2ww2m6"
-        },
-        "notes": ""
-      },
-      {
-        "id": "9djxttr2w2ma",
-        "auto": true,
-        "cle": "s0ft4x2ww2m6:ieb465h7w2ma",
-        "texte": "📤 Envoyer le support",
-        "responsable": "",
-        "echeance": "2026-11-27",
-        "fait": false,
-        "creeLe": "2026-11-19",
-        "source": {
-          "type": "reunion",
-          "id": "s0ft4x2ww2m6"
-        },
-        "notes": ""
-      },
-      {
-        "id": "cv4nr9wuw2ma",
-        "auto": true,
-        "cle": "s0ft4x2ww2m6:rafjgn7aw2ma",
-        "texte": "📝 Envoyer le compte rendu et le relevé de décisions",
-        "responsable": "",
-        "echeance": "2026-12-02",
-        "fait": false,
-        "creeLe": "2026-11-19",
-        "source": {
-          "type": "reunion",
-          "id": "s0ft4x2ww2m6"
-        },
-        "notes": ""
       },
       {
         "id": "8ejohe0ow2ma",
@@ -1967,6 +1880,18 @@
         "faits": "Sprint 1 démarré : parcours RH en cours de paramétrage\nAttestation d'hébergement en France reçue",
         "attention": "Accès éditeur reçu avec 2 jours de retard : le tableau de suivi peut glisser au sprint 2",
         "besoins": "Décision attendue sur les contrats d'intérim",
+        "envoyeLe": ""
+      },
+      "2026-11-23": {
+        "meteo": {
+          "global": "nuage",
+          "delais": "nuage",
+          "perimetre": "soleil",
+          "equipe": "soleil"
+        },
+        "faits": "",
+        "attention": "",
+        "besoins": "",
         "envoyeLe": ""
       }
     },
@@ -3026,7 +2951,7 @@
       "jalonId": "",
       "criteres": [
         {
-          "id": "tsszjegw0jhr",
+          "id": "17zka3ip9xn3",
           "cat": "Recette",
           "libelle": "La recette fonctionnelle est validée par le métier",
           "bloquant": true,
@@ -3034,7 +2959,7 @@
           "commentaire": ""
         },
         {
-          "id": "ezlrq4a60jhr",
+          "id": "1pes4qhm9xn3",
           "cat": "Recette",
           "libelle": "Aucune anomalie bloquante n'est ouverte",
           "bloquant": true,
@@ -3042,7 +2967,7 @@
           "commentaire": ""
         },
         {
-          "id": "1rt4zyqp0jhr",
+          "id": "v0e6i4gk9xn3",
           "cat": "Recette",
           "libelle": "Le PV de recette est signé",
           "bloquant": false,
@@ -3050,23 +2975,7 @@
           "commentaire": ""
         },
         {
-          "id": "q7zzs6wg0jhr",
-          "cat": "Technique",
-          "libelle": "Les tests de performance et de charge sont concluants",
-          "bloquant": false,
-          "statut": "",
-          "commentaire": ""
-        },
-        {
-          "id": "2vdyeh9q0jhr",
-          "cat": "Technique",
-          "libelle": "La sécurité et les droits d'accès sont validés",
-          "bloquant": false,
-          "statut": "",
-          "commentaire": ""
-        },
-        {
-          "id": "x1lq8pth0jhr",
+          "id": "ybfogk7v9xn3",
           "cat": "Technique",
           "libelle": "Le plan de retour arrière est prêt et testé",
           "bloquant": true,
@@ -3074,15 +2983,7 @@
           "commentaire": ""
         },
         {
-          "id": "4h0p04gb0jhr",
-          "cat": "Technique",
-          "libelle": "Les sauvegardes et la restauration sont vérifiées",
-          "bloquant": false,
-          "statut": "",
-          "commentaire": ""
-        },
-        {
-          "id": "51kfh7p90jhr",
+          "id": "wbmj46iq9xn3",
           "cat": "Exploitation & support",
           "libelle": "Le support est formé et connaît la procédure d'escalade",
           "bloquant": true,
@@ -3090,15 +2991,7 @@
           "commentaire": ""
         },
         {
-          "id": "byatames0jhr",
-          "cat": "Exploitation & support",
-          "libelle": "Les procédures d'exploitation et la supervision sont en place",
-          "bloquant": false,
-          "statut": "",
-          "commentaire": ""
-        },
-        {
-          "id": "azenyv6b0jhr",
+          "id": "52uu3bu19xn3",
           "cat": "Utilisateurs",
           "libelle": "Les utilisateurs clés sont formés",
           "bloquant": false,
@@ -3106,7 +2999,7 @@
           "commentaire": ""
         },
         {
-          "id": "j74gv0v00jhr",
+          "id": "5l0pqycq9xn3",
           "cat": "Utilisateurs",
           "libelle": "La documentation utilisateur est disponible",
           "bloquant": false,
@@ -3114,26 +3007,10 @@
           "commentaire": ""
         },
         {
-          "id": "fl4yfwws0jhr",
-          "cat": "Utilisateurs",
-          "libelle": "La communication de lancement est prête",
-          "bloquant": false,
-          "statut": "",
-          "commentaire": ""
-        },
-        {
-          "id": "0jnwtadx0jhr",
+          "id": "x223z1ar9xn3",
           "cat": "Organisation",
           "libelle": "La date et le créneau de bascule sont validés par le sponsor",
           "bloquant": true,
-          "statut": "",
-          "commentaire": ""
-        },
-        {
-          "id": "hn6flqgp0jhr",
-          "cat": "Organisation",
-          "libelle": "L'équipe est mobilisée pour la bascule et l'hypercare (J à J+5)",
-          "bloquant": false,
           "statut": "",
           "commentaire": ""
         }
@@ -3165,18 +3042,21 @@
           "actuel": "1,5 jour sur les 3 contrats de test",
           "statut": "encours",
           "majLe": "2026-11-19"
+        },
+        "Zéro impression papier pour les bons de commande de plus de 5 000 €": {
+          "cible": "",
+          "actuel": "",
+          "statut": "",
+          "majLe": ""
         }
       }
     },
     "etapes": {
       "mode": "timeline",
       "actives": [
-        "besoins",
         "cadrage",
-        "contrat",
         "realisation",
-        "recette",
-        "deploiement",
+        "recettemep",
         "cloture"
       ],
       "dates": {
@@ -3233,8 +3113,158 @@
         "problemes": 0,
         "retard": 6,
         "glissement": 0
+      },
+      "2026-12-07": {
+        "sante": 51,
+        "meteo": 3,
+        "reel": 51,
+        "temps": 100,
+        "backlog": 41,
+        "risques": 5,
+        "critiques": 3,
+        "problemes": 0,
+        "retard": 12,
+        "glissement": 0
       }
-    }
+    },
+    "sante": {
+      "acceptees": {}
+    },
+    "tolerance": {
+      "actifs": {
+        "delai": true,
+        "budget": true,
+        "perimetre": true,
+        "risques": true,
+        "backlog": true,
+        "qualite": true
+      },
+      "delai": {
+        "o": 5,
+        "r": 10
+      },
+      "budget": {
+        "o": 3,
+        "r": 5
+      },
+      "perimetre": {
+        "oj": 10,
+        "ok": 5,
+        "rj": 20,
+        "rk": 10
+      },
+      "risques": {
+        "o": 7,
+        "r": 15
+      },
+      "backlog": {
+        "o": 5,
+        "r": 10
+      },
+      "qualite": {
+        "jours": 15
+      },
+      "qui": "sponsor",
+      "delaiH": 48,
+      "escalades": {},
+      "vu": {
+        "backlog": "2026-12-07"
+      }
+    },
+    "benefices": {
+      "lignes": [],
+      "dates": {}
+    },
+    "conduite": {
+      "populations": []
+    },
+    "coach": {},
+    "profil": {
+      "taille": "petit",
+      "approche": "make",
+      "presta": false,
+      "methode": "hybride",
+      "aCompleter": false,
+      "equipe": "",
+      "metiers": ""
+    },
+    "renouvellements": [],
+    "mep": {
+      "intervenants": [],
+      "taches": [],
+      "jalonId": "",
+      "debut": "",
+      "fin": "",
+      "nonRetour": "",
+      "hypercareFin": "",
+      "retour": "",
+      "comm": ""
+    },
+    "qualite": {
+      "tests": {
+        "mode": "ici",
+        "outil": "",
+        "lien": "",
+        "resume": {
+          "total": "",
+          "joues": "",
+          "ok": "",
+          "ko": "",
+          "majLe": ""
+        }
+      },
+      "anomalies": {
+        "mode": "ici",
+        "outil": "",
+        "lien": ""
+      },
+      "campagnes": [],
+      "cas": [],
+      "anos": []
+    },
+    "formation": {
+      "sessions": [],
+      "ressources": []
+    },
+    "mco": {
+      "liens": {
+        "ticketing": "",
+        "stats": "",
+        "supervision": "",
+        "doc": "",
+        "backlog": ""
+      },
+      "support": {
+        "n1": "",
+        "n2": "",
+        "editeur": "",
+        "horaires": "",
+        "escalade": ""
+      },
+      "lot": {
+        "nom": "Prochain lot",
+        "date": ""
+      },
+      "backlog": []
+    },
+    "journal": [
+      {
+        "id": "a0d5swnmu5vg",
+        "date": "2026-12-07",
+        "texte": "",
+        "captures": [],
+        "majLe": ""
+      }
+    ],
+    "masques": [
+      "backlog",
+      "conduite",
+      "tendances",
+      "qualite",
+      "formation",
+      "mco"
+    ],
+    "flashFreq": 2
   },
   "personnes": [
     {

@@ -107,20 +107,24 @@
     <li><a href="#demarrer"><b>1</b> Démarrer l'appli</a></li>
     <li><a href="#portefeuille"><b>2</b> Le portefeuille de projets</a></li>
     <li><a href="#creer"><b>3</b> Créer un projet</a></li>
-    <li><a href="#ensemble"><b>4</b> Vue d'ensemble & flash report</a></li>
-    <li><a href="#identite"><b>5</b> Identité, étapes, RACI & charge</a></li>
+    <li><a href="#ensemble"><b>4</b> Vue d'ensemble, santé, coach & flash report</a></li>
+    <li><a href="#identite"><b>5</b> Identité, étapes, RACI, charge & bénéfices</a></li>
     <li><a href="#planif"><b>6</b> Planification</a></li>
     <li><a href="#risques"><b>7</b> Risques</a></li>
     <li><a href="#instances"><b>8</b> Réunions & copils</a></li>
     <li><a href="#reunions"><b>9</b> Comptes rendus</a></li>
     <li><a href="#decisions"><b>10</b> Décisions & actions</a></li>
-    <li><a href="#livrables"><b>11</b> Livrables & docs</a></li>
-    <li><a href="#backlog"><b>12</b> Analyse du backlog</a></li>
-    <li><a href="#budget"><b>13</b> Budget</a></li>
-    <li><a href="#retex"><b>14</b> Retex / rétrospective</a></li>
-    <li><a href="#aujourdhui"><b>15</b> À faire aujourd'hui</a></li>
-    <li><a href="#reglages"><b>16</b> Réglages & partage</a></li>
-    <li><a href="#astuces"><b>17</b> Astuces & dépannage</a></li>
+    <li><a href="#conduite"><b>11</b> Conduite du changement</a></li>
+    <li><a href="#formation"><b>12</b> Formation</a></li>
+    <li><a href="#livrables"><b>13</b> Livrables & docs</a></li>
+    <li><a href="#backlog"><b>14</b> Analyse du backlog</a></li>
+    <li><a href="#qualite"><b>15</b> Tests & anomalies</a></li>
+    <li><a href="#budget"><b>16</b> Budget</a></li>
+    <li><a href="#mco"><b>17</b> MCO : la vie après la mise en production</a></li>
+    <li><a href="#retex"><b>18</b> Retex / rétrospective</a></li>
+    <li><a href="#aujourdhui"><b>19</b> À faire aujourd'hui</a></li>
+    <li><a href="#reglages"><b>20</b> Réglages & partage</a></li>
+    <li><a href="#astuces"><b>21</b> Astuces & dépannage</a></li>
   </ol>
 </nav>
 
@@ -168,6 +172,11 @@
       <tr><td><code>documents/</code></td><td>Les fichiers joints aux livrables, vos captures d'écran (<code>documents/captures/</code>) et vos templates (<code>documents/templates/</code>).</td></tr>
       <tr><td><code>corbeille/</code></td><td>Les projets supprimés : rien n'est perdu définitivement.</td></tr>
     </table>
+    <ul>
+      <li>Vous pouvez aussi cliquer sur <b>🖥️ Utiliser le dossier de l'appli</b> (tous navigateurs), ou, dans « 📄 Ancien mode », ouvrir ou créer un fichier unique contenant tous vos projets.</li>
+      <li>Si le dossier choisi contient déjà des projets, l'appli demande confirmation : ce sont ses projets qui s'afficheront.</li>
+      <li>Tant que vous n'avez aucun projet, un écran de bienvenue propose <b>🚀 Créer mon premier projet</b>, d'ajouter un projet reçu (.json) ou d'importer une copie de sauvegarde.</li>
+    </ul>
     <div class="retenir">Les fois suivantes, Chrome vous demande simplement d'<b>autoriser l'accès</b> à ce dossier : un clic sur <span class="bouton">🔓 Autoriser l'accès</span> suffit.</div>
 
     <h3>Quand l'appli est mise à jour</h3>
@@ -177,6 +186,24 @@
         <li><span class="pastille">1</span><span>Ce bandeau apparaît en bas de l'écran quand une nouvelle version est disponible. Cliquez sur <span class="bouton clair">🔄 Recharger</span> : vos données ne bougent pas.</span></li>
       </ul></figcaption>
     </figure>
+    <p>Après le rechargement, la fenêtre <b>✨ Quoi de neuf ?</b> présente les nouveautés, une seule fois (toutes les versions parues depuis votre dernière visite ; fermez-la avec « C'est noté ») :</p>
+    <figure class="ecran etroit">
+      <img src="images/58-quoi-de-neuf.png" alt="Fenêtre Quoi de neuf" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>La version et son thème.</span></li>
+        <li><span class="pastille">2</span><span><b>Manuel ↗</b> ouvre le manuel à la bonne page.</span></li>
+        <li><span class="pastille">3</span><span>L'historique de toutes les versions est dans <b>⚙️ Réglages › Quoi de neuf</b>.</span></li>
+        <li><span class="pastille">4</span><span>Lance la visite guidée.</span></li>
+      </ul></figcaption>
+    </figure>
+
+    <h3 id="visite">La visite guidée</h3>
+    <p>Neuf bulles présentent l'appli, en pointant chaque élément de l'écran : portefeuille, choix du projet, étapes, onglets, vue d'ensemble, tuiles, À faire aujourd'hui, coach et aide. Elle se lance toute seule la première fois que vous ouvrez un projet, et à tout moment par le menu <b>❓ › 🧭 Visite guidée</b>.</p>
+    <figure class="ecran">
+      <img src="images/59-visite.png" alt="Visite guidée : la bulle sur les étapes du projet" loading="lazy">
+      <figcaption>Une bulle de la visite : <b>Suivant</b> et <b>Précédent</b> pour avancer, <b>Passer</b> (ou la touche Échap) pour l'arrêter.</figcaption>
+    </figure>
+    <div class="astuce">Le menu <b>❓</b>, en haut à droite, regroupe le <b>manuel</b> (il s'ouvre dans un nouvel onglet), la <b>visite guidée</b> et <b>Quoi de neuf ?</b>.</div>
   </section>
 
   <!-- ═════════ 2 -->
@@ -188,11 +215,11 @@
       <figcaption><ul class="legende">
         <li><span class="pastille">1</span><span><b>Portefeuille</b> : revient à cette page d'accueil (le logo 🧭 fait pareil).</span></li>
         <li><span class="pastille">2</span><span><b>Choisir un projet</b> : passe directement d'un projet à l'autre.</span></li>
-        <li><span class="pastille">3</span><span><b>À faire aujourd'hui</b> : vos tâches du jour, tous projets confondus. Le badge rouge indique combien (voir <a href="#aujourdhui">chapitre 15</a>).</span></li>
-        <li><span class="pastille">4</span><span><b>⚙️ Réglages</b> : dossier de données, annuaire, jours fériés, partage et suppression de projets (voir <a href="#reglages">chapitre 16</a>).</span></li>
+        <li><span class="pastille">3</span><span><b>À faire aujourd'hui</b> : vos tâches du jour, tous projets confondus (seulement le projet ouvert quand vous êtes dans un projet). Le badge rouge indique combien. Juste à côté, <b>🧭 Coach</b> (voir <a href="#aujourdhui">chapitre 19</a>).</span></li>
+        <li><span class="pastille">4</span><span><b>⚙️ Réglages</b> : dossier de données, annuaire, jours fériés, partage et suppression de projets (voir <a href="#reglages">chapitre 20</a>).</span></li>
         <li><span class="pastille">5</span><span>Les sous-onglets du portefeuille : <b>▦ Cartes</b>, <b>▬ Frise</b> et <b>📊 Rapport</b>.</span></li>
         <li><span class="pastille">6</span><span><b>Nouveau projet</b> : lance l'assistant de création. « Ajouter un projet » sert à ouvrir un fichier de projet reçu d'un collègue.</span></li>
-        <li><span class="pastille">7</span><span>Une <b>carte projet</b> : étape en cours, temps écoulé, sponsor, budget, sprint en cours, prochain copil, risques et actions en retard. Cliquez dessus pour ouvrir le projet.</span></li>
+        <li><span class="pastille">7</span><span>Une <b>carte projet</b> : étape en cours, temps écoulé, sponsor, méthode, budget (avec le % consommé et le dépassement éventuel), sprint en cours, prochain copil, risques, actions en retard et score de santé 🩺. Cliquez dessus pour ouvrir le projet. <b>＋ Projet</b>, en haut de l'écran, lance aussi l'assistant.</span></li>
       </ul></figcaption>
     </figure>
     <h3>La frise du portefeuille</h3>
@@ -201,6 +228,7 @@
       <img src="images/02-portefeuille-frise.png" alt="Frise du portefeuille de projets" loading="lazy">
       <figcaption><ul class="legende"><li><span class="pastille">1</span><span>Le sous-onglet <b>▬ Frise</b>.</span></li><li><span class="pastille">2</span><span><b>Toute la période</b>, ou les <b>12 prochains mois</b>.</span></li><li><span class="pastille">3</span><span>Une ligne par projet : son étape et sa méthode, sa barre de dates découpée en phases, ses jalons ◆ et ses copils ●. Cliquez sur le nom pour ouvrir le projet.</span></li><li><span class="pastille">4</span><span>La ligne <b>Aujourd'hui</b>.</span></li></ul></figcaption>
     </figure>
+    <p>Un jalon orange ou rouge est menacé par un risque ; une barre en pointillés signale une date de fin non fixée. <b>⛶ Mode capture</b> pour la présenter.</p>
     <h3>Le rapport de portefeuille (pour la direction)</h3>
     <figure class="ecran">
       <img src="images/39-rapport.png" alt="Rapport de portefeuille" loading="lazy">
@@ -212,48 +240,121 @@
       </ul></figcaption>
     </figure>
     <p>Avec <span class="bouton">⛶ Mode capture</span>, faites-en une capture pour votre comité de direction.</p>
+    <h3>L'annuaire et la charge tous projets</h3>
+    <p>⚙️ Réglages › <b>Annuaire</b> a deux sous-onglets :</p>
+    <ul>
+      <li><b>👥 Liste des personnes</b> : recherchez, ajoutez (<b>👤 Ajouter une personne</b> : nom, fonction, entité, e-mail, téléphone, disponibilité en jours par mois). La colonne <b>Projets</b> montre où chacun intervient. Attention : ✕ supprime la personne de l'annuaire <b>et la retire de tous vos projets</b>.</li>
+      <li><b>📊 Charge tous projets</b> : 12 mois à partir du mois dernier, pour les personnes qui ont une charge saisie. Corrigez la disponibilité directement dans la colonne « Dispo / mois » ; survolez une case pour le détail par projet. Une alerte s'affiche si aucun projet ne suit la charge.</li>
+    </ul>
   </section>
 
   <!-- ═════════ 3 -->
   <section class="chap" id="creer">
     <header><span class="num">3</span><h2>Créer un projet</h2></header>
-    <p class="enbref">Un assistant en 3 étapes. Seul le nom est obligatoire : vous compléterez le reste plus tard.</p>
+    <p class="enbref">Un assistant en 4 étapes. Seuls le nom et la date de début (préremplie à aujourd'hui) sont obligatoires : vous compléterez le reste plus tard.</p>
     <figure class="ecran etroit">
       <img src="images/03-assistant.png" alt="Assistant de création de projet, étape 1" loading="lazy">
       <figcaption><ul class="legende">
-        <li><span class="pastille">1</span><span>Les <b>3 étapes</b> : l'essentiel, puis dates et budget, puis interlocuteurs.</span></li>
+        <li><span class="pastille">1</span><span>Les <b>4 étapes</b> : l'essentiel, dates et budget, profil, puis interlocuteurs.</span></li>
         <li><span class="pastille">2</span><span>Le <b>nom du projet</b> (obligatoire). Le code projet (ex. PRH) est facultatif mais pratique : il apparaît partout et dans le nom du fichier.</span></li>
         <li><span class="pastille">3</span><span><span class="bouton">Suivant →</span> pour passer à l'étape suivante. À la fin, le projet s'ouvre.</span></li>
       </ul></figcaption>
     </figure>
     <ol class="etapes">
       <li><b>L'essentiel</b> : nom, code, description, enjeu, emoji et couleur (pour reconnaître le projet d'un coup d'œil).</li>
-      <li><b>Dates et budget</b> : date de début (indispensable pour le planning), date de fin si elle est connue, budget, et les <b>modules optionnels</b> (suivi du budget, charge des personnes).</li>
-      <li><b>Interlocuteurs</b> : choisissez les personnes dans l'annuaire commun et donnez-leur un rôle (Sponsor, Chef de projet, Product Owner…). Une personne saisie une fois est réutilisable dans tous vos projets.</li>
+      <li><b>Dates et budget</b> : date de début (indispensable pour le planning), date de fin si elle est connue (<b>estimée</b> ou <b>ferme</b>, c'est-à-dire un engagement), budget et son unité (€, k€ ou jours-homme), et les <b>modules optionnels</b> (suivi du budget, charge des personnes).</li>
+      <li><b>Profil</b> : petit ou grand projet, make, buy ou mixte, et la méthode envisagée (voir ci-dessous). Le projet est créé à la fin de cette étape.</li>
+      <li><b>Interlocuteurs</b> : choisissez les personnes dans l'annuaire commun et donnez-leur un rôle (Sponsor, Chef de projet, Product Owner…). Une personne saisie une fois est réutilisable dans tous vos projets. Si elle n'est pas dans l'annuaire, cliquez sur <b>👤 Nouvelle personne</b> ; cochez <b>Copil</b> pour l'inviter aux comités de pilotage.</li>
     </ol>
     <div class="retenir">Un nouveau projet démarre en <b>suivi en timeline</b> : un bandeau d'étapes (besoins, cadrage, réalisation, recette, déploiement, clôture) apparaît en haut de ses pages. Vous pouvez choisir ses étapes, ou revenir à la navigation libre, dans la fiche d'identité (voir chapitre 5).</div>
+
+    <h3 id="profil">Le profil du projet : petit ou grand, make ou buy</h3>
+    <p>Un projet de trois mois avec quatre personnes n'a pas besoin du même process qu'un programme d'un an. De même, acheter une solution du marché (<b>buy</b>) ne se pilote pas comme un développement sur mesure (<b>make</b>). Le profil adapte l'appli au projet.</p>
+    <figure class="ecran etroit">
+      <img src="images/62-profil-assistant.png" alt="Assistant de création : étape Profil" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>La <b>méthode envisagée</b> (ou « Je ne sais pas encore ») : elle sera proposée d'office quand vous générerez le planning.</span></li>
+        <li><span class="pastille">2</span><span>L'<b>approche</b> : 🛠️ make (développement sur mesure), 🛒 buy (progiciel ou SaaS à paramétrer) ou 🔀 mixte. En make, cochez « Réalisé par un prestataire » si un prestataire développe : l'étape de contractualisation s'ajoute.</span></li>
+        <li><span class="pastille">3</span><span>La taille de l'<b>équipe</b> et le nombre de <b>métiers concernés</b>.</span></li>
+        <li><span class="pastille">4</span><span>La <b>suggestion</b> de taille : « petit » si la plupart des repères le disent (moins de 4 mois, moins de 50 k€, 5 personnes ou moins, un seul métier).</span></li>
+        <li><span class="pastille">5</span><span>La <b>taille</b> retenue. La suggestion est cochée d'office ; vous pouvez choisir l'autre.</span></li>
+      </ul></figcaption>
+    </figure>
+    <table>
+      <thead><tr><th></th><th>🐣 Petit projet</th><th>🏗️ Grand projet</th></tr></thead>
+      <tbody>
+        <tr><th>Étapes</th><td>4 : Cadrage (besoins compris), Réalisation, Recette &amp; MEP, Clôture (5 en buy ou mixte : la contractualisation s'ajoute)</td><td>Toutes : besoins, cadrage, réalisation, recette, déploiement, clôture…</td></tr>
+        <tr><th>Onglets</th><td>Analyse du backlog, Conduite du changement, Tests & anomalies, Formation, MCO, Tendances et charge masqués (réactivables)</td><td>Tous</td></tr>
+        <tr><th>Gouvernance</th><td>Un <b>point sponsor</b> de 30 min par mois à la place du copil ; flash report toutes les 2 semaines</td><td>Copil, points d'avancement, flash report chaque semaine</td></tr>
+        <tr><th>Livrables</th><td>Note de cadrage d'une page, PV de recette simplifié, bilan d'une demi-page</td><td>Versions complètes</td></tr>
+        <tr><th>Go / No-Go</th><td>8 critères essentiels</td><td>14 critères ou plus</td></tr>
+        <tr><th>Kick-off</th><td>5 diapos, 30 minutes</td><td>Toutes les diapos</td></tr>
+        <tr><th>Bilan de santé</th><td>Les contrôles essentiels, plus tous les conseils 🔵</td><td>Tous les contrôles</td></tr>
+        <tr><th>Coach</th><td>3 ou 4 pas par étape</td><td>Tous les pas</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th></th><th>🛠️ Make</th><th>🛒 Buy (et 🔀 mixte)</th></tr></thead>
+      <tbody>
+        <tr><th>Étapes</th><td>Conception = spécifications et architecture ; contractualisation si un prestataire développe</td><td>Consultation &amp; contractualisation, avec la <a href="#choix">grille de choix de la solution</a></td></tr>
+        <tr><th>Livrables proposés</th><td>Spécifications, dossier d'architecture, documentation d'exploitation</td><td>Cahier des charges, grille d'analyse des offres, contrat, NDA, contrat de service (SLA)</td></tr>
+        <tr><th>Risques suggérés</th><td>Dette technique, compétences rares, performances, sécurité</td><td>Dépendance à l'éditeur, réversibilité, hébergement des données et RGPD, roadmap de l'éditeur, coûts récurrents des licences</td></tr>
+        <tr><th>Go / No-Go</th><td>Tests de performance et de sécurité, documentation d'exploitation</td><td>SLA signé, reprise des données validée, plan de réversibilité</td></tr>
+        <tr><th>Budget</th><td>Jours de l'équipe, prestataires</td><td>Licences ou abonnement, intégrateur, coûts de run, <a href="#renouvellements">renouvellements</a></td></tr>
+        <tr><th>Backlog de démarrage</th><td>Epics « Spécifications » et « Développement »</td><td>Epics « Choix de la solution », « Paramétrage », « Reprise de données »</td></tr>
+        <tr><th>Interlocuteurs attendus</th><td>Architecte, développeurs</td><td>Éditeur ou intégrateur, acheteur, juriste</td></tr>
+      </tbody>
+    </table>
+    <p>Les projets créés avant cette version sont traités comme de <b>grands projets</b>. Un bandeau, en haut de leur fiche d'identité, vous invite à préciser leur profil :</p>
+    <figure class="ecran">
+      <img src="images/63-profil-bandeau.png" alt="Bandeau d'invitation à compléter le profil" loading="lazy">
+      <figcaption><b>Compléter le profil</b> ouvre la même fenêtre que l'assistant ; <b>Plus tard</b> masque le bandeau jusqu'à la prochaine ouverture de l'appli.</figcaption>
+    </figure>
+    <p>Quand le profil change, l'appli vous <b>propose</b> les adaptations, sans rien imposer :</p>
+    <figure class="ecran etroit">
+      <img src="images/64-profil-adapter.png" alt="Fenêtre Adapter le projet à son profil" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Le nouveau profil.</span></li>
+        <li><span class="pastille">2</span><span>Chaque adaptation proposée : étapes, onglets, gouvernance, flash report, critères du Go / No-Go…</span></li>
+        <li><span class="pastille">3</span><span>Décochez ce que vous préférez garder tel quel.</span></li>
+        <li><span class="pastille">4</span><span><b>Appliquer</b>. Rien n'est supprimé : une page masquée garde son contenu, une étape retirée garde ses dates, un copil passé reste dans l'historique.</span></li>
+      </ul></figcaption>
+    </figure>
+    <p>Le profil se modifie ensuite dans la fiche d'identité (mode saisie), bloc <b>🧬 Profil du projet</b> :</p>
+    <figure class="ecran etroit">
+      <img src="images/65-profil-fiche.png" alt="Bloc Profil du projet dans la fiche d'identité" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>La <b>taille</b>. Une aide signale si les dates ou le budget suggèrent l'autre taille.</span></li>
+        <li><span class="pastille">2</span><span>L'<b>approche</b>.</span></li>
+        <li><span class="pastille">3</span><span>Les <b>interlocuteurs attendus</b> pour ce type de projet : ✓ s'ils sont déjà dans la fiche, ○ sinon.</span></li>
+        <li><span class="pastille">4</span><span>Les <b>pages affichées</b> : cochez pour réafficher une page masquée (budget, charge, backlog, conduite du changement, tendances, tests &amp; anomalies, formation, MCO).</span></li>
+        <li><span class="pastille">5</span><span>Revoir à tout moment les adaptations proposées.</span></li>
+      </ul></figcaption>
+    </figure>
+    <div class="astuce">Le profil apparaît en badges sur la fiche et sur les cartes du <a href="#portefeuille">portefeuille</a>, où deux listes permettent de filtrer par taille et par approche.</div>
   </section>
 
   <!-- ═════════ 4 -->
   <section class="chap" id="ensemble">
-    <header><span class="num">4</span><h2>Vue d'ensemble & flash report</h2></header>
-    <p class="enbref">La page d'accueil d'un projet : l'essentiel sur une seule page, et un flash report hebdomadaire prêt à envoyer.</p>
+    <header><span class="num">4</span><h2>Vue d'ensemble, santé, coach & flash report</h2></header>
+    <p class="enbref">La page d'accueil d'un projet : l'essentiel sur une seule page, un bilan de santé qui vous dit quoi corriger, et un flash report hebdomadaire prêt à envoyer.</p>
     <figure class="ecran">
       <img src="images/04-cockpit.png" alt="Vue d'ensemble d'un projet" loading="lazy">
       <figcaption><ul class="legende">
         <li><span class="pastille">1</span><span>Les <b>onglets du projet</b>, sur une seule ligne. Ils sont présentés un par un dans la suite de ce manuel.</span></li>
-        <li><span class="pastille">2</span><span>Les <b>sous-onglets</b> de l'onglet ouvert, sur la bande teintée juste en dessous. Ici : Synthèse, Flash report et Tendances.</span></li>
-        <li><span class="pastille">3</span><span><b>Modifier la fiche</b> : ouvre la fiche d'identité du projet.</span></li>
+        <li><span class="pastille">2</span><span>Les <b>sous-onglets</b> de l'onglet ouvert, sur la bande teintée juste en dessous. Ici : Synthèse, Bilan de santé (avec le nombre d'alertes 🔴), Flash report, Journal de bord et Tendances (masqué si la page Tendances l'est).</span></li>
+        <li><span class="pastille">3</span><span>Le menu <b>⋯</b> : <b>Modifier la fiche</b>, <b>Rapport à partager</b> et, sur la Synthèse, <b>Personnaliser les tuiles</b>.</span></li>
       </ul></figcaption>
     </figure>
-    <p>La synthèse rassemble l'avancement calendaire, le sprint en cours, le prochain jalon, les risques (mini-matrice), les <b>prochaines échéances</b>, la météo, les décisions & actions et les interlocuteurs clés. Chaque bloc a un lien <b>Ouvrir →</b> vers l'onglet détaillé.</p>
+    <p>La synthèse affiche sept tuiles : la <b>santé du projet</b>, le <b>coach</b> (les prochaines choses à faire), <b>À faire aujourd'hui</b> (ce qui arrive à échéance aujourd'hui ou est en retard), <b>Risques et problèmes</b> (chiffres clés, mini-matrice, top 3), <b>Jalons et échéances</b>, <b>Météo et flash report</b>, et le <b>budget</b> si le module est activé. Chaque tuile a un lien vers l'onglet détaillé.</p>
+    <div class="astuce">Pour garder les pages lisibles, les explications sont rangées derrière une petite icône <b>ⓘ</b> à côté des titres : survolez-la ou cliquez dessus pour lire l'aide. Certains blocs secondaires sont <b>repliés</b> (flèche ▾ à droite du titre) : cliquez sur le titre pour les ouvrir. L'appli se souvient de votre choix tant que vous ne la fermez pas.</div>
 
     <h3>Choisir les tuiles de la vue d'ensemble</h3>
-    <p>La vue d'ensemble se compose de <b>tuiles</b>. Six sont affichées au départ, sur trois colonnes ; vous pouvez en ajouter, en retirer et les déplacer où vous voulez.</p>
+    <p>La vue d'ensemble se compose de <b>tuiles</b>. Sept sont affichées au départ, sur trois colonnes ; vous pouvez en ajouter, en retirer et les déplacer où vous voulez.</p>
     <figure class="ecran">
       <img src="images/04b-personnaliser.png" alt="Vue d'ensemble en mode personnalisation" loading="lazy">
       <figcaption><ul class="legende">
-        <li><span class="pastille">1</span><span>Après un clic sur <span class="bouton clair">⚙️ Personnaliser</span> (en haut à droite des tuiles) : <b>＋ Ajouter une tuile</b> ouvre le catalogue. « ↺ Par défaut » revient aux six tuiles de départ, sur trois colonnes.</span></li>
+        <li><span class="pastille">1</span><span>Après un clic sur <b>⋯ › ⚙️ Personnaliser les tuiles</b> (en haut à droite) : <b>＋ Ajouter une tuile</b> ouvre le catalogue. « ↺ Par défaut » revient aux sept tuiles de départ, sur trois colonnes.</span></li>
         <li><span class="pastille">2</span><span>Les tuiles sont rangées en <b>colonnes</b> (1 à 4, au choix avec « Colonnes »). <b>Glissez</b> une tuile par sa poignée <b>⠿</b> : elle se place en direct dans la colonne survolée, en haut, au milieu ou tout en bas, même dans une colonne vide ; les autres se décalent en douceur. Ou utilisez <b>‹ ›</b> (colonne de gauche / de droite) et <b>˄ ˅</b> (monter / descendre). <b>✕</b> la retire.</span></li>
         <li><span class="pastille">3</span><span><b>✓ Terminé</b> quitte le mode personnalisation.</span></li>
       <li><span class="pastille">4</span><span><b>＋ Ajouter une tuile</b>, aussi en bas de la page.</span></li></ul></figcaption>
@@ -261,24 +362,32 @@
     <figure class="ecran etroit">
       <img src="images/04c-catalogue-tuiles.png" alt="Catalogue des tuiles" loading="lazy">
       <figcaption><ul class="legende">
-        <li><span class="pastille">1</span><span>Les tuiles sont rangées par brique du cockpit : il y en a au moins une par brique (27 en tout).</span></li>
+        <li><span class="pastille">1</span><span>Les tuiles sont rangées par brique du cockpit : 37 en tout.</span></li>
         <li><span class="pastille">2</span><span><b>＋ Ajouter</b> la place en bas de la colonne la plus courte ; déplacez-la ensuite où vous voulez. Une tuile déjà affichée peut aussi être retirée d'ici.</span></li>
       </ul></figcaption>
     </figure>
     <table class="simple">
       <tr><th>Brique</th><th>Tuiles disponibles</th></tr>
-      <tr><td>Vue d'ensemble</td><td>À faire aujourd'hui (pour ce projet, actions à cocher) · Prochaines échéances · Flash report de la semaine · <b>Étape du projet</b> · <b>Tendances</b></td></tr>
+      <tr><td>Vue d'ensemble</td><td><b>Santé du projet</b> · <b>Coach : prochaines choses à faire</b> · À faire aujourd'hui (échéances du jour et retards, actions à cocher) · <b>Jalons et échéances</b> · <b>Météo et flash report</b> · Prochaines échéances · Flash report de la semaine · <b>Étape du projet</b> · <b>Tendances</b> · <b>Journal de bord</b></td></tr>
       <tr><td>Identité</td><td>Le projet en bref (enjeu, objectifs) · Interlocuteurs clés · <b>Objectifs du projet</b> (cible, mesure, atteinte) · <b>Temps passé</b> (module Charge)</td></tr>
-      <tr><td>Planification</td><td>Avancement calendaire · Prochains jalons · Go / No-Go · <b>Avancement réel</b></td></tr>
+      <tr><td>Planification</td><td>Avancement calendaire · Prochains jalons · Go / No-Go · <b>Avancement réel</b> · <b>Mise en production</b></td></tr>
       <tr><td>Analyse du backlog</td><td>Backlog (avancement, vélocité, fin estimée)</td></tr>
-      <tr><td>Risques</td><td>Risques (matrice) · Top risques · <b>Problèmes</b></td></tr>
+      <tr><td>Risques</td><td><b>Risques et problèmes</b> (tout-en-un) · Risques (matrice) · Top risques · Problèmes</td></tr>
       <tr><td>Réunions & copils</td><td>Réunions & comptes rendus · Prochain copil (préparation) · Météo du projet · <b>Réunions à préparer</b> (15 prochains jours : à préparer, en préparation, prêtes)</td></tr>
       <tr><td>Décisions & actions</td><td>Décisions & actions · Actions en retard (à cocher) · Demandes de changement</td></tr>
       <tr><td>Livrables & docs</td><td>Livrables & docs</td></tr>
+      <tr><td>Tests & anomalies</td><td>Tests & anomalies</td></tr>
+      <tr><td>Formation</td><td>Formation</td></tr>
       <tr><td>Budget</td><td>Budget (si le module est activé)</td></tr>
+      <tr><td>MCO</td><td>MCO (liens et lot à venir)</td></tr>
       <tr><td>Retex</td><td>Retex</td></tr>
     </table>
-    <div class="retenir">Votre sélection est enregistrée dans votre dossier de données et vaut pour <b>tous vos projets</b>. Chaque tuile s'ajuste à la hauteur de son contenu.</div>
+    <div class="retenir">Votre sélection est enregistrée dans votre dossier de données et vaut pour <b>tous vos projets</b>. Chaque tuile s'ajuste à la hauteur de son contenu. La tuile d'une page masquée pour ce projet disparaît sans perdre sa place ; le catalogue la signale « module désactivé pour ce projet ».</div>
+    <h3 id="tuile-coach">🧭 La tuile Coach et la tuile À faire aujourd'hui</h3>
+    <ul>
+      <li><b>🧭 Coach</b> : l'étape en cours, sa barre d'avancement et les <b>prochaines choses à faire</b> (4 au plus). La première est mise en avant. Cochez la case quand c'est fait, ou cliquez sur <b>Ouvrir →</b> pour aller sur la bonne page. <b>Tout le coach →</b> ouvre le coach complet.</li>
+      <li><b>📌 À faire aujourd'hui</b> ne garde que ce qui <b>arrive à échéance aujourd'hui</b> ou qui est <b>en retard</b> : actions, jalons dépassés, renouvellements échus, réunions et sessions du jour. Quand il n'y a rien : « Rien n'arrive à échéance aujourd'hui, rien en retard ». Les conseils du coach sont dans sa propre tuile.</li>
+    </ul>
 
     <h3>Le flash report de la semaine</h3>
     <figure class="ecran">
@@ -289,24 +398,140 @@
       </ul></figcaption>
     </figure>
     <ol class="etapes">
-      <li>Remplissez la météo et les trois zones de texte. <b>Le reste se remplit tout seul</b> : jalons, risques, actions, décisions de la semaine.</li>
-      <li>Envoyez-le : <span class="bouton clair">📋 Copier</span> (à coller dans un mail ou Teams), <span class="bouton clair">✉️ Messagerie</span> (ouvre un nouveau mail, rien n'est envoyé sans vous) ou <span class="bouton clair">🖨️ Imprimer</span>.</li>
-      <li>Cliquez sur <span class="bouton">Marquer comme envoyé</span>. Avec l'option <b>Rappel le vendredi</b>, l'envoi apparaît dans « À faire aujourd'hui » chaque vendredi.</li>
+      <li>Remplissez la météo (elle reprend celle de la semaine précédente ou du dernier copil : ajustez-la) et les trois zones de texte. Le menu <b>Semaine du…</b> rouvre les flash reports précédents. <b>Le reste se remplit tout seul</b> : jalons, risques, actions, décisions de la semaine.</li>
+      <li>Envoyez-le : <span class="bouton clair">📋 Copier</span> (à coller dans un mail ou Teams), <span class="bouton clair">✉️ Messagerie</span> (ouvre un nouveau mail, rien n'est envoyé sans vous) ou <span class="bouton clair">🖨️ Imprimer / PDF</span>. <b>⛶ Capture</b> pour votre support.</li>
+      <li>Cliquez sur <span class="bouton">Marquer comme envoyé</span> (<b>↩︎ Non envoyé</b> annule). Avec l'option <b>Rappel le vendredi</b>, l'envoi apparaît dans « À faire aujourd'hui » chaque vendredi.</li>
     </ol>
 
+    <h3 id="journal">📓 Le journal de bord</h3>
+    <p>La mémoire du projet : un appel du sponsor, une information de couloir, un engagement pris à l'oral. Vue d'ensemble › sous-onglet <b>📓 Journal de bord</b>.</p>
+    <figure class="ecran">
+      <img src="images/69-journal.png" alt="Journal de bord" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>La <b>note du jour</b>, datée automatiquement. Tapez : tout est enregistré au fil de la frappe.</span></li>
+        <li><span class="pastille">2</span><span><b>🕒 Horodater</b> commence une nouvelle ligne par l'heure (« 15h22 · »).</span></li>
+        <li><span class="pastille">3</span><span>Les <b>captures d'écran</b> : collez-les (⌘ V) dans la note ou cliquez sur 📷.</span></li>
+        <li><span class="pastille">4</span><span>Les <b>notes des jours précédents</b>, de la plus récente à la plus ancienne. <b>✏️ Modifier</b> pour les compléter.</span></li>
+        <li><span class="pastille">5</span><span><b>Chercher</b> un mot dans tout le journal (un nom, un sujet, un mois).</span></li>
+        <li><span class="pastille">6</span><span><b>＋ Autre date</b> : une note pour un jour passé (si la date a déjà une note, le texte est ajouté à la suite).</span></li>
+        <li><span class="pastille">7</span><span><b>⬇️ Exporter</b> tout le journal dans un fichier texte.</span></li>
+      </ul></figcaption>
+    </figure>
+    <div class="astuce">Ajoutez la tuile <b>📓 Journal de bord</b> à la vue d'ensemble (⋯ › Personnaliser les tuiles) : vous écrivez la note du jour sans changer de page.</div>
+
     <h3>Les tendances, semaine après semaine</h3>
-    <p>Le sous-onglet <b>📈 Tendances</b> montre l'évolution des indicateurs du projet : météo, avancement réel, temps écoulé, backlog, risques ouverts et critiques, problèmes, actions en retard, glissement des jalons, budget consommé.</p>
+    <p>Le sous-onglet <b>📈 Tendances</b> montre l'évolution des indicateurs du projet : score de santé, météo, avancement réel, temps écoulé, backlog, risques ouverts et critiques, problèmes, actions en retard, glissement des jalons, budget consommé.</p>
     <ol class="etapes">
       <li>Rien à saisir : l'appli prend <b>une photo par semaine</b>, automatiquement, dès que vous ouvrez le projet. La photo de la semaine en cours se met à jour jusqu'au dimanche.</li>
       <li>Chaque carte affiche une petite courbe : <b>vert</b> si ça s'améliore par rapport à la semaine précédente, <b>rouge</b> si ça se dégrade.</li>
-      <li><b>⛶ Mode capture</b> pour mettre les tendances dans votre support de copil. Une tuile <b>Tendances</b> existe aussi pour la vue d'ensemble (⚙️ Personnaliser).</li>
+      <li><b>⛶ Mode capture</b> pour mettre les tendances dans votre support de copil. Une tuile <b>Tendances</b> existe aussi pour la vue d'ensemble (⋯ › Personnaliser les tuiles).</li>
     </ol>
     <div class="astuce">Les courbes apparaissent à partir de la deuxième semaine de suivi.</div>
 
-    <h3>Le rapport à partager</h3>
-    <p>Sur la vue d'ensemble, <span class="bouton clair">📤 Rapport à partager</span> crée un <b>fichier HTML en lecture seule</b> : il s'ouvre dans n'importe quel navigateur, sans l'appli. Idéal pour le sponsor ou l'équipe (pièce jointe, Teams, SharePoint).</p>
+    <h3>Le bilan de santé</h3>
+    <p>L'appli examine votre projet en permanence : <b>44 contrôles</b> de bonne pratique (pour un petit projet : l'essentiel et tous les conseils) (tolérances, fiche, planning, risques, actions et décisions, réunions, budget, livrables, backlog, conduite du changement, bénéfices, tests, formation, MCO, étape en cours). Pour chaque point qui cloche, elle vous dit <b>ce qu'elle a constaté</b>, <b>pourquoi c'est important</b> et vous emmène directement là où le corriger. Ouvrez <b>Vue d'ensemble › 🩺 Bilan de santé</b>.</p>
+    <figure class="ecran">
+      <img src="images/50-bilan-sante.png" alt="Bilan de santé d'un projet" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Le <b>score sur 100</b> : 100 = aucune alerte. Vert à partir de 80 (bonne santé), orange de 60 à 79 (à surveiller), rouge en dessous (en difficulté).</span></li>
+        <li><span class="pastille">2</span><span>Le nombre d'alertes par niveau : 🔴 <b>à traiter</b> (le projet est en danger), 🟠 <b>à surveiller</b> (ça dérive), 🔵 <b>conseil</b> (une bonne pratique manque), et les contrôles réussis.</span></li>
+        <li><span class="pastille">3</span><span>L'<b>évolution du score</b>, semaine après semaine (photo automatique, comme les tendances).</span></li>
+        <li><span class="pastille">4</span><span>💡 <b>Pourquoi c'est important</b>, en une phrase.</span></li>
+        <li><span class="pastille">5</span><span>Les <b>éléments concernés</b> : cliquez sur l'un d'eux pour l'ouvrir (risque, action, jalon, livrable…).</span></li>
+        <li><span class="pastille">6</span><span>Le bouton bleu ouvre <b>la page où corriger</b>.</span></li>
+        <li><span class="pastille">7</span><span><b>✋ Accepter</b> : pour une alerte voulue ou qu'on ne peut pas corriger tout de suite (voir ci-dessous).</span></li>
+      </ul></figcaption>
+    </figure>
+    <p>Les alertes 🔴 et 🟠 sont regroupées par thème, les plus graves en premier. Les <b>conseils 🔵</b> sont rangés à la fin dans un bloc replié. En bas de page, « ✅ contrôles réussis » liste ce qui va bien, et les contrôles <b>sans objet</b> pour ce projet (par exemple le budget, si le module n'est pas activé).</p>
     <ol class="etapes">
-      <li>Cochez les parties à inclure : fiche et étapes, planning, tendances, risques, problèmes, décisions, actions ouvertes, livrables, Go / No-Go.</li>
+      <li><b>Accepter une alerte</b> : cliquez sur <span class="bouton clair">✋ Accepter</span>, écrivez pourquoi (ex. « pas de budget suivi sur ce projet, c'est voulu ») et choisissez une <b>date de réexamen</b> (dans 30 jours par défaut).</li>
+      <li>L'alerte passe dans « Alertes acceptées » et <b>ne compte plus dans le score</b>. À la date de réexamen, elle revient si le problème est toujours là. Laissez la date vide pour l'accepter définitivement.</li>
+      <li><span class="bouton clair">↩︎ Réactiver</span> la remet dans les alertes.</li>
+    </ol>
+    <figure class="ecran etroit">
+      <img src="images/51-sante-tuile.png" alt="Tuile Santé du projet" loading="lazy">
+      <figcaption>La tuile <b>Santé du projet</b>, en tête de la vue d'ensemble : le score et les 3 alertes principales. Cliquez sur une alerte pour aller la corriger, ou sur <b>Bilan →</b> pour tout voir.</figcaption>
+    </figure>
+    <p>Le score apparaît aussi sur chaque carte du <b>portefeuille</b> (pastille 🩺) et dans une colonne du <b>rapport de portefeuille</b>. Les alertes 🔴 sont rappelées dans <a href="#aujourdhui">À faire aujourd'hui</a>.</p>
+    <div class="astuce">Le bilan se met à jour à chaque modification : corrigez un point, revenez sur le bilan, l'alerte a disparu et le score remonte. Un bon réflexe : y jeter un œil chaque lundi, et avant chaque copil.</div>
+
+    <h3 id="tolerances">Les tolérances et l'escalade</h3>
+    <p>Au cadrage, convenez avec votre sponsor de <b>seuils de tolérance</b> : tant que le projet reste dedans, vous gérez seul ; au-delà, la décision revient au sponsor (ou au copil) et vous devez <b>escalader</b>. L'appli surveille ces seuils pour vous et prépare le message.</p>
+    <p>Les seuils se règlent dans <b>Identité › Fiche</b>, en mode <b>✏️ Saisie</b>, bloc <b>🚨 Tolérances et escalade</b>. Ils sont préremplis avec des valeurs courantes, à ajuster avec votre sponsor :</p>
+    <table class="simple">
+      <tr><th>Axe</th><th>Ce qui est mesuré</th><th>🟠 Vigilance</th><th>🔴 Hors tolérance</th></tr>
+      <tr><td>⏱️ Délai</td><td>Glissement d'un jalon non atteint par rapport à sa date initiale, en jours ouvrés</td><td>5 jours ou plus</td><td>plus de 10 jours</td></tr>
+      <tr><td>💶 Budget</td><td>Atterrissage au-dessus du budget prévu (si le module budget est activé)</td><td>+3 % ou plus</td><td>plus de +5 %</td></tr>
+      <tr><td>📐 Périmètre</td><td>Cumul des délais et des coûts des demandes de changement acceptées</td><td>10 jours ou 5 k€</td><td>plus de 20 jours ou 10 k€</td></tr>
+      <tr><td>🎯 Risques</td><td>Risque critique (9) ouvert sans aucune action en cours</td><td>depuis 7 jours</td><td>depuis plus de 15 jours</td></tr>
+      <tr><td>📈 Backlog</td><td>Fin estimée du backlog après la mise en production</td><td>5 jours ou plus</td><td>plus de 10 jours</td></tr>
+      <tr><td>🐞 Qualité</td><td>Anomalie bloquante ouverte à l'approche de la mise en production</td><td>–</td><td>dès la première, à moins de 15 jours</td></tr>
+    </table>
+    <figure class="ecran">
+      <img src="images/57-tolerance-reglage.png" alt="Réglage des seuils de tolérance dans la fiche d'identité" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Décochez un axe pour ne pas le surveiller sur ce projet.</span></li>
+        <li><span class="pastille">2</span><span>Le seuil de <b>vigilance</b> 🟠 : le projet approche de la limite, c'est le moment de corriger la trajectoire.</span></li>
+        <li><span class="pastille">3</span><span>Le seuil <b>hors tolérance</b> 🔴 : au-delà, vous devez escalader.</span></li>
+        <li><span class="pastille">4</span><span><b>À qui</b> escalader (le sponsor ou les membres du copil indiqués dans les interlocuteurs) et <b>sous quel délai</b> (48 heures par défaut).</span></li>
+      </ul></figcaption>
+    </figure>
+    <p>Quand un seuil 🔴 est dépassé, un bandeau rouge apparaît en haut de la vue d'ensemble :</p>
+    <figure class="ecran">
+      <img src="images/55-tolerance-bandeau.png" alt="Bandeau Hors tolérance en haut de la vue d'ensemble" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Les axes hors tolérance.</span></li>
+        <li><span class="pastille">2</span><span>Le constat chiffré et la tolérance convenue.</span></li>
+        <li><span class="pastille">3</span><span>La date limite pour escalader (ou un avertissement si elle est dépassée).</span></li>
+        <li><span class="pastille">4</span><span><b>Préparer l'escalade</b> ouvre le message prérempli.</span></li>
+      </ul></figcaption>
+    </figure>
+    <figure class="ecran">
+      <img src="images/56-escalade.png" alt="Fenêtre Préparer l'escalade" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>L'objet du message, adressé au sponsor ou au copil.</span></li>
+        <li><span class="pastille">2</span><span>Le message : constat, cause, impact, 3 options et la décision attendue. Complétez les passages entre crochets et donnez votre recommandation.</span></li>
+        <li><span class="pastille">3</span><span><b>Copier</b> le message pour le coller où vous voulez (Teams, e-mail…).</span></li>
+        <li><span class="pastille">4</span><span><b>Ouvrir dans la messagerie</b> : crée un e-mail prêt à envoyer.</span></li>
+        <li><span class="pastille">5</span><span><b>Marquer comme escaladé</b> : ajoute une décision <b>⏳ en attente</b> dans le journal des décisions.</span></li>
+      </ul></figcaption>
+    </figure>
+    <p>Une fois l'écart escaladé, le bandeau devient gris (« escaladé, décision en attente ») et l'alerte se tait. Elle revient seulement si l'écart <b>grossit de plus de 50 %</b>. Quand l'axe revient dans ses tolérances, tout disparaît.</p>
+    <p>Un dépassement apparaît aussi :</p>
+    <ul>
+      <li>dans le <b>bilan de santé</b> : alerte 🔴 « Hors tolérance », ou 🟠 si un axe approche de sa limite ;</li>
+      <li>dans <a href="#aujourdhui">À faire aujourd'hui</a>, tant qu'il n'est pas escaladé ;</li>
+      <li>en tête de l'<b>ordre du jour du prochain copil</b> (« 🚨 Hors tolérance : décision attendue ») ;</li>
+      <li>sur la carte du projet dans le <b>portefeuille</b> (badge 🚨 Hors tolérance).</li>
+    </ul>
+    <div class="astuce">Présentez ces seuils au sponsor dès la note de cadrage ou le kick-off : une escalade prévue à l'avance se passe bien mieux qu'une mauvaise surprise. Et quand vous escaladez, venez toujours avec des options et votre recommandation.</div>
+
+    <h3 id="coach">Le coach : que faire à cette étape ?</h3>
+    <p>Pour chaque étape du projet (opportunité, besoins, cadrage, contractualisation, conception, réalisation, recette, déploiement, accompagnement, clôture), le coach vous donne <b>le mode d'emploi</b> : l'objectif, les actions à mener dans l'ordre, les pièges classiques et les livrables attendus. Ouvrez-le avec le bouton <b>🧭 Coach</b>, en haut de l'écran à côté de « À faire aujourd'hui ».</p>
+    <figure class="ecran">
+      <img src="images/52-coach.png" alt="Le coach de l'étape Réalisation" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Le coach s'ouvre sur l'<b>étape en cours</b>. Choisissez une autre étape pour préparer la suite ou relire une étape passée.</span></li>
+        <li><span class="pastille">2</span><span>L'<b>objectif de l'étape</b>, en une phrase : ce qu'il faut avoir obtenu pour la terminer.</span></li>
+        <li><span class="pastille">3</span><span>👉 <b>La prochaine chose à faire</b> : la première action pas encore faite, avec un bouton qui vous y emmène.</span></li>
+        <li><span class="pastille">4</span><span><b>détecté</b> : l'appli a trouvé l'information toute seule (fiche remplie, livrable créé, décision validée, réunion tenue…) et a coché l'action pour vous.</span></li>
+        <li><span class="pastille">5</span><span>Les actions que l'appli ne peut pas vérifier se <b>cochent à la main</b>. Vous pouvez aussi décocher une action détectée.</span></li>
+        <li><span class="pastille">6</span><span><b>Ouvrir →</b> va à la page où agir ; <b>🧩 Template</b> ouvre le modèle de document utile.</span></li>
+        <li><span class="pastille">7</span><span>Les <b>pièges classiques</b> de l'étape, puis les <b>questions à se poser</b> : deux blocs repliés, cliquez sur leur titre pour les ouvrir.</span></li>
+        <li><span class="pastille">8</span><span>Les <b>livrables attendus</b> (✅ quand l'appli les trouve dans Livrables &amp; docs) et les templates de l'étape.</span></li>
+        <li><span class="pastille">9</span><span>Les <b>critères de sortie</b> de l'étape et, en suivi en timeline, le bouton pour passer à l'étape suivante.</span></li>
+      </ul></figcaption>
+    </figure>
+    <figure class="ecran etroit">
+      <img src="images/53-coach-tuile.png" alt="Prochaine chose à faire dans la tuile Santé du projet" loading="lazy">
+      <figcaption>La tuile <b>Santé du projet</b> (et la tuile <b>Étape du projet</b>, si vous l'ajoutez) rappelle la <b>prochaine chose à faire</b> : cliquez dessus pour ouvrir le coach. Le panneau d'une étape (clic sur le bandeau des étapes) a aussi un bouton <b>🧭 Voir le coach</b>.</figcaption>
+    </figure>
+    <div class="astuce">Le coach fonctionne aussi en <b>navigation libre</b> (sans bandeau d'étapes) : l'étape en cours est alors déduite des dates du planning.</div>
+
+    <h3>Le rapport à partager</h3>
+    <p>Sur la vue d'ensemble, <b>⋯ › 📤 Rapport à partager</b> crée un <b>fichier HTML en lecture seule</b> : il s'ouvre dans n'importe quel navigateur, sans l'appli. Idéal pour le sponsor ou l'équipe (pièce jointe, Teams, SharePoint).</p>
+    <ol class="etapes">
+      <li>Cochez les parties à inclure : fiche et étapes, planning, tendances, risques, problèmes, décisions, actions ouvertes, livrables, Go / No-Go, conduite du changement, bénéfices. Les parties sans contenu sont grisées « (vide) ».</li>
       <li><b>Créer le rapport</b> : le fichier se télécharge (« Rapport - code - date.html »).</li>
     </ol>
     <div class="attention">C'est une photo à la date du jour : refaites-le pour le mettre à jour. Les captures d'écran collées et les fichiers joints ne sont pas inclus.</div>
@@ -314,12 +539,12 @@
 
   <!-- ═════════ 5 -->
   <section class="chap" id="identite">
-    <header><span class="num">5</span><h2>Identité, étapes, matrice RACI & charge</h2></header>
+    <header><span class="num">5</span><h2>Identité, étapes, RACI, charge & bénéfices</h2></header>
     <p class="enbref">La carte d'identité du projet et l'organisation de l'équipe : qui fait quoi, et combien de jours.</p>
     <figure class="ecran">
       <img src="images/06-identite.png" alt="Fiche d'identité du projet, en mode lecture" loading="lazy">
       <figcaption><ul class="legende">
-        <li><span class="pastille">1</span><span>Trois sous-onglets : <b>Fiche</b>, <b>Matrice RACI</b> et <b>Charge</b> (si le module est activé).</span></li>
+        <li><span class="pastille">1</span><span>Quatre sous-onglets : <b>Fiche</b>, <b>Matrice RACI</b>, <b>Charge</b> (si le module est activé) et <b>🎯 Bénéfices</b>.</span></li>
         <li><span class="pastille">2</span><span>Deux modes : <b>👁️ Lecture</b> pour consulter (c'est le mode par défaut), <b>✏️ Saisie</b> pour modifier.</span></li>
         <li><span class="pastille">3</span><span>En lecture, l'essentiel en un coup d'œil : dates, durée, budget, méthode et temps écoulé.</span></li>
         <li><span class="pastille">4</span><span>Le contenu est mis en forme : enjeu en citation, objectifs et périmètre (inclus / exclu) en listes, interlocuteurs en cartes avec leur e-mail cliquable. Un champ vide affiche « Non renseigné · compléter ».</span></li>
@@ -329,11 +554,15 @@
     <figure class="ecran">
       <img src="images/06b-identite-saisie.png" alt="Fiche d'identité, en mode saisie" loading="lazy">
       <figcaption><ul class="legende">
-        <li><span class="pastille">1</span><span>En mode <b>Saisie</b>, tout se modifie directement et s'enregistre tout seul : nom, dates, description, enjeu, objectifs, périmètre, budget, interlocuteurs, notes, lien vers le backlog (Jira, ClickUp…). C'est aussi ici qu'on active les <b>modules optionnels</b> (suivi du budget, charge des personnes) et qu'on choisit les <b>étapes du projet</b> et la navigation (libre ou en timeline).</span></li>
+        <li><span class="pastille">1</span><span>En mode <b>Saisie</b>, tout se modifie directement et s'enregistre tout seul : nom, dates, description, enjeu, objectifs, périmètre, budget, interlocuteurs, notes, lien vers le backlog (Jira, ClickUp…). C'est aussi ici qu'on active les <b>modules optionnels</b> (suivi du budget, charge des personnes) et qu'on choisit les <b>étapes du projet</b> et la navigation (libre ou en timeline), et qu'on règle les <a href="#tolerances">seuils de tolérance</a>.</span></li>
         <li><span class="pastille">2</span><span><b>✓ Terminé</b> revient en lecture.</span></li>
       </ul></figcaption>
     </figure>
     <div class="astuce">Date de fin <b>estimée</b> ou <b>ferme (engagement)</b> : choisissez selon votre contexte. Le planning se cale dessus.</div>
+    <ul>
+      <li>Le bloc <b>🔗 Liens utiles</b> (＋ Ajouter un lien) garde les adresses du projet (Confluence, SharePoint…), cliquables en mode lecture. Les notes acceptent les captures d'écran.</li>
+      <li>La case <b>Copil</b> d'un interlocuteur l'invite aux comités de pilotage.</li>
+    </ul>
 
     <h3>La matrice RACI</h3>
     <figure class="ecran">
@@ -343,7 +572,7 @@
       </ul></figcaption>
     </figure>
     <ol class="etapes">
-      <li>Ajoutez vos activités, ou cliquez sur <b>Proposer des activités</b> pour partir d'une liste type.</li>
+      <li>Ajoutez vos activités, ou cliquez sur <b>✨ Proposer des activités</b> pour partir d'une liste type (les phases du planning y sont ajoutées).</li>
       <li>Remplissez les cases. Une coche ✓ en bout de ligne confirme qu'il y a <b>un seul A et au moins un R</b> ; sinon un ⚠ vous prévient.</li>
       <li>Exportez en CSV ou passez en <b>⛶ Mode capture</b> pour une capture d'écran propre.</li>
     </ol>
@@ -356,7 +585,7 @@
         <li><span class="pastille">2</span><span><b>Charge tous projets</b> : la vue globale, pour repérer les personnes surchargées.</span></li>
       </ul></figcaption>
     </figure>
-    <div class="astuce">La disponibilité d'une personne (18 jours par mois par défaut) se règle dans sa fiche de l'annuaire. « ⇥ remplir » met le même nombre de jours sur tous les mois du projet.</div>
+    <div class="astuce">La disponibilité d'une personne (18 jours par mois par défaut) se règle dans sa fiche de l'annuaire. « ⇥ remplir » met le même nombre de jours sur tous les mois du projet (laissé vide, il efface la ligne). Si le budget est en jours-homme, une ligne compare la charge totale prévue au budget.</div>
 
     <h3>Les étapes du projet et le suivi en timeline</h3>
     <p>Un projet suit de grandes étapes : recueil des besoins, cadrage, réalisation, clôture… En mode <b>suivi en timeline</b>, un bandeau en haut de chaque page montre où vous en êtes, et les onglets se limitent aux pages utiles pour l'étape.</p>
@@ -365,10 +594,10 @@
       <figcaption><ul class="legende">
         <li><span class="pastille">1</span><span>Étape <b>terminée</b> (✓ vert).</span></li>
         <li><span class="pastille">2</span><span>Étape <b>en cours</b> (bleu foncé), avec son jour : « J4/14 ». En retard, un ⏰ indique le dépassement.</span></li>
-        <li><span class="pastille">3</span><span>Étape <b>à venir</b> (pointillés).</span></li>
+        <li><span class="pastille">3</span><span>Étape <b>à venir</b> (pointillés). Le bandeau tient sur une ligne : survolez une étape pour voir ses dates.</span></li>
         <li><span class="pastille">4</span><span>La barre du temps et le trait rouge <b>aujourd'hui</b> : pour vous situer dans le temps.</span></li>
         <li><span class="pastille">5</span><span>L'étape dont les onglets montrent les pages.</span></li>
-        <li><span class="pastille">6</span><span><b>Toutes les pages ▾</b> : rouvre tous les onglets, à tout moment.</span></li>
+        <li><span class="pastille">6</span><span><b>Toutes les pages ▾</b> : rouvre tous les onglets, à tout moment ; <b>▴ Pages de l'étape</b> revient aux seuls onglets de l'étape. Dans le panneau d'une étape, « ↺ Effacer mes dates et reprendre celles du planning » annule vos dates manuelles ; sur la dernière étape, <b>🏁 Clore le projet</b>.</span></li>
       </ul></figcaption>
     </figure>
     <p>Cliquez sur une étape (passée, en cours ou à venir) : les onglets s'adaptent et un panneau s'ouvre.</p>
@@ -393,6 +622,26 @@
       </ul></figcaption>
     </figure>
     <div class="retenir">L'étape en cours est celle que vous avez validée avec « Passer à l'étape suivante » ; tant que vous ne l'avez pas fait, l'appli la déduit des dates. Elle apparaît aussi dans la fiche d'identité (mode lecture), sur les cartes et sur la frise du portefeuille. Les onglets <b>Vue d'ensemble</b> et <b>Identité</b> restent toujours visibles.</div>
+
+    <h3 id="benefices">Les bénéfices après la mise en production</h3>
+    <p>Les objectifs du projet ne valent que s'ils sont <b>mesurés</b> une fois l'outil en service. Le sous-onglet <b>Identité › 🎯 Bénéfices</b> les suit à <b>M+1, M+3 et M+6</b> après la mise en production (le jalon de mise en production du planning, ou à défaut la date de fin du projet).</p>
+    <ol class="etapes">
+      <li>Cliquez sur <span class="bouton clair">⤵️ Reprendre les objectifs de la fiche</span> : chaque objectif mesurable devient un bénéfice. Vous pouvez aussi en ajouter avec <span class="bouton">＋ Bénéfice</span>.</li>
+      <li>Pour chacun, précisez l'<b>indicateur</b> (comment on le mesure), la <b>valeur de départ</b>, la <b>cible</b> et le responsable de la mesure.</li>
+      <li>Le jour d'une mesure, un rappel apparaît dans <a href="#aujourdhui">À faire aujourd'hui</a>. Cliquez sur la case du tableau pour saisir la valeur et un commentaire.</li>
+    </ol>
+    <figure class="ecran">
+      <img src="images/60-benefices.png" alt="Sous-onglet Bénéfices" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Les trois <b>dates de mesure</b>, calculées depuis la mise en production. Vous pouvez les changer (« Revenir aux dates par défaut » les recalcule). À droite, le bilan : atteints, en progrès, pas atteints.</span></li>
+        <li><span class="pastille">2</span><span>Une colonne par mesure, avec sa date.</span></li>
+        <li><span class="pastille">3</span><span>La <b>valeur mesurée</b> et son état : 🟢 cible atteinte, 🟠 en progrès depuis le départ, 🔴 pas de progrès. Une case « ⏰ à mesurer » signale une mesure en attente.</span></li>
+        <li><span class="pastille">4</span><span>L'<b>état</b> du bénéfice, d'après la dernière mesure.</span></li>
+        <li><span class="pastille">5</span><span><b>＋ Bénéfice</b> pour en ajouter un.</span></li>
+      </ul></figcaption>
+    </figure>
+    <div class="astuce">L'état se calcule tout seul quand les valeurs sont chiffrées (ex. 72 % pour une cible de 100 %). Pour une mesure qualitative (« les utilisateurs sont satisfaits »), choisissez l'état à la main dans la fenêtre du bénéfice.</div>
+    <p>Les bénéfices sont aussi repris dans le <b>coach</b> (étapes Déploiement et Clôture), le <b>bilan de santé</b> (bénéfices non définis à l'approche de la mise en production, mesure en retard de plus de 15 jours), une diapo copil <b>« Bénéfices obtenus »</b> et le <b>rapport à partager</b>.</p>
 
     <h3>Le temps réellement passé</h3>
     <p>Dans <b>Identité › Charge</b>, le bouton <span class="bouton clair">⏱️ Temps passé</span> bascule le tableau : vous saisissez les jours <b>réellement passés</b> par personne et par mois. Sous chaque case, l'appli rappelle le prévu et l'écart : <span class="ch-g c-sur">rouge</span> si la personne a passé plus de temps que prévu. <span class="bouton clair">📅 Prévu</span> revient à la charge prévue.</p>
@@ -426,11 +675,11 @@
     <figure class="ecran">
       <img src="images/09-planif-frise.png" alt="Planification, vue Frise" loading="lazy">
       <figcaption><ul class="legende">
-        <li><span class="pastille">1</span><span>Les vues : <b>Frise</b>, <b>Frise copil</b>, <b>Go / No-Go</b>, <b>Sprints</b>, <b>Paramètres</b>, <b>Réunions</b>, <b>Jalons & phases</b>, <b>Tâches de préparation</b>.</span></li>
+        <li><span class="pastille">1</span><span>Les vues : <b>Frise</b>, <b>Frise copil</b>, <b>Go / No-Go</b>, <b>Mise en production</b>, <b>Sprints</b> (si votre méthode en comporte), <b>Paramètres</b>, <b>Réunions</b>, <b>Jalons & phases</b>, <b>Tâches de préparation</b>.</span></li>
         <li><span class="pastille">2</span><span><b>◆ Jalon</b> : ajoute un jalon (ex. « Recette utilisateurs »).</span></li>
         <li><span class="pastille">3</span><span><b>＋ Réunion</b> : ajoute une réunion ponctuelle.</span></li>
         <li><span class="pastille">4</span><span><b>↻ Recalculer</b> : réaligne les dates <b>non verrouillées</b>, avec un aperçu avant de valider.</span></li>
-        <li><span class="pastille">5</span><span>Les <b>filtres</b> : affichez ou masquez sprints, jalons, copils, cérémonies, fériés, réunions annulées ou passées.</span></li>
+        <li><span class="pastille">5</span><span>Les <b>filtres</b> : affichez ou masquez sprints, jalons, copils, cérémonies, autres réunions, fériés et réunions annulées. Par défaut, la frise commence <b>une semaine avant aujourd'hui</b> : « Tout le passé » affiche l'historique complet.</span></li>
       </ul></figcaption>
     </figure>
     <figure class="ecran">
@@ -440,7 +689,19 @@
         <li><span class="pastille">2</span><span>Le <b>cadenas</b>. 🔒 : la date est verrouillée, « Recalculer » ne la touchera pas. 🔓 : la date suit le calcul automatique. Cliquez dessus pour changer.</span></li>
       </ul></figcaption>
     </figure>
+    <div class="astuce">Les rituels de chaque sprint (planification, affinage, revue, rétrospective) sont regroupés dans la bande du sprint, sous forme de petites pastilles datées : cliquez sur l'une d'elles pour ouvrir la réunion. Le filtre <b>Rituels en détail</b> les remet sur une ligne chacun. Dans <b>Planification › Réunions</b>, cochez « Rituels de sprint » pour les voir dans la liste.</div>
     <div class="astuce">Quand vous déplacez une date à la main, elle se verrouille 🔒 automatiquement. Cliquez sur une réunion ou un jalon pour le modifier, l'annuler ou le supprimer.</div>
+    <h3>Ajuster le planning : paramètres, sprints, phases, réunions</h3>
+    <ul>
+      <li><b>Paramètres</b> : la durée par défaut et le jour de début des sprints, et la <b>règle des copils</b> : tous les N sprints (le lendemain de la revue), une fois par mois (par exemple le 1<sup>er</sup> mardi) ou à chaque jalon. Les dates 🔒 ne bougent pas.</li>
+      <li>En Agile <b>sans date de fin</b>, l'appli planifie 6 sprints d'avance et en ajoute au fil du temps ; réglez ce nombre avec « Sprints planifiés d'avance » (3 à 12).</li>
+      <li><b>Changer de méthode</b> (dans Paramètres), puis <b>Recréer le planning →</b> : phases, sprints, jalons et réunions automatiques sont recréés ; les réunions ajoutées à la main sont conservées.</li>
+      <li>Si vous modifiez les dates du projet dans la fiche d'identité, un bandeau « Les dates du projet ont changé » propose <b>↻ Recalculer le planning</b>.</li>
+      <li><b>Sprints</b> : donnez à un sprint une durée particulière (1 à 4 semaines) et notez son <b>objectif</b>, affiché sur la frise avec 🎯.</li>
+      <li><b>Jalons &amp; phases</b> : <b>＋ Phase</b> en ajoute une, ▲ ▼ les réordonnent, ✕ en supprime une. En Hybride, indiquez quelle phase est « réalisée en sprints ». Modifier une date verrouille la phase et décale les suivantes. La case « Frise » affiche ou masque un jalon, ✔ le marque atteint.</li>
+      <li>Dans la fiche d'un jalon, <b>Prendre la date actuelle comme référence</b> remet son seul écart à zéro, sans figer tout le planning.</li>
+      <li><b>Réunions</b> : le bouton <b>Annuler</b> barre une réunion sans la supprimer, <b>Rétablir</b> la remet ; « Passées » affiche l'historique. Dans la fiche d'une réunion, <b>↓ Copier dans les notes</b> reprend l'ordre du jour proposé, 🔓 la déverrouille, 📅 .ics télécharge l'invitation ; un avertissement s'affiche si elle tombe un jour férié ou fermé.</li>
+    </ul>
 
     <h3>La frise copil (pour vos présentations)</h3>
     <figure class="ecran">
@@ -450,6 +711,7 @@
         <li><span class="pastille">2</span><span><b>⛶ Mode capture</b> : masque les boutons pour une capture d'écran propre. <kbd>Échap</kbd> pour revenir.</span></li>
       </ul></figcaption>
     </figure>
+    <p>Choisissez <b>Tout le projet</b> ou <b>Autour d'aujourd'hui</b>, et affichez ou non les sprints, les risques sur les jalons et les autres réunions.</p>
     <p>Couleur des jalons : <b>gris</b> = normal, <b>vert</b> = atteint, <b>orange</b> ou <b>rouge</b> = menacé par un risque élevé ou critique (à cocher dans la fiche du jalon).</p>
 
     <h3>Suivre les glissements</h3>
@@ -469,7 +731,7 @@
         <li><span class="pastille">1</span><span>Le <b>jalon de mise en production</b> concerné (trouvé automatiquement, modifiable).</span></li>
         <li><span class="pastille">2</span><span>La <b>recommandation</b> calculée par l'outil, puis les boutons de décision <b>✅ Go</b>, <b>⚠️ Go sous réserves</b>, <b>⛔ No-Go</b>.</span></li>
         <li><span class="pastille">3</span><span>Les <b>anomalies de recette</b> encore ouvertes (bloquantes, majeures, mineures), à reporter depuis votre outil de recette.</span></li>
-        <li><span class="pastille">4</span><span>Chaque critère : ✅ rempli, ❌ non rempli, ➖ sans objet. Ajoutez un commentaire ou une preuve.</span></li>
+        <li><span class="pastille">4</span><span>Chaque critère : ✅ rempli, ❌ non rempli, ➖ sans objet. Ajoutez un commentaire ou une preuve. Une catégorie entièrement évaluée, sans ❌, se replie (son compteur « 3 / 3 » reste visible).</span></li>
         <li><span class="pastille">5</span><span>Un critère <b>bloquant</b> non rempli, ou une anomalie bloquante, entraîne une recommandation de No-Go.</span></li>
       </ul></figcaption>
     </figure>
@@ -478,10 +740,48 @@
       <li>En réunion de décision, cliquez sur le verdict. La décision part dans le journal des décisions ; pour un « Go sous réserves », une action peut être créée pour chaque réserve.</li>
       <li>Dix jours avant la date, un rappel « Préparer le Go / No-Go » apparaît dans <b>À faire aujourd'hui</b>. Une diapo « Go / No-Go » s'ajoute au copil.</li>
     </ol>
+    <ul>
+      <li>En ajoutant un critère, choisissez sa catégorie et cochez <b>bloquant</b> si son échec doit entraîner un No-Go.</li>
+      <li>Un bandeau rappelle les <b>risques critiques encore ouverts</b>.</li>
+      <li>Sur un Go, l'appli propose de <b>marquer le jalon comme atteint</b>.</li>
+      <li>Après la décision, <b>↺ Rouvrir l'évaluation</b> permet de réévaluer ; la décision déjà prise reste au journal. <b>⛶ Mode capture</b> pour votre support.</li>
+    </ul>
 
 
     <h3>Suivre les objectifs dans le Go / No-Go</h3>
     <p>En haut des critères, la section <b>🎯 Objectifs du projet</b> reprend les objectifs mesurables de la fiche d'identité. Pour chacun : la <b>cible</b>, la <b>mesure actuelle</b> et l'état (✅ atteint, 🟡 en bonne voie, ❌ non atteint). Mettez-les à jour avant la décision, puis au bilan de clôture.</p>
+
+    <h3 id="mep">🚀 Le plan de mise en production</h3>
+    <p>Le Go / No-Go dit « on y va » ; le plan de mise en production dit <b>comment</b> : qui fait quoi, à quelle heure, le point de non-retour et le retour arrière. Planification › sous-onglet <b>🚀 Mise en production</b>.</p>
+    <figure class="ecran">
+      <img src="images/70-mep.png" alt="Plan de mise en production : fenêtre et intervenants" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Le <b>jalon de mise en production</b> : l'appli le détecte d'après son nom (production, bascule, déploiement…). Choisissez-en un autre si besoin.</span></li>
+        <li><span class="pastille">2</span><span>Les chiffres clés : compte à rebours (J-5, Jour J, J+3), étapes faites, problèmes, intervenants et personnes d'astreinte.</span></li>
+        <li><span class="pastille">3</span><span>La <b>fenêtre de bascule</b> : début, <b>point de non-retour</b>, ouverture aux utilisateurs et fin de l'hypercare (le support renforcé).</span></li>
+        <li><span class="pastille">4</span><span>Les <b>intervenants</b> : rôle pendant la bascule, organisation, téléphone, e-mail. En tapant un nom de l'annuaire, l'e-mail et le téléphone se remplissent.</span></li>
+        <li><span class="pastille">5</span><span><b>＋ Depuis l'équipe projet</b> ajoute tous les interlocuteurs du projet : retirez ceux qui ne participent pas.</span></li>
+        <li><span class="pastille">6</span><span>Cochez <b>Astreinte</b> pour les personnes joignables en dehors des heures ouvrées.</span></li>
+      </ul></figcaption>
+    </figure>
+    <figure class="ecran">
+      <img src="images/71-mep-deroule.png" alt="Plan de mise en production : déroulé heure par heure" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Le déroulé est rangé en trois temps : <b>avant la bascule</b>, <b>jour J</b> et <b>après (hypercare)</b>.</span></li>
+        <li><span class="pastille">2</span><span>Les <b>points de décision</b> 🚦 (go final, point de non-retour) sont surlignés.</span></li>
+        <li><span class="pastille">3</span><span>Le <b>statut</b> de chaque étape : ⚪ à faire, ⏳ en cours, ✅ fait, ❌ problème. Le jour J, cochez au fur et à mesure.</span></li>
+        <li><span class="pastille">4</span><span><b>Qui</b> : l'intervenant responsable de l'étape.</span></li>
+        <li><span class="pastille">5</span><span><b>＋ Point de décision</b> ou <b>＋ Étape</b> pour compléter le déroulé.</span></li>
+        <li><span class="pastille">6</span><span>Le <b>retour arrière</b> (quand, qui décide, comment, combien de temps) et la <b>communication</b> (qui prévenir, quand, par quel canal).</span></li>
+      </ul></figcaption>
+    </figure>
+    <ol class="etapes">
+      <li>Cliquez sur <span class="bouton">✨ Partir d'un déroulé type</span> : 14 étapes, du gel des changements (J-10 ouvrés) au bilan de la première semaine, calées sur la date du jalon. Adaptez-les.</li>
+      <li>Affectez un intervenant à chaque étape, puis complétez la fenêtre, le retour arrière et la communication.</li>
+      <li>La pastille <b>🚦 Go / No-Go à prononcer</b> renvoie au Go / No-Go tant qu'il n'est pas décidé. <b>⛶ Mode capture</b> affiche le plan sans boutons.</li>
+      <li><span class="bouton clair">🖨️ Imprimer</span> le plan pour le jour J (avec une colonne à cocher), ou <span class="bouton clair">📊 CSV</span> pour Excel. Le bouton <b>🧩 Template</b> ouvre le modèle Word « Plan de mise en production ».</li>
+    </ol>
+    <div class="retenir">Les étapes du jour apparaissent dans <a href="#aujourdhui">À faire aujourd'hui</a>. Le <b>bilan de santé</b> alerte si, à 15 jours de la mise en production, il manque le déroulé, les intervenants ou le retour arrière. Une tuile <b>🚀 Mise en production</b> existe pour la vue d'ensemble.</div>
 
     <h3>L'avancement réel (option)</h3>
     <p>Le temps écoulé ne dit pas si le travail avance. Activez l'option <span class="bouton clair">📊 Avancement réel</span> (sur la frise copil ou dans Jalons & phases, comme « Dates initiales ») :</p>
@@ -512,8 +812,18 @@
       <img src="images/14-risques-catalogue.png" alt="Catalogue de risques" loading="lazy">
       <figcaption><ul class="legende">
         <li><span class="pastille">1</span><span>Filtrez le catalogue par <b>catégorie</b> (infrastructure, humain, planning…) ou cherchez un mot-clé.</span></li>
-        <li><span class="pastille">2</span><span><b>＋</b> ajoute le risque à votre projet, avec une probabilité et une gravité suggérées.</span></li>
+        <li><span class="pastille">2</span><span><b>＋</b> ajoute le risque à votre projet, avec une probabilité et une gravité suggérées. Survolez une carte pour lire la description du risque.</span></li>
         <li><span class="pastille">3</span><span><b>Risque personnalisé</b> : pour un risque qui n'est pas dans le catalogue.</span></li>
+      </ul></figcaption>
+    </figure>
+    <h4>Les risques suggérés par vos RETEX</h4>
+    <p>En haut du catalogue, une ligne « 🎓 N risques suggérés par tes RETEX · Voir » : cliquez dessus pour la déplier. L'appli vous propose les <b>enseignements « à améliorer »</b> des RETEX de vos autres projets (ceux qui sont partagés) : ce qui a posé problème ailleurs peut se reproduire ici.</p>
+    <figure class="ecran">
+      <img src="images/54-risques-retex.png" alt="Risques suggérés par les RETEX" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Le constat, le projet d'origine, la catégorie, la cause et la recommandation (💡).</span></li>
+        <li><span class="pastille">2</span><span><b>＋ Ajouter comme risque</b> : le constat devient le titre du risque, la cause sa description, et la recommandation une <b>action</b> du risque. Évaluez ensuite sa probabilité et sa gravité.</span></li>
+        <li><span class="pastille">3</span><span><b>✕</b> : ne plus proposer cet enseignement pour ce projet.</span></li>
       </ul></figcaption>
     </figure>
 
@@ -543,6 +853,12 @@
       <p class="muted" style="margin:6px 0 0">Le <b>Plan d'actions</b> regroupe toutes les actions de traitement.</p>
     </figure>
 
+    <ul>
+      <li>Cliquez sur une tuile du <b>tableau de bord</b> (risques ouverts, élevés ou critiques, actions en retard…) : la matrice s'ouvre en surlignant ces risques ; <b>✕ Tout afficher</b> retire le surlignage.</li>
+      <li>Dans la fiche d'un risque : l'<b>💥 impact</b> (conséquences s'il survient), <b>Forcer la criticité</b> pour imposer un niveau différent de P × G, et l'<b>📈 historique</b> des réévaluations en bas. <b>🗑️ Retirer du projet</b> le supprime ; dans le catalogue, ✕ fait de même sur une carte déjà ajoutée.</li>
+      <li><b>Plan d'actions</b> : avec <b>⚡ Ajout rapide</b>, choisissez le risque, saisissez l'action et sa date, puis ＋ Ajouter. Les actions sont rangées en ⏰ En retard, 📅 À venir, 🗂️ Sans échéance et 🏆 Terminées ; cochez la case pour clore une action.</li>
+      <li><b>Synthèse COPIL</b> : deux cases règlent l'affichage : statut, propriétaire et actions ; inclure les risques levés ou acceptés.</li>
+    </ul>
     <h3>Quand un risque se produit : les problèmes</h3>
     <ol class="etapes">
       <li>Ouvrez le risque et cochez <b>💥 Risque avéré : c'est devenu un problème</b>. Il sort de la matrice et du registre des risques, et passe dans le sous-onglet <b>⚠️ Problèmes</b>, daté du jour. Ses actions deviennent le plan de résolution.</li>
@@ -555,7 +871,7 @@
   <!-- ═════════ 8 -->
   <section class="chap" id="instances">
     <header><span class="num">8</span><h2>Réunions & copils</h2></header>
-    <p class="enbref">Toutes vos réunions au même endroit : les préparer, les présenter, puis en rédiger le compte rendu. Trois sous-onglets : Réunions & comptes rendus, Préparer le copil, Diapos copil. Les tâches de préparation automatiques se règlent dans Planification.</p>
+    <p class="enbref">Toutes vos réunions au même endroit : les préparer, les présenter, puis en rédiger le compte rendu. Cinq sous-onglets : Réunions & comptes rendus, Préparer le copil, Diapos copil, Préparer le kick-off et Diapos kick-off. Les tâches de préparation automatiques se règlent dans Planification.</p>
     <h3>La liste des réunions</h3>
     <figure class="ecran">
       <img src="images/24-reunions-liste.png" alt="Liste des réunions à venir et passées" loading="lazy">
@@ -570,6 +886,10 @@
     </figure>
     <div class="astuce">En haut de chaque réunion, la barre <b>État de la réunion</b> montre où elle en est : <b>① En préparation</b> → <b>② Prête</b> → <b>③ Réalisée</b>. L'étape entourée est l'état actuel ; ce n'est pas un bouton. Pour avancer, utilisez l'unique bouton bleu à droite, qui dit ce qu'il fait : « ✓ Préparation terminée : marquer comme prête » (les tâches de préparation sont cochées en même temps), puis, après la réunion, « ✓ Réunion faite, CR prêt : marquer comme réalisée ». Le lien « ↩︎ » permet de revenir en arrière.</div>
 
+    <ul>
+      <li>Cochez <b>Cérémonies agiles</b> pour voir aussi les rituels de sprint dans la liste (masqués par défaut).</li>
+      <li>Dans <b>Exporter vers Outlook</b>, choisissez les réunions à venir ou toutes, les types à inclure (copils, cérémonies agiles, autres) et si les participants (e-mails de l'annuaire) figurent dans l'invitation. L'ordre du jour proposé est inclus.</li>
+    </ul>
     <p>Chaque réunion a un <b>ordre du jour proposé</b> selon son type (copil, revue de sprint, rétrospective…), nourri par les risques, le planning et la fiche d'identité. Les participants sont proposés par défaut et modifiables.</p>
 
     <h3>Préparer un copil</h3>
@@ -578,10 +898,11 @@
       <figcaption><ul class="legende">
         <li><span class="pastille">1</span><span><b>La météo du projet</b> sur 5 axes. Elle est conservée d'un copil à l'autre (courbe « Évolution de la météo »).</span></li>
         <li><span class="pastille">2</span><span><b>Les faits marquants</b> depuis le dernier copil (un par ligne).</span></li>
-        <li><span class="pastille">3</span><span><b>Les décisions attendues</b> : après le copil, l'appli vous proposera de les enregistrer (validée, refusée, reportée).</span></li>
+        <li><span class="pastille">3</span><span><b>Les décisions attendues</b> : après le copil, un bandeau « décisions attendues à enregistrer » apparaît dans le journal des décisions : cliquez sur <b>Statuer</b> et indiquez pour chacune Validée, Refusée ou Reportée (ou <b>Importer</b> depuis le compte rendu).</span></li>
       </ul></figcaption>
     </figure>
     <p>À droite : les <b>tâches de préparation</b> de ce copil et la liste des <b>diapos à présenter</b> (cochez celles à garder).</p>
+    <p>Choisissez le copil en haut de la page. Complétez aussi les <b>prochaines étapes</b> (en plus des jalons) et, si la diapo budget est cochée, un <b>commentaire budget</b>. Cochez les <b>participants</b> : l'<b>ordre du jour</b>, calculé d'après les diapos retenues avec sa durée totale, se copie avec <b>📋 Copier l'ordre du jour</b> ; <b>📅 Invitation .ics</b> à côté.</p>
 
     <h3>Présenter les diapos</h3>
     <figure class="ecran">
@@ -590,9 +911,31 @@
     </figure>
     <ol class="etapes">
       <li>Ouvrez <b>Diapos copil</b> : chaque diapo est construite avec les données du projet (frise, risques, actions, décisions, budget, backlog…).</li>
-      <li>Cliquez sur <b>⛶ Mode capture</b> : une diapo à la fois, en plein écran. Passez de l'une à l'autre avec les flèches <kbd>←</kbd> <kbd>→</kbd>.</li>
+      <li>Cliquez sur <b>⛶ Mode capture</b> : une diapo à la fois, en plein écran. Passez de l'une à l'autre avec les flèches <kbd>←</kbd> <kbd>→</kbd> (ou <kbd>Espace</kbd>, <kbd>Page suivante</kbd>).</li>
       <li>Faites une capture de chaque diapo (<kbd>⌘ Cmd</kbd> + <kbd>Maj</kbd> + <kbd>4</kbd> sur Mac, <kbd>Windows</kbd> + <kbd>Maj</kbd> + <kbd>S</kbd> sous Windows) et collez-la dans votre présentation.</li>
     </ol>
+
+    <h3>Préparer le kick-off (réunion de lancement)</h3>
+    <p>Le sous-onglet <b>🚀 Préparer le kick-off</b> rassemble tout ce qu'il faut pour réussir la réunion de lancement. Il fonctionne même si le planning n'est pas encore posé. S'il n'y a pas encore de réunion de lancement, un bouton <span class="bouton">🚀 Planifier la réunion de lancement</span> la crée ; ajustez ensuite la date avec <b>Date et heure</b>. Depuis la liste des réunions, le bouton <span class="bouton">🚀 Préparer le kick-off</span> de la carte mène au même endroit.</p>
+    <figure class="ecran">
+      <img src="images/47-kickoff-preparer.png" alt="Préparer le kick-off : liste de contrôle, messages clés, diapos et ordre du jour" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span><b>La liste de contrôle</b> : 10 points avant la réunion, 3 après. Le compteur en haut à droite montre où vous en êtes.</span></li>
+        <li><span class="pastille">2</span><span><b>« détecté »</b> : le point est coché tout seul parce que l'information existe déjà dans l'appli (fiche projet, équipe, RACI, planning, risques, compte rendu diffusé). Vous pouvez toujours cocher ou décocher à la main. Le lien <b>Ouvrir</b> mène à la page à compléter.</span></li>
+        <li><span class="pastille">3</span><span><b>Les zones à remplir</b>, une idée par ligne : messages clés, règles du jeu (5 règles sont proposées), outils et espaces partagés, prochaines étapes, points à valider en séance. Elles alimentent les diapos.</span></li>
+        <li><span class="pastille">4</span><span><b>Les diapos à présenter</b> : décochez celles qui ne servent pas.</span></li>
+        <li><span class="pastille">5</span><span><b>L'ordre du jour</b> suit les diapos cochées. La pastille compare sa durée à celle de la réunion (orange si c'est trop long). Il sert aussi de trame au compte rendu.</span></li>
+        <li><span class="pastille">6</span><span><b>Copier l'ordre du jour</b> pour le coller dans votre invitation. À côté : le compte rendu et l'invitation .ics.</span></li>
+        <li><span class="pastille">7</span><span><b>Diapos kick-off</b> : le support, construit avec les données du projet.</span></li>
+      </ul></figcaption>
+    </figure>
+    <p>Plus bas, à droite, la liste des <b>participants</b> : par défaut, tous les interlocuteurs du projet.</p>
+    <figure class="ecran">
+      <img src="images/48-kickoff-diapo.png" alt="Diapo « Équipe et rôles » du kick-off" loading="lazy">
+      <figcaption>La diapo « Équipe et rôles » : les interlocuteurs et, si elle est remplie, la matrice RACI (qui réalise, qui valide).</figcaption>
+    </figure>
+    <p>Le support compte 11 diapos : page de titre, ordre du jour, contexte et objectifs, périmètre, équipe et rôles, gouvernance et rituels (chaque instance, sa fréquence et sa prochaine date), planning et jalons clés avec la frise, premiers risques, règles du jeu et outils, prochaines étapes, questions et tour de table. Une information manquante est signalée sur la diapo, avec un lien pour la compléter. Le <b>⛶ Mode capture</b> fonctionne comme pour le copil.</p>
+    <div class="astuce">Après le kick-off, ouvrez <b>📝 Compte rendu</b> : les points abordés reprennent l'ordre du jour. Quand le compte rendu est marqué comme réalisé, le point « Diffuser le compte rendu » se coche tout seul.</div>
 
   </section>
 
@@ -614,6 +957,11 @@
       </ul></figcaption>
     </figure>
     <p>À droite, les <b>décisions</b> et les <b>actions</b> saisies ici sont enregistrées directement dans le journal des décisions et le registre des actions, rattachées à cette réunion.</p>
+    <ul>
+      <li>Notez dans <b>Autres participants</b> les personnes qui ne sont pas dans l'annuaire (séparées par des virgules).</li>
+      <li>La <b>➡️ prochaine réunion</b> du même type est rappelée en bas du compte rendu et reprise dans le texte copié.</li>
+      <li>Une réunion ajoutée à la main se supprime, avec son compte rendu, par 🗑️.</li>
+    </ul>
     <div class="retenir">Tout est enregistré au fil de la frappe. Le bouton <b>💾 Enregistrer</b> est là pour vous rassurer.</div>
   </section>
 
@@ -643,7 +991,23 @@
         <li><span class="pastille">4</span><span>Les <b>captures d'écran</b> jointes.</span></li>
       </ul></figcaption>
     </figure>
-    <p>Indiquez aussi l'<b>instance</b> (le copil où elle a été prise), le <b>décideur</b>, les <b>impacts</b> et les <b>risques concernés</b>. Une <b>action de suivi</b> peut être créée en même temps.</p>
+    <p>Indiquez aussi l'<b>instance</b> (le copil où elle a été prise), le <b>décideur</b>, les <b>impacts</b> et les <b>risques concernés</b>. Une <b>action de suivi</b> peut être créée en même temps. Filtrez le journal par statut et exportez-le avec <b>📊 Export CSV</b>.</p>
+
+    <h3 id="choix">Choisir la solution : la grille pondérée</h3>
+    <p>Pour un projet <b>buy</b> ou <b>mixte</b>, ou en make quand un prestataire développe, le sous-onglet <b>🧮 Choix de la solution</b> compare les éditeurs ou les offres. Il est aussi proposé à l'étape Consultation &amp; contractualisation.</p>
+    <figure class="ecran">
+      <img src="images/66-choix.png" alt="Grille de choix de la solution" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Les <b>critères</b> : cinq sont proposés (couverture fonctionnelle, adéquation technique, coût sur 3 ans, solidité de l'éditeur, réversibilité). Renommez-les, ajoutez-en avec <span class="bouton clair">＋ Critère</span> ou retirez-en avec ✕.</span></li>
+        <li><span class="pastille">2</span><span>Le <b>poids</b> de chaque critère, en %. Le total devrait faire 100 % ; sinon, l'appli le signale.</span></li>
+        <li><span class="pastille">3</span><span>La <b>note</b> de chaque solution, de 0 (pas du tout) à 5 (parfaitement). La couleur aide à lire : rouge, orange, jaune, vert.</span></li>
+        <li><span class="pastille">4</span><span>Le <b>score pondéré</b> sur 100 et le classement 🥇 🥈 🥉. La colonne verte est la solution retenue.</span></li>
+        <li><span class="pastille">5</span><span>La solution retenue et le lien vers sa décision.</span></li>
+        <li><span class="pastille">6</span><span><b>⚖️ Acter le choix</b> : choisissez la solution, complétez la justification (préremplie avec les scores) et le décideur. La décision « Choix de la solution » est ajoutée au journal des décisions.</span></li>
+      </ul></figcaption>
+    </figure>
+    <p>Commencez par <b>＋ Solution</b> : il en faut au moins deux à comparer. Sous la grille, notez les <b>points forts et points de vigilance</b> de chaque solution. Une diapo copil <b>« Choix de la solution »</b> reprend la grille.</p>
+    <div class="astuce">Si vous retenez une solution qui n'est pas la mieux notée, l'appli vous le rappelle : expliquez pourquoi dans la justification, c'est ce qu'on vous demandera plus tard.</div>
 
     <h3>Les demandes de changement</h3>
     <p>Dès qu'on vous demande d'ajouter, de retirer ou de décaler quelque chose, enregistrez-le dans le sous-onglet <b>🔄 Demandes de changement</b> : c'est votre meilleure protection contre la dérive du périmètre.</p>
@@ -663,10 +1027,11 @@
         <li><span class="pastille">3</span><span>… et le surcoût <b>ajouté au budget</b> (nouveau poste à son nom).</span></li>
       </ul></figcaption>
     </figure>
+    <p>Donnez une <b>priorité</b> à chaque demande, filtrez la liste (en cours, par statut, toutes) et exportez-la avec <b>📊 Export CSV</b>.</p>
     <div class="astuce">Rattachez la demande à un copil (champ « Instance d'arbitrage ») : elle apparaît dans la diapo <b>Demandes de changement</b> du copil, avec des cases Accepté / Refusé / Reporté.</div>
 
     <h3>Mettre les actions dans votre liste de tâches</h3>
-    <p>Dans le registre des actions, <span class="bouton clair">✅ Exporter en tâches</span> crée un fichier avec les actions ouvertes (toutes, celles d'une personne, ou celles des 30 prochains jours) :</p>
+    <p>Dans le registre des actions, <span class="bouton clair">✅ Exporter en tâches</span> crée un fichier avec les actions ouvertes (toutes, celles d'une personne, celles des 30 prochains jours, ou seulement celles qui ont une échéance) :</p>
     <ul>
       <li><b>📧 Outlook (Windows)</b> : un fichier CSV. Dans Outlook : Fichier › Ouvrir et exporter › Importer/Exporter › « Importer à partir d'un autre programme ou fichier » › Valeurs séparées par des virgules, puis choisissez le dossier <b>Tâches</b>.</li>
       <li><b>🍎 Rappels, Thunderbird, autres</b> : un fichier de tâches .ics, à ouvrir d'un double-clic.</li>
@@ -675,8 +1040,66 @@
   </section>
 
   <!-- ═════════ 11 -->
+  <section class="chap" id="conduite">
+    <header><span class="num">11</span><h2>Conduite du changement</h2></header>
+    <p class="enbref">Un outil n'apporte rien s'il n'est pas adopté : qui est touché par le projet, est-il convaincu, et que fait-on pour l'accompagner ?</p>
+    <p>L'onglet <b>🌱 Conduite du changement</b> apparaît aux étapes Conception, Recette, Déploiement et Accompagnement (ou avec « Toutes les pages »). Pour démarrer, cliquez sur <span class="bouton">＋ Population</span>, ou sur « partir de populations types » : utilisateurs finaux, managers, support et direction, à adapter.</p>
+    <figure class="ecran">
+      <img src="images/61-conduite.png" alt="Onglet Conduite du changement" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Les chiffres clés : populations, personnes impactées, actions réalisées, et la répartition de l'adhésion.</span></li>
+        <li><span class="pastille">2</span><span>La carte <b>impact × adhésion</b>. Les cases en rose (impact fort, population résistante ou réservée) sont celles où mettre l'effort en priorité. Cliquez sur une population pour la modifier.</span></li>
+        <li><span class="pastille">3</span><span>L'<b>adhésion</b> de la population : 🔴 résistante, 🟠 réservée, 🟡 neutre, 🟢 adhère. Notez-la à chaque point d'étape : l'appli garde l'historique et affiche l'évolution (par exemple 🔴 → 🟠 → 🟢).</span></li>
+        <li><span class="pastille">4</span><span>Les <b>actions</b> pour cette population : 📣 communication, 🎓 formation ou 🤝 accompagnement, avec un responsable et une date. Cochez-les quand elles sont faites.</span></li>
+        <li><span class="pastille">5</span><span><b>＋ Population</b> : nom, nombre de personnes, ce qui change pour elle, niveau d'impact (faible, moyen, fort) et relais (référent, manager).</span></li>
+      </ul></figcaption>
+    </figure>
+    <ul>
+      <li><b>＋ Action</b> (en haut de la page) crée une action qui ne vise pas une population précise (« Toutes les populations ») : elle est rangée dans <b>📋 Actions pour toutes les populations</b>.</li>
+      <li>Si vous notez l'adhésion deux fois le même jour, seule la dernière note est gardée.</li>
+      <li>Si vous supprimez une population, ses actions restent dans le registre, rattachées à « Toutes les populations ».</li>
+      <li><b>⛶ Mode capture</b> affiche la page sans boutons, pour la copier dans votre support.</li>
+    </ul>
+    <p>Les actions de conduite du changement rejoignent le <a href="#decisions">registre des actions</a> (origine « 🌱 Conduite du changement ») et apparaissent dans <a href="#aujourdhui">À faire aujourd'hui</a> le jour venu.</p>
+    <ul>
+      <li><b>Bilan de santé</b> : alerte si une population fortement impactée n'a aucune action, si une population est encore 🔴 résistante à moins d'un mois de la mise en production, ou si aucune population n'est identifiée à moins de trois mois.</li>
+      <li><b>Copil</b> : une diapo « Conduite du changement » (carte et tableau des populations), cochée automatiquement dès qu'une population existe.</li>
+      <li><b>Rapport à partager</b> : une partie « Conduite du changement ».</li>
+    </ul>
+    <div class="astuce">Faites noter l'adhésion par les relais eux-mêmes : ce sont eux qui entendent ce qui se dit dans les équipes.</div>
+  </section>
+
+  <!-- ═════════ 12 -->
+  <section class="chap" id="formation">
+    <header><span class="num">12</span><h2>Formation</h2></header>
+    <p class="enbref">Le plan de formation des utilisateurs : les sessions, qui est inscrit, qui était présent, ce qu'ils en ont pensé, et les ressources à leur transmettre.</p>
+    <p>L'onglet <b>🧑‍🏫 Formation</b> apparaît aux étapes Déploiement et Accompagnement, et à l'étape Recette &amp; mise en production d'un petit projet (ou avec « Toutes les pages »). Il est facultatif : vous pouvez le masquer dans la fiche d'identité (Profil du projet › Pages affichées).</p>
+    <figure class="ecran">
+      <img src="images/74-formation.png" alt="Plan de formation" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Les chiffres clés : sessions (dont à venir), inscrits, <b>taux de présence</b> des sessions passées et <b>satisfaction moyenne</b>.</span></li>
+        <li><span class="pastille">2</span><span>Les <b>ressources pour les utilisateurs</b>, rangées en trois groupes : <b>📗 Manuels utilisateur</b>, <b>🎬 Tutoriels</b>, <b>🔗 FAQ, support et autres liens</b>. Les livrables « Manuel », « Tutoriel » et « How-to support » y apparaissent tout seuls, avec leur statut, même s'ils n'ont pas encore de lien (« ＋ ajouter le lien »). L'<b>outil de ticketing</b> de l'onglet MCO s'y ajoute aussi. <b>📋 Copier les liens</b> pour les coller dans un message.</span></li>
+        <li><span class="pastille">3</span><span>Une <b>session</b> : date, heure, durée, lieu ou lien visio, formateur, places. Cliquez dessus pour l'ouvrir ou la refermer.</span></li>
+        <li><span class="pastille">4</span><span><b>✉️ Convoquer</b> prépare un e-mail aux inscrits (en copie cachée) avec la date, le lieu et les ressources ; rien n'est envoyé sans vous. <b>📅 Outlook</b> crée l'invitation, <b>🖨️ Feuille d'émargement</b> l'imprime.</span></li>
+        <li><span class="pastille">5</span><span>Après la session, la <b>présence</b> de chaque participant : ✅ présent, ❌ absent.</span></li>
+        <li><span class="pastille">6</span><span>L'<b>évaluation</b> du participant, de 1 à 5 étoiles, et son commentaire.</span></li>
+        <li><span class="pastille">7</span><span><b>Inscrire</b> : un nom par ligne, avec l'e-mail si besoin (<code>Nom &lt;e-mail&gt;</code>). Vous pouvez coller une liste depuis Outlook ou Excel ; l'e-mail des personnes de l'annuaire est repris.</span></li>
+      </ul></figcaption>
+    </figure>
+    <ul>
+      <li><b>＋ Session</b> : titre, date, heure, durée, lieu ou lien visio, formateur, nombre de places, population de la <a href="#conduite">conduite du changement</a> visée (si vous en avez) et notes (programme, prérequis), reprises dans l'invitation 📅 Outlook. 📅 Outlook demande que la session ait une date. Les sessions sont rangées en <b>📅 À venir</b> et <b>✔️ Passées</b>.</li>
+      <li><b>Inscrire</b> accepte aussi « Nom ; e-mail » ou l'e-mail seul (le nom en est déduit). Une personne déjà inscrite n'est pas ajoutée deux fois ; ✕ retire un participant.</li>
+      <li><b>＋ Manuel</b> et <b>＋ Tutoriel</b> créent le livrable correspondant (onglet <a href="#livrables">Livrables & docs</a>) : il est suivi comme les autres documents et sert de ressource à la formation. Il est « Diffusé » si vous indiquez un lien, sinon « À produire ». <b>＋ Lien</b> ajoute une FAQ ou un autre lien (le lien est obligatoire) ; ✕ le retire. Le lien de l'<b>outil de ticketing</b> peut être saisi ici : c'est le même que dans l'onglet MCO. Le groupe des manuels propose aussi le <b>template de manuel utilisateur</b>. Seules les ressources qui ont un lien partent dans la convocation et l'invitation Outlook.</li>
+      <li><b>À faire aujourd'hui</b> : les sessions du jour, et les sessions passées (30 derniers jours) dont les présences ne sont pas saisies.</li>
+      <li><b>Bilan de santé</b> : un conseil si des présences restent à saisir. Le coach de l'étape Déploiement coche « Former les utilisateurs » dès qu'une session a eu lieu avec des présents.</li>
+      <li><b>📊 CSV</b> : toutes les sessions et leurs participants, pour un bilan dans Excel. Une tuile <b>🧑‍🏫 Formation</b> existe pour la vue d'ensemble.</li>
+    </ul>
+    <div class="astuce">Rattachez chaque session à une population de la <a href="#conduite">conduite du changement</a> : vous voyez d'un coup d'œil qui reste à former.</div>
+  </section>
+
+  <!-- ═════════ 13 -->
   <section class="chap" id="livrables">
-    <header><span class="num">11</span><h2>Livrables & docs</h2></header>
+    <header><span class="num">13</span><h2>Livrables & docs</h2></header>
     <p class="enbref">La liste de tous les documents du projet, de la note de cadrage au manuel utilisateur, et une bibliothèque de modèles pour les rédiger. Deux sous-onglets : 📚 Livrables et 🧩 Templates.</p>
     <h3>Suivre les livrables</h3>
     <figure class="ecran">
@@ -688,10 +1111,17 @@
       <li>Suivez son <b>statut</b> : À produire → En rédaction → En relecture → Validé → Diffusé.</li>
       <li>Ajoutez un <b>lien</b> (SharePoint, Confluence, Teams, ClickUp…) ou <b>joignez un fichier</b> : il est copié dans le dossier <code>documents/</code>.</li>
     </ol>
+    <ul>
+      <li><b>Attendu pour le jalon</b> : rattachez le document au jalon pour lequel il doit être prêt. La tuile « ◆ Pour [jalon] » compte ceux qui le sont.</li>
+      <li>Dans les <b>notes</b> d'un livrable, vous pouvez coller des captures d'écran.</li>
+      <li>Les documents marqués <b>auto</b> sont produits par l'appli (comptes rendus, retex) : cliquez pour les ouvrir, <b>🖨️</b> pour les imprimer ou en faire un PDF.</li>
+      <li>Supprimer un livrable le retire de la liste ; son fichier joint reste dans <code>documents/</code>.</li>
+      <li>Pour joindre un fichier ou ajouter vos propres templates, il faut avoir choisi un dossier de données (chapitre 1).</li>
+    </ul>
     <div class="retenir">Les comptes rendus de réunions, de copils et de retex s'ajoutent tout seuls à la liste. Un livrable en retard apparaît dans « À faire aujourd'hui ».</div>
 
     <h3>Partir d'un template</h3>
-    <p>Le sous-onglet <b>🧩 Templates</b> propose 17 modèles de documents, classés par phase du projet. Ils sont <b>préremplis</b> avec ce que l'appli sait déjà : nom du projet, équipe, objectifs, périmètre, jalons, principaux risques, enseignements du retex.</p>
+    <p>Le sous-onglet <b>🧩 Templates</b> propose 24 modèles de documents, classés par phase du projet, dont des versions courtes pour un petit projet. Ils sont <b>préremplis</b> avec ce que l'appli sait déjà : nom du projet, équipe, objectifs, périmètre, jalons, principaux risques, enseignements du retex.</p>
     <figure class="ecran">
       <img src="images/40-templates.png" alt="Bibliothèque de templates" loading="lazy">
       <figcaption><ul class="legende">
@@ -705,13 +1135,13 @@
     </figure>
     <table class="simple">
       <tr><th>Phase</th><th>Templates</th></tr>
-      <tr><td>🧭 Cadrage</td><td>Note de cadrage · Expression de besoin · Guide d'entretien utilisateur · Matrice RACI</td></tr>
-      <tr><td>📐 Conception</td><td>Spécifications fonctionnelles · User story</td></tr>
-      <tr><td>🧪 Recette</td><td>Plan et cahier de recette · PV de recette</td></tr>
-      <tr><td>🚀 Déploiement</td><td>Plan de conduite du changement · Plan de mise en production · Manuel utilisateur · Fiche How-to support</td></tr>
+      <tr><td>🧭 Cadrage</td><td>Note de cadrage · Note de cadrage (1 page) · Expression de besoin · Guide d'entretien utilisateur · Matrice RACI</td></tr>
+      <tr><td>📐 Conception</td><td>Spécifications fonctionnelles · User story · Dossier d'architecture</td></tr>
+      <tr><td>🧪 Recette</td><td>Plan et cahier de recette · PV de recette · PV de recette simplifié</td></tr>
+      <tr><td>🚀 Déploiement</td><td>Plan de conduite du changement · Plan de mise en production · Manuel utilisateur · Fiche How-to support · Documentation d'exploitation</td></tr>
       <tr><td>🎛️ Pilotage</td><td>Compte rendu de réunion · Demande de changement</td></tr>
-      <tr><td>🏁 Clôture</td><td>Bilan et PV de clôture</td></tr>
-      <tr><td>📜 Contractuel</td><td>Grille d'analyse des offres · Accord de confidentialité (NDA)</td></tr>
+      <tr><td>🏁 Clôture</td><td>Bilan et PV de clôture · Bilan de clôture (½ page)</td></tr>
+      <tr><td>📜 Contractuel</td><td>Grille d'analyse des offres · Accord de confidentialité (NDA) · Cahier des charges · Contrat de service (SLA)</td></tr>
     </table>
     <figure class="ecran">
       <img src="images/41-template-apercu.png" alt="Aperçu d'un template" loading="lazy">
@@ -766,10 +1196,10 @@
     <div class="attention">À l'ouverture du fichier, Word peut signaler que le format diffère de l'extension : répondez <b>Oui</b>, puis faites <b>Enregistrer sous › Document Word (.docx)</b>. Le NDA est une trame : faites-le valider par le service juridique.</div>
   </section>
 
-  <!-- ═════════ 12 -->
+  <!-- ═════════ 14 -->
   <section class="chap" id="backlog">
-    <header><span class="num">12</span><h2>Analyse du backlog</h2></header>
-    <p class="enbref">Votre backlog reste dans Jira ou ClickUp. Ici, vous importez un export pour obtenir un tableau de bord.</p>
+    <header><span class="num">14</span><h2>Analyse du backlog</h2></header>
+    <p class="enbref">Votre backlog reste dans Jira ou ClickUp. Ici, vous importez un export pour obtenir un tableau de bord. Au démarrage, l'appli peut aussi vous fournir un backlog type à importer dans votre outil.</p>
     <figure class="ecran">
       <img src="images/30-backlog.png" alt="Tableau de bord du backlog" loading="lazy">
       <figcaption><ul class="legende">
@@ -778,18 +1208,110 @@
       </ul></figcaption>
     </figure>
     <ol class="etapes">
-      <li>Dans Jira ou ClickUp, exportez votre backlog en <b>CSV</b>.</li>
-      <li>Ici, <b>📥 Nouvel import</b> : l'appli reconnaît les colonnes (statut, sprint, points, responsable, epic, échéance…). Corrigez-les si besoin : vos choix sont mémorisés.</li>
-      <li>Validez. Vous obtenez : avancement, répartition par statut, <b>vélocité</b> par sprint, <b>date de fin estimée</b> comparée au jalon de mise en production, avancement par epic, reste à faire par personne, éléments bloqués ou en retard.</li>
+      <li>Dans Jira ou ClickUp, exportez votre backlog en <b>CSV</b>. L'export d'Azure DevOps (Boards › Queries › Export to CSV) est aussi accepté.</li>
+      <li>Ici, <b>📥 Nouvel import</b> : l'appli reconnaît les colonnes (statut, sprint, points, responsable, epic, échéance…). Corrigez-les si besoin : vos choix sont mémorisés. Vérifiez le <b>format des dates</b> (jj/mm/aaaa ou mm/jj/aaaa américain), rangez chaque statut de votre outil dans À faire, En cours, Bloqué ou Terminé, et indiquez la <b>date de la photo</b> si l'export n'est pas du jour.</li>
+      <li>Validez. Vous obtenez : avancement, répartition par statut, <b>vélocité</b> par sprint, <b>date de fin estimée</b> comparée au jalon de mise en production, avancement par epic, reste à faire par personne, éléments bloqués ou en retard, une <b>courbe cumulée</b> (éléments créés et terminés), la répartition <b>par type</b> et les <b>prochaines échéances</b>.</li>
     </ol>
+    <ul>
+      <li><b>Points / Nombre</b> : calculez en points d'estimation ou en nombre d'éléments.</li>
+      <li>La <b>vélocité</b> est la moyenne des 3 derniers sprints terminés ; la <b>fin estimée</b> divise le reste à faire par cette vélocité.</li>
+      <li><b>🗂️ Imports</b> liste les photos précédentes ; ✕ en supprime une. Le détail n'est gardé que pour les deux dernières, les autres gardent leurs totaux pour la courbe.</li>
+      <li><b>↗ Ouvrir dans Jira</b> (ou ClickUp) apparaît si le lien est renseigné dans la fiche d'identité.</li>
+      <li><b>Copil</b> : une diapo « Backlog : avancement et vélocité », cochée dès qu'un import existe.</li>
+    </ul>
     <div class="attention"><b>ClickUp n'exporte que les colonnes affichées.</b> Avant d'exporter, affichez au moins la colonne <b>Status</b> dans votre vue, sinon l'avancement ne peut pas être calculé.</div>
     <div class="astuce">Chaque import est une <b>photo datée</b> : importez par exemple à chaque fin de sprint pour voir l'évolution (nouveaux éléments, terminés, retirés).</div>
+
+    <h3>Démarrer avec un backlog type</h3>
+    <p>Pour ne pas partir d'une page blanche, le bouton <span class="bouton clair">🧱 Backlog de démarrage</span> fabrique un fichier CSV à importer dans ClickUp ou Jira : 42 tâches classiques de pilotage, rangées en 6 epics (cadrage, organisation et lancement, définition du besoin, pilotage, livraison et recette, clôture). S'y ajoutent des epics propres à l'approche : <b>Spécifications</b> et <b>Développement</b> (make), <b>Choix de la solution</b>, <b>Paramétrage</b> et <b>Reprise de données</b> (buy). Ils sont cochés d'office selon le <a href="#profil">profil du projet</a>, soit jusqu'à 65 tâches en 11 epics.</p>
+    <figure class="ecran">
+      <img src="images/49-backlog-demarrage.png" alt="Fenêtre Backlog de démarrage" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Choisissez l'outil : <b>ClickUp</b> ou <b>Jira</b>. Les colonnes du fichier s'adaptent.</span></li>
+        <li><span class="pastille">2</span><span>Décochez les <b>epics</b> qui ne concernent pas votre projet.</span></li>
+        <li><span class="pastille">3</span><span><b>« 8 tâches »</b> affiche la liste des tâches de l'epic, avec le rôle responsable et l'échéance calculée.</span></li>
+        <li><span class="pastille">4</span><span>Comment sont calculées les dates et les responsables, et comment importer le fichier.</span></li>
+        <li><span class="pastille">5</span><span><b>Télécharger le CSV</b>, puis importez-le dans votre outil.</span></li>
+      </ul></figcaption>
+    </figure>
+    <ul>
+      <li><b>Échéances</b> : calculées en jours ouvrés à partir du début du projet, du kick-off, de la mise en production ou de la date de fin. Aucune ne tombe avant le début du projet. Si la date de fin et la mise en production sont inconnues, les tâches de recette et de clôture n'ont pas d'échéance.</li>
+      <li><b>Responsable</b> : l'interlocuteur qui a ce rôle dans la fiche d'identité (Chef de projet, Sponsor, Product Owner…), avec son e-mail s'il est connu, pour que l'outil reconnaisse la personne.</li>
+      <li><b>Description</b> : chaque tâche contient une description, son critère de fin et, pour les tâches de pilotage, sa récurrence (hebdomadaire, mensuelle…).</li>
+    </ul>
+    <ol class="etapes">
+      <li><b>ClickUp</b> : dans votre liste, <b>＋ › Importer › CSV</b>. Associez la colonne « Epic » à un champ personnalisé (ou servez-vous des étiquettes) et vérifiez l'association de « Due Date ».</li>
+      <li><b>Jira</b> : <b>Paramètres › Système › Importation externe › CSV</b>. Associez « Issue Id » et « Parent » pour rattacher les tâches à leurs epics, et indiquez le format de date <b>yyyy-MM-dd</b>.</li>
+    </ol>
+    <div class="astuce">Le backlog type est un point de départ : supprimez, renommez ou complétez les tâches dans ClickUp ou Jira. Ensuite, exportez votre backlog et importez-le ici pour suivre son avancement.</div>
+    <h3 id="epics-pilotage">Epics de pilotage et epics de votre application</h3>
+    <p>Les epics du backlog de démarrage (Cadrage, Pilotage, Clôture…) et celles de votre application (Saisie des notes, Validation, Export comptable…) se placent <b>au même niveau</b> : dans Jira comme dans ClickUp, une epic n'a pas de parent. L'important est de pouvoir <b>les distinguer</b>, car ce n'est pas le même travail :</p>
+    <ul>
+      <li><b>Pilotage</b> : des tâches datées, souvent récurrentes (copil, flash report), sans points. Elles avancent avec le calendrier.</li>
+      <li><b>Produit</b> : des stories estimées en points, embarquées dans des sprints. Ce sont elles qui donnent la vélocité et la date de fin estimée.</li>
+    </ul>
+    <p>Si tout est mélangé dans l'analyse, les tâches de pilotage faussent la vélocité et le reste à faire.</p>
+    <ol class="etapes">
+      <li><b>Jira</b> : le fichier du backlog de démarrage met déjà l'étiquette <code>demarrage</code> sur chaque epic et chaque tâche (et <code>recurrent</code> sur les tâches récurrentes). Créez vos epics produit normalement, sans cette étiquette. Pour l'analyse, exportez avec un filtre qui exclut le pilotage, par exemple : <code>project = NDF AND (labels IS EMPTY OR labels != demarrage)</code>.</li>
+      <li><b>ClickUp</b> : le plus simple est de créer <b>deux listes dans le même dossier</b>, « Pilotage » (le fichier de démarrage) et « Backlog produit », puis de n'exporter que la liste produit. Chaque tâche de démarrage porte aussi le nom de son epic en tag, si vous préférez une seule liste filtrée.</li>
+    </ol>
+    <div class="retenir">Le suivi du pilotage n'a pas besoin de l'analyse du backlog : l'appli le couvre déjà avec le <a href="#coach">coach</a>, le <a href="#ensemble">bilan de santé</a>, <a href="#aujourdhui">À faire aujourd'hui</a>, le <a href="#decisions">registre des actions</a> et les réunions. Dans Jira ou ClickUp, ces tâches servent surtout à l'équipe, pour voir qui fait quoi.</div>
+    <div class="astuce">Vous voulez voir tout le travail d'un coup d'œil ? Importez l'export complet : l'<b>avancement par epic</b> montre les epics de pilotage et les epics produit côte à côte. Gardez seulement en tête que la vélocité et la fin estimée seront moins fiables.</div>
   </section>
 
-  <!-- ═════════ 13 -->
+  <!-- ═════════ 15 -->
+  <section class="chap" id="qualite">
+    <header><span class="num">15</span><h2>Tests & anomalies</h2></header>
+    <p class="enbref">Les cas de test de la recette et les anomalies trouvées. Facultatif : si vous les suivez dans un autre outil (Squash, Xray, Jira…) ou dans le backlog, gardez ici le lien et le compteur.</p>
+    <p>L'onglet <b>🧪 Tests & anomalies</b> apparaît à l'étape Recette (et Recette &amp; mise en production d'un petit projet) ; le sous-onglet Anomalies reste visible aux étapes Déploiement et Accompagnement (ou avec « Toutes les pages »). Il a deux sous-onglets, et chacun a son <b>mode</b> : suivi ici, ou dans un autre outil. Vous pouvez aussi masquer l'onglet dans la fiche d'identité.</p>
+    <h3>Les tests</h3>
+    <figure class="ecran">
+      <img src="images/72-tests.png" alt="Cas de test de la recette" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Le <b>mode</b> : <b>📋 Suivis ici</b>, ou <b>🔗 Dans un autre outil</b>. Dans ce cas, renseignez le nom de l'outil et son lien (un bouton « Ouvrir » apparaît) et reportez un résumé : cas de test, joués, OK, KO.</span></li>
+        <li><span class="pastille">2</span><span>Les <b>campagnes</b> (recette fonctionnelle, non-régression, recette utilisateurs…) avec leurs dates. Cliquez sur une campagne pour filtrer ; <b>＋ Campagne</b> pour en créer une.</span></li>
+        <li><span class="pastille">3</span><span>L'avancement : cas de test, % joués, OK et KO, bloqués, et une barre de couleur.</span></li>
+        <li><span class="pastille">4</span><span>Le <b>résultat</b> de chaque cas : ⚪ non joué, ✅ OK, ❌ KO, ⛔ bloqué. La date du jour est notée.</span></li>
+        <li><span class="pastille">5</span><span>Un cas KO propose <b>＋ Anomalie</b> : l'anomalie est créée et reliée au cas de test.</span></li>
+        <li><span class="pastille">6</span><span><b>📋 Coller une liste</b> depuis Excel (réf., cas de test, fonction) pour créer tous les cas d'un coup.</span></li>
+        <li><span class="pastille">7</span><span><b>📥 Importer (Squash, Excel)</b> : les cas de test et leurs résultats depuis un export (voir <a href="#import-qualite">ci-dessous</a>).</span></li>
+      </ul></figcaption>
+    </figure>
+    <ul>
+      <li><b>＋ Cas de test</b> : référence, titre, fonction testée, campagne, testeur, étapes, résultat attendu et commentaire, où vous pouvez coller des captures.</li>
+      <li><b>✏️ Modifier</b> une campagne ; si vous la supprimez, ses cas de test sont gardés, sans campagne.</li>
+      <li><b>📊 CSV</b> exporte les cas de test (réf., campagne, testeur, résultat, date, anomalie) pour Excel.</li>
+    </ul>
+    <h3>Les anomalies</h3>
+    <figure class="ecran">
+      <img src="images/73-anomalies.png" alt="Suivi des anomalies" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Le nombre d'anomalies <b>ouvertes</b>, rappelé sur le sous-onglet.</span></li>
+        <li><span class="pastille">2</span><span>Les chiffres clés : ouvertes, bloquantes, majeures et mineures, corrigées à vérifier.</span></li>
+        <li><span class="pastille">3</span><span>Les <b>filtres</b> : ouvertes ou toutes, et par gravité.</span></li>
+        <li><span class="pastille">4</span><span>La <b>gravité</b> : bloquante (empêche la mise en production), majeure (gêne importante, contournement possible), mineure.</span></li>
+        <li><span class="pastille">5</span><span>Le <b>statut</b>, modifiable directement : nouvelle, en correction, corrigée à vérifier, fermée, reportée au prochain lot, rejetée.</span></li>
+        <li><span class="pastille">6</span><span><b>📦 Prochain lot</b> : une anomalie non bloquante est reportée au backlog du prochain lot (onglet <a href="#mco">MCO</a>).</span></li>
+      </ul></figcaption>
+    </figure>
+    <p>Cliquez sur une anomalie pour la détailler : description et captures, environnement (recette, préproduction, production), qui l'a trouvée, à qui elle est assignée, lien vers le ticket de l'éditeur. Vous pouvez la relier à un cas de test existant et corriger sa date de détection. La date de correction est notée automatiquement quand l'anomalie passe en « corrigée à vérifier » ou « fermée ». <b>📊 CSV</b> exporte les anomalies.</p>
+    <h3 id="import-qualite">📥 Importer depuis Squash, Excel, Jira ou ClickUp</h3>
+    <p>Plutôt que de tout ressaisir, importez un export de votre outil :</p>
+    <ul>
+      <li><b>Tests › 📥 Importer (Squash, Excel)</b> : un export Squash (exécutions d'une campagne) ou n'importe quel fichier Excel (.xlsx) ou CSV. Les cas de test sont créés avec leur fonction et leurs étapes, les <b>campagnes</b> aussi, et les <b>résultats</b> (✅ OK, ❌ KO, ⛔ bloqué) avec le testeur et la date d'exécution.</li>
+      <li><b>Anomalies › 📥 Importer (Jira, ClickUp)</b> : un export CSV ou Excel de Jira ou ClickUp. Seuls les types que vous cochez sont importés (Bug, par exemple) ; la priorité donne la gravité (Highest ou Urgent → bloquante ; High ou Major → majeure ; les autres → mineure). Importer fait passer le sous-onglet en mode <b>📋 Suivies ici</b>. Si le lien vers Jira est renseigné, chaque anomalie importée reçoit le lien de son ticket.</li>
+      <li>Au lieu d'un fichier, vous pouvez <b>coller les lignes</b> copiées depuis Excel, avec leur ligne d'en-têtes.</li>
+      <li>Vous pouvez aussi <b>reprendre le dernier import</b> de l'<a href="#backlog">Analyse du backlog</a>, sans fichier.</li>
+    </ul>
+    <p>L'appli lit l'en-tête du fichier et propose la <b>correspondance des colonnes</b> (référence, titre, statut…) et des <b>valeurs</b> (« SUCCESS » → OK, « In Progress » → en correction…). Corrigez si besoin : un aperçu et le nombre de nouveaux et de mis à jour s'affichent avant d'importer. Pour un classeur à plusieurs feuilles, choisissez la feuille.</p>
+    <div class="retenir">Réimportez quand vous voulez : un cas ou une anomalie déjà présent (même référence ou, à défaut, même titre ; même clé Jira) est <b>mis à jour</b>, pas dupliqué. Vos réglages de correspondance sont gardés pour la fois suivante. Le format .xls (ancien Excel) n'est pas lu : enregistrez le fichier en .xlsx ou en CSV.</div>
+    <div class="retenir">Quand les anomalies sont suivies ici, le <b>compteur du Go / No-Go</b> se remplit tout seul. En mode <b>📈 Dans le backlog</b> ou <b>🔗 Dans un autre outil</b>, vous reportez le compteur vous-même (le même que dans le Go / No-Go) ; en mode backlog, l'appli rappelle le nombre d'éléments de type Bug ou Anomalie du dernier import. Le <b>bilan de santé</b> alerte en 🔴 si une anomalie bloquante est ouverte à moins de 10 jours de la mise en production.</div>
+  </section>
+
+  <!-- ═════════ 16 -->
   <section class="chap" id="budget">
-    <header><span class="num">13</span><h2>Budget</h2></header>
-    <p class="enbref">Module optionnel : à activer dans la fiche d'identité (Modules optionnels › Suivre le budget).</p>
+    <header><span class="num">16</span><h2>Budget</h2></header>
+    <p class="enbref">Module optionnel : à activer dans la fiche d'identité (Profil du projet › Pages affichées › Budget).</p>
     <figure class="ecran">
       <img src="images/31-budget.png" alt="Suivi du budget" loading="lazy">
       <figcaption><ul class="legende"><li><span class="pastille">1</span><span>Les chiffres clés : <b>prévu</b>, <b>engagé</b>, <b>consommé</b>, <b>atterrissage</b> et écart.</span></li><li><span class="pastille">2</span><span>Les <b>postes budgétaires</b>, par catégorie.</span></li><li><span class="pastille">3</span><span>L'<b>évolution</b>, point après point.</span></li><li><span class="pastille">4</span><span><b>📸 Enregistrer un point budgétaire</b>.</span></li></ul></figcaption>
@@ -799,12 +1321,63 @@
       <li>Le <b>reste à faire</b> est calculé (modifiable), ainsi que l'<b>atterrissage</b> et l'<b>écart</b> par rapport au prévu.</li>
       <li>De temps en temps, cliquez sur <b>Enregistrer un point budgétaire</b> : l'évolution s'affiche en courbe.</li>
     </ol>
+    <ul>
+      <li>Tant qu'aucun poste n'est saisi, le budget de la fiche d'identité sert de budget prévu. Si la somme des postes en diffère, la tuile Prévu rappelle l'enveloppe.</li>
+      <li>À chaque <b>point budgétaire</b>, vous pouvez ajouter un commentaire. Les points sont listés à côté de la courbe ; ✕ en supprime un. Un deuxième point le même jour remplace le premier.</li>
+      <li><b>📊 Export CSV</b> télécharge les postes (catégorie, prévu, engagé, consommé, reste à faire, atterrissage, écart) pour Excel.</li>
+      <li>La <b>météo suggérée</b> passe à l'orage au-delà de 10 % de dépassement prévu, à la pluie au-delà de 2 %. La tuile Consommé passe en orange si vous dépensez nettement plus vite que le temps ne s'écoule.</li>
+      <li>Le <b>bilan de santé</b> vous alerte si l'atterrissage dépasse le prévu, si aucun point budgétaire n'a été enregistré depuis un mois, ou si un renouvellement attend une décision.</li>
+    </ul>
     <div class="retenir">L'appli suggère une météo budget et alimente la diapo Budget du copil.</div>
+    <p>Les catégories de postes s'ordonnent selon l'approche : en buy, <b>licences ou abonnement</b>, <b>intégrateur</b> et <b>coûts de run annuels</b> d'abord ; en make, les jours de l'équipe et les prestataires.</p>
+
+    <h3 id="renouvellements">Les contrats et licences à renouveler</h3>
+    <p>Un abonnement reconduit sans y penser coûte cher ; un contrat oublié coupe le service. Le bloc <b>🔁 Contrats et licences à renouveler</b> vous prévient à temps.</p>
+    <figure class="ecran">
+      <img src="images/67-renouvellements.png" alt="Contrats et licences à renouveler" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Le contrat ou la licence : fournisseur, échéance, délai de rappel et montant annuel. Cliquez dessus pour le modifier.</span></li>
+        <li><span class="pastille">2</span><span>L'état : ✅ à jour, 🟠 échéance proche, 🔴 échu (ou « Échéance à saisir », « Non renouvelé »).</span></li>
+        <li><span class="pastille">3</span><span><b>✅ Renouvelé</b> (visible quand l'échéance approche ou est dépassée) : saisissez la nouvelle échéance (un an plus tard par défaut), le nouveau montant et un commentaire. L'historique est gardé.</span></li>
+        <li><span class="pastille">4</span><span><b>＋ Contrat ou licence</b> pour en ajouter un : type (licence ou abonnement, contrat, autre), fournisseur, échéance, montant et notes (conditions, contact). 🗑️ Supprimer le retire.</span></li>
+      </ul></figcaption>
+    </figure>
+    <p>Un rappel apparaît dans <a href="#aujourdhui">À faire aujourd'hui</a> <b>un mois avant l'échéance</b> (30 jours par défaut, réglable pour chaque contrat). Tenez compte du préavis de résiliation : pour un contrat à résilier trois mois avant, mettez le rappel à 90 jours. Cochez « Ne pas renouveler » si le contrat s'arrête : le rappel disparaît.</p>
   </section>
 
-  <!-- ═════════ 14 -->
+  <!-- ═════════ 17 -->
+  <section class="chap" id="mco">
+    <header><span class="num">17</span><h2>MCO : la vie après la mise en production</h2></header>
+    <p class="enbref">Le maintien en conditions opérationnelles : qui assure le support, où sont les outils du run (ticketing, statistiques, supervision), et ce qui attend dans le backlog du prochain lot.</p>
+    <p>L'onglet <b>🔧 MCO</b> apparaît aux étapes Déploiement, Accompagnement et Clôture (ou avec « Toutes les pages »). Il est facultatif : vous pouvez le masquer dans la fiche d'identité.</p>
+    <figure class="ecran">
+      <img src="images/75-mco.png" alt="MCO : outils du run, support et backlog du prochain lot" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Les repères : date de mise en production, fin de l'hypercare et contrats ou licences suivis (voir <a href="#renouvellements">renouvellements</a>).</span></li>
+        <li><span class="pastille">2</span><span>Les <b>outils du run</b> : ticketing, <b>statistiques d'utilisation</b>, supervision, documentation d'exploitation, et le backlog s'il vit dans un autre outil (Jira, ClickUp…).</span></li>
+        <li><span class="pastille">3</span><span><b>Ouvrir ↗</b> : le lien s'ouvre dans un nouvel onglet. Le lien du ticketing est aussi proposé dans les ressources de la <a href="#formation">formation</a>.</span></li>
+        <li><span class="pastille">4</span><span>L'<b>organisation du support</b> : niveau 1, niveau 2 ou TMA, éditeur, horaires et délais, procédure d'escalade.</span></li>
+        <li><span class="pastille">5</span><span>Le <b>backlog du prochain lot</b> : son nom (« Version 1.1 ») et sa date prévue.</span></li>
+        <li><span class="pastille">6</span><span>Les chiffres clés : éléments retenus pour le lot, charge estimée (en jours), à étudier, correctifs en attente.</span></li>
+        <li><span class="pastille">7</span><span>Chaque élément : type (✨ évolution, 🐞 correctif, 💡 amélioration, 🧹 dette technique), source, priorité, estimation et statut, modifiables directement.</span></li>
+      </ul></figcaption>
+    </figure>
+    <ul>
+      <li><b>＋ Élément</b> : une demande d'évolution des utilisateurs, une amélioration notée au retex, un correctif.</li>
+      <li><b>📥 Importer le backlog (Jira, ClickUp)</b> : un export CSV ou Excel. Cochez les types à reprendre (Story, Task…) ; le type, la priorité, le statut et les points d'estimation sont repris, et un nouvel import met à jour les éléments déjà présents (même clé). Voir <a href="#import-qualite">l'import</a>.</li>
+      <li>Les anomalies reportées depuis l'onglet <a href="#qualite">Tests & anomalies</a> arrivent ici comme correctifs. Le bouton <b>＋ N anomalies reportées</b> rattrape celles qui n'y sont pas encore.</li>
+      <li>Cliquez sur un élément pour préciser sa <b>source</b> (utilisateurs, support, anomalie, retex, métier…), le <b>demandeur</b> et des notes, ou le supprimer. Statuts : 💭 À étudier, 👍 Retenu, 📅 Planifié dans le lot, ✅ Livré, 🚫 Abandonné. Les chiffres « retenus pour le lot » et « charge estimée » comptent les éléments Retenus et Planifiés ; les Livrés et Abandonnés sont grisés en bas de liste.</li>
+      <li>Une anomalie reportée arrive comme 🐞 correctif, au statut Retenu, en priorité Haute si elle était majeure.</li>
+      <li>Le lien <b>Renouvellements →</b> du bandeau ouvre la liste des contrats dans l'onglet Budget. <b>⛶ Mode capture</b> donne une page propre pour votre support.</li>
+      <li><b>📊 CSV</b> pour partager le backlog. Une tuile <b>🔧 MCO</b> (liens et lot à venir) existe pour la vue d'ensemble.</li>
+      <li><b>Bilan de santé</b> : à 15 jours de la mise en production, alerte s'il manque le support ou l'outil de ticketing. Le coach coche « Transférer la solution à l'exploitation » dès que le support et le ticketing sont renseignés.</li>
+    </ul>
+    <div class="astuce">Ouvrez les statistiques d'utilisation avant chaque mesure des <a href="#benefices">bénéfices</a> : c'est la preuve de l'adoption.</div>
+  </section>
+
+  <!-- ═════════ 18 -->
   <section class="chap" id="retex">
-    <header><span class="num">14</span><h2>Retex / rétrospective</h2></header>
+    <header><span class="num">18</span><h2>Retex / rétrospective</h2></header>
     <p class="enbref">Ce qui a bien marché, ce qui est à améliorer : par sprint ou pour tout le projet.</p>
     <figure class="ecran">
       <img src="images/32-retex.png" alt="Atelier retex en deux colonnes" loading="lazy">
@@ -816,22 +1389,64 @@
       </ul></figcaption>
     </figure>
     <p>Cliquez sur une carte pour ajouter la <b>cause</b>, la <b>recommandation</b> pour les prochains projets ou des captures, ou pour en faire une <b>action</b>. Le sous-onglet <b>📚 Bibliothèque tous projets</b> rassemble les enseignements partagés de tous vos projets : idéal avant de lancer un nouveau projet.</p>
+    <ul>
+      <li>Le filtre 🏃 Sprint n'apparaît que si le projet a des sprints ; « Hors sprint » montre les enseignements non rattachés. Les pastilles de <b>catégorie</b> (Planning, Budget…) filtrent la page.</li>
+      <li>Dans la fiche d'un enseignement : la <b>phase / le moment</b>, et la case <b>Partager dans la bibliothèque tous projets</b> (cochée par défaut) : décochez-la pour le garder dans ce seul projet.</li>
+      <li>Dans la <b>bibliothèque</b>, cherchez par mot-clé (🔎) ou filtrez par catégorie ; les cartes y sont en lecture seule.</li>
+      <li>Le <b>compte rendu</b> se termine par toutes les recommandations, numérotées. <b>📊 CSV</b> exporte tous les enseignements ; <b>⛶ Capture</b> pour votre support.</li>
+    </ul>
+    <div class="astuce">Les enseignements <b>« à améliorer »</b> partagés sont aussi proposés comme <b>risques</b> dans le catalogue des autres projets (voir <a href="#risques">Risques</a>). Une recommandation bien écrite devient directement une action.</div>
   </section>
 
-  <!-- ═════════ 15 -->
+  <!-- ═════════ 19 -->
   <section class="chap" id="aujourdhui">
-    <header><span class="num">15</span><h2>À faire aujourd'hui</h2></header>
-    <p class="enbref">Votre liste du matin, tous projets confondus. Le bouton est en haut de l'écran, avec un badge rouge.</p>
+    <header><span class="num">19</span><h2>À faire aujourd'hui</h2></header>
+    <p class="enbref">Votre liste du matin, tous projets confondus : l'urgent, et la prochaine étape pour faire avancer chaque projet. Le bouton est en haut de l'écran, avec un badge rouge.</p>
+    <div class="retenir"><b>Portefeuille ou projet ?</b> Depuis le portefeuille, la liste couvre tous vos projets. Quand un projet est ouvert, elle ne montre <b>que ce projet</b>, et le badge rouge ne compte que lui. Le lien « voir tous mes projets », en haut de la fenêtre, rouvre la liste complète ; « seulement ce projet » y revient.</div>
+    <h3>Le bouton 🧭 Coach</h3>
+    <p>À côté de « À faire aujourd'hui », le bouton <b>🧭 Coach</b> est toujours visible :</p>
+    <ul>
+      <li><b>dans un projet</b>, il ouvre le <a href="#coach">coach</a> de ce projet ;</li>
+      <li><b>depuis le portefeuille</b>, il ouvre une fenêtre avec la <b>prochaine chose à faire sur chaque projet</b> : cochez quand c'est fait, « ⏭ Pas maintenant » pour la masquer jusqu'à demain, ou <b>Ouvrir le coach →</b> pour aller dans le projet.</li>
+    </ul>
+    <figure class="ecran">
+      <img src="images/76-coach-portefeuille.png" alt="Fenêtre Coach ouverte depuis le portefeuille" loading="lazy">
+      <figcaption><ul class="legende">
+        <li><span class="pastille">1</span><span>Un bloc par projet, avec l'étape en cours.</span></li>
+        <li><span class="pastille">2</span><span>Cochez quand c'est fait : le pas suivant prend sa place.</span></li>
+        <li><span class="pastille">3</span><span><b>⏭ Pas maintenant</b> : masqué jusqu'à demain.</span></li>
+        <li><span class="pastille">4</span><span><b>Ouvrir le coach →</b> : ouvre le projet sur la page du coach.</span></li>
+      </ul></figcaption>
+    </figure>
     <figure class="ecran etroit">
       <img src="images/33-aujourdhui.png" alt="Fenêtre À faire aujourd'hui" loading="lazy">
       <figcaption><ul class="legende"><li><span class="pastille">1</span><span>Les éléments sont <b>regroupés par projet</b>, avec leur nombre.</span></li><li><span class="pastille">2</span><span>Cochez la case pour <b>clore une action</b> directement.</span></li><li><span class="pastille">3</span><span>Cliquez sur une ligne pour <b>l'ouvrir</b> dans son projet.</span></li></ul></figcaption>
     </figure>
-    <p>On y trouve : les actions <b>en retard</b> ou à faire aujourd'hui, les réunions et jalons du jour, les <b>comptes rendus à rédiger ou à finaliser</b> (réunions des 60 derniers jours pas encore marquées « Réalisée »), les <b>revues de risques</b> arrivées à échéance, les copils à <b>statuer</b>, le rappel du <b>flash report</b> le vendredi et les <b>livrables</b> en retard.</p>
+    <p>On y trouve : les alertes 🔴 du <a href="#ensemble">bilan de santé</a>, les actions <b>en retard</b> ou à faire aujourd'hui, les réunions et jalons du jour, les <b>comptes rendus à rédiger ou à finaliser</b> (réunions des 60 derniers jours pas encore marquées « Réalisée »), les <b>revues de risques</b> arrivées à échéance, les copils à <b>statuer</b>, le rappel du <b>flash report</b> le vendredi, les <b>livrables</b> en retard, les <b>contrats ou licences à renouveler</b> dans le mois, les <b>étapes du plan de mise en production</b> du jour, les <b>sessions de formation</b> du jour et les présences à saisir.</p>
+    <p>Sous <b>🔥 Urgent</b>, uniquement ce qui est dû aujourd'hui ou en retard. Ce qui se prépare à l'avance est rangé à part, sous <b>🗓️ À anticiper</b>, et ne compte pas dans le badge : un <a href="#renouvellements">renouvellement</a> dont l'échéance approche (rappel un mois avant), un Go / No-Go à préparer dans les 10 jours. Un renouvellement échu repasse en Urgent ; le jour de la mise en production, le Go / No-Go aussi. Il disparaît dès que le verdict est saisi.</p>
+    <ul>
+      <li>On y trouve aussi les <b>🎯 mesures de bénéfices</b> à saisir (M+1, M+3, M+6) et le rappel du <b>flash report</b> le vendredi, si l'option « Rappel le vendredi » est cochée.</li>
+      <li>Pour les cérémonies agiles, seul un compte rendu commencé est rappelé.</li>
+      <li>Un copil du jour ouvre directement ses diapos ; une fin d'étape ouvre le panneau de l'étape.</li>
+    </ul>
+
+    <h3 id="pour-avancer">🧭 Pour avancer : la prochaine étape conseillée</h3>
+    <p>En plus de l'urgent, la fenêtre vous dit <b>quoi faire ensuite pour faire avancer chaque projet</b>. C'est le <a href="#ensemble">coach</a> de l'étape en cours, ramené à une seule chose à la fois. Un projet sans urgence apparaît quand même s'il a une prochaine étape à vous proposer.</p>
+    <figure class="ecran">
+      <img src="images/68-aujourdhui-coach.png" alt="À faire aujourd'hui : partie Pour avancer" loading="lazy">
+      <figcaption><ul class="legende"><li><span class="pastille">1</span><span><b>Pour avancer</b> : en tête de chaque projet, avec l'étape en cours.</span></li><li><span class="pastille">2</span><span>👉 La <b>prochaine chose à faire</b>, d'après le coach. Cochez la case quand c'est fait : le pas est coché dans le coach et le suivant prend sa place.</span></li><li><span class="pastille">3</span><span><b>Ouvrir →</b> vous emmène à la bonne page ; <b>🧩 Template</b> ouvre le modèle de document utile.</span></li><li><span class="pastille">4</span><span><b>⏭ Pas maintenant</b> : masqué jusqu'à demain (le pas suivant s'affiche à la place).</span></li><li><span class="pastille">5</span><span><b>🔥 Urgent</b> : la liste habituelle, en dessous.</span></li><li><span class="pastille">6</span><span>Un projet <b>sans urgence</b> apparaît pour sa prochaine étape.</span></li></ul></figcaption>
+    </figure>
+    <p>Deux rappels s'ajoutent en suivi par étapes (timeline) :</p>
+    <ul>
+      <li>🏁 <b>Fin d'étape proche</b> : 5 jours avant la date de fin d'une étape, s'il manque des critères de sortie, la fenêtre les liste. Le rappel reste affiché, avec le retard, si la date est dépassée.</li>
+      <li>➡️ <b>Tous les critères sont remplis</b> : un bouton <b>Passer à l'étape suivante</b> (ou <b>Clore le projet</b> pour la dernière étape).</li>
+    </ul>
+    <div class="astuce">Le coaching ne compte pas dans le badge rouge du bouton 📌 : le badge reste réservé à l'urgent. Les prochaines choses à faire s'affichent aussi dans la tuile <a href="#tuile-coach">🧭 Coach</a> de la vue d'ensemble.</div>
   </section>
 
-  <!-- ═════════ 16 -->
+  <!-- ═════════ 20 -->
   <section class="chap" id="reglages">
-    <header><span class="num">16</span><h2>Réglages & partage</h2></header>
+    <header><span class="num">20</span><h2>Réglages & partage</h2></header>
     <p class="enbref">Le bouton ⚙️ en haut à droite : ce qui concerne tous vos projets.</p>
     <figure class="ecran">
       <img src="images/34-reglages.png" alt="Écran Réglages" loading="lazy">
@@ -839,24 +1454,28 @@
     </figure>
     <div class="deux">
       <div class="carte-mini"><h4>🎨 Apparence</h4><p>Trois thèmes : <b>Intermédiaire</b> (par défaut, avec des cartes et boutons qui bougent au survol), <b>Sobre</b> (bleu foncé, angles à peine arrondis, sans emojis, très strict) et <b>Fun</b> (couleurs, animations, confettis quand vous terminez une tâche). Le choix est mémorisé.</p></div>
-      <div class="carte-mini"><h4>📁 Mes données</h4><p>Le dossier utilisé, la dernière sauvegarde. Changer de dossier, faire une copie de sauvegarde. « 🖥️ Utiliser le dossier de l'appli » : les mêmes données que dans Safari.</p></div>
+      <div class="carte-mini"><h4>📁 Mes données</h4><p>Le dossier utilisé, la dernière sauvegarde. « 🖥️ Utiliser le dossier de l'appli » : les mêmes données que dans Safari. <b>Gérer</b> ouvre « 💾 Où sont mes données ? » : changer de dossier, 📥 ajouter un projet, ⬇️ copie de tous les projets, ⬆️ importer une copie.</p></div>
       <div class="carte-mini"><h4>👥 Annuaire</h4><p>Les personnes communes à tous vos projets : nom, fonction, entité, e-mail, disponibilité (jours par mois). Sous-onglets « Liste des personnes » et « Charge tous projets ».</p></div>
-      <div class="carte-mini"><h4>🎌 Jours fériés & fermetures</h4><p>Les fériés français sont automatiques. Options Alsace-Moselle et lundi de Pentecôte travaillé. Ajoutez les fermetures de l'entreprise : les plannings les évitent.</p></div>
-      <div class="carte-mini"><h4>📘 Documentation</h4><p>Le <b>manuel utilisateur</b> (aussi avec le bouton ❓ en haut) et la <b>documentation technique</b>, pour installer l'appli ou la présenter au service informatique.</p></div>
+      <div class="carte-mini"><h4>🎌 Jours fériés & fermetures</h4><p>Les fériés français sont automatiques (lien « Voir les jours fériés »). Options Alsace-Moselle et lundi de Pentecôte travaillé. Ajoutez les fermetures de l'entreprise : chaque changement recalcule les plannings de tous vos projets, sauf les dates 🔒.</p></div>
+      <div class="carte-mini"><h4>📘 Documentation</h4><p>Le <b>manuel utilisateur</b> (aussi avec le menu ❓ en haut) et la <b>documentation technique</b>, pour installer l'appli ou la présenter au service informatique.</p></div>
       <div class="carte-mini"><h4>🗂️ Mes projets</h4><p><b>Fichier du projet</b> : télécharge le projet pour l'envoyer à un collègue. <b>Supprimer</b> : le projet part dans le dossier <code>corbeille/</code>.</p></div>
+      <div class="carte-mini"><h4>✨ Quoi de neuf</h4><p>L'historique de toutes les versions, et le bouton <b>🧭 Lancer la visite guidée</b>.</p></div>
     </div>
+    <p>Si des réunions verrouillées 🔒 tombent un jour férié ou fermé, une alerte en haut de la page les liste : cliquez pour les déplacer.</p>
+    <div class="attention"><b>⬆️ Importer une copie remplace tous vos projets</b> par ceux de la sauvegarde (une confirmation est demandée). Pour ajouter un seul projet reçu, utilisez plutôt <b>📥 Ajouter un projet</b>.</div>
     <h3>Partager un projet avec un collègue</h3>
     <ol class="etapes">
       <li>⚙️ Réglages › Mes projets › <b>Fichier du projet</b> : un fichier <code>.json</code> est téléchargé.</li>
       <li>Envoyez-le (mail, Teams…).</li>
-      <li>Votre collègue l'ouvre avec <b>Ajouter un projet</b> sur la page Portefeuille.</li>
+      <li>Votre collègue l'ouvre avec <b>Ajouter un projet</b> sur la page Portefeuille (plusieurs fichiers à la fois si besoin).</li>
     </ol>
+    <p>S'il a déjà ce projet, l'appli lui propose de le remplacer ou de l'ajouter comme copie. Les interlocuteurs du fichier rejoignent son annuaire.</p>
     <div class="attention">Les captures d'écran et les fichiers joints restent dans votre dossier <code>documents/</code> : ils ne partent pas avec le fichier du projet.</div>
   </section>
 
-  <!-- ═════════ 17 -->
+  <!-- ═════════ 21 -->
   <section class="chap" id="astuces">
-    <header><span class="num">17</span><h2>Astuces & dépannage</h2></header>
+    <header><span class="num">21</span><h2>Astuces & dépannage</h2></header>
 
     <h3>Ajouter une capture d'écran dans un texte</h3>
     <p>Partout où vous écrivez (comptes rendus, décisions, actions, risques, livrables, retex, notes…) :</p>
@@ -878,8 +1497,16 @@
     <p>⚙️ Réglages › <b>Apparence</b> : <b>Intermédiaire</b> (par défaut), <b>Sobre</b> (bleu foncé, très strict, sans emojis) ou <b>Fun</b> (coloré, animé, confettis quand une tâche est terminée). Le choix est mémorisé dans votre dossier de données.</p>
 
     <h3>Faire une belle capture pour un support</h3>
-    <p>Sur les écrans qui ont le bouton <span class="bouton">⛶ Mode capture</span> (fiche d'identité, frise copil, RACI, flash report, backlog, retex, synthèse risques, Go / No-Go, diapos, rapport de portefeuille), cliquez dessus : les barres et les boutons disparaissent. Faites votre capture, puis <kbd>Échap</kbd> pour revenir. Le bouton <span class="bouton">✕ Quitter le mode capture</span>, en haut à droite, se réduit après quelques secondes en une petite pastille <b>✕</b>, discrète mais toujours cliquable.</p>
+    <p>Sur les écrans qui ont le bouton <span class="bouton">⛶ Mode capture</span> (fiche d'identité, frise copil, RACI, flash report, bilan de santé, tendances, journal de bord, backlog, retex, synthèse risques, Go / No-Go, plan de mise en production, conduite du changement, formation, MCO, diapos, frise et rapport de portefeuille), cliquez dessus : les barres et les boutons disparaissent. Faites votre capture, puis <kbd>Échap</kbd> pour revenir. Le bouton <span class="bouton">✕ Quitter le mode capture</span>, en haut à droite, se réduit après quelques secondes en une petite pastille <b>✕</b>, discrète mais toujours cliquable.</p>
 
+    <h3>Raccourcis clavier</h3>
+    <ul>
+      <li><kbd>Échap</kbd> ferme une fenêtre (un clic à côté aussi) et quitte le mode capture.</li>
+      <li><kbd>Entrée</kbd> valide un champ d'ajout rapide (nouvelle action, décision, point de compte rendu…).</li>
+      <li>En diapos : <kbd>←</kbd> <kbd>→</kbd>, <kbd>Espace</kbd> ou <kbd>Page suivante</kbd> / <kbd>Page précédente</kbd>.</li>
+      <li>Au clavier, <kbd>Entrée</kbd> ou <kbd>Espace</kbd> ouvre la carte ou le chiffre clé sélectionné.</li>
+    </ul>
+    <p>Il n'y a pas de recherche globale : les pages qui en ont besoin ont leur propre recherche (catalogue des risques, annuaire, journal de bord, bibliothèque retex).</p>
     <h3>En cas de souci</h3>
     <table class="simple">
       <tr><th>Ce que vous voyez</th><th>Que faire</th></tr>
@@ -889,6 +1516,7 @@
       <tr><td>L'appli ne retrouve plus le dossier (dossier renommé ou déplacé)</td><td>Cliquez sur <b>Choisir un dossier</b> et sélectionnez-le à son nouvel emplacement. Vos projets sont intacts.</td></tr>
       <tr><td>Safari ou Firefox : « Le petit serveur de Cockpit Projet ne répond pas »</td><td>Lancez l'appli avec <b>Lancer Cockpit Projet</b>, puis rechargez la page.</td></tr>
       <tr><td>Une nouveauté annoncée n'apparaît pas</td><td>Cliquez sur <b>🔄 Recharger</b> dans le bandeau bleu, ou rechargez la page (<kbd>⌘ Cmd</kbd> + <kbd>R</kbd> sur Mac, <kbd>F5</kbd> sous Windows).</td></tr>
+      <tr><td>« ⚠️ Erreur fichier » en haut de l'écran, ou bandeau « Le dernier enregistrement dans ton dossier a échoué »</td><td>Cliquez sur <b>Voir mes données</b> (ou sur l'indicateur), puis reconnectez ou choisissez à nouveau votre dossier.</td></tr>
       <tr><td>Un projet a été supprimé par erreur</td><td>Il est dans le sous-dossier <code>corbeille/</code> de votre dossier de données : ouvrez-le avec <b>Ajouter un projet</b>.</td></tr>
     </table>
   </section>

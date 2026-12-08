@@ -11,7 +11,7 @@
   let partialTranslations = [];
   const acceptedSameInEnglish = new Set([
     "language.english", "module.budget", "planning.sprints", "planning.method.agile",
-    "deliverables.templates", "common.contact", "category.adoptionShort", "auto.1430a8ffd6a5",
+    "deliverables.templates", "common.contact", "category.adoptionShort", "settings.data.summary", "auto.1430a8ffd6a5",
     "auto.9a85590b2982"
   ]);
 
@@ -124,7 +124,7 @@
       }
     }
     reversePatterns.sort((a, b) => b.regex.source.length - a.regex.source.length);
-    const partialPrefixes = ["common.", "dashboard.", "planning.", "settings.", "stage.", "status.", "theme."];
+    const partialPrefixes = ["common.", "module.", "dashboard.", "planning.", "settings.", "stage.", "status.", "theme."];
     partialTranslations = [];
     for (const [source, key] of Object.entries(reverseText)) {
       if (catalogues.en[key] === undefined || !partialPrefixes.some(prefix => key.startsWith(prefix))) continue;

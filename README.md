@@ -8,7 +8,7 @@ Après activation de GitHub Pages, la vitrine sera disponible à l'adresse :
 
 <https://opheliecaquelin.github.io/cockpit-projet/>
 
-Elle charge automatiquement les deux projets de démonstration et permet de naviguer dans les vues en lecture seule. Les contrôles de modification sont désactivés et aucune donnée n'est enregistrée. Les fichiers d'exemple sont publiés avec les sources.
+Elle charge automatiquement les trois projets de démonstration et permet de naviguer dans les vues en lecture seule. Les contrôles de modification sont désactivés et aucune donnée n'est enregistrée. Les fichiers d'exemple sont publiés avec les sources.
 
 Cette vitrine ne remplace pas l'application locale : elle ne partage aucune donnée entre visiteurs et n'est pas un service de stockage en ligne.
 
@@ -31,7 +31,8 @@ Puis ouvrir <http://localhost:8765>. Les lanceurs macOS et Windows sont égaleme
 ## Contenu
 
 - `index.html`, `app.js`, `style.css`, `data.js` : application web.
-- `DEMO - Portail RH en ligne.json` et `SIGN - Signature électronique des contrats.json` : exemples de démonstration décrits comme fictifs dans la documentation technique.
+- `DEMO - Portail RH en ligne.json`, `SIGN - Signature électronique des contrats.json` et `NDF - Notes de frais dématérialisées.json` : trois projets de démonstration décrits comme fictifs dans la documentation technique.
+- `locales/` : libellés français et anglais et mécanisme de changement de langue.
 - `manuel/` : manuel utilisateur et ressources associées.
 - `DOCUMENTATION_TECHNIQUE.md` : architecture, installation et stockage des données.
 

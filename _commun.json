@@ -2,7 +2,7 @@
   "app": "cockpit-projet",
   "type": "commun",
   "version": 3,
-  "actif": "sig-demo2",
+  "actif": "nda8r6h17dyn",
   "annuaire": [
     {
       "id": "demo0001",
@@ -138,6 +138,24 @@
       "email": "paul.renard@exemple.fr",
       "tel": "",
       "capacite": ""
+    },
+    {
+      "id": "ndfp0001",
+      "nom": "Sarah Cohen",
+      "fonction": "Comptable fournisseurs",
+      "entite": "Finance",
+      "email": "sarah.cohen@exemple.fr",
+      "tel": "",
+      "capacite": ""
+    },
+    {
+      "id": "ndfp0002",
+      "nom": "Lucas Bernard",
+      "fonction": "Consultant éditeur",
+      "entite": "Kalifrais (éditeur)",
+      "email": "lucas.bernard@kalifrais.exemple",
+      "tel": "",
+      "capacite": ""
     }
   ],
   "calendrier": {
@@ -150,23 +168,22 @@
     "n": 3,
     "cols": [
       [
-        "etape",
-        "flash",
-        "meteo",
-        "budget",
-        "backlog"
+        "aujourdhui",
+        "etape"
       ],
       [
-        "aujourdhui",
-        "jalons",
+        "coach",
         "echeances"
       ],
       [
-        "risques",
-        "toprisques",
-        "problemes"
+        "interlocuteurs",
+        "sante",
+        "budget"
       ]
-    ]
+    ],
+    "sante": true,
+    "epure": true,
+    "coach": true
   },
   "modeles": []
 }

@@ -1,0 +1,2364 @@
+{
+  "app": "cockpit-projet",
+  "type": "projet",
+  "version": 3,
+  "projet": {
+    "id": "nda8r6h17dyn",
+    "creeLe": "2026-08-31",
+    "risques": [
+      {
+        "id": "ndfujzde8gxd",
+        "refId": "ref-75",
+        "cat": "adoption",
+        "titre": "Résistance au changement",
+        "description": "Les utilisateurs rejettent ou contournent le nouvel outil.",
+        "impact": "Faible adoption, échec du projet malgré une bonne livraison.",
+        "p": 1,
+        "g": 3,
+        "critForce": null,
+        "statut": "leve",
+        "responsable": "Camille Lefèvre",
+        "revue": "",
+        "notes": "92 % des notes de novembre saisies dans l'application : risque levé au point sponsor du 1er décembre.",
+        "actions": [
+          {
+            "id": "ndf6ncf10epf",
+            "texte": "Former 15 managers relais avant la mise en production",
+            "responsable": "Camille Lefèvre",
+            "echeance": "2026-11-18",
+            "fait": true,
+            "faitLe": "2026-11-18",
+            "creeLe": "2026-09-04"
+          },
+          {
+            "id": "ndf91dhodzdo",
+            "texte": "Arrêter les formulaires papier au 1er janvier (annonce de la DAF)",
+            "responsable": "Hélène Garnier",
+            "echeance": "2026-11-27",
+            "fait": true,
+            "faitLe": "2026-11-27",
+            "creeLe": "2026-09-04"
+          }
+        ],
+        "initial": {
+          "p": 3,
+          "g": 3,
+          "c": 9
+        },
+        "creeLe": "2026-09-04",
+        "historique": [
+          {
+            "date": "2026-09-04",
+            "p": 3,
+            "g": 3
+          },
+          {
+            "date": "2026-11-03",
+            "p": 2,
+            "g": 3
+          },
+          {
+            "date": "2026-12-01",
+            "p": 1,
+            "g": 3
+          }
+        ]
+      },
+      {
+        "id": "ndfc9is0j8ht",
+        "refId": "ref-90",
+        "cat": "budget",
+        "titre": "Coûts récurrents des licences sous-estimés",
+        "description": "Le coût annuel (licences, abonnement, maintenance, hébergement) n'est pas intégré au coût complet du projet.",
+        "impact": "Budget de fonctionnement dépassé dès la deuxième année.",
+        "p": 2,
+        "g": 2,
+        "critForce": null,
+        "statut": "accepte",
+        "responsable": "Laura Fontaine",
+        "revue": "",
+        "notes": "Abonnement de 11 k€ par an inscrit au budget 2027 de la DAF. Hausse annuelle plafonnée à 3 % dans le contrat.",
+        "actions": [
+          {
+            "id": "ndf9lgmxg9ed",
+            "texte": "Faire inscrire l'abonnement au budget de fonctionnement 2027",
+            "responsable": "Hélène Garnier",
+            "echeance": "2026-10-30",
+            "fait": true,
+            "faitLe": "2026-10-30",
+            "creeLe": "2026-09-15"
+          }
+        ],
+        "initial": {
+          "p": 3,
+          "g": 2,
+          "c": 6
+        },
+        "creeLe": "2026-09-15",
+        "historique": [
+          {
+            "date": "2026-09-15",
+            "p": 3,
+            "g": 2
+          },
+          {
+            "date": "2026-10-06",
+            "p": 2,
+            "g": 2
+          }
+        ]
+      },
+      {
+        "id": "ndfn581u33xt",
+        "refId": "ref-87",
+        "cat": "fournis",
+        "titre": "Réversibilité non prévue",
+        "description": "Rien n'est prévu pour récupérer les données et changer de solution en fin de contrat.",
+        "impact": "Captivité, coûts de sortie élevés, perte de données.",
+        "p": 1,
+        "g": 3,
+        "critForce": null,
+        "statut": "leve",
+        "responsable": "Antoine Mercier",
+        "revue": "",
+        "notes": "",
+        "actions": [
+          {
+            "id": "ndfplpft75v2",
+            "texte": "Ajouter une clause de réversibilité au contrat (export CSV complet sous 30 jours)",
+            "responsable": "Antoine Mercier",
+            "echeance": "2026-10-02",
+            "fait": true,
+            "faitLe": "2026-10-02",
+            "creeLe": "2026-09-15"
+          }
+        ],
+        "initial": {
+          "p": 2,
+          "g": 3,
+          "c": 6
+        },
+        "creeLe": "2026-09-15",
+        "historique": [
+          {
+            "date": "2026-09-15",
+            "p": 2,
+            "g": 3
+          },
+          {
+            "date": "2026-10-06",
+            "p": 1,
+            "g": 3
+          }
+        ]
+      },
+      {
+        "id": "ndfseh60kvj5",
+        "refId": "ref-8",
+        "cat": "archi",
+        "titre": "Complexité d'intégration sous-estimée",
+        "description": "L'export vers le logiciel de comptabilité est plus complexe que prévu.",
+        "impact": "Saisies manuelles en comptabilité, retard de la mise en production.",
+        "p": 2,
+        "g": 2,
+        "critForce": null,
+        "statut": "survenu",
+        "responsable": "Lucas Bernard",
+        "revue": "",
+        "notes": "Format d'export repris par l'éditeur : 3 jours de décalage de la mise en production.",
+        "actions": [
+          {
+            "id": "ndf0ce9uvw53",
+            "texte": "Adapter le format d'export aux plans de comptes analytiques",
+            "responsable": "Lucas Bernard",
+            "echeance": "2026-11-13",
+            "fait": true,
+            "faitLe": "2026-11-13",
+            "creeLe": "2026-10-09"
+          }
+        ],
+        "initial": {
+          "p": 2,
+          "g": 2,
+          "c": 4
+        },
+        "creeLe": "2026-10-09",
+        "historique": [
+          {
+            "date": "2026-10-09",
+            "p": 2,
+            "g": 2
+          },
+          {
+            "date": "2026-11-10",
+            "p": 2,
+            "g": 2
+          }
+        ],
+        "avereLe": "2026-11-10",
+        "resoluLe": "2026-11-17"
+      },
+      {
+        "id": "8qusnwanlsia",
+        "refId": "ref-93",
+        "cat": "humain",
+        "titre": "Arrivée d'un nouveau membre dans l'équipe",
+        "description": "Une personne rejoint le projet en cours de route (remplacement, renfort, nouveau prestataire) sans connaître le contexte ni les outils.",
+        "impact": "Montée en compétence lente, erreurs, charge supplémentaire pour l'équipe, retard sur ses tâches.",
+        "p": 1,
+        "g": 1,
+        "critForce": null,
+        "statut": "identifie",
+        "responsable": "",
+        "revue": "",
+        "notes": "",
+        "actions": [],
+        "initial": {
+          "p": 2,
+          "g": 2,
+          "c": 4
+        },
+        "creeLe": "2026-12-07",
+        "historique": [
+          {
+            "date": "2026-12-07",
+            "p": 1,
+            "g": 1
+          }
+        ]
+      }
+    ],
+    "etapes": {
+      "mode": "timeline",
+      "actives": [
+        "cadrage",
+        "contrat",
+        "realisation",
+        "recettemep",
+        "cloture"
+      ],
+      "dates": {
+        "cadrage": {
+          "debut": "2026-08-31",
+          "fin": "2026-09-11"
+        },
+        "contrat": {
+          "debut": "2026-09-14",
+          "fin": "2026-10-06"
+        },
+        "realisation": {
+          "debut": "2026-10-07",
+          "fin": "2026-11-06"
+        },
+        "recettemep": {
+          "debut": "2026-11-09",
+          "fin": "2026-12-04"
+        },
+        "cloture": {
+          "debut": "2026-12-07",
+          "fin": "2026-12-18"
+        }
+      },
+      "courante": "cloture",
+      "terminees": {
+        "cadrage": "2026-09-11",
+        "contrat": "2026-10-06",
+        "realisation": "2026-11-06",
+        "recettemep": "2026-12-04"
+      }
+    },
+    "nom": "Notes de frais dématérialisées",
+    "code": "NDF",
+    "description": "🧪 PROJET DE DÉMONSTRATION (données fictives). Mise en place d'une application SaaS du marché pour saisir les notes de frais sur mobile (photo du justificatif), les faire valider par le manager et les transmettre à la comptabilité.",
+    "enjeu": "Supprimer les notes de frais papier et rembourser les salariés en moins de 10 jours.",
+    "emoji": "🧾",
+    "couleur": "#4fa89a",
+    "dateDebut": "2026-08-31",
+    "dateFin": "2026-12-18",
+    "finFerme": false,
+    "budget": {
+      "montant": "45",
+      "unite": "keur",
+      "lignes": [
+        {
+          "id": "ndfq7xkwo886",
+          "categorie": "licences",
+          "poste": "Abonnement Kalifrais (1re année)",
+          "prevu": "11",
+          "engage": "11",
+          "consomme": "11",
+          "raf": "0"
+        },
+        {
+          "id": "ndfvompzom75",
+          "categorie": "integrateur",
+          "poste": "Paramétrage et reprise par l'éditeur",
+          "prevu": "14",
+          "engage": "15.5",
+          "consomme": "15.5",
+          "raf": "0"
+        },
+        {
+          "id": "ndfwbbr4qmw2",
+          "categorie": "interne",
+          "poste": "Équipe projet (DSI, Finance)",
+          "prevu": "16",
+          "engage": "16",
+          "consomme": "15",
+          "raf": "1"
+        },
+        {
+          "id": "ndfwxfogo4mv",
+          "categorie": "autre",
+          "poste": "Formation des managers relais",
+          "prevu": "4",
+          "engage": "3",
+          "consomme": "3",
+          "raf": "0"
+        },
+        {
+          "id": "ndfn4a4wfhym",
+          "categorie": "run",
+          "poste": "Abonnement annuel à partir de 2027",
+          "prevu": "",
+          "engage": "",
+          "consomme": "",
+          "raf": "",
+          "notes": "11 k€ par an, budget de fonctionnement de la DAF"
+        }
+      ],
+      "points": [
+        {
+          "id": "ndf4l1vfz3zf",
+          "date": "2026-09-30",
+          "prevu": 45,
+          "engage": 12,
+          "consomme": 3,
+          "atterrissage": 45,
+          "commentaire": ""
+        },
+        {
+          "id": "ndfkkibj3j4w",
+          "date": "2026-10-30",
+          "prevu": 45,
+          "engage": 41,
+          "consomme": 18,
+          "atterrissage": 45,
+          "commentaire": "Contrat Kalifrais signé"
+        },
+        {
+          "id": "ndfj99ibag7i",
+          "date": "2026-11-30",
+          "prevu": 45,
+          "engage": 45.5,
+          "consomme": 42,
+          "atterrissage": 45.5,
+          "commentaire": "+1,5 k€ : format d'export comptable repris par l'éditeur"
+        }
+      ]
+    },
+    "options": {
+      "budget": true,
+      "charge": false
+    },
+    "profil": {
+      "taille": "petit",
+      "approche": "buy",
+      "presta": false,
+      "methode": "v",
+      "equipe": "petite",
+      "metiers": "un",
+      "aCompleter": false
+    },
+    "objectifs": "Rembourser les notes de frais en moins de 10 jours (25 jours aujourd'hui)\nSupprimer 100 % des justificatifs papier\nValider une note de frais sur mobile en moins de 2 minutes",
+    "perimetreIn": "Saisie mobile avec photo du justificatif, validation par le manager, export comptable, 450 salariés",
+    "perimetreOut": "Cartes affaires, réservation de voyages, intégration au portail RH (version 2)",
+    "notes": "Projet en clôture : bilan à rédiger, budget final à arrêter avec les achats.",
+    "interlocuteurs": [
+      {
+        "id": "ndfi0001",
+        "personneId": "sig0001",
+        "role": "Sponsor",
+        "copil": true
+      },
+      {
+        "id": "ndfi0002",
+        "personneId": "sig0003",
+        "role": "Chef de projet",
+        "copil": true
+      },
+      {
+        "id": "ndfi0003",
+        "personneId": "ndfp0001",
+        "role": "Référent métier",
+        "copil": true
+      },
+      {
+        "id": "ndfi0004",
+        "personneId": "ndfp0002",
+        "role": "Éditeur / intégrateur",
+        "copil": false
+      },
+      {
+        "id": "ndfi0005",
+        "personneId": "sig0007",
+        "role": "Acheteur",
+        "copil": false
+      },
+      {
+        "id": "ndfi0006",
+        "personneId": "sig0005",
+        "role": "Juriste",
+        "copil": false
+      }
+    ],
+    "liens": [],
+    "planning": {
+      "methode": "v",
+      "sprint": {
+        "duree": 2,
+        "jour": 1,
+        "avance": 6
+      },
+      "types": {
+        "lancement": {
+          "actif": true
+        },
+        "cadrage": {
+          "actif": false
+        },
+        "entretien": {
+          "actif": false,
+          "nombre": 3
+        },
+        "avancement": {
+          "actif": true,
+          "tousLes": 2,
+          "jourSemaine": 4
+        },
+        "planning": {
+          "actif": false
+        },
+        "affinage": {
+          "actif": false
+        },
+        "revue": {
+          "actif": false
+        },
+        "retro": {
+          "actif": false
+        },
+        "copil": {
+          "actif": true,
+          "regle": "mensuel",
+          "tousLes": 2,
+          "rang": 1,
+          "jourSemaine": 2,
+          "duree": 30,
+          "libelle": "Point sponsor"
+        },
+        "cloture": {
+          "actif": true
+        }
+      },
+      "phases": [
+        {
+          "id": "ndfbywvl9msm",
+          "nom": "Cadrage",
+          "jours": 12,
+          "sprints": false,
+          "verrou": false,
+          "debut": "2026-08-31",
+          "fin": "2026-09-11",
+          "debutInitial": "2026-08-31",
+          "finInitiale": "2026-09-11"
+        },
+        {
+          "id": "ndfil3jdsgvm",
+          "nom": "Consultation & choix de la solution",
+          "jours": 25,
+          "sprints": false,
+          "verrou": false,
+          "debut": "2026-09-12",
+          "fin": "2026-10-06",
+          "debutInitial": "2026-09-12",
+          "finInitiale": "2026-10-06"
+        },
+        {
+          "id": "ndfgcx4nqiuo",
+          "nom": "Paramétrage",
+          "jours": 32,
+          "sprints": false,
+          "verrou": false,
+          "debut": "2026-10-07",
+          "fin": "2026-11-07",
+          "debutInitial": "2026-10-07",
+          "finInitiale": "2026-11-07"
+        },
+        {
+          "id": "ndf25ga9bw16",
+          "nom": "Recette",
+          "jours": 14,
+          "sprints": false,
+          "verrou": false,
+          "debut": "2026-11-08",
+          "fin": "2026-11-21",
+          "debutInitial": "2026-11-08",
+          "finInitiale": "2026-11-21"
+        },
+        {
+          "id": "ndfmqoy70kid",
+          "nom": "Mise en production & accompagnement",
+          "jours": 15,
+          "sprints": false,
+          "verrou": false,
+          "debut": "2026-11-22",
+          "fin": "2026-12-06",
+          "debutInitial": "2026-11-22",
+          "finInitiale": "2026-12-06"
+        },
+        {
+          "id": "ndfrh7n0ssqp",
+          "nom": "Clôture",
+          "jours": 12,
+          "sprints": false,
+          "verrou": false,
+          "debut": "2026-12-07",
+          "fin": "2026-12-18",
+          "debutInitial": "2026-12-07",
+          "finInitiale": "2026-12-18"
+        }
+      ],
+      "sprints": [],
+      "jalons": [
+        {
+          "id": "ndft8m619x20",
+          "nom": "Fin du cadrage",
+          "ancre": "phase:ndfbywvl9msm",
+          "date": "2026-09-11",
+          "dateInitiale": "2026-09-11",
+          "frise": true,
+          "atteint": true,
+          "verrou": false,
+          "notes": ""
+        },
+        {
+          "id": "ndfgz9bt4x4l",
+          "nom": "Contrat signé",
+          "ancre": "phase:ndfil3jdsgvm",
+          "date": "2026-10-06",
+          "dateInitiale": "2026-10-06",
+          "frise": true,
+          "atteint": true,
+          "verrou": false,
+          "notes": ""
+        },
+        {
+          "id": "ndf3lqq8gq48",
+          "nom": "Paramétrage terminé",
+          "ancre": "phase:ndfgcx4nqiuo",
+          "date": "2026-11-06",
+          "dateInitiale": "2026-11-06",
+          "frise": true,
+          "atteint": true,
+          "verrou": false,
+          "notes": ""
+        },
+        {
+          "id": "ndfiw6j2z7zx",
+          "nom": "Recette validée",
+          "ancre": "phase:ndf25ga9bw16",
+          "date": "2026-11-20",
+          "dateInitiale": "2026-11-20",
+          "frise": true,
+          "atteint": true,
+          "verrou": false,
+          "notes": ""
+        },
+        {
+          "id": "ndfxd513aa3d",
+          "nom": "Mise en production",
+          "ancre": null,
+          "date": "2026-11-23",
+          "dateInitiale": "2026-11-20",
+          "frise": true,
+          "atteint": true,
+          "verrou": true,
+          "notes": "Décalée de 3 jours (week-end de bascule avec l'éditeur)."
+        },
+        {
+          "id": "ndfgpy4auilw",
+          "nom": "Fin de l'accompagnement",
+          "ancre": "phase:ndfmqoy70kid",
+          "date": "2026-12-04",
+          "dateInitiale": "2026-12-04",
+          "frise": true,
+          "atteint": true,
+          "verrou": false,
+          "notes": ""
+        },
+        {
+          "id": "ndfwr31flhsh",
+          "nom": "Clôture du projet",
+          "ancre": "fin",
+          "date": "2026-12-18",
+          "dateInitiale": "2026-12-18",
+          "frise": true,
+          "atteint": false,
+          "verrou": false,
+          "notes": ""
+        }
+      ],
+      "reunions": [
+        {
+          "id": "j9xgwl06kpon",
+          "auto": true,
+          "cle": "lancement:",
+          "type": "lancement",
+          "date": "2026-08-31",
+          "heure": "10:00",
+          "duree": 30,
+          "motif": "",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-08-31",
+          "cr": {
+            "presence": {
+              "ndfi0001": "present",
+              "ndfi0002": "present",
+              "ndfi0003": "present"
+            },
+            "autres": "",
+            "points": [
+              {
+                "id": "ndf7e4qeqpno",
+                "titre": "Contexte et objectifs",
+                "notes": "Remplacer les notes de frais papier : 25 jours de délai de remboursement aujourd'hui, objectif 10 jours."
+              },
+              {
+                "id": "ndf35ye4scme",
+                "titre": "Équipe et planning",
+                "notes": "Petit projet : point sponsor mensuel de 30 min, flash toutes les 2 semaines. Mise en production visée mi-novembre."
+              }
+            ],
+            "creeLe": "2026-08-31",
+            "diffuseLe": "2026-09-02"
+          },
+          "kick": {
+            "check": {},
+            "messages": "",
+            "regles": "Les décisions sont tracées dans le journal des décisions\nToute demande de changement de périmètre passe par une demande formalisée\nLes comptes rendus sont diffusés sous 48 h\nUn point bloquant est remonté au chef de projet dès qu'il apparaît\nLes documents du projet sont rangés dans l'espace partagé",
+            "outils": "",
+            "etapes": "",
+            "questions": "",
+            "diapos": [
+              "titre",
+              "contexte",
+              "equipe",
+              "planning",
+              "etapes"
+            ]
+          }
+        },
+        {
+          "id": "y9tthbddkpon",
+          "auto": true,
+          "cle": "avancement:2026-09-10",
+          "type": "avancement",
+          "date": "2026-09-10",
+          "heure": "11:00",
+          "duree": 45,
+          "motif": "n°1",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-09-10",
+          "cr": {
+            "presence": {
+              "ndfi0002": "present",
+              "ndfi0003": "present",
+              "ndfi0004": "present"
+            },
+            "autres": "",
+            "points": [
+              {
+                "id": "ndfqxezyex1r",
+                "titre": "Avancement",
+                "notes": "Point d'avancement avec la Finance et l'éditeur."
+              }
+            ],
+            "creeLe": "2026-09-10",
+            "diffuseLe": "2026-09-10"
+          }
+        },
+        {
+          "id": "rgez1pnvkpon",
+          "auto": true,
+          "cle": "avancement:2026-09-24",
+          "type": "avancement",
+          "date": "2026-09-24",
+          "heure": "11:00",
+          "duree": 45,
+          "motif": "n°2",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-09-24",
+          "cr": {
+            "presence": {
+              "ndfi0002": "present",
+              "ndfi0003": "present",
+              "ndfi0004": "present"
+            },
+            "autres": "",
+            "points": [
+              {
+                "id": "ndfdrgdsjpr1",
+                "titre": "Avancement",
+                "notes": "Point d'avancement avec la Finance et l'éditeur."
+              }
+            ],
+            "creeLe": "2026-09-24",
+            "diffuseLe": "2026-09-24"
+          }
+        },
+        {
+          "id": "hce1t9s0kpon",
+          "auto": true,
+          "cle": "avancement:2026-10-08",
+          "type": "avancement",
+          "date": "2026-10-08",
+          "heure": "11:00",
+          "duree": 45,
+          "motif": "n°3",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-10-08",
+          "cr": {
+            "presence": {
+              "ndfi0002": "present",
+              "ndfi0003": "present",
+              "ndfi0004": "present"
+            },
+            "autres": "",
+            "points": [
+              {
+                "id": "ndf6umx1bz99",
+                "titre": "Avancement",
+                "notes": "Point d'avancement avec la Finance et l'éditeur."
+              }
+            ],
+            "creeLe": "2026-10-08",
+            "diffuseLe": "2026-10-08"
+          }
+        },
+        {
+          "id": "gocjbik3kpon",
+          "auto": true,
+          "cle": "avancement:2026-10-22",
+          "type": "avancement",
+          "date": "2026-10-22",
+          "heure": "11:00",
+          "duree": 45,
+          "motif": "n°4",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-10-22",
+          "cr": {
+            "presence": {
+              "ndfi0002": "present",
+              "ndfi0003": "present",
+              "ndfi0004": "present"
+            },
+            "autres": "",
+            "points": [
+              {
+                "id": "ndfnfd02is5d",
+                "titre": "Avancement",
+                "notes": "Point d'avancement avec la Finance et l'éditeur."
+              }
+            ],
+            "creeLe": "2026-10-22",
+            "diffuseLe": "2026-10-22"
+          }
+        },
+        {
+          "id": "fyyv93bmkpon",
+          "auto": true,
+          "cle": "avancement:2026-11-05",
+          "type": "avancement",
+          "date": "2026-11-05",
+          "heure": "11:00",
+          "duree": 45,
+          "motif": "n°5",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-11-05",
+          "cr": {
+            "presence": {
+              "ndfi0002": "present",
+              "ndfi0003": "present",
+              "ndfi0004": "present"
+            },
+            "autres": "",
+            "points": [
+              {
+                "id": "ndf9ik40vstq",
+                "titre": "Avancement",
+                "notes": "Point d'avancement avec la Finance et l'éditeur."
+              }
+            ],
+            "creeLe": "2026-11-05",
+            "diffuseLe": "2026-11-05"
+          }
+        },
+        {
+          "id": "qodni75xkpon",
+          "auto": true,
+          "cle": "avancement:2026-11-19",
+          "type": "avancement",
+          "date": "2026-11-19",
+          "heure": "11:00",
+          "duree": 45,
+          "motif": "n°6",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-11-19",
+          "cr": {
+            "presence": {
+              "ndfi0002": "present",
+              "ndfi0003": "present",
+              "ndfi0004": "present"
+            },
+            "autres": "",
+            "points": [
+              {
+                "id": "ndfqzpt49zhk",
+                "titre": "Avancement",
+                "notes": "Point d'avancement avec la Finance et l'éditeur."
+              }
+            ],
+            "creeLe": "2026-11-19",
+            "diffuseLe": "2026-11-19"
+          }
+        },
+        {
+          "id": "azl57op5kpon",
+          "auto": true,
+          "cle": "avancement:2026-12-03",
+          "type": "avancement",
+          "date": "2026-12-03",
+          "heure": "11:00",
+          "duree": 45,
+          "motif": "n°7",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-12-03",
+          "cr": {
+            "presence": {
+              "ndfi0002": "present",
+              "ndfi0003": "present",
+              "ndfi0004": "present"
+            },
+            "autres": "",
+            "points": [
+              {
+                "id": "ndfken659o2v",
+                "titre": "Avancement",
+                "notes": "Point d'avancement avec la Finance et l'éditeur."
+              }
+            ],
+            "creeLe": "2026-12-03",
+            "diffuseLe": "2026-12-03"
+          }
+        },
+        {
+          "id": "htpotdchkpon",
+          "auto": true,
+          "cle": "avancement:2026-12-17",
+          "type": "avancement",
+          "date": "2026-12-17",
+          "heure": "11:00",
+          "duree": 45,
+          "motif": "n°8",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-12-17"
+        },
+        {
+          "id": "c46p1ci6kpon",
+          "auto": true,
+          "cle": "copil:2026-09",
+          "type": "copil",
+          "date": "2026-09-01",
+          "heure": "14:00",
+          "duree": 30,
+          "motif": "septembre 2026",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-09-01",
+          "nomCopil": "Point sponsor",
+          "prep": {
+            "meteo": {
+              "global": "soleil",
+              "delais": "soleil",
+              "budget": "soleil",
+              "perimetre": "soleil",
+              "equipe": "soleil"
+            },
+            "faits": "Réunion de lancement le 31 août",
+            "decisions": "",
+            "etapes": "",
+            "budget": "",
+            "diapos": [
+              "titre",
+              "odj",
+              "meteo",
+              "avancement",
+              "risques",
+              "decisions",
+              "etapes"
+            ],
+            "statue": true
+          },
+          "cr": {
+            "presence": {
+              "ndfi0001": "present",
+              "ndfi0002": "present"
+            },
+            "autres": "",
+            "points": [
+              {
+                "id": "ndfjvqtia4d5",
+                "titre": "Make ou buy",
+                "notes": "Décision : solution du marché (SaaS)."
+              },
+              {
+                "id": "ndfrgn5s7s33",
+                "titre": "Prochaines étapes",
+                "notes": "Cahier des charges à envoyer à 3 éditeurs le 18 septembre."
+              }
+            ],
+            "creeLe": "2026-09-01",
+            "diffuseLe": "2026-09-02"
+          }
+        },
+        {
+          "id": "uw47v5iqkpon",
+          "auto": true,
+          "cle": "copil:2026-10",
+          "type": "copil",
+          "date": "2026-10-06",
+          "heure": "14:00",
+          "duree": 30,
+          "motif": "octobre 2026",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-10-06",
+          "nomCopil": "Point sponsor",
+          "prep": {
+            "meteo": {
+              "global": "soleil",
+              "delais": "soleil",
+              "budget": "soleil",
+              "perimetre": "soleil",
+              "equipe": "soleil"
+            },
+            "faits": "3 solutions comparées\nKalifrais en tête de la grille (86/100)",
+            "decisions": "",
+            "etapes": "",
+            "budget": "",
+            "diapos": [
+              "titre",
+              "odj",
+              "meteo",
+              "avancement",
+              "risques",
+              "decisions",
+              "etapes",
+              "choix"
+            ],
+            "statue": true
+          },
+          "cr": {
+            "presence": {
+              "ndfi0001": "present",
+              "ndfi0002": "present",
+              "ndfi0003": "present"
+            },
+            "autres": "",
+            "points": [
+              {
+                "id": "ndf3h9mtf4bs",
+                "titre": "Grille de choix",
+                "notes": "Kalifrais 86/100, Module frais de l'ERP 78/100, NoteXpress 76/100."
+              },
+              {
+                "id": "ndf3e62rynne",
+                "titre": "Décision",
+                "notes": "Kalifrais retenu. Contrat et SLA signés le jour même."
+              }
+            ],
+            "creeLe": "2026-10-06",
+            "diffuseLe": "2026-10-07"
+          }
+        },
+        {
+          "id": "q6keekqekpon",
+          "auto": true,
+          "cle": "copil:2026-11",
+          "type": "copil",
+          "date": "2026-11-03",
+          "heure": "14:00",
+          "duree": 30,
+          "motif": "novembre 2026",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-11-03",
+          "nomCopil": "Point sponsor",
+          "prep": {
+            "meteo": {
+              "global": "nuage",
+              "delais": "nuage",
+              "budget": "soleil",
+              "perimetre": "soleil",
+              "equipe": "soleil"
+            },
+            "faits": "Paramétrage à 80 %\nFormat d'export comptable à revoir avec l'éditeur",
+            "decisions": "",
+            "etapes": "",
+            "budget": "",
+            "diapos": [
+              "titre",
+              "odj",
+              "meteo",
+              "avancement",
+              "risques",
+              "decisions",
+              "etapes"
+            ],
+            "statue": true
+          },
+          "cr": {
+            "presence": {
+              "ndfi0001": "present",
+              "ndfi0002": "present"
+            },
+            "autres": "",
+            "points": [
+              {
+                "id": "ndffj7qxi6rh",
+                "titre": "Avancement",
+                "notes": "Paramétrage à 80 %."
+              },
+              {
+                "id": "ndfxo55zbka5",
+                "titre": "Point d'attention",
+                "notes": "Le format d'export comptable ne correspond pas aux plans analytiques : l'éditeur le reprend."
+              }
+            ],
+            "creeLe": "2026-11-03",
+            "diffuseLe": "2026-11-04"
+          }
+        },
+        {
+          "id": "2zuary6kkpon",
+          "auto": true,
+          "cle": "copil:2026-12",
+          "type": "copil",
+          "date": "2026-12-01",
+          "heure": "14:00",
+          "duree": 30,
+          "motif": "décembre 2026",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-12-01",
+          "nomCopil": "Point sponsor",
+          "prep": {
+            "meteo": {
+              "global": "soleil",
+              "delais": "nuage",
+              "budget": "nuage",
+              "perimetre": "soleil",
+              "equipe": "soleil"
+            },
+            "faits": "Mise en production le 23 novembre\n92 % des notes de novembre saisies dans l'application\nSupport transféré",
+            "decisions": "",
+            "etapes": "",
+            "budget": "",
+            "diapos": [
+              "titre",
+              "odj",
+              "meteo",
+              "avancement",
+              "risques",
+              "gonogo",
+              "choix",
+              "decisions",
+              "etapes"
+            ],
+            "statue": true,
+            "connues": [
+              "titre",
+              "odj",
+              "meteo",
+              "avancement",
+              "backlog",
+              "ecarts",
+              "risques",
+              "actions",
+              "releve",
+              "decisions",
+              "budget",
+              "etapes",
+              "gonogo",
+              "choix"
+            ]
+          },
+          "cr": {
+            "presence": {
+              "ndfi0001": "present",
+              "ndfi0002": "present",
+              "ndfi0003": "present"
+            },
+            "autres": "",
+            "points": [
+              {
+                "id": "ndf2ztj0wyuh",
+                "titre": "Bilan de la mise en production",
+                "notes": "92 % des notes de novembre saisies dans l'application, 14 tickets au support (aucun bloquant)."
+              },
+              {
+                "id": "ndfvauvzhmas",
+                "titre": "Décisions",
+                "notes": "Arrêt du papier au 1er janvier. Intégration au portail RH : à arbitrer."
+              }
+            ],
+            "creeLe": "2026-12-01",
+            "diffuseLe": "2026-12-02"
+          }
+        },
+        {
+          "id": "hm1f46l9kpon",
+          "auto": true,
+          "cle": "cloture:",
+          "type": "cloture",
+          "date": "2026-12-18",
+          "heure": "14:00",
+          "duree": 60,
+          "motif": "",
+          "titre": "",
+          "notes": "",
+          "verrou": false,
+          "annulee": false,
+          "dateInitiale": "2026-12-18"
+        }
+      ],
+      "base": {
+        "dateDebut": "2026-08-31",
+        "dateFin": "2026-12-18"
+      },
+      "referenceLe": "2026-12-07",
+      "taches": {
+        "responsable": "",
+        "horizon": 45,
+        "modeles": {
+          "lancement": [
+            {
+              "id": "hzta6nik7r22",
+              "libelle": "✉️ Envoyer l'invitation",
+              "decalage": -10,
+              "actif": true
+            },
+            {
+              "id": "n8mvxb9z7r22",
+              "libelle": "🚀 Préparer le support de lancement",
+              "decalage": -3,
+              "actif": true
+            },
+            {
+              "id": "euuvn2lj7r22",
+              "libelle": "📝 Envoyer le compte rendu",
+              "decalage": 2,
+              "actif": true
+            }
+          ],
+          "cadrage": [
+            {
+              "id": "nr7acgqi7r22",
+              "libelle": "✉️ Envoyer l'invitation",
+              "decalage": -10,
+              "actif": true
+            },
+            {
+              "id": "mad8ftr97r22",
+              "libelle": "🧭 Préparer le support de cadrage",
+              "decalage": -3,
+              "actif": true
+            },
+            {
+              "id": "cgspxk1p7r22",
+              "libelle": "📝 Rédiger la note de cadrage",
+              "decalage": 5,
+              "actif": true
+            }
+          ],
+          "entretien": [
+            {
+              "id": "omp4uvug7r22",
+              "libelle": "✉️ Inviter la personne interrogée",
+              "decalage": -7,
+              "actif": true
+            },
+            {
+              "id": "wudnjezz7r22",
+              "libelle": "📝 Rédiger la synthèse de l'entretien",
+              "decalage": 1,
+              "actif": true
+            }
+          ],
+          "avancement": [],
+          "planning": [],
+          "affinage": [],
+          "revue": [],
+          "retro": [],
+          "copil": [
+            {
+              "id": "g93bl9dr7r22",
+              "libelle": "✉️ Envoyer l'invitation",
+              "decalage": -10,
+              "actif": true
+            },
+            {
+              "id": "l2s3enmd7r22",
+              "libelle": "🏛️ Préparer le copil (météo, faits marquants, décisions attendues)",
+              "decalage": -5,
+              "actif": true
+            },
+            {
+              "id": "jwbwrkem7r22",
+              "libelle": "📤 Envoyer le support",
+              "decalage": -1,
+              "actif": true
+            },
+            {
+              "id": "m2wol5kx7r22",
+              "libelle": "📝 Envoyer le compte rendu et le relevé de décisions",
+              "decalage": 2,
+              "actif": true
+            }
+          ],
+          "cloture": [
+            {
+              "id": "ltqmtijm7r22",
+              "libelle": "✉️ Envoyer l'invitation",
+              "decalage": -10,
+              "actif": true
+            },
+            {
+              "id": "85a4rvfn7r22",
+              "libelle": "🏁 Préparer le bilan du projet",
+              "decalage": -5,
+              "actif": true
+            },
+            {
+              "id": "ndkvlxwe7r22",
+              "libelle": "📝 Envoyer le compte rendu",
+              "decalage": 2,
+              "actif": true
+            }
+          ],
+          "libre": []
+        }
+      },
+      "tachesIgnorees": []
+    },
+    "actions": [
+      {
+        "id": "ndf2g158z6tn",
+        "texte": "Envoyer la communication de lancement à tous les salariés",
+        "responsable": "Camille Lefèvre",
+        "echeance": "2026-11-20",
+        "fait": true,
+        "faitLe": "2026-11-20",
+        "creeLe": "2026-11-03",
+        "source": {
+          "type": "libre"
+        },
+        "notes": ""
+      },
+      {
+        "id": "ndfovmizwdia",
+        "texte": "Lever les 2 réserves de recette (libellés des catégories, arrondi TVA)",
+        "responsable": "Lucas Bernard",
+        "echeance": "2026-11-27",
+        "fait": true,
+        "faitLe": "2026-11-27",
+        "creeLe": "2026-11-20",
+        "source": {
+          "type": "libre"
+        },
+        "notes": ""
+      },
+      {
+        "id": "ndfeq1kdfy6s",
+        "texte": "Transférer la solution au support (procédure d'escalade vers Kalifrais)",
+        "responsable": "Camille Lefèvre",
+        "echeance": "2026-12-04",
+        "fait": true,
+        "faitLe": "2026-12-04",
+        "creeLe": "2026-11-23",
+        "source": {
+          "type": "libre"
+        },
+        "notes": ""
+      },
+      {
+        "id": "ndfqxv9upctn",
+        "texte": "Arrêter le budget final avec les achats",
+        "responsable": "Laura Fontaine",
+        "echeance": "2026-12-14",
+        "fait": false,
+        "faitLe": "",
+        "creeLe": "2026-11-30",
+        "source": {
+          "type": "libre"
+        },
+        "notes": ""
+      },
+      {
+        "id": "ndfwlavyf4r6",
+        "texte": "Décider de prolonger ou non le support premium",
+        "responsable": "Hélène Garnier",
+        "echeance": "2026-12-16",
+        "fait": false,
+        "faitLe": "",
+        "creeLe": "2026-12-01",
+        "source": {
+          "type": "libre"
+        },
+        "notes": ""
+      },
+      {
+        "id": "ndfmp6afqfjz",
+        "texte": "Archiver les documents du projet dans l'espace partagé",
+        "responsable": "Camille Lefèvre",
+        "echeance": "2026-12-18",
+        "fait": false,
+        "faitLe": "",
+        "creeLe": "2026-11-30",
+        "source": {
+          "type": "libre"
+        },
+        "notes": ""
+      },
+      {
+        "id": "ofpb4kxpnf80",
+        "auto": true,
+        "cle": "hm1f46l9kpon:ltqmtijm7r22",
+        "texte": "✉️ Envoyer l'invitation",
+        "responsable": "",
+        "echeance": "2026-12-08",
+        "fait": false,
+        "creeLe": "2026-12-07",
+        "source": {
+          "type": "reunion",
+          "id": "hm1f46l9kpon"
+        },
+        "notes": ""
+      },
+      {
+        "id": "qnfipn9gnf80",
+        "auto": true,
+        "cle": "hm1f46l9kpon:85a4rvfn7r22",
+        "texte": "🏁 Préparer le bilan du projet",
+        "responsable": "",
+        "echeance": "2026-12-11",
+        "fait": false,
+        "creeLe": "2026-12-07",
+        "source": {
+          "type": "reunion",
+          "id": "hm1f46l9kpon"
+        },
+        "notes": ""
+      },
+      {
+        "id": "dnobak50nf80",
+        "auto": true,
+        "cle": "hm1f46l9kpon:ndkvlxwe7r22",
+        "texte": "📝 Envoyer le compte rendu",
+        "responsable": "",
+        "echeance": "2026-12-21",
+        "fait": false,
+        "creeLe": "2026-12-07",
+        "source": {
+          "type": "reunion",
+          "id": "hm1f46l9kpon"
+        },
+        "notes": ""
+      }
+    ],
+    "decisions": [
+      {
+        "id": "ndfgxbenyjqw",
+        "titre": "Passer par une solution du marché (SaaS) plutôt qu'un développement",
+        "date": "2026-09-01",
+        "statut": "validee",
+        "instance": "c46p1ci6kpon",
+        "decideur": "Hélène Garnier",
+        "description": "Le besoin est standard : une solution du marché coûte moins cher et se déploie en 3 mois.",
+        "impacts": [
+          "Périmètre",
+          "Budget"
+        ],
+        "risques": [],
+        "creeLe": "2026-09-01"
+      },
+      {
+        "id": "ndf2khvdgaj8",
+        "titre": "Choix de la solution : Kalifrais",
+        "date": "2026-10-06",
+        "statut": "validee",
+        "instance": "uw47v5iqkpon",
+        "decideur": "Hélène Garnier",
+        "description": "Grille de choix : Kalifrais 86/100, NoteXpress 76/100, Module frais de l'ERP 78/100.\nApplication mobile très simple, export comptable standard, hébergement en France.",
+        "impacts": [
+          "Budget"
+        ],
+        "risques": [],
+        "creeLe": "2026-10-06"
+      },
+      {
+        "id": "ndfx4hh5344t",
+        "titre": "Mise en production le lundi 23 novembre",
+        "date": "2026-11-17",
+        "statut": "validee",
+        "instance": "",
+        "decideur": "Hélène Garnier",
+        "description": "Go donné après la recette : bascule pendant le week-end avec l'éditeur.",
+        "impacts": [
+          "Planning"
+        ],
+        "risques": [],
+        "creeLe": "2026-11-17"
+      },
+      {
+        "id": "ndffjgvq4k7b",
+        "titre": "Arrêt des notes de frais papier au 1er janvier 2027",
+        "date": "2026-12-01",
+        "statut": "validee",
+        "instance": "2zuary6kkpon",
+        "decideur": "Hélène Garnier",
+        "description": "Annonce faite par la DAF à tous les salariés.",
+        "impacts": [
+          "Périmètre"
+        ],
+        "risques": [],
+        "creeLe": "2026-12-01"
+      },
+      {
+        "id": "ndfn7xj8b7tf",
+        "titre": "Intégration au portail RH en version 2",
+        "date": "2026-12-01",
+        "statut": "attente",
+        "instance": "2zuary6kkpon",
+        "decideur": "Hélène Garnier",
+        "description": "Lien direct depuis le portail RH : à arbitrer avec le projet Portail RH en ligne.",
+        "impacts": [
+          "Périmètre"
+        ],
+        "risques": [],
+        "creeLe": "2026-12-01"
+      }
+    ],
+    "benefices": {
+      "lignes": [
+        {
+          "id": "ndfixgy29db8",
+          "lib": "Délai de remboursement",
+          "objectif": "Rembourser les notes de frais en moins de 10 jours",
+          "indicateur": "Délai moyen entre la saisie et le virement",
+          "depart": "25",
+          "cible": "10",
+          "unite": "jours",
+          "sens": "baisse",
+          "responsable": "Sarah Cohen",
+          "mesures": {}
+        },
+        {
+          "id": "ndfp5qa3e68f",
+          "lib": "Notes de frais papier",
+          "objectif": "Supprimer 100 % des justificatifs papier",
+          "indicateur": "Part des notes de frais saisies dans l'application",
+          "depart": "0",
+          "cible": "100",
+          "unite": "%",
+          "sens": "hausse",
+          "responsable": "Sarah Cohen",
+          "mesures": {}
+        }
+      ],
+      "dates": {}
+    },
+    "renouvellements": [
+      {
+        "id": "ndf1mnbqns6p",
+        "libelle": "Abonnement Kalifrais (450 utilisateurs)",
+        "type": "licence",
+        "fournisseur": "Kalifrais",
+        "montant": "11",
+        "echeance": "2027-10-06",
+        "preavis": 90,
+        "notes": "Reconduction tacite. Résiliation possible 3 mois avant l'échéance. Hausse plafonnée à 3 % par an.",
+        "arrete": false,
+        "historique": []
+      },
+      {
+        "id": "ndfuq80idw37",
+        "libelle": "Support premium de lancement (hypercare)",
+        "type": "contrat",
+        "fournisseur": "Kalifrais",
+        "montant": "1.5",
+        "echeance": "2027-01-04",
+        "preavis": 30,
+        "notes": "3 mois de support renforcé après la mise en production. À prolonger ou non selon le nombre de tickets.",
+        "arrete": false,
+        "historique": []
+      }
+    ],
+    "livrables": [
+      {
+        "id": "ndf06i8j76b2",
+        "titre": "Note de cadrage (1 page)",
+        "cat": "doc",
+        "statut": "valide",
+        "responsable": "Camille Lefèvre",
+        "valideur": "Hélène Garnier",
+        "echeance": "2026-09-11",
+        "version": "1.0",
+        "lien": "",
+        "jalonId": "",
+        "notes": "",
+        "fichier": null
+      },
+      {
+        "id": "ndflajlj4h9d",
+        "titre": "Cahier des charges",
+        "cat": "cdc",
+        "statut": "valide",
+        "responsable": "Camille Lefèvre",
+        "valideur": "Sarah Cohen",
+        "echeance": "2026-09-18",
+        "version": "1.1",
+        "lien": "",
+        "jalonId": "",
+        "notes": "",
+        "fichier": null
+      },
+      {
+        "id": "ndfu7794g9dp",
+        "titre": "Accord de confidentialité Kalifrais",
+        "cat": "nda",
+        "statut": "valide",
+        "responsable": "Laura Fontaine",
+        "valideur": "Antoine Mercier",
+        "echeance": "2026-09-22",
+        "version": "1.0",
+        "lien": "",
+        "jalonId": "",
+        "notes": "",
+        "fichier": null
+      },
+      {
+        "id": "ndfmrcg629be",
+        "titre": "Contrat d'abonnement Kalifrais",
+        "cat": "contrat",
+        "statut": "valide",
+        "responsable": "Laura Fontaine",
+        "valideur": "Antoine Mercier",
+        "echeance": "2026-10-06",
+        "version": "1.0",
+        "lien": "",
+        "jalonId": "",
+        "notes": "",
+        "fichier": null
+      },
+      {
+        "id": "ndf2u66mr268",
+        "titre": "Contrat de service (SLA)",
+        "cat": "sla",
+        "statut": "valide",
+        "responsable": "Laura Fontaine",
+        "valideur": "Antoine Mercier",
+        "echeance": "2026-10-06",
+        "version": "1.0",
+        "lien": "",
+        "jalonId": "",
+        "notes": "Disponibilité 99,5 %, prise en charge P1 en 1 h.",
+        "fichier": null
+      },
+      {
+        "id": "ndf46p7q9m2i",
+        "titre": "PV de recette simplifié",
+        "cat": "doc",
+        "statut": "valide",
+        "responsable": "Camille Lefèvre",
+        "valideur": "Sarah Cohen",
+        "echeance": "2026-11-20",
+        "version": "1.0",
+        "lien": "",
+        "jalonId": "",
+        "notes": "Recette prononcée avec 2 réserves mineures, levées le 27 novembre.",
+        "fichier": null
+      },
+      {
+        "id": "ndf0hz2uep1e",
+        "titre": "Guide utilisateur (mobile)",
+        "cat": "manuel",
+        "statut": "diffuse",
+        "responsable": "Lucas Bernard",
+        "valideur": "Camille Lefèvre",
+        "echeance": "2026-11-20",
+        "version": "1.0",
+        "lien": "",
+        "jalonId": "",
+        "notes": "",
+        "fichier": null
+      },
+      {
+        "id": "ndfnthjxjqi3",
+        "titre": "Tutoriel vidéo « Ma première note de frais »",
+        "cat": "tuto",
+        "statut": "diffuse",
+        "responsable": "Camille Lefèvre",
+        "valideur": "Sarah Cohen",
+        "echeance": "2026-11-23",
+        "version": "1.0",
+        "lien": "",
+        "jalonId": "",
+        "notes": "",
+        "fichier": null
+      },
+      {
+        "id": "ndfogz5kok16",
+        "titre": "How-to support : questions fréquentes",
+        "cat": "support",
+        "statut": "valide",
+        "responsable": "Camille Lefèvre",
+        "valideur": "Sarah Cohen",
+        "echeance": "2026-11-27",
+        "version": "1.0",
+        "lien": "",
+        "jalonId": "",
+        "notes": "",
+        "fichier": null
+      },
+      {
+        "id": "ndfzv0mwufxb",
+        "titre": "Bilan de clôture (½ page)",
+        "cat": "doc",
+        "statut": "redaction",
+        "responsable": "Camille Lefèvre",
+        "valideur": "Hélène Garnier",
+        "echeance": "2026-12-11",
+        "version": "0.3",
+        "lien": "",
+        "jalonId": "",
+        "notes": "",
+        "fichier": null
+      }
+    ],
+    "backlog": {
+      "outil": "",
+      "url": "",
+      "imports": [],
+      "mapping": null
+    },
+    "sante": {
+      "acceptees": {}
+    },
+    "tolerance": {
+      "actifs": {
+        "delai": true,
+        "budget": true,
+        "perimetre": true,
+        "risques": true,
+        "backlog": true,
+        "qualite": true
+      },
+      "delai": {
+        "o": 5,
+        "r": 10
+      },
+      "budget": {
+        "o": 3,
+        "r": 5
+      },
+      "perimetre": {
+        "oj": 10,
+        "ok": 5,
+        "rj": 20,
+        "rk": 10
+      },
+      "risques": {
+        "o": 7,
+        "r": 15
+      },
+      "backlog": {
+        "o": 5,
+        "r": 10
+      },
+      "qualite": {
+        "jours": 15
+      },
+      "qui": "sponsor",
+      "delaiH": 48,
+      "escalades": {},
+      "vu": {}
+    },
+    "changements": [],
+    "conduite": {
+      "populations": []
+    },
+    "masques": [
+      "backlog",
+      "conduite",
+      "tendances"
+    ],
+    "flashFreq": 2,
+    "tendances": {
+      "2026-12-07": {
+        "sante": 90,
+        "meteo": 4,
+        "temps": 91,
+        "risques": 1,
+        "critiques": 0,
+        "problemes": 0,
+        "retard": 0,
+        "glissement": 0,
+        "budget": 99
+      }
+    },
+    "coach": {
+      "cloture:transfert": true
+    },
+    "retex": [
+      {
+        "id": "ndfczbttof7j",
+        "date": "2026-12-03",
+        "nature": "positif",
+        "categorie": "Organisation & équipe",
+        "sprintId": "",
+        "constat": "La démo de 3 éditeurs devant les managers a rendu le choix évident",
+        "cause": "Les managers ont testé l'appli mobile eux-mêmes",
+        "recommandation": "Faire tester les solutions par les futurs utilisateurs avant de choisir",
+        "phase": "",
+        "partage": true
+      },
+      {
+        "id": "ndfyu5jsjc61",
+        "date": "2026-12-03",
+        "nature": "positif",
+        "categorie": "Communication",
+        "sprintId": "",
+        "constat": "Les managers relais ont répondu à 80 % des questions",
+        "cause": "Formés une semaine avant la mise en production",
+        "recommandation": "Former des relais avant chaque déploiement",
+        "phase": "",
+        "partage": true
+      },
+      {
+        "id": "ndf6i76bofbc",
+        "date": "2026-12-03",
+        "nature": "ameliorer",
+        "categorie": "Technique",
+        "sprintId": "",
+        "constat": "Le format d'export comptable a été validé trop tard",
+        "cause": "La comptabilité n'a été associée qu'en recette",
+        "recommandation": "Valider les formats d'interface avec les équipes destinataires dès le paramétrage",
+        "phase": "",
+        "partage": true
+      }
+    ],
+    "choix": {
+      "criteres": [
+        {
+          "id": "ndfefr4edt2s",
+          "nom": "Couverture fonctionnelle",
+          "poids": 30
+        },
+        {
+          "id": "ndfywb3wkh5d",
+          "nom": "Adéquation technique (intégration, sécurité)",
+          "poids": 20
+        },
+        {
+          "id": "ndfnsipzz5fk",
+          "nom": "Coût total sur 3 ans",
+          "poids": 25
+        },
+        {
+          "id": "ndf2z9ri19r0",
+          "nom": "Solidité de l'éditeur ou du prestataire",
+          "poids": 15
+        },
+        {
+          "id": "ndfwyojfljoo",
+          "nom": "Réversibilité",
+          "poids": 10
+        }
+      ],
+      "solutions": [
+        {
+          "id": "ndfa5lqsaj08",
+          "nom": "Kalifrais",
+          "notes": {
+            "ndfefr4edt2s": 5,
+            "ndfywb3wkh5d": 4,
+            "ndfnsipzz5fk": 4,
+            "ndf2z9ri19r0": 4,
+            "ndfwyojfljoo": 4
+          },
+          "commentaire": "Application mobile très simple, export comptable standard, hébergement en France. Démo convaincante pour les managers."
+        },
+        {
+          "id": "ndfxui6d39zz",
+          "nom": "NoteXpress",
+          "notes": {
+            "ndfefr4edt2s": 4,
+            "ndfywb3wkh5d": 4,
+            "ndfnsipzz5fk": 3,
+            "ndf2z9ri19r0": 5,
+            "ndfwyojfljoo": 3
+          },
+          "commentaire": "Éditeur solide mais interface vieillissante ; validation mobile limitée."
+        },
+        {
+          "id": "ndfzzg4zdmen",
+          "nom": "Module frais de l'ERP",
+          "notes": {
+            "ndfefr4edt2s": 3,
+            "ndfywb3wkh5d": 5,
+            "ndfnsipzz5fk": 4,
+            "ndf2z9ri19r0": 4,
+            "ndfwyojfljoo": 4
+          },
+          "commentaire": "Déjà intégré à la comptabilité, mais pas d'appli mobile : photo du justificatif impossible."
+        }
+      ],
+      "retenue": "ndfa5lqsaj08",
+      "decisionId": "ndf2khvdgaj8"
+    },
+    "gonogo": {
+      "jalonId": "ndfxd513aa3d",
+      "criteres": [
+        {
+          "id": "ndfv932byv7s",
+          "cat": "Recette",
+          "libelle": "La recette fonctionnelle est validée par le métier",
+          "bloquant": true,
+          "statut": "ok",
+          "commentaire": ""
+        },
+        {
+          "id": "ndf6ehogfqrc",
+          "cat": "Recette",
+          "libelle": "Aucune anomalie bloquante n'est ouverte",
+          "bloquant": true,
+          "statut": "ok",
+          "commentaire": ""
+        },
+        {
+          "id": "ndflri1qzj86",
+          "cat": "Recette",
+          "libelle": "Le PV de recette est signé",
+          "bloquant": false,
+          "statut": "ok",
+          "commentaire": ""
+        },
+        {
+          "id": "ndf5ufrdl1er",
+          "cat": "Technique",
+          "libelle": "Le plan de retour arrière est prêt et testé",
+          "bloquant": true,
+          "statut": "ok",
+          "commentaire": "Retour aux formulaires papier pendant 1 mois si besoin"
+        },
+        {
+          "id": "ndfbfqfoeqh3",
+          "cat": "Contrat & éditeur",
+          "libelle": "La reprise des données est validée par le métier",
+          "bloquant": true,
+          "statut": "ok",
+          "commentaire": "Référentiel des 450 salariés et des managers importé"
+        },
+        {
+          "id": "ndfav90ric7p",
+          "cat": "Exploitation & support",
+          "libelle": "Le support est formé et connaît la procédure d'escalade",
+          "bloquant": true,
+          "statut": "ok",
+          "commentaire": ""
+        },
+        {
+          "id": "ndfhkqdlmtt7",
+          "cat": "Utilisateurs",
+          "libelle": "Les utilisateurs clés sont formés",
+          "bloquant": false,
+          "statut": "ok",
+          "commentaire": "15 managers relais formés"
+        },
+        {
+          "id": "ndfns26lrwbq",
+          "cat": "Utilisateurs",
+          "libelle": "La documentation utilisateur est disponible",
+          "bloquant": false,
+          "statut": "ok",
+          "commentaire": ""
+        },
+        {
+          "id": "ndfcab69m64p",
+          "cat": "Organisation",
+          "libelle": "La date et le créneau de bascule sont validés par le sponsor",
+          "bloquant": true,
+          "statut": "ok",
+          "commentaire": ""
+        }
+      ],
+      "anomalies": {
+        "bloquantes": "0",
+        "majeures": "0",
+        "mineures": "2",
+        "majLe": "2026-11-17"
+      },
+      "verdict": {
+        "v": "go",
+        "date": "2026-11-17",
+        "decideur": "Hélène Garnier",
+        "commentaire": "Toutes les conditions sont réunies. Bascule le week-end du 21 novembre.",
+        "instance": "",
+        "decisionId": "ndfx4hh5344t",
+        "reco": "go"
+      },
+      "objectifs": {
+        "Rembourser les notes de frais en moins de 10 jours (25 jours aujourd'hui)": {
+          "cible": "10 jours",
+          "actuel": "12 jours (novembre)",
+          "statut": "encours",
+          "majLe": "2026-12-01"
+        },
+        "Supprimer 100 % des justificatifs papier": {
+          "cible": "100 %",
+          "actuel": "92 % (novembre)",
+          "statut": "encours",
+          "majLe": "2026-12-01"
+        },
+        "Valider une note de frais sur mobile en moins de 2 minutes": {
+          "cible": "2 min",
+          "actuel": "1 min 30 en moyenne",
+          "statut": "ok",
+          "majLe": "2026-12-01"
+        }
+      }
+    },
+    "flash": {
+      "2026-09-07": {
+        "meteo": {
+          "global": "soleil",
+          "delais": "soleil",
+          "budget": "soleil",
+          "perimetre": "soleil",
+          "equipe": "soleil"
+        },
+        "faits": "Lancement le 31 août\nCahier des charges en relecture",
+        "attention": "",
+        "besoins": "",
+        "envoyeLe": "2026-09-11"
+      },
+      "2026-09-21": {
+        "meteo": {
+          "global": "soleil",
+          "delais": "soleil",
+          "budget": "soleil",
+          "perimetre": "soleil",
+          "equipe": "soleil"
+        },
+        "faits": "3 éditeurs consultés\nDémos prévues la semaine du 28",
+        "attention": "",
+        "besoins": "",
+        "envoyeLe": "2026-09-25"
+      },
+      "2026-10-05": {
+        "meteo": {
+          "global": "soleil",
+          "delais": "soleil",
+          "budget": "soleil",
+          "perimetre": "soleil",
+          "equipe": "soleil"
+        },
+        "faits": "Grille de choix remplie : Kalifrais en tête",
+        "attention": "",
+        "besoins": "Décision au point sponsor du 6 octobre",
+        "envoyeLe": "2026-10-09"
+      },
+      "2026-10-19": {
+        "meteo": {
+          "global": "soleil",
+          "delais": "soleil",
+          "budget": "soleil",
+          "perimetre": "soleil",
+          "equipe": "soleil"
+        },
+        "faits": "Contrat signé\nAteliers de paramétrage lancés",
+        "attention": "",
+        "besoins": "",
+        "envoyeLe": "2026-10-23"
+      },
+      "2026-11-02": {
+        "meteo": {
+          "global": "nuage",
+          "delais": "nuage",
+          "budget": "soleil",
+          "perimetre": "soleil",
+          "equipe": "soleil"
+        },
+        "faits": "Paramétrage à 80 %",
+        "attention": "Format d'export comptable à revoir",
+        "besoins": "",
+        "envoyeLe": "2026-11-06"
+      },
+      "2026-11-16": {
+        "meteo": {
+          "global": "nuage",
+          "delais": "nuage",
+          "budget": "nuage",
+          "perimetre": "soleil",
+          "equipe": "soleil"
+        },
+        "faits": "Recette terminée, 2 réserves mineures\nGo donné le 17 novembre",
+        "attention": "Mise en production décalée de 3 jours (23 novembre)",
+        "besoins": "",
+        "envoyeLe": "2026-11-20"
+      },
+      "2026-11-30": {
+        "meteo": {
+          "global": "soleil",
+          "delais": "nuage",
+          "budget": "nuage",
+          "perimetre": "soleil",
+          "equipe": "soleil"
+        },
+        "faits": "Mise en production réussie le 23 novembre\n92 % des notes de novembre saisies dans l'application",
+        "attention": "",
+        "besoins": "",
+        "envoyeLe": "2026-12-04"
+      }
+    },
+    "mep": {
+      "intervenants": [],
+      "taches": [
+        {
+          "id": "rzdnj3ixen1f",
+          "date": "2026-11-06",
+          "heure": "09:00",
+          "duree": "30",
+          "lib": "Geler les changements (code, paramétrage) jusqu'à la bascule",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": false
+        },
+        {
+          "id": "t889cdfcen1g",
+          "date": "2026-11-16",
+          "heure": "10:00",
+          "duree": "30",
+          "lib": "Envoyer la communication de mise en production aux utilisateurs",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": false
+        },
+        {
+          "id": "2xmy1b5men1g",
+          "date": "2026-11-18",
+          "heure": "14:00",
+          "duree": "120",
+          "lib": "Répétition de la bascule (à blanc), vérification des accès de production",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": false
+        },
+        {
+          "id": "vo1gi7gpen1g",
+          "date": "2026-11-20",
+          "heure": "17:00",
+          "duree": "60",
+          "lib": "Sauvegarde complète de l'existant",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": false
+        },
+        {
+          "id": "x79efwnyen1g",
+          "date": "2026-11-23",
+          "heure": "08:00",
+          "duree": "15",
+          "lib": "Go final : équipe présente, prérequis vérifiés",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": true
+        },
+        {
+          "id": "oy83boeren1g",
+          "date": "2026-11-23",
+          "heure": "08:30",
+          "duree": "30",
+          "lib": "Mise en maintenance de l'ancien système, message aux utilisateurs",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": false
+        },
+        {
+          "id": "ace3qgo1en1g",
+          "date": "2026-11-23",
+          "heure": "09:00",
+          "duree": "120",
+          "lib": "Déploiement de la nouvelle version",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": false
+        },
+        {
+          "id": "9iqio4iren1g",
+          "date": "2026-11-23",
+          "heure": "11:00",
+          "duree": "120",
+          "lib": "Reprise des données et contrôles de réconciliation",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": false
+        },
+        {
+          "id": "zcyilr1cen1g",
+          "date": "2026-11-23",
+          "heure": "13:30",
+          "duree": "60",
+          "lib": "Tests de vérification par l'équipe projet",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": false
+        },
+        {
+          "id": "bbvf8kluen1g",
+          "date": "2026-11-23",
+          "heure": "14:30",
+          "duree": "15",
+          "lib": "Point de non-retour : on ouvre ou on revient en arrière ?",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": true
+        },
+        {
+          "id": "sgem9ls0en1g",
+          "date": "2026-11-23",
+          "heure": "15:00",
+          "duree": "90",
+          "lib": "Tests par les utilisateurs clés",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": false
+        },
+        {
+          "id": "rrbbe6mxen1g",
+          "date": "2026-11-23",
+          "heure": "17:00",
+          "duree": "30",
+          "lib": "Ouverture aux utilisateurs et communication de lancement",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": false
+        },
+        {
+          "id": "6rlffxtmen1g",
+          "date": "2026-11-24",
+          "heure": "09:00",
+          "duree": "30",
+          "lib": "Point hypercare quotidien : incidents, questions, décisions",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": false
+        },
+        {
+          "id": "tpz292oven1g",
+          "date": "2026-11-30",
+          "heure": "16:00",
+          "duree": "60",
+          "lib": "Bilan de la première semaine",
+          "qui": "",
+          "statut": "",
+          "com": "",
+          "decision": false
+        }
+      ],
+      "jalonId": "ndfxd513aa3d",
+      "debut": "",
+      "fin": "",
+      "nonRetour": "",
+      "hypercareFin": "",
+      "retour": "",
+      "comm": ""
+    },
+    "qualite": {
+      "tests": {
+        "mode": "ici",
+        "outil": "",
+        "lien": "",
+        "resume": {
+          "total": "",
+          "joues": "",
+          "ok": "",
+          "ko": "",
+          "majLe": ""
+        }
+      },
+      "anomalies": {
+        "mode": "ici",
+        "outil": "",
+        "lien": ""
+      },
+      "campagnes": [],
+      "cas": [],
+      "anos": []
+    },
+    "formation": {
+      "sessions": [],
+      "ressources": []
+    },
+    "mco": {
+      "liens": {
+        "ticketing": "",
+        "stats": "",
+        "supervision": "",
+        "doc": "",
+        "backlog": ""
+      },
+      "support": {
+        "n1": "",
+        "n2": "",
+        "editeur": "",
+        "horaires": "",
+        "escalade": ""
+      },
+      "lot": {
+        "nom": "Prochain lot",
+        "date": ""
+      },
+      "backlog": []
+    },
+    "journal": [
+      {
+        "id": "7kuucdn7cxlh",
+        "date": "2026-12-07",
+        "texte": "",
+        "captures": [],
+        "majLe": ""
+      }
+    ],
+    "raci": {
+      "activites": [],
+      "cells": {}
+    }
+  },
+  "personnes": [
+    {
+      "id": "sig0001",
+      "nom": "Hélène Garnier",
+      "fonction": "Directrice administrative et financière",
+      "entite": "Finance",
+      "email": "helene.garnier@exemple.fr",
+      "tel": "",
+      "capacite": ""
+    },
+    {
+      "id": "sig0003",
+      "nom": "Camille Lefèvre",
+      "fonction": "Cheffe de projet",
+      "entite": "DSI",
+      "email": "camille.lefevre@exemple.fr",
+      "tel": "",
+      "capacite": ""
+    },
+    {
+      "id": "ndfp0001",
+      "nom": "Sarah Cohen",
+      "fonction": "Comptable fournisseurs",
+      "entite": "Finance",
+      "email": "sarah.cohen@exemple.fr",
+      "tel": "",
+      "capacite": ""
+    },
+    {
+      "id": "ndfp0002",
+      "nom": "Lucas Bernard",
+      "fonction": "Consultant éditeur",
+      "entite": "Kalifrais (éditeur)",
+      "email": "lucas.bernard@kalifrais.exemple",
+      "tel": "",
+      "capacite": ""
+    },
+    {
+      "id": "sig0007",
+      "nom": "Laura Fontaine",
+      "fonction": "Responsable achats",
+      "entite": "Achats",
+      "email": "laura.fontaine@exemple.fr",
+      "tel": "",
+      "capacite": ""
+    },
+    {
+      "id": "sig0005",
+      "nom": "Antoine Mercier",
+      "fonction": "Juriste",
+      "entite": "Juridique",
+      "email": "antoine.mercier@exemple.fr",
+      "tel": "",
+      "capacite": ""
+    }
+  ]
+}
