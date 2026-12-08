@@ -6387,7 +6387,7 @@
   const filtrePf = p => (!ui.pfTaille || profilDe(p).taille === ui.pfTaille) && (!ui.pfAppr || approcheDe(p) === ui.pfAppr);
   function filtresPortefeuille() {
     if (S.projets.length < 2 || ["frise", "rapport"].includes(ui.pfVue)) return "";
-    return `<select class="inp pf-filtre" data-pf-filtre="pfTaille" aria-label="Filtrer par taille"><option value="">Toutes tailles</option>${Object.entries(TAILLES).map(([k, X]) => `<option value="${k}" ${ui.pfTaille === k ? "selected" : ""}>${X.emoji} ${X.nom}s</option>`).join("")}</select>
+    return `<select class="inp pf-filtre" data-pf-filtre="pfTaille" aria-label="Filtrer par taille"><option value="">${window.I18N?.t("portfolio.allSizes") || "Toutes tailles"}</option>${Object.entries(TAILLES).map(([k, X]) => `<option value="${k}" ${ui.pfTaille === k ? "selected" : ""}>${X.emoji} ${window.I18N?.t(`portfolio.size.${k}`) || (k === "petit" ? "Petits projets" : "Grands projets")}</option>`).join("")}</select>
       <select class="inp pf-filtre" data-pf-filtre="pfAppr" aria-label="Filtrer par approche"><option value="">Make et buy</option>${Object.entries(APPROCHES).map(([k, X]) => `<option value="${k}" ${ui.pfAppr === k ? "selected" : ""}>${X.emoji} ${X.nom}</option>`).join("")}</select>`;
   }
   document.addEventListener("change", e => { const k = e.target.dataset?.pfFiltre; if (!k) return; ui[k] = e.target.value; render(); });
