@@ -46,6 +46,26 @@ input, textarea, select { font: inherit; color: inherit; }
 @keyframes wobble { 0%,100% { transform: rotate(0) } 50% { transform: rotate(-12deg) scale(1.08) } }
 .brand-title { font-size: 1.5rem; font-weight: 700; line-height: 1; }
 .brand-sub { font-size: .85rem; opacity: .9; }
+.language-switch { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: .9rem; }
+.language-switch select { color: inherit; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.45); border-radius: 8px; padding: 7px 9px; }
+.language-switch option { color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.label-settings-head { align-items: flex-start; }
+.label-settings-tools { margin: 14px 0 10px; justify-content: space-between; }
+.label-settings-tools .inp { flex: 1; min-width: 220px; max-width: 460px; }
+.label-untranslated-filter { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: .9rem; cursor: pointer; }
+.label-untranslated-filter input { accent-color: var(--blue); }
+.label-table-wrap { overflow: auto; max-height: 65vh; border: 1px solid var(--line); border-radius: 10px; }
+.label-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.label-table th { position: sticky; top: 0; z-index: 1; background: var(--bg); text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.label-table th:first-child, .label-table td:first-child { width: 42%; }
+.label-table td { padding: 8px 10px; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.label-fr { white-space: pre-wrap; font-size: .9rem; }
+.label-en-input { display: block; width: 100%; min-height: 44px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); color: var(--ink); font: inherit; font-size: .9rem; resize: vertical; }
+.label-en-input[aria-invalid="true"] { border-color: var(--critique); box-shadow: 0 0 0 2px color-mix(in srgb, var(--critique) 18%, transparent); }
+.label-error { color: var(--critique); font-size: .78rem; }
+.label-empty { text-align: center; padding: 24px !important; }
+.label-settings-pager { margin-top: 10px; }
 .project-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .project-select {
   background: rgba(255,255,255,.2); color: white; border: 2px solid rgba(255,255,255,.5);

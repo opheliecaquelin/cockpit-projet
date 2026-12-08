@@ -1,6 +1,9 @@
 (() => {
   "use strict";
 
+  const localeTag = () => window.I18N?.language === "en" ? "en-GB" : "fr-FR";
+  const dayAbbr = () => window.I18N?.t("planning.dayAbbreviation") || "j";
+  const severityCode = () => window.I18N?.language === "en" ? "S" : "G";
   // ═══════════════ Constantes
   const KEY = "radar-risques-v1";
   const CATS = window.CATEGORIES;
@@ -268,7 +271,7 @@
     "cr-ouvrir", "pl-open", "mo-ouvrir"
   ]);
   const DEMO_FILTER_IDS = new Set(["search", "searchAnnuaire"]);
-  const DEMO_CHANGE_IDS = new Set(["projSel", "triSel", "masquerClos", "copilClos", "copilDetails"]);
+  const DEMO_CHANGE_IDS = new Set(["projSel", "triSel", "masquerClos", "copilClos", "copilDetails", "languageSelect"]);
   const bloquerDemo = e => { e.preventDefault(); e.stopImmediatePropagation(); };
   if (DEMO_MODE) {
     document.addEventListener("click", e => {
@@ -287,7 +290,13 @@
     document.addEventListener("drop", bloquerDemo, true);
   }
   let S = DEMO_MODE ? normaliser({ projets: [], actif: null }) : load();
-  const ui = { copilClos: false, copilDetails: false, surligne: null, vue: "dashboard", cat: "all", q: "", statutFiltre: "ouverts", tri: "crit", masquerClos: false, catReg: "all", ecran: "projet", module: "cockpit", qAnnuaire: "" };
+  const ui = { copilClos: false, copilDetails: false, surligne: null, vue: "dashboard", cat: "all", q: "", statutFiltre: "ouverts", tri: "crit", masquerClos: false, catReg: "all", ecran: "projet", module: "cockpit", qAnnuaire: "", labelQuery: "", labelOnlyUntranslated: false, labelPage: 0 };
+  document.getElementById("languageSelect")?.addEventListener("change", e => window.I18N.setLanguage(e.target.value));
+  document.addEventListener("cockpit-language-change", () => {
+    document.title = DEMO_MODE ? window.I18N.t("demo.title") : "Cockpit Projet";
+    window.I18N.apply(document.documentElement);
+    render();
+  });
   try { if (!DEMO_MODE) {
     ui.vue = localStorage.getItem(KEY + "-vue") || "dashboard";
     ui.module = localStorage.getItem(KEY + "-module") || "cockpit";
@@ -665,7 +674,7 @@
   function ouvrirStockage() {
     const nom = nomSupport(); const quoi = fichier.dir ? "le dossier" : "le fichier";
     const etat = {
-      ok: `<div class="store-state ok">${fichier.dir ? "📁" : "📄"} Tes données sont enregistrées dans ${quoi} <b>${nom}</b>${fichier.dir ? ` : un fichier par projet (${S.projets.length}) + <code>${COMMUN}</code>` : ""}${fichier.derniere ? ` · dernier enregistrement à ${fichier.derniere.toLocaleTimeString("fr-FR")}` : ""}.</div>`,
+      ok: `<div class="store-state ok">${fichier.dir ? "📁" : "📄"} Tes données sont enregistrées dans ${quoi} <b>${nom}</b>${fichier.dir ? ` : un fichier par projet (${S.projets.length}) + <code>${COMMUN}</code>` : ""}${fichier.derniere ? ` · dernier enregistrement à ${fichier.derniere.toLocaleTimeString(localeTag())}` : ""}.</div>`,
       ecriture: `<div class="store-state ok">⏳ Enregistrement en cours dans ${quoi} <b>${nom}</b>…</div>`,
       attente: `<div class="store-state warn">🔒 ${fichier.dir ? "Le dossier" : "Le fichier"} <b>${nom}</b> est mémorisé, mais le navigateur demande ton accord pour y accéder à nouveau.</div>`,
       erreur: `<div class="store-state warn">⚠️ La dernière écriture dans ${quoi} <b>${nom}</b> a échoué. Choisis-le à nouveau.</div>`,
@@ -718,7 +727,7 @@
   const niveau = c => c >= 9 ? "critique" : c >= 6 ? "eleve" : c >= 3 ? "modere" : "faible";
   const NIV_NOM = { faible: "Faible", modere: "Modéré", eleve: "Élevé", critique: "Critique" };
   const numero = r => proj().risques.indexOf(r) + 1;
-  const fmtDate = d => d ? new Date(d + "T00:00").toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" }) : "";
+  const fmtDate = d => d ? new Date(d + "T00:00").toLocaleDateString(localeTag(), { day: "2-digit", month: "short", year: "numeric" }) : "";
 
   // ═══════════════ Projets
   function creerProjet(data) {
@@ -729,7 +738,7 @@
   const personne = id => S.annuaire.find(x => x.id === id);
   // monogramme du projet (thème Sobre, où les emojis sont retirés) : le code, sinon les initiales du nom
   const monoProjet = p => (p.code || (p.nom || "P").split(/[\s'’-]+/).filter(w => w.length > 2 || /^[A-Z0-9]/.test(w)).map(w => w[0]).join("")).toUpperCase().slice(0, 4) || "P";
-  const fmtMontant = b => b && b.montant !== "" && b.montant != null ? `${new Intl.NumberFormat("fr-FR").format(+b.montant)} ${UNITES[b.unite] || ""}` : "";
+  const fmtMontant = b => b && b.montant !== "" && b.montant != null ? `${new Intl.NumberFormat(localeTag()).format(+b.montant)} ${UNITES[b.unite] || ""}` : "";
   // Avancement calendaire : part du temps écoulé entre début et fin
   function avancementTemps(p) {
     if (!p.dateDebut || !p.dateFin || p.dateFin <= p.dateDebut) return null;
@@ -992,7 +1001,7 @@
             <div class="muted pf-sub">${p.code ? `<span class="code-pill">${esc(p.code)}</span>` : ""}${p.dateDebut ? `${fmtDate(p.dateDebut)} → ${p.dateFin ? fmtDate(p.dateFin) : "fin non fixée"}` : "Dates à préciser"}</div></div>
         </div>
         ${p.enjeu ? `<div class="pf-enjeu">${esc(p.enjeu)}</div>` : ""}
-        ${enTimeline(p) ? (() => { const A = etapesActives(p); const e = etapeCourante(p); const r = rangCourant(p, A); const ret = r < A.length ? retardEtape(p, e) : 0; return `<div><div class="row pf-mini"><span>${r >= A.length ? "🏁 Projet clos" : `${e.emoji} Étape : <b>${esc(e.nom)}</b> (${r + 1}/${A.length})`}</span><span class="spacer"></span>${ret ? `<span class="txt-danger">⏰ +${ret} j</span>` : ""}</div>
+        ${enTimeline(p) ? (() => { const A = etapesActives(p); const e = etapeCourante(p); const r = rangCourant(p, A); const ret = r < A.length ? retardEtape(p, e) : 0; return `<div><div class="row pf-mini"><span>${r >= A.length ? "🏁 Projet clos" : `${e.emoji} Étape : <b>${esc(e.nom)}</b> (${r + 1}/${A.length})`}</span><span class="spacer"></span>${ret ? `<span class="txt-danger">⏰ +${ret} ${dayAbbr()}</span>` : ""}</div>
           <div class="pf-etapes">${A.map((x, k) => `<span class="${k < r ? "fini" : k === r ? "cours" : ""}" title="${esc(x.nom)}"></span>`).join("")}</div></div>`; })() : ""}
         ${av ? `<div><div class="row pf-mini"><span>⏳ Temps écoulé</span><span class="spacer"></span><span>${Math.round(av.pct * 100)} %</span></div><div class="progress time"><div style="width:${av.pct * 100}%"></div></div></div>` : ""}
         <div class="row pf-mini">
@@ -1073,16 +1082,16 @@
           : `<p class="muted" style="font-size:.85rem;margin:10px 0 0">🗓️ <span class="link" data-act="module" data-id="planif">Mettre en place la planification</span> (méthode, sprints, jalons, copils).</p>`}
         </div>`,
         risques: `<div class="panel">
-          <div class="row" style="margin-bottom:8px"><h3 style="margin:0">🎯 Risques</h3><span class="spacer"></span><span class="link" data-act="module" data-id="risques">Ouvrir le radar →</span></div>
+          <div class="row" style="margin-bottom:8px"><h3 style="margin:0">🎯 Risques</h3><span class="spacer"></span><span class="link" data-act="module" data-id="risques">${window.I18N.t("dashboard.risks.openRadar")}</span></div>
           <div class="mini-kpis">
-            <div><b>${st.ouverts.length}</b><span>ouverts</span></div>
-            <div class="${st.critiques.length ? "warn" : ""}"><b>${st.critiques.length}</b><span>élevés ou critiques</span></div>
-            <div class="${st.retard.length ? "danger" : ""}"><b>${st.retard.length}</b><span>actions en retard</span></div>
+            <div><b>${st.ouverts.length}</b><span>${window.I18N.t("dashboard.risks.openPlural")}</span></div>
+            <div class="${st.critiques.length ? "warn" : ""}"><b>${st.critiques.length}</b><span>${window.I18N.t("dashboard.risks.highOrCriticalLabel")}</span></div>
+            <div class="${st.retard.length ? "danger" : ""}"><b>${st.retard.length}</b><span>${window.I18N.t("dashboard.risks.overdueActions")}</span></div>
           </div>
           ${st.ouverts.length ? miniMatrice(st.ouverts) : `<p class="muted">Aucun risque ouvert. <span class="link" data-act="vue-risques" data-id="catalogue">Ouvrir le catalogue</span></p>`}
         </div>`,
         echeances: `<div class="panel">
-          <h3>📅 Prochaines échéances</h3>
+          <h3>${window.I18N.t("dashboard.deadlines.title")}</h3>
           ${echeances.length ? echeances.map(e => `<div class="top-item" ${e.action ? `data-act="dc-edit" data-id="${e.action}"` : e.planif ? `data-act="pl-open" data-k="${e.planif}" data-id="${e.id}"` : `data-act="open" data-id="${e.id}"`}><span class="date-chip">${fmtDate(e.d).replace(/ \d{4}$/, "")}</span><div style="flex:1"><b>${e.ic} ${esc(e.txt)}</b><div class="muted" style="font-size:.82rem">${esc(e.sous)}</div></div></div>`).join("")
             : `<p class="muted">Aucune échéance à venir.</p>`}
         </div>`,
@@ -1247,7 +1256,7 @@
     hybride: { nom: "Hybride", emoji: "🔀", desc: "Cadrage, recette et déploiement en phases ; la réalisation se fait en sprints." },
     v:       { nom: "Cycle en V", emoji: "📐", desc: "Des phases successives, un jalon à la fin de chaque phase et un copil à chaque jalon." },
   };
-  const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  const joursNoms = () => Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(localeTag(), { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + i))));
   const TYPES_REU = {
     lancement: { nom: "Réunion de lancement", emoji: "🚀", heure: "10:00", duree: 90, cat: "autre" },
     cadrage:   { nom: "Réunion de cadrage", emoji: "🧭", heure: "14:00", duree: 120, cat: "autre" },
@@ -1296,9 +1305,9 @@
     if (rang === 5) { const fin = addJ(moisSuivant(mois) + "-01", -1); return addJ(fin, -((jSem(fin) - jour + 7) % 7)); }
     return addJ(prochainJour(mois + "-01", jour), 7 * (rang - 1));
   };
-  const fmtCourt = d => d ? new Date(d + "T00:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }) : "";
-  const fmtJM = d => d ? new Date(d + "T00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "";
-  const fmtMois = m => new Date(m + "-01T00:00").toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+  const fmtCourt = d => d ? new Date(d + "T00:00").toLocaleDateString(localeTag(), { weekday: "short", day: "numeric", month: "short" }) : "";
+  const fmtJM = d => d ? new Date(d + "T00:00").toLocaleDateString(localeTag(), { day: "numeric", month: "short" }) : "";
+  const fmtMois = m => new Date(m + "-01T00:00").toLocaleDateString(localeTag(), { month: "long", year: "numeric" });
   const RANGS = { 1: "1er", 2: "2e", 3: "3e", 4: "4e", 5: "dernier" };
 
   // ─── Modèle
@@ -1489,7 +1498,7 @@
     if (!pl?.methode || ui.choixOuvert) return vueChoixMethode(p);
     const M = METHODES[pl.methode];
     const changement = pl.base && (pl.base.dateDebut !== p.dateDebut || pl.base.dateFin !== p.dateFin);
-    const resume = pl.methode === "v" ? `${pl.phases.length} phases` : `sprints de ${pl.sprint.duree} semaine${pl.sprint.duree > 1 ? "s" : ""}, le ${JOURS[pl.sprint.jour]}`;
+    const resume = pl.methode === "v" ? `${pl.phases.length} phases` : `sprints de ${pl.sprint.duree} semaine${pl.sprint.duree > 1 ? "s" : ""}, le ${joursNoms()[pl.sprint.jour]}`;
     const fn = { frise: vueFrise, hfrise: vueFriseCopil, reunions: vueReunions, jalons: vueJalons, gonogo: vueGoNoGo, sprints: vueSprints, parametres: vueParametresPlanif, taches: vueReglagesTaches }[ui.vuePlanif] || vueFrise;
     return `
       <div class="toolbar cp-tools">
@@ -1599,7 +1608,7 @@
     const T = pl.types[id] || {}; const sel = (f, opts, val) => `<select class="inp mini-sel" data-pl="param" data-f="${f}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(val) ? "selected" : ""}>${l}</option>`).join("")}</select>`;
     if (id === "cadrage") return `<span class="muted" style="display:block;font-size:.8rem">${T.depuis ? "projet déjà commencé : ajoutez-la avec « ＋ Réunion » si besoin" : "le premier jour du projet, après la réunion de lancement"}</span>`;
     if (id === "entretien") return `<span class="muted type-regle">${sel("entretienNombre", [1, 2, 3, 4, 5, 6, 8, 10].map(n => [n, n]), T.nombre || 3)} entretien(s), un par semaine dès le début · questions types dans l'ordre du jour</span>`;
-    if (id === "avancement") return `<span class="muted type-regle">toutes les ${sel("avancementTousLes", [1, 2, 3, 4].map(n => [n, n]), T.tousLes || 2)} semaine(s), le ${sel("avancementJour", [1, 2, 3, 4, 5].map(j => [j, JOURS[j]]), T.jourSemaine ?? 4)}</span>`;
+    if (id === "avancement") return `<span class="muted type-regle">toutes les ${sel("avancementTousLes", [1, 2, 3, 4].map(n => [n, n]), T.tousLes || 2)} semaine(s), le ${sel("avancementJour", [1, 2, 3, 4, 5].map(j => [j, joursNoms()[j]]), T.jourSemaine ?? 4)}</span>`;
     return "";
   }
   function vueReunions(p, pl) {
@@ -1607,7 +1616,7 @@
     const t = today(); const nums = numerosCopil(pl);
     const types = Object.entries(TYPES_REU).filter(([id, T]) => !T.manuel && (!T.agile || pl.sprints.length));
     const regle = pl.types.copil;
-    const regleTxt = regle.regle === "sprints" ? `tous les ${regle.tousLes} sprint(s), le lendemain de la revue` : regle.regle === "jalons" ? "à chaque jalon" : `le ${RANGS[regle.rang]} ${JOURS[regle.jourSemaine]} du mois`;
+    const regleTxt = regle.regle === "sprints" ? `tous les ${regle.tousLes} sprint(s), le lendemain de la revue` : regle.regle === "jalons" ? "à chaque jalon" : `le ${RANGS[regle.rang]} ${joursNoms()[regle.jourSemaine]} du mois`;
     const liste = pl.reunions.filter(r => ui.reuPassees || r.date >= t).sort((a, b) => a.date.localeCompare(b.date) || (a.heure || "").localeCompare(b.heure || ""));
     return `
       <div class="two-col">
@@ -1702,7 +1711,7 @@
         <div class="row"><span class="pill soft" style="font-size:.95rem">${M.emoji} ${M.nom}</span><span class="spacer"></span><button class="btn ghost small" data-act="pl-changer-methode">Changer de méthode</button></div>
         ${aSprints ? `<h3 style="margin-top:18px">Sprints</h3>
           <div class="param-row"><span>Durée par défaut</span>${sel("duree", [1, 2, 3, 4].map(n => [n, `${n} semaine${n > 1 ? "s" : ""}`]), pl.sprint.duree)}</div>
-          <div class="param-row"><span>Jour de début</span>${sel("jour", [1, 2, 3, 4, 5].map(n => [n, JOURS[n]]), pl.sprint.jour)}</div>
+          <div class="param-row"><span>Jour de début</span>${sel("jour", [1, 2, 3, 4, 5].map(n => [n, joursNoms()[n]]), pl.sprint.jour)}</div>
           ${!p.dateFin && pl.methode === "agile" ? `<div class="param-row"><span>Sprints planifiés d'avance</span>${sel("avance", [3, 4, 5, 6, 8, 10, 12].map(n => [n, n]), pl.sprint.avance)}</div>` : ""}` : ""}
         <p class="muted" style="font-size:.8rem">Chaque changement s'applique tout de suite aux dates non verrouillées 🔓. Les dates 🔒 ne bougent pas.</p>
       </section>
@@ -1711,7 +1720,7 @@
         ${[aSprints ? ["sprints", "Tous les N sprints, le lendemain de la revue"] : null, ["mensuel", "Une fois par mois"], ["jalons", "À chaque jalon"]].filter(Boolean).map(([v, l]) => `
           <label class="type-row"><input type="radio" name="regleCopil" data-pl="param" data-f="regle" value="${v}" ${c.regle === v ? "checked" : ""}><span>${l}</span></label>`).join("")}
         ${c.regle === "sprints" ? `<div class="param-row"><span>Fréquence</span>${sel("tousLes", [1, 2, 3, 4, 5, 6].map(n => [n, n === 1 ? "chaque sprint" : `tous les ${n} sprints`]), c.tousLes)}</div>` : ""}
-        ${c.regle === "mensuel" ? `<div class="param-row"><span>Jour</span><span class="row" style="gap:6px">le ${sel("rang", Object.entries(RANGS), c.rang)} ${sel("jourSemaine", [1, 2, 3, 4, 5].map(n => [n, JOURS[n]]), c.jourSemaine)} du mois</span></div>` : ""}
+        ${c.regle === "mensuel" ? `<div class="param-row"><span>Jour</span><span class="row" style="gap:6px">le ${sel("rang", Object.entries(RANGS), c.rang)} ${sel("jourSemaine", [1, 2, 3, 4, 5].map(n => [n, joursNoms()[n]]), c.jourSemaine)} du mois</span></div>` : ""}
         ${!c.actif ? `<div class="alert" style="margin-top:10px">Les copils sont désactivés dans l'onglet Réunions.</div>` : ""}
       </section>
     </div>
@@ -1935,7 +1944,7 @@
   const tronque = (s, n) => (s = String(s || "")).length > n ? s.slice(0, Math.max(1, n - 1)) + "…" : s;
   const largeurDispo = () => Math.max(680, Math.min(1400, ($("#main")?.clientWidth || 1000) - (document.body.classList.contains("capture") ? 70 : 60)));
   const echelle = (debut, fin, x0, x1) => { const tot = Math.max(1, diffJ(debut, fin)); return d => x0 + Math.max(0, Math.min(1, diffJ(debut, d) / tot)) * (x1 - x0); };
-  const nomMoisCourt = m => new Date(m + "-01T00:00").toLocaleDateString("fr-FR", { month: "short" }).replace(".", "");
+  const nomMoisCourt = m => new Date(m + "-01T00:00").toLocaleDateString(localeTag(), { month: "short" }).replace(".", "");
 
   // Axe des mois : graduations sur toute la hauteur + libellés en haut
   function axeMois(debut, fin, x, H, x0, x1) {
@@ -3126,7 +3135,7 @@
     const go = (p, k, id) => `data-act="aj-go" data-p="${p.id}" data-k="${k}" data-id="${id}"`;
     const action = (p, x) => `<div class="aj-item"><button class="check" data-act="aj-fait" data-p="${p.id}" data-id="${x.a.id}" aria-label="Marquer comme faite"></button>
       <div class="clic" ${go(p, "action", x.a.id)} style="flex:1;min-width:0"><b>${esc(x.a.texte)}</b><div class="muted" style="font-size:.8rem">${x.ic} ${esc(tronque(x.lib, 60))}${x.a.responsable ? ` · 👤 ${esc(x.a.responsable)}` : ""}</div></div>
-      ${x.a.echeance < t ? `<span class="pill danger">${diffJ(x.a.echeance, t)} j de retard</span>` : `<span class="pill soft">aujourd'hui</span>`}</div>`;
+      ${x.a.echeance < t ? `<span class="pill danger">${window.I18N.t("time.overdueDays", { days: diffJ(x.a.echeance, t) })}</span>` : `<span class="pill soft">aujourd'hui</span>`}</div>`;
     const ligne = (p, k, id, ic, txt, sous, pill = "") => `<div class="aj-item clic" ${go(p, k, id)}><span class="aj-ic">${ic}</span><div style="flex:1;min-width:0"><b>${txt}</b>${sous ? `<div class="muted" style="font-size:.8rem">${sous}</div>` : ""}</div>${pill}</div>`;
     openModal(`
       <div class="modal-head" style="--c:var(--primary)"><div class="row"><h2 style="margin:0">📌 À faire aujourd'hui</h2><span class="muted">${fmtCourt(t)}</span><span class="spacer"></span><button class="btn light icon" data-act="close-modal" aria-label="Fermer">✕</button></div></div>
@@ -3142,8 +3151,8 @@
             ${statuer.map(({ r, titre }) => ligne(p, "statuer", r.id, "⚖️", `Statuer sur les décisions du ${esc(titre)}`, `Copil du ${fmtDate(r.date)}`)).join("")}
             ${gng.map(j => ligne(p, "gonogo", j.id, "🚦", `Préparer le Go / No-Go : ${esc(j.nom)}`, `Mise en production le ${fmtDate(j.date)}`, `<span class="pill warn">J-${diffJ(t, j.date)}</span>`)).join("")}
             ${flash.map(() => ligne(p, "flash", "x", "📰", "Envoyer le flash report de la semaine", "Rappel du vendredi")).join("")}
-            ${docs.map(d => ligne(p, "livrable", d.id, "📚", esc(d.titre), `${CATS_DOC[d.cat] || ""} · ${STATUTS_DOC[d.statut]?.[0] || ""}`, d.echeance < t ? `<span class="pill danger">${diffJ(d.echeance, t)} j de retard</span>` : "")).join("")}
-            ${revues.map(r => ligne(p, "risque", r.id, "🔁", `Revoir le risque R${p.risques.indexOf(r) + 1} · ${esc(r.titre)}`, `Revue prévue le ${fmtDate(r.revue)}`, r.revue < t ? `<span class="pill danger">${diffJ(r.revue, t)} j de retard</span>` : "")).join("")}
+            ${docs.map(d => ligne(p, "livrable", d.id, "📚", esc(d.titre), `${CATS_DOC[d.cat] || ""} · ${STATUTS_DOC[d.statut]?.[0] || ""}`, d.echeance < t ? `<span class="pill danger">${window.I18N.t("time.overdueDays", { days: diffJ(d.echeance, t) })}</span>` : "")).join("")}
+            ${revues.map(r => ligne(p, "risque", r.id, "🔁", `Revoir le risque R${p.risques.indexOf(r) + 1} · ${esc(r.titre)}`, `Revue prévue le ${fmtDate(r.revue)}`, r.revue < t ? `<span class="pill danger">${window.I18N.t("time.overdueDays", { days: diffJ(r.revue, t) })}</span>` : "")).join("")}
           </section>`).join("")
         : `<div class="empty" style="margin:0"><span class="big">🌤️</span>Rien d'urgent aujourd'hui : aucune action en retard ou à échéance, aucune réunion, aucun jalon.</div>`}
       </div>
@@ -3495,24 +3504,25 @@
     const conflits = conflitsCalendrier();
     const liste = a => [...feriesAnnee(a)].map(([d, nom]) => `<div class="kv"><span>${nom}</span><span class="muted">${fmtCourt(d)}${jSem(d) % 6 ? "" : " · week-end"}</span></div>`).join("");
     return `
-      <div class="toolbar"><h2 style="margin:0">⚙️ Réglages</h2><span class="muted">communs à tous tes projets</span></div>
+      <div class="toolbar"><h2 style="margin:0">${window.I18N.t("settings.title")}</h2><span class="muted">${window.I18N.t("settings.shared")}</span></div>
       ${blocThemes()}
-      <section class="panel" style="margin-bottom:16px"><div class="row"><div style="flex:1"><h3 style="margin:0">💾 Mes données</h3>
-        <div class="muted" style="font-size:.88rem;margin-top:4px">${fichier.dir ? "📁 Dossier" : "📄 Fichier"} <b>${nomSupport()}</b>${fichier.dir ? ` · un fichier par projet (${S.projets.length}) + ${COMMUN}` : ""}${fichier.derniere ? ` · dernier enregistrement à ${fichier.derniere.toLocaleTimeString("fr-FR")}` : ""}</div></div>
-        <button class="btn ghost small" data-act="stockage">Gérer : changer de dossier, copies, ajouter un projet</button></div></section>
-      <section class="panel" style="margin-bottom:16px"><div class="row"><div style="flex:1"><h3 style="margin:0">👥 Annuaire</h3>
-        <div class="muted" style="font-size:.88rem;margin-top:4px">${S.annuaire.length} personne(s), communes à tous tes projets</div></div>
+      <section class="panel" style="margin-bottom:16px"><div class="row"><div style="flex:1"><h3 style="margin:0">${window.I18N.t("settings.data.title")}</h3>
+        <div class="muted" style="font-size:.88rem;margin-top:4px">${window.I18N.t("settings.data.summary", { icon: fichier.dir ? "📁" : "📄", kind: window.I18N.t(fichier.dir ? "settings.data.folder" : "settings.data.file"), name: esc(nomSupport()), details: fichier.dir ? window.I18N.t("settings.data.contents", { count: S.projets.length, commonFile: esc(COMMUN) }) : "", lastSaved: fichier.derniere ? window.I18N.t("settings.data.lastSaved", { time: fichier.derniere.toLocaleTimeString(localeTag()) }) : "" })}</div></div>
+        <button class="btn ghost small" data-act="stockage">${window.I18N.t("settings.data.manage")}</button></div></section>
+      <section class="panel" style="margin-bottom:16px"><div class="row"><div style="flex:1"><h3 style="margin:0">${window.I18N.t("settings.directory.title")}</h3>
+        <div class="muted" style="font-size:.88rem;margin-top:4px">${window.I18N.t("settings.directory.count", { count: S.annuaire.length })}</div></div>
         <button class="btn ghost small" data-act="pp-annu-ouvrir" data-id="charge">📊 Charge tous projets</button>
         <button class="btn small" data-act="pp-annu-ouvrir" data-id="liste">Ouvrir l'annuaire</button></div></section>
-      <section class="panel" style="margin-bottom:16px"><h3 style="margin:0 0 4px">🗂️ Mes projets</h3>
-        <div class="muted" style="font-size:.86rem;margin-bottom:8px">📤 Télécharge le fichier d'un projet seul (avec les fiches de ses interlocuteurs) pour l'envoyer à un autre PO. 🗑️ Supprimer : ${fichier.dir ? "le fichier du projet est déplacé dans le sous-dossier « corbeille »." : "pense à exporter une copie avant."}</div>
-        ${S.projets.length ? S.projets.map(q => `<div class="kv" style="align-items:center"><span>${esc(q.emoji)} <b>${esc(q.nom)}</b>${q.code ? ` <span class="code-pill">${esc(q.code)}</span>` : ""}<span class="muted" style="font-size:.8rem"> · ${q.risques.length} risque(s)</span></span>
-          <span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost small" data-act="rg-export" data-id="${q.id}">📤 Fichier du projet</button><button class="btn danger small" data-act="rg-suppr" data-id="${q.id}">🗑️ Supprimer</button></span></div>`).join("") : `<p class="muted" style="margin:0">Aucun projet.</p>`}
+      <section class="panel" style="margin-bottom:16px"><h3 style="margin:0 0 4px">${window.I18N.t("settings.projects.title")}</h3>
+        <div class="muted" style="font-size:.86rem;margin-bottom:8px">${window.I18N.t(fichier.dir ? "settings.projects.helpFolder" : "settings.projects.helpFile")}</div>
+        ${S.projets.length ? S.projets.map(q => `<div class="kv" style="align-items:center"><span>${esc(q.emoji)} <b>${esc(q.nom)}</b>${q.code ? ` <span class="code-pill">${esc(q.code)}</span>` : ""}<span class="muted" style="font-size:.8rem">${window.I18N.t("settings.projects.riskCount", { count: q.risques.length })}</span></span>
+          <span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost small" data-act="rg-export" data-id="${q.id}">${window.I18N.t("settings.projects.export")}</button><button class="btn danger small" data-act="rg-suppr" data-id="${q.id}">🗑️ Supprimer</button></span></div>`).join("") : `<p class="muted" style="margin:0">Aucun projet.</p>`}
       </section>
-      <section class="panel" style="margin-bottom:16px"><div class="row"><div style="flex:1"><h3 style="margin:0">📘 Documentation</h3>
-        <div class="muted" style="font-size:.88rem;margin-top:4px">Le manuel pour utiliser l'appli au quotidien ; la documentation technique pour l'installer, la maintenir ou la présenter au service informatique.</div></div>
+      <section class="panel" style="margin-bottom:16px"><div class="row"><div style="flex:1"><h3 style="margin:0">${window.I18N.t("settings.docs.title")}</h3>
+        <div class="muted" style="font-size:.88rem;margin-top:4px">${window.I18N.t("settings.docs.help")}</div></div>
         <a class="btn ghost small" href="manuel/" target="_blank" rel="noopener">📗 Manuel utilisateur</a>
         <a class="btn small" href="manuel/doc-technique.html" target="_blank" rel="noopener">🛠️ Documentation technique</a></div></section>
+      ${blocEditeurLibelles()}
       ${conflits.length ? `<div class="panel" style="margin-bottom:16px;border-color:#f3d3b5;background:#fdf6ee"><h3>⚠️ ${conflits.length} réunion(s) à venir tombent un jour non ouvré</h3><p class="muted" style="margin:0 0 8px;font-size:.88rem">Ce sont des réunions verrouillées 🔒 ou ajoutées à la main : l'outil ne les déplace pas tout seul.</p>
         ${conflits.map(({ p, r }) => `<div class="kv clic" data-act="aj-go" data-p="${p.id}" data-k="reunion" data-id="${r.id}"><span>${esc(p.emoji)} ${esc(p.nom)} · ${esc(titreReu(r, numerosCopil(p.planning)))}</span><span>${fmtCourt(r.date)} ${alerteJour(r.date)}</span></div>`).join("")}</div>` : ""}
       <div class="two-col">
@@ -3521,22 +3531,76 @@
           <p class="muted" style="margin-top:0;font-size:.88rem">Calculés automatiquement chaque année (Pâques, Ascension, Pentecôte compris). Aucune réunion ni tâche n'est placée ces jours-là.</p>
           <label class="type-row"><input type="checkbox" data-cal="pentecoteTravaillee" ${C.pentecoteTravaillee ? "checked" : ""}><span>Le lundi de Pentecôte est travaillé (journée de solidarité)</span></label>
           <label class="type-row"><input type="checkbox" data-cal="alsace" ${C.alsace ? "checked" : ""}><span>Alsace-Moselle : ajouter le Vendredi saint et le 26 décembre</span></label>
-          <details style="margin-top:10px"><summary class="link">Voir les jours fériés ${an} et ${an + 1}</summary><h3 style="margin-top:10px">${an}</h3>${liste(an)}<h3 style="margin-top:12px">${an + 1}</h3>${liste(an + 1)}</details>
+          <details style="margin-top:10px"><summary class="link">${window.I18N.t("settings.holidays.view", { year1: an, year2: an + 1 })}</summary><h3 style="margin-top:10px">${an}</h3>${liste(an)}<h3 style="margin-top:12px">${an + 1}</h3>${liste(an + 1)}</details>
         </section>
         <section class="panel">
-          <div class="row" style="margin-bottom:8px"><h3 style="margin:0">🏖️ Fermetures de l'entreprise</h3><span class="spacer"></span><button class="btn small ghost" data-act="cal-ajout">＋ Fermeture</button></div>
-          <p class="muted" style="margin-top:0;font-size:.88rem">Ex : fermeture de Noël, pont, semaines d'août. Les réunions et tâches qui tombent dedans sont décalées au premier jour ouvré.</p>
+          <div class="row" style="margin-bottom:8px"><h3 style="margin:0">${window.I18N.t("settings.closures.title")}</h3><span class="spacer"></span><button class="btn small ghost" data-act="cal-ajout">${window.I18N.t("settings.closures.add")}</button></div>
+          <p class="muted" style="margin-top:0;font-size:.88rem">${window.I18N.t("settings.closures.help")}</p>
           ${C.fermetures.length ? `<div class="pl-table">${C.fermetures.slice().sort((a, b) => (a.debut || "").localeCompare(b.debut || "")).map(f => `
-            <div class="pl-tr ferm"><input class="inp" data-fe="${f.id}" data-f="libelle" value="${esc(f.libelle)}" placeholder="Libellé"><input class="inp" type="date" data-fe="${f.id}" data-f="debut" value="${esc(f.debut)}"><input class="inp" type="date" data-fe="${f.id}" data-f="fin" value="${esc(f.fin)}"><button class="x-btn" data-act="cal-suppr" data-id="${f.id}" title="Supprimer">✕</button></div>`).join("")}</div>` : `<p class="muted">Aucune fermeture.</p>`}
+            <div class="pl-tr ferm"><input class="inp" data-fe="${f.id}" data-f="libelle" value="${esc(f.libelle)}" placeholder="Libellé"><input class="inp" type="date" data-fe="${f.id}" data-f="debut" value="${esc(f.debut)}"><input class="inp" type="date" data-fe="${f.id}" data-f="fin" value="${esc(f.fin)}"><button class="x-btn" data-act="cal-suppr" data-id="${f.id}" title="Supprimer">✕</button></div>`).join("")}</div>` : `<p class="muted">${window.I18N.t("settings.closures.none")}</p>`}
         </section>
       </div>
-      <p class="muted" style="font-size:.82rem;margin-top:12px">Chaque changement recalcule les plannings de tous tes projets ; seules les dates non verrouillées 🔓 bougent.</p>`;
+      <p class="muted" style="font-size:.82rem;margin-top:12px">${window.I18N.t("settings.schedule.note")}</p>`;
   }
+
+  const LABELS_PAGE_SIZE = 40;
+  function libellesFiltres() {
+    const q = ui.labelQuery.trim().toLocaleLowerCase(localeTag());
+    const all = window.I18N.entries();
+    const filtered = ui.labelOnlyUntranslated ? all.filter(x => x.untranslated) : all;
+    return q ? filtered.filter(x => `${x.fr}\n${x.en}\n${x.key}`.toLocaleLowerCase(localeTag()).includes(q)) : filtered;
+  }
+  function lignesEditeurLibelles() {
+    const L = libellesFiltres(); const debut = ui.labelPage * LABELS_PAGE_SIZE;
+    return L.slice(debut, debut + LABELS_PAGE_SIZE).map(x => `<tr>
+      <td><div class="label-fr" data-keep-source>${esc(x.fr)}</div></td>
+      <td><div class="label-en-cell"><textarea class="label-en-input" data-label-key="${esc(x.key)}" aria-label="${esc(window.I18N.t("labels.englishField"))}" spellcheck="true">${esc(x.en)}</textarea><span class="label-error" hidden>${esc(window.I18N.t("labels.variablesError"))}</span></div></td>
+    </tr>`).join("") || `<tr><td colspan="2" class="muted label-empty">${esc(window.I18N.t("labels.noResults"))}</td></tr>`;
+  }
+  function actualiserEditeurLibelles() {
+    const rows = $("#labelRows"); if (!rows) return;
+    const L = libellesFiltres(); const debut = L.length ? ui.labelPage * LABELS_PAGE_SIZE + 1 : 0; const fin = Math.min((ui.labelPage + 1) * LABELS_PAGE_SIZE, L.length);
+    rows.innerHTML = lignesEditeurLibelles();
+    $("#labelRange").textContent = window.I18N.t("labels.range", { start: debut, end: fin, total: L.length });
+    $("#labelPrev").disabled = ui.labelPage <= 0;
+    $("#labelNext").disabled = (ui.labelPage + 1) * LABELS_PAGE_SIZE >= L.length;
+    window.I18N.apply(rows);
+  }
+  function blocEditeurLibelles() {
+    const L = libellesFiltres(); const debut = L.length ? ui.labelPage * LABELS_PAGE_SIZE + 1 : 0; const fin = Math.min((ui.labelPage + 1) * LABELS_PAGE_SIZE, L.length);
+    return `<section class="panel label-settings" style="margin-bottom:16px">
+      <div class="row label-settings-head"><div style="flex:1"><h3 style="margin:0">${window.I18N.t("labels.title")}</h3><p class="muted" style="margin:5px 0 0">${window.I18N.t("labels.help")}</p></div>
+        ${!DEMO_MODE ? `<button class="btn ghost small" data-act="labels-reset">${window.I18N.t("labels.reset")}</button>` : ""}</div>
+      <div class="row label-settings-tools"><input class="inp" id="labelSearch" type="search" aria-label="${esc(window.I18N.t("labels.search"))}" placeholder="${esc(window.I18N.t("labels.search"))}" value="${esc(ui.labelQuery)}"><label class="label-untranslated-filter"><input id="labelOnlyUntranslated" type="checkbox" ${ui.labelOnlyUntranslated ? "checked" : ""}> ${esc(window.I18N.t("labels.untranslatedOnly"))}</label><span class="muted" id="labelRange">${window.I18N.t("labels.range", { start: debut, end: fin, total: L.length })}</span></div>
+      <div class="label-table-wrap"><table class="label-table"><thead><tr><th>${window.I18N.t("labels.frenchColumn")}</th><th>${window.I18N.t("labels.englishColumn")}</th></tr></thead><tbody id="labelRows">${lignesEditeurLibelles()}</tbody></table></div>
+      <div class="row label-settings-pager"><span class="spacer"></span><button class="btn ghost small" id="labelPrev" data-act="labels-page" data-dir="-1" ${ui.labelPage <= 0 ? "disabled" : ""}>${window.I18N.t("labels.previous")}</button><button class="btn ghost small" id="labelNext" data-act="labels-page" data-dir="1" ${(ui.labelPage + 1) * LABELS_PAGE_SIZE >= L.length ? "disabled" : ""}>${window.I18N.t("labels.next")}</button></div>
+    </section>`;
+  }
+
+  document.addEventListener("input", e => {
+    if (e.target.id === "labelSearch") {
+      ui.labelQuery = e.target.value; ui.labelPage = 0; actualiserEditeurLibelles(); return;
+    }
+    const key = e.target.dataset?.labelKey; if (!key || DEMO_MODE) return;
+    const result = window.I18N.setEnglishOverride(key, e.target.value);
+    e.target.setAttribute("aria-invalid", String(!result.ok));
+    const error = e.target.parentElement.querySelector(".label-error");
+    if (error) error.hidden = result.ok;
+  });
+  document.addEventListener("change", e => {
+    if (e.target.id === "labelOnlyUntranslated") {
+      ui.labelOnlyUntranslated = e.target.checked; ui.labelPage = 0; actualiserEditeurLibelles();
+    } else if (ui.labelOnlyUntranslated && e.target.dataset?.labelKey) {
+      ui.labelPage = 0; actualiserEditeurLibelles();
+    }
+  });
 
   document.addEventListener("click", e => {
     const el = e.target.closest("[data-act]"); if (!el) return;
     const { act, id } = el.dataset;
     if (act === "reglages") { allerA("reglages"); return; }
+    if (act === "labels-page") { ui.labelPage = Math.max(0, ui.labelPage + (+el.dataset.dir || 0)); actualiserEditeurLibelles(); return; }
+    if (act === "labels-reset") { window.I18N.resetEnglishOverrides(); ui.labelPage = 0; actualiserEditeurLibelles(); toast(window.I18N.t("labels.resetDone")); return; }
     if (act === "rg-export") { const q = S.projets.find(x => x.id === id); if (q) exporterProjet(q); return; }
     if (act === "rg-suppr") {
       const q = S.projets.find(x => x.id === id); if (!q) return;
@@ -3573,7 +3637,7 @@
     const atterrissage = consomme + raf;
     return { prevu, engage, consomme, raf, atterrissage, ecart: atterrissage - prevu, conso: prevu ? consomme / prevu : 0, enveloppe: num(b.montant) };
   }
-  const fmtB = (p, v) => `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(v)} ${UNITES[p.budget.unite] || ""}`;
+  const fmtB = (p, v) => `${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(v)} ${UNITES[p.budget.unite] || ""}`;
   function meteoBudget(p) {
     const T = totauxBudget(p); if (!T.prevu) return null;
     const r = T.atterrissage / T.prevu;
@@ -3591,7 +3655,7 @@
     const L = 56, R = W - 12, Hh = H - 26; const x = echelle(d0, d1, L, R); const y = v => 8 + (1 - v / max) * (Hh - 8);
     const serie = (k, cls) => pts.length > 1 ? `<polyline points="${pts.map(q => `${x(q.date)},${y(q[k] || 0)}`).join(" ")}" class="bc-l ${cls}"/>` : "";
     const dots = (k, cls) => pts.map(q => `<circle cx="${x(q.date)}" cy="${y(q[k] || 0)}" r="3.5" class="bc-d ${cls}"><title>${fmtDate(q.date)} · ${fmtB(p, q[k] || 0)}${q.commentaire ? " · " + esc(q.commentaire) : ""}</title></circle>`).join("");
-    const grad = [0, .25, .5, .75, 1].map(f => { const v = max * f; return `<line x1="${L}" y1="${y(v)}" x2="${R}" y2="${y(v)}" class="hf-grid"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="hf-t s">${new Intl.NumberFormat("fr-FR", { notation: "compact", maximumFractionDigits: 1 }).format(v)}</text>`; }).join("");
+    const grad = [0, .25, .5, .75, 1].map(f => { const v = max * f; return `<line x1="${L}" y1="${y(v)}" x2="${R}" y2="${y(v)}" class="hf-grid"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="hf-t s">${new Intl.NumberFormat(localeTag(), { notation: "compact", maximumFractionDigits: 1 }).format(v)}</text>`; }).join("");
     let mois = ""; for (let m = d0.slice(0, 7), i = 0; m <= d1.slice(0, 7); m = moisSuivant(m), i++) { const dd = m + "-01"; if (dd >= d0 && (diffJ(d0, d1) < 400 || i % 2 === 0)) mois += `<text x="${x(dd)}" y="${H - 6}" class="hf-mois" text-anchor="middle">${nomMoisCourt(m)}</text>`; }
     return `<svg class="hfrise" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du budget">${grad}${mois}
       ${T.prevu ? `<line x1="${L}" y1="${y(T.prevu)}" x2="${R}" y2="${y(T.prevu)}" class="bc-prevu"/><text x="${R}" y="${y(T.prevu) - 5}" text-anchor="end" class="hf-t s">prévu ${fmtB(p, T.prevu)}</text>` : ""}
@@ -3623,12 +3687,12 @@
         <div class="row" style="margin-bottom:8px"><h3 style="margin:0">Postes budgétaires</h3><span class="spacer"></span>
           <select class="inp" id="buCat" style="width:auto">${Object.entries(CATS_BUDGET).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select><button class="btn small ghost" data-act="bu-ajout">＋ Poste</button></div>
         ${b.lignes.length ? `<div class="pl-table">
-          <div class="pl-tr pl-th bud"><span>Poste</span><span>Prévu</span><span>Engagé</span><span>Consommé</span><span title="Laisse vide pour « prévu − consommé »">Reste à faire</span><span>Atterrissage</span><span>Écart</span><span></span></div>
+          <div class="pl-tr pl-th bud"><span>Poste</span><span>Prévu</span><span>Engagé</span><span>Consommé</span><span title="Laisse vide pour « prévu − consommé »">Reste à faire</span><span>${window.I18N.t("dashboard.budget.landingLabel")}</span><span>Écart</span><span></span></div>
           ${parCat.map(({ k, L }) => `<div class="pl-tr bud-cat">${CATS_BUDGET[k]}</div>${L.map(l => { const att = num(l.consomme) + rafLigne(l); const ec = att - num(l.prevu); return `
-            <div class="pl-tr bud"><input class="inp" data-bl="${l.id}" data-f="poste" value="${esc(l.poste)}" placeholder="Ex : développement, recette…">${cell(l, "prevu")}${cell(l, "engage")}${cell(l, "consomme")}${cell(l, "raf", new Intl.NumberFormat("fr-FR").format(rafLigne(l)))}
-              <span class="num-txt">${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(att)}</span><span class="num-txt ${ec > 0.005 ? "txt-danger" : ec < -0.005 ? "txt-ok" : ""}">${ec > 0 ? "+" : ""}${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(ec)}</span>
+            <div class="pl-tr bud"><input class="inp" data-bl="${l.id}" data-f="poste" value="${esc(l.poste)}" placeholder="Ex : développement, recette…">${cell(l, "prevu")}${cell(l, "engage")}${cell(l, "consomme")}${cell(l, "raf", new Intl.NumberFormat(localeTag()).format(rafLigne(l)))}
+              <span class="num-txt">${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(att)}</span><span class="num-txt ${ec > 0.005 ? "txt-danger" : ec < -0.005 ? "txt-ok" : ""}">${ec > 0 ? "+" : ""}${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(ec)}</span>
               <button class="x-btn" data-act="bu-suppr" data-id="${l.id}" title="Supprimer">✕</button></div>`; }).join("")}`).join("")}
-          <div class="pl-tr bud bud-tot"><b>Total</b><b class="num-txt">${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(T.prevu)}</b><b class="num-txt">${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(T.engage)}</b><b class="num-txt">${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(T.consomme)}</b><b class="num-txt">${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(T.raf)}</b><b class="num-txt">${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(T.atterrissage)}</b><b class="num-txt ${T.ecart > 0.005 ? "txt-danger" : "txt-ok"}">${T.ecart > 0 ? "+" : ""}${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(T.ecart)}</b><span></span></div>
+          <div class="pl-tr bud bud-tot"><b>Total</b><b class="num-txt">${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(T.prevu)}</b><b class="num-txt">${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(T.engage)}</b><b class="num-txt">${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(T.consomme)}</b><b class="num-txt">${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(T.raf)}</b><b class="num-txt">${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(T.atterrissage)}</b><b class="num-txt ${T.ecart > 0.005 ? "txt-danger" : "txt-ok"}">${T.ecart > 0 ? "+" : ""}${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(T.ecart)}</b><span></span></div>
         </div>` : `<p class="muted">Aucun poste. Ajoute des postes (interne, prestations, licences…) pour suivre prévu, engagé et consommé. En attendant, l'enveloppe de la fiche d'identité (${fmtMontant(b) || "non renseignée"}) sert de budget prévu.</p>`}
         <p class="aide" style="margin:8px 0 0"><b>Engagé</b> = commandé ou contractualisé · <b>Consommé</b> = réellement dépensé · <b>Reste à faire</b> = ce qu'il faudra encore dépenser (vide = prévu − consommé) · <b>Atterrissage</b> = consommé + reste à faire.</p>
       </section>
@@ -3766,7 +3830,7 @@
   const classeCharge = (tot, cap) => !tot ? "" : tot > cap ? "c-sur" : tot >= cap * 0.8 ? "c-plein" : "c-ok";
   function vueCharge(p) {
     const reel = ui.chargeVue === "reel"; const P = chargeDe(p); const C = reel ? chargeReelDe(p) : P; const I = p.interlocuteurs;
-    const fmtJ = v => new Intl.NumberFormat("fr-FR").format(Math.round(v * 10) / 10);
+    const fmtJ = v => new Intl.NumberFormat(localeTag()).format(Math.round(v * 10) / 10);
     const d0 = p.dateDebut || today(); const d1 = p.dateFin || (p.planning?.methode ? horizon(p, p.planning) : addJ(d0, 365));
     const M = moisEntre(d0, d1);
     if (!I.length) return `<div class="empty"><span class="big">📊</span>Ajoute d'abord des interlocuteurs dans la <span class="link" data-act="module" data-id="identite">fiche d'identité</span>.</div>`;
@@ -3786,12 +3850,12 @@
               ${M.map(m => { const g = chargeTotale(i.personneId, m); if (reel) { const pv = num(P[i.id]?.[m]); const rv = C[i.id]?.[m]; const ec = rv != null && rv !== "" ? num(rv) - pv : null;
                 return `<td class="${m === today().slice(0, 7) ? "ch-cour" : ""}"><input class="inp ch-in" data-ch="${i.id}" data-m="${m}" value="${esc(rv ?? "")}" inputmode="decimal" placeholder="${m <= today().slice(0, 7) && pv ? "?" : ""}">${pv || ec ? `<div class="ch-g ${ec == null ? "" : ec > 0.5 ? "c-sur" : ec < -0.5 ? "c-ok" : ""}" title="Prévu : ${fmtJ(pv)} j">prévu ${fmtJ(pv)}${ec ? ` · ${ec > 0 ? "+" : ""}${fmtJ(ec)}` : ""}</div>` : ""}</td>`; }
                 return `<td class="${m === today().slice(0, 7) ? "ch-cour" : ""}"><input class="inp ch-in" data-ch="${i.id}" data-m="${m}" value="${esc(C[i.id]?.[m] ?? "")}" inputmode="decimal">${g.tot ? `<div class="ch-g ${classeCharge(g.tot, cap)}" title="Tous projets : ${g.tot} j sur ${cap} j disponibles\n${g.det.join("\n")}">${Math.round(g.tot / cap * 100)} %</div>` : ""}</td>`; }).join("")}
-              <td class="num-txt"><b>${new Intl.NumberFormat("fr-FR").format(tot)}</b></td></tr>`; }).join("")}
+              <td class="num-txt"><b>${new Intl.NumberFormat(localeTag()).format(tot)}</b></td></tr>`; }).join("")}
             <tr class="ch-tot"><td class="ch-nom"><b>Total projet</b>${reel ? `<div class="muted" style="font-size:.74rem">temps passé / prévu</div>` : ""}</td>${M.map(m => `<td class="num-txt">${totMois(m) ? fmtJ(totMois(m)) : ""}${reel ? `<div class="muted" style="font-size:.72rem">/ ${fmtJ(I.reduce((n, i) => n + num(P[i.id]?.[m]), 0))}</div>` : ""}</td>`).join("")}<td class="num-txt"><b>${fmtJ(total)}</b>${reel ? `<div class="muted" style="font-size:.72rem">/ ${fmtJ(M.reduce((n, m) => n + I.reduce((k, i) => k + num(P[i.id]?.[m]), 0), 0))}</div>` : ""}</td></tr>
           </tbody></table></div>
       </div>
       <p class="muted" style="font-size:.82rem;margin-top:10px">Sous chaque case, le pourcentage indique la charge de la personne <b>tous projets confondus</b> par rapport à sa disponibilité : <span class="ch-g c-ok">vert</span> &lt; 80 %, <span class="ch-g c-plein">orange</span> 80 à 100 %, <span class="ch-g c-sur">rouge</span> surcharge. La disponibilité (18 j/mois par défaut) se règle dans l'annuaire.
-        ${jh ? `<br>Charge totale prévue : <b>${new Intl.NumberFormat("fr-FR").format(total)} j</b>, soit ${Math.round(total / jh * 100)} % du budget prévu (${new Intl.NumberFormat("fr-FR").format(jh)} jours-homme).` : ""}</p>`;
+        ${jh ? `<br>Charge totale prévue : <b>${new Intl.NumberFormat(localeTag()).format(total)} j</b>, soit ${Math.round(total / jh * 100)} % du budget prévu (${new Intl.NumberFormat(localeTag()).format(jh)} jours-homme).` : ""}</p>`;
   }
 
   // Vue tous projets (dans l'annuaire)
@@ -3805,7 +3869,7 @@
         <thead><tr><th class="ch-nom">Personne</th><th>Dispo / mois</th>${M.map((m, i) => `<th class="${m === t.slice(0, 7) ? "ch-cour" : ""}">${libMois(m, i)}</th>`).join("")}</tr></thead>
         <tbody>${gens.map(x => `<tr><td class="ch-nom"><b>${esc(x.nom)}</b><div class="muted" style="font-size:.76rem">${esc([x.fonction, x.entite].filter(Boolean).join(" · "))}</div></td>
           <td><input class="inp ch-in" data-cap="${x.id}" value="${esc(x.capacite ?? "")}" placeholder="18" inputmode="decimal"></td>
-          ${M.map(m => { const g = chargeTotale(x.id, m); const cap = capacite(x); return `<td class="${m === t.slice(0, 7) ? "ch-cour" : ""}">${g.tot ? `<div class="ch-cell ${classeCharge(g.tot, cap)}" title="${g.det.join("\n")}"><b>${new Intl.NumberFormat("fr-FR").format(g.tot)} j</b><small>${Math.round(g.tot / cap * 100)} %</small></div>` : ""}</td>`; }).join("")}</tr>`).join("")}
+          ${M.map(m => { const g = chargeTotale(x.id, m); const cap = capacite(x); return `<td class="${m === t.slice(0, 7) ? "ch-cour" : ""}">${g.tot ? `<div class="ch-cell ${classeCharge(g.tot, cap)}" title="${g.det.join("\n")}"><b>${new Intl.NumberFormat(localeTag()).format(g.tot)} j</b><small>${Math.round(g.tot / cap * 100)} %</small></div>` : ""}</td>`; }).join("")}</tr>`).join("")}
         </tbody></table></div></div>` : `<div class="empty"><span class="big">📊</span>Aucune charge saisie sur les 12 prochains mois.</div>`}
       <p class="muted" style="font-size:.82rem;margin-top:10px">Survole une case pour voir le détail par projet. <span class="ch-g c-sur">Rouge</span> = la personne est sollicitée au-delà de sa disponibilité.</p>`;
   }
@@ -4054,7 +4118,7 @@
       avecEch: items.some(x => x.ech), sansStatut: !items.some(x => x.st),
       sprints, velocite, courant, nbSprintsRestants, dateFinEstimee, mep, nonEstimes: avecPts ? items.filter(x => x.pts == null && x.cat !== "fait").length : 0, bloques: items.filter(x => x.cat === "bloque"), evol, avecPts };
   }
-  const fmtU = (A, n) => `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(n)} ${A.u === "pts" ? "pts" : "élément" + (n > 1 ? "s" : "")}`;
+  const fmtU = (A, n) => `${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(n)} ${A.u === "pts" ? "pts" : "élément" + (n > 1 ? "s" : "")}`;
 
   function barreStatuts(A) {
     return `<div class="bl-stack">${Object.entries(CATS_BL).map(([c, [l, col]]) => A.parCat[c] ? `<div style="flex:${A.parCat[c]};background:${col}" title="${l} : ${fmtU(A, A.parCat[c])}">${A.tot && A.parCat[c] / A.tot > 0.08 ? `${l} ${Math.round(A.parCat[c] / A.tot * 100)} %` : ""}</div>` : "").join("")}</div>
@@ -4062,7 +4126,7 @@
   }
   function barresGroupes(A, L, max = 8) {
     const m = Math.max(1, ...L.map(x => x.tot));
-    return L.slice(0, max).map(x => `<div class="bl-row"><span title="${esc(x.nom)}">${esc(tronque(x.nom, 30))}</span><div class="bl-track">${Object.entries(CATS_BL).map(([c, [l, col]]) => x[c] ? `<div style="width:${x[c] / m * 100}%;background:${col}" title="${l} : ${fmtU(A, x[c])}"></div>` : "").join("")}</div><b>${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(x.tot)}</b></div>`).join("") + (L.length > max ? `<div class="muted" style="font-size:.78rem">… et ${L.length - max} autre(s)</div>` : "");
+    return L.slice(0, max).map(x => `<div class="bl-row"><span title="${esc(x.nom)}">${esc(tronque(x.nom, 30))}</span><div class="bl-track">${Object.entries(CATS_BL).map(([c, [l, col]]) => x[c] ? `<div style="width:${x[c] / m * 100}%;background:${col}" title="${l} : ${fmtU(A, x[c])}"></div>` : "").join("")}</div><b>${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(x.tot)}</b></div>`).join("") + (L.length > max ? `<div class="muted" style="font-size:.78rem">… et ${L.length - max} autre(s)</div>` : "");
   }
   function graphVelocite(A, W = 460, H = 190) {
     const S = A.sprints.slice(-10); if (!S.length) return `<p class="muted" style="margin:0">Pas de colonne « Sprint » dans l'import.</p>`;
@@ -5253,9 +5317,9 @@
   // ═══════════════ Thèmes : intermédiaire (par défaut), sobre, fun
   // Le choix est enregistré dans _commun.json (S.theme) et recopié dans le navigateur pour s'appliquer dès l'ouverture.
   const THEMES = {
-    inter: { nom: "Intermédiaire", emoji: "⚖️", desc: "Professionnel, bleu marine, boutons arrondis, emojis, un peu de couleur pour l'information et des cartes et boutons qui bougent au survol." },
-    sobre: { nom: "Sobre", emoji: "🏛️", desc: "Très professionnel et strict : tons bleu foncé, peu de couleur, angles à peine arrondis, sans emojis ni animations." },
-    fun: { nom: "Fun", emoji: "🎉", desc: "Ludique et joyeux : plein de couleurs, formes rondes, petites animations et confettis quand une tâche est terminée." },
+    inter: { nom: "⚖️ Intermédiaire", emoji: "", desc: "Professionnel, bleu marine, boutons arrondis, emojis, un peu de couleur pour l'information et des cartes et boutons qui bougent au survol.", key: "balanced" },
+    sobre: { nom: "🏛️ Sobre", emoji: "", desc: "Très professionnel et strict : tons bleu foncé, peu de couleur, angles à peine arrondis, sans emojis ni animations.", key: "minimal" },
+    fun: { nom: "🎉 Fun", emoji: "", desc: "Ludique et joyeux : plein de couleurs, formes rondes, petites animations et confettis quand une tâche est terminée.", key: "playful" },
   };
   const CLE_THEME = "cockpit-theme";
   let themeApplique = null;
@@ -5274,7 +5338,7 @@
   function choisirTheme(t) {
     if (!THEMES[t]) return;
     S.theme = t; save(); render();
-    toast(t === "fun" ? "🎉 Thème Fun activé !" : t === "sobre" ? "Thème Sobre activé" : "⚖️ Thème Intermédiaire activé");
+    toast(window.I18N.t(`theme.toast.${THEMES[t].key}`));
     if (t === "fun") setTimeout(() => confettis(innerWidth / 2, 140), 150);
   }
   // ── Thème sobre : les emojis décoratifs disparaissent ; ceux qui servent d'icône seule (🗑️, 🔒, ⚙️…) restent, en gris
@@ -5322,14 +5386,14 @@
   syncTheme();
   function blocThemes() {
     const t = themeVoulu();
-    const apercu = k => `<div class="th-apercu th-${k}"><div class="th-barre"><span></span><i></i><i></i></div><div class="th-corps"><b></b><em></em><em></em><span class="th-btn">${k === "sobre" ? "VALIDER" : k === "fun" ? "Go ! 🚀" : "Valider"}</span></div></div>`;
-    return `<section class="panel" style="margin-bottom:16px"><h3 style="margin:0 0 4px">🎨 Apparence</h3>
-      <div class="muted" style="font-size:.88rem;margin-bottom:12px">Choisis le style de l'appli. Ton choix est mémorisé dans ton dossier de données et s'applique tout de suite.</div>
+    const apercu = k => `<div class="th-apercu th-${k}"><div class="th-barre"><span></span><i></i><i></i></div><div class="th-corps"><b></b><em></em><em></em><span class="th-btn">${window.I18N.t("theme.preview.apply")}</span></div></div>`;
+    return `<section class="panel" style="margin-bottom:16px"><h3 style="margin:0 0 4px">${window.I18N.t("settings.appearance.title")}</h3>
+      <div class="muted" style="font-size:.88rem;margin-bottom:12px">${window.I18N.t("settings.appearance.help")}</div>
       <div class="th-grille">${Object.entries(THEMES).map(([k, x]) => `
         <button class="th-carte ${t === k ? "on" : ""}" data-act="rg-theme" data-id="${k}" aria-pressed="${t === k}">
           ${apercu(k)}
-          <span class="th-nom">${x.emoji} ${x.nom}${k === "inter" ? ` <span class="muted" style="font-weight:500">· par défaut</span>` : ""}${t === k ? ` <span class="pill ok">Actuel</span>` : ""}</span>
-          <span class="th-desc">${x.desc}</span>
+          <span class="th-nom">${window.I18N.t(`theme.name.${x.key}`)}${k === "inter" ? ` <span class="muted" style="font-weight:500">· ${window.I18N.t("theme.default")}</span>` : ""}${t === k ? ` <span class="pill ok">${window.I18N.t("theme.current")}</span>` : ""}</span>
+          <span class="th-desc">${window.I18N.t(`theme.description.${x.key}`)}</span>
         </button>`).join("")}</div></section>`;
   }
 
@@ -5348,7 +5412,7 @@
   const chgOuverts = p => changementsDe(p).filter(c => c.statut === "analyse" || c.statut === "arbitrage");
   const numChg = (p, c) => "DC" + (changementsDe(p).indexOf(c) + 1);
   const nbr = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isNaN(n) ? 0 : n; };
-  const signe = n => (n > 0 ? "+" : "") + new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(n);
+  const signe = n => (n > 0 ? "+" : "") + new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(n);
   const uniteBudget = p => UNITES[p.budget?.unite] || "k€";
   function puceImpacts(p, c) {
     const I = c.impacts || {}; const L = [];
@@ -5711,7 +5775,7 @@
 
   function vueRapportPortefeuille() {
     const t = today(); const fin3m = addJ(t, 92);
-    const nbf = v => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(v);
+    const nbf = v => new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 1 }).format(v);
     const P = S.projets.map(p => {
       const st = statsRisques(p); const av = avancementTemps(p); const pl = p.planning?.methode ? p.planning : null;
       const prochain = pl ? pl.jalons.filter(j => j.date && !j.atteint && j.date >= t).sort((a, b) => a.date.localeCompare(b.date))[0] : null;
@@ -5896,7 +5960,7 @@
     const T = {};
     // ◆ Prochains jalons
     T.jalons = () => { const J = pl ? pl.jalons.filter(j => j.date && !j.atteint && j.date >= t).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5) : [];
-      return titreTuile("◆", "Prochains jalons", lienTuile("Planning", `data-act="pl-vue" data-id="jalons" data-module="planif"`)) + (J.length ? J.map(j => `<div class="av-ligne"><span class="av-lib">${fmtDate(j.date)}</span><span class="av-val"><b>${esc(j.nom)}</b>${glissement(j) ? `<small><span class="${glissement(j) > 0 ? "txt-danger" : "txt-ok"}">${glissement(j) > 0 ? "+" : ""}${glissement(j)} j</span> par rapport à la date initiale</small>` : ""}</span></div>`).join("") : `<p class="muted">${pl ? "Aucun jalon à venir." : "Pas encore de planning."}</p>`); };
+      return titreTuile("◆", window.I18N.t("dashboard.milestones.title"), lienTuile("Planning", `data-act="pl-vue" data-id="jalons" data-module="planif"`)) + (J.length ? J.map(j => `<div class="av-ligne"><span class="av-lib">${fmtDate(j.date)}</span><span class="av-val"><b>${esc(j.nom)}</b>${glissement(j) ? `<small><span class="${glissement(j) > 0 ? "txt-danger" : "txt-ok"}">${glissement(j) > 0 ? "+" : ""}${glissement(j)} ${dayAbbr()}</span> ${window.I18N.t("dashboard.milestones.variancePrefix")}</small>` : ""}</span></div>`).join("") : `<p class="muted">${pl ? "Aucun jalon à venir." : "Pas encore de planning."}</p>`); };
     // 🪪 Le projet en bref
     T.fiche = () => titreTuile("🪪", "Le projet en bref", lienTuile("Fiche", `data-act="module" data-id="identite"`))
       + (p.enjeu?.trim() ? `<div class="tu-enjeu">${esc(p.enjeu)}</div>` : `<p class="muted">Enjeu non renseigné.</p>`)
@@ -5905,13 +5969,13 @@
     T.backlog = () => { const A = analyseBacklog(p);
       if (!A) return titreTuile("📈", "Backlog") + `<p class="muted">Aucun import. <span class="link" data-act="module" data-id="backlog">Importer un export CSV</span></p>`;
       const mep = jalonMEP(p);
-      return titreTuile("📈", "Backlog", lienTuile("Analyse", `data-act="module" data-id="backlog"`))
-        + `<div class="mini-kpis"><div><b>${Math.round(A.pct * 100)} %</b><span>terminé</span></div><div><b>${A.velocite ? Math.round(A.velocite * 10) / 10 : "—"}</b><span>vélocité / sprint</span></div><div class="${A.bloques.length ? "danger" : ""}"><b>${A.bloques.length}</b><span>bloqué(s)</span></div></div>`
+      return titreTuile("📈", "Backlog", lienTuile(window.I18N.t("dashboard.backlog.analyse"), `data-act="module" data-id="backlog"`))
+        + `<div class="mini-kpis"><div><b>${Math.round(A.pct * 100)} %</b><span>${window.I18N.t("dashboard.backlog.completeLabel")}</span></div><div><b>${A.velocite ? Math.round(A.velocite * 10) / 10 : "—"}</b><span>${window.I18N.t("dashboard.backlog.velocityLabel")}</span></div><div class="${A.bloques.length ? "danger" : ""}"><b>${A.bloques.length}</b><span>bloqué(s)</span></div></div>`
         + `<div class="progress"><div style="width:${A.pct * 100}%"></div></div>`
-        + `<p class="muted" style="font-size:.84rem;margin:8px 0 0">${A.dateFinEstimee ? `Fin estimée le <b class="${mep && A.dateFinEstimee > mep.date ? "txt-danger" : ""}">${fmtDate(A.dateFinEstimee)}</b>${mep ? ` · mise en production le ${fmtDate(mep.date)}` : ""}` : "Fin estimée : vélocité insuffisante"} · photo du ${fmtDate(A.I.date)}</p>`; };
+        + `<p class="muted" style="font-size:.84rem;margin:8px 0 0">${A.dateFinEstimee ? `${window.I18N.t("dashboard.backlog.forecastPrefix")} <b class="${mep && A.dateFinEstimee > mep.date ? "txt-danger" : ""}">${fmtDate(A.dateFinEstimee)}</b>${mep ? ` · ${window.I18N.t("dashboard.backlog.goLivePrefix")} ${fmtDate(mep.date)}` : ""}` : "Fin estimée : vélocité insuffisante"} · ${window.I18N.t("dashboard.backlog.snapshotPrefix")} ${fmtDate(A.I.date)}</p>`; };
     // ⚠️ Top risques
     T.toprisques = () => { const R = p.risques.filter(r => !CLOS.has(r.statut)).sort((a, b) => crit(b) - crit(a)).slice(0, 5);
-      return titreTuile("⚠️", "Top risques", lienTuile("Registre", `data-act="vue" data-id="registre" data-module="risques"`)) + (R.length ? R.map(r => `<div class="tu-ligne clic" data-act="open" data-id="${r.id}"><span class="crit ${niveau(crit(r))}">${crit(r)}</span><span style="flex:1;min-width:0"><b>${esc(r.titre)}</b><small>${STATUT[r.statut].nom}${r.responsable ? ` · ${esc(r.responsable)}` : ""}</small></span></div>`).join("") : `<p class="muted">Aucun risque ouvert.</p>`); };
+      return titreTuile("⚠️", window.I18N.t("dashboard.risks.top"), lienTuile("Registre", `data-act="vue" data-id="registre" data-module="risques"`)) + (R.length ? R.map(r => `<div class="tu-ligne clic" data-act="open" data-id="${r.id}"><span class="crit ${niveau(crit(r))}">${crit(r)}</span><span style="flex:1;min-width:0"><b>${esc(r.titre)}</b><small>${esc(window.I18N.translateText(STATUT[r.statut].nom))}${r.responsable ? ` · ${esc(r.responsable)}` : ""}</small></span></div>`).join("") : `<p class="muted">Aucun risque ouvert.</p>`); };
     // 🏛️ Prochain copil
     T.copil = () => { const r = pl ? pl.reunions.filter(x => x.type === "copil" && !x.annulee && x.date >= t).sort((a, b) => a.date.localeCompare(b.date))[0] : null;
       if (!r) return titreTuile("🏛️", "Prochain copil") + `<p class="muted">Aucun copil à venir.</p>`;
@@ -5938,7 +6002,7 @@
     // ⏰ Actions en retard
     T.retard = () => { const R = actionsToutes(p).filter(x => !x.a.fait && x.a.echeance && x.a.echeance < t).sort((a, b) => a.a.echeance.localeCompare(b.a.echeance));
       return titreTuile("⏰", `Actions en retard${R.length ? ` <span class="pill danger">${R.length}</span>` : ""}`, lienTuile("Registre", `data-act="dc-vue" data-id="actions" data-module="decisions"`))
-        + (R.length ? R.slice(0, 6).map(x => `<div class="tu-ligne"><button class="check" data-act="dc-fait" data-id="${x.a.id}" aria-label="Marquer comme faite"></button><span class="clic" style="flex:1;min-width:0" data-act="dc-edit" data-id="${x.a.id}"><b>${esc(x.a.texte)}</b><small>${x.a.responsable ? esc(x.a.responsable) + " · " : ""}<span class="txt-danger">${diffJ(x.a.echeance, t)} j de retard</span></small></span></div>`).join("") + (R.length > 6 ? `<p class="muted" style="font-size:.8rem;margin:6px 0 0">… et ${R.length - 6} autre(s)</p>` : "") : `<p class="rp2-ok">Aucune action en retard 👍</p>`); };
+        + (R.length ? R.slice(0, 6).map(x => `<div class="tu-ligne"><button class="check" data-act="dc-fait" data-id="${x.a.id}" aria-label="Marquer comme faite"></button><span class="clic" style="flex:1;min-width:0" data-act="dc-edit" data-id="${x.a.id}"><b>${esc(x.a.texte)}</b><small>${x.a.responsable ? esc(x.a.responsable) + " · " : ""}<span class="txt-danger">${window.I18N.t("time.overdueDays", { days: diffJ(x.a.echeance, t) })}</span></small></span></div>`).join("") + (R.length > 6 ? `<p class="muted" style="font-size:.8rem;margin:6px 0 0">… et ${R.length - 6} autre(s)</p>` : "") : `<p class="rp2-ok">Aucune action en retard 👍</p>`); };
     // 🔄 Demandes de changement
     T.changements = () => { const C = changementsDe(p); const O = chgOuverts(p);
       return titreTuile("🔄", "Demandes de changement", lienTuile("Ouvrir", `data-act="dc-vue" data-id="changements" data-module="decisions"`))
@@ -5955,22 +6019,22 @@
     T.budget = () => { const B = budgetDe(p); if (!B.lignes.length) return titreTuile("💶", "Budget") + `<p class="muted">Aucun poste budgétaire. <span class="link" data-act="module" data-id="budget">Saisir le budget</span></p>`;
       const X = totauxBudget(p);
       return titreTuile("💶", "Budget", lienTuile("Suivi", `data-act="module" data-id="budget"`))
-        + `<div class="av-tete"><b>${Math.round(X.conso * 100)} %</b><span>consommé</span><span class="spacer"></span><span class="av-reste">${fmtB(p, X.consomme)} / ${fmtB(p, X.prevu)}</span></div>`
+        + `<div class="av-tete"><b>${Math.round(X.conso * 100)} %</b><span>${window.I18N.t("dashboard.budget.consumedLabel")}</span><span class="spacer"></span><span class="av-reste">${fmtB(p, X.consomme)} / ${fmtB(p, X.prevu)}</span></div>`
         + `<div class="progress"><div style="width:${Math.min(100, X.conso * 100)}%"></div></div>`
-        + `<div class="av-ligne" style="margin-top:8px"><span class="av-lib">Atterrissage</span><span class="av-val"><b>${fmtB(p, X.atterrissage)}</b><small class="${X.ecart > 0.005 ? "txt-danger" : "txt-ok"}">${X.ecart > 0.005 ? `dépassement de ${fmtB(p, X.ecart)}` : X.ecart < -0.005 ? `économie de ${fmtB(p, -X.ecart)}` : "conforme au prévu"}</small></span></div>`; };
+        + `<div class="av-ligne" style="margin-top:8px"><span class="av-lib">Atterrissage</span><span class="av-val"><b>${fmtB(p, X.atterrissage)}</b><small class="${X.ecart > 0.005 ? "txt-danger" : "txt-ok"}">${X.ecart > 0.005 ? window.I18N.t("dashboard.budget.overrun", { amount: fmtB(p, X.ecart) }) : X.ecart < -0.005 ? window.I18N.t("dashboard.budget.saving", { amount: fmtB(p, -X.ecart) }) : window.I18N.t("dashboard.budget.onTrack")}</small></span></div>`; };
     // 🎓 Retex
     T.tendances = () => titreTuile("📈", "Tendances", lienTuile("Tout voir", `data-act="ck-vue" data-id="tendances"`))
       + `<div class="td-mini">${INDICATEURS.filter(i => ["reel", "critiques", "problemes", "retard"].includes(i.id)).map(i => carteTendance(p, i)).join("") || `<p class="muted">Les tendances se construisent semaine après semaine.</p>`}</div>`;
     // 🧭 Étape du projet
     T.etape = () => {
       const A = etapesActives(p);
-      if (!A.length) return titreTuile("🧭", "Étape du projet") + `<p class="muted">Aucune étape choisie. <span class="link" data-act="module" data-id="identite">Les choisir dans la fiche d'identité →</span></p>`;
+      if (!A.length) return titreTuile("🧭", window.I18N.t("dashboard.phase.title")) + `<p class="muted">Aucune étape choisie. <span class="link" data-act="module" data-id="identite">Les choisir dans la fiche d'identité →</span></p>`;
       const r = rangCourant(p, A); const e = etapeCourante(p); const d = datesEtape(p, e.id); const C = criteresEtape(p, e); const ok = C.filter(c => c.ok).length; const ret = r < A.length ? retardEtape(p, e) : 0;
-      return titreTuile("🧭", "Étape du projet", enTimeline(p) ? `<span class="link" data-act="et-voir" data-id="${e.id}">Détail →</span>` : lienTuile("Réglages", `data-act="module" data-id="identite"`))
-        + (r >= A.length ? `<p style="margin:0"><b>🏁 Projet clos</b> : toutes les étapes sont terminées.</p>` : `<div class="tu-etape"><span class="tu-etape-ic">${e.emoji}</span><div><b>${esc(e.nom)}</b><small>étape ${r + 1} sur ${A.length} · ${libDates(d)}${d.debut && d.fin && d.debut <= t && t <= d.fin ? ` · J${diffJ(d.debut, t) + 1}/${diffJ(d.debut, d.fin) + 1}` : ""}${ret ? ` · <span class="txt-danger">⏰ +${ret} j</span>` : ""}</small></div></div>`)
+      return titreTuile("🧭", window.I18N.t("dashboard.phase.title"), enTimeline(p) ? `<span class="link" data-act="et-voir" data-id="${e.id}">${window.I18N.t("dashboard.phase.detail")}</span>` : lienTuile("Réglages", `data-act="module" data-id="identite"`))
+        + (r >= A.length ? `<p style="margin:0"><b>🏁 ${window.I18N.t("dashboard.phase.closed")}</b> : ${window.I18N.t("dashboard.phase.allComplete")}</p>` : `<div class="tu-etape"><span class="tu-etape-ic">${e.emoji}</span><div><b>${esc(window.I18N.translateText(e.nom))}</b><small>${window.I18N.t("dashboard.phase.progress", { current: r + 1, total: A.length })} · ${libDates(d)}${d.debut && d.fin && d.debut <= t && t <= d.fin ? ` · J${diffJ(d.debut, t) + 1}/${diffJ(d.debut, d.fin) + 1}` : ""}${ret ? ` · <span class="txt-danger">⏰ +${ret} ${dayAbbr()}</span>` : ""}</small></div></div>`)
         + `<div class="pf-etapes" style="margin:8px 0">${A.map((x, k) => `<span class="${k < r ? "fini" : k === r ? "cours" : ""}" title="${esc(x.nom)}"></span>`).join("")}</div>`
-        + (r < A.length && C.length ? `<div class="muted" style="font-size:.82rem;margin-bottom:4px">Pour la terminer : ${ok} / ${C.length} critère(s)</div>${C.map(c => `<div class="tu-crit ${c.ok ? "ok" : ""}">${c.ok ? "✅" : "⬜"} ${esc(c.lib)}</div>`).join("")}` : "")
-        + (A[r + 1] ? `<div class="muted" style="font-size:.8rem;margin-top:6px">Ensuite : ${A[r + 1].emoji} ${esc(A[r + 1].nom)}</div>` : "");
+        + (r < A.length && C.length ? `<div class="muted" style="font-size:.82rem;margin-bottom:4px">${window.I18N.t("dashboard.phase.toComplete", { done: ok, total: C.length })}</div>${C.map(c => `<div class="tu-crit ${c.ok ? "ok" : ""}">${c.ok ? "✅" : "⬜"} ${esc(window.I18N.translateText(c.lib))}</div>`).join("")}` : "")
+        + (A[r + 1] ? `<div class="muted" style="font-size:.8rem;margin-top:6px">${window.I18N.t("dashboard.phase.next")} ${A[r + 1].emoji} ${esc(window.I18N.translateText(A[r + 1].nom))}</div>` : "");
     };
     // 💥 Problèmes
     T.problemes = () => { const O = problemesOuverts(p).sort((x, y) => crit(y) - crit(x)); const res = p.risques.filter(r => estProbleme(r) && r.resoluLe).length;
@@ -6002,7 +6066,7 @@
       const somme = (C, f) => I.reduce((n, i) => n + Object.entries(C[i.id] || {}).filter(([m]) => f(m)).reduce((k, [, v]) => k + num(v), 0), 0);
       const passe = somme(Rl, () => true); const prevuAuj = somme(P, m => m <= mois); const prevuTot = somme(P, () => true);
       const ecarts = I.map(i => { const r = Object.entries(Rl[i.id] || {}).reduce((n, [, v]) => n + num(v), 0); const pv = Object.entries(P[i.id] || {}).filter(([m]) => Rl[i.id]?.[m] != null).reduce((n, [, v]) => n + num(v), 0); return { i, ec: r - pv }; }).filter(x => Math.abs(x.ec) >= 1).sort((x, y) => y.ec - x.ec);
-      const fj = v => new Intl.NumberFormat("fr-FR").format(Math.round(v * 10) / 10);
+      const fj = v => new Intl.NumberFormat(localeTag()).format(Math.round(v * 10) / 10);
       return titreTuile("⏱️", "Temps passé", lienTuile("Saisir", `data-act="pp-chvue" data-id="reel" data-module="identite"`))
         + `<div class="mini-kpis"><div><b>${fj(passe)} j</b><span>passés</span></div><div><b>${fj(prevuAuj)} j</b><span>prévus à ce jour</span></div><div class="${passe > prevuAuj + 1 ? "danger" : ""}"><b>${prevuTot ? Math.round(passe / prevuTot * 100) : 0} %</b><span>du prévu total (${fj(prevuTot)} j)</span></div></div>`
         + (ecarts.length ? ecarts.slice(0, 4).map(x => `<div class="tu-ligne"><span>👤</span><span style="flex:1;min-width:0"><b>${esc(personne(x.i.personneId)?.nom || "?")}</b><small>${esc(x.i.role)}</small></span><span class="${x.ec > 0 ? "txt-danger" : "txt-ok"}">${x.ec > 0 ? "+" : ""}${fj(x.ec)} j</span></div>`).join("")
@@ -6025,7 +6089,7 @@
       const X = aFaireAujourdhui().find(x => x.p.id === p.id);
       const go = (k, id) => `data-act="aj-go" data-p="${p.id}" data-k="${k}" data-id="${id}"`;
       const ligne = (k, id, ic, txt, sous, pill = "") => `<div class="tu-ligne clic" ${go(k, id)}><span>${ic}</span><span style="flex:1;min-width:0"><b>${txt}</b>${sous ? `<small>${sous}</small>` : ""}</span>${pill}</div>`;
-      const action = x => `<div class="tu-ligne"><button class="check" data-act="dc-fait" data-id="${x.a.id}" aria-label="Marquer comme faite"></button><span class="clic" style="flex:1;min-width:0" data-act="dc-edit" data-id="${x.a.id}"><b>${esc(x.a.texte)}</b><small>${x.a.responsable ? esc(x.a.responsable) + " · " : ""}${x.a.echeance < t ? `<span class="txt-danger">${diffJ(x.a.echeance, t)} j de retard</span>` : "aujourd'hui"}</small></span></div>`;
+      const action = x => `<div class="tu-ligne"><button class="check" data-act="dc-fait" data-id="${x.a.id}" aria-label="Marquer comme faite"></button><span class="clic" style="flex:1;min-width:0" data-act="dc-edit" data-id="${x.a.id}"><b>${esc(x.a.texte)}</b><small>${x.a.responsable ? esc(x.a.responsable) + " · " : ""}${x.a.echeance < t ? `<span class="txt-danger">${window.I18N.t("time.overdueDays", { days: diffJ(x.a.echeance, t) })}</span>` : "aujourd'hui"}</small></span></div>`;
       const L = X ? [
         ...X.reunions.map(({ r, titre }) => ligne("reunion", r.id, (TYPES_REU[r.type] || TYPES_REU.libre).emoji, `${heureOk(r.heure).replace(":", "h")} · ${esc(titre)}`, "Réunion aujourd'hui")),
         ...X.jalons.map(j => ligne("jalon", j.id, "◆", esc(j.nom), "Jalon prévu aujourd'hui")),
@@ -6038,7 +6102,7 @@
         ...X.revues.map(r => ligne("risque", r.id, "🔁", `Revoir le risque ${esc(r.titre)}`, `Revue prévue le ${fmtDate(r.revue)}`)),
       ] : [];
       return titreTuile("📌", `À faire aujourd'hui${L.length ? ` <span class="pill danger">${L.length}</span>` : ""}`, `<span class="muted" style="font-size:.8rem">${fmtCourt(t)}</span>`)
-        + (L.length ? L.slice(0, 8).join("") + (L.length > 8 ? `<p class="muted" style="font-size:.8rem;margin:6px 0 0">… et ${L.length - 8} autre(s) · <span class="link" data-act="aujourdhui">tout voir</span></p>` : "") : `<p class="rp2-ok">Rien d'urgent aujourd'hui sur ce projet 🌤️</p>`);
+        + (L.length ? L.slice(0, 8).join("") + (L.length > 8 ? `<p class="muted" style="font-size:.8rem;margin:6px 0 0">${window.I18N.t("dashboard.today.moreCount", { count: L.length - 8 })} · <span class="link" data-act="aujourdhui">${window.I18N.t("dashboard.today.viewAll")}</span></p>` : "") : `<p class="rp2-ok">Rien d'urgent aujourd'hui sur ce projet 🌤️</p>`);
     };
     // 📰 Flash report
     T.flash = () => { const L = lundiDe(t); const F = p.flash?.[L]; const m = F?.meteo?.global;
@@ -6223,7 +6287,7 @@
         </div>`;
       }
     }
-    h += `<div></div>` + [1, 2, 3].map(g => `<div class="mm-axis" title="Gravité ${GRAV[g][0]}">G${g}</div>`).join("");
+    h += `<div></div>` + [1, 2, 3].map(g => `<div class="mm-axis" title="Gravité ${GRAV[g][0]}">${severityCode()}${g}</div>`).join("");
     return `<div class="mini-matrix">${h}</div>
       <div class="muted" style="font-size:.78rem;margin-top:6px">Probabilité ↑ × Gravité → · clique sur une pastille pour ouvrir le risque</div>`;
   }
@@ -6287,7 +6351,7 @@
               <div class="rcard-desc">${esc(r.description)}</div>
               <div class="rcard-foot">
                 <span class="mini-score" title="Probabilité suggérée">P${r.p}</span>
-                <span class="mini-score" title="Gravité suggérée">G${r.g}</span>
+                <span class="mini-score" title="Gravité suggérée">${severityCode()}${r.g}</span>
                 <span class="crit ${niveau(r.p * r.g)}" style="width:26px;height:26px;font-size:.85rem;border-radius:8px">${r.p * r.g}</span>
                 <span class="spacer"></span>
                 ${n ? `<span class="pill" style="background:#dcfce7;color:#166534">✓ ${n > 1 ? n + "×" : "ajouté"}</span>` : ""}
@@ -6412,7 +6476,7 @@
         </div>`;
       }
     }
-    cells += `<div></div>` + [1, 2, 3].map(g => `<div class="axis-x">${GRAV[g][1]} ${GRAV[g][0]}<small>G${g}</small></div>`).join("");
+    cells += `<div></div>` + [1, 2, 3].map(g => `<div class="axis-x">${GRAV[g][1]} ${GRAV[g][0]}<small>${severityCode()}${g}</small></div>`).join("");
 
     const legende = [...rs].sort((a, b) => numero(a) - numero(b));
     return `
@@ -6752,7 +6816,7 @@ ${S2.join("\n")}
                 <div class="crit ${niveau(cv)} ${r.critForce ? "forced" : ""}">${cv}</div>
                 <div>
                   <div class="eval-niv">${NIV_NOM[niveau(cv)]} ${tendance(r)}</div>
-                  <div class="muted">${r.critForce ? "valeur forcée" : `P${r.p} × G${r.g}`}</div>
+                  <div class="muted">${r.critForce ? "valeur forcée" : `P${r.p} × ${severityCode()}${r.g}`}</div>
                 </div>
               </div>
               <label class="eval-force"><input type="checkbox" id="rForce" ${r.critForce ? "checked" : ""}> Forcer la criticité
@@ -7059,7 +7123,7 @@ ${S2.join("\n")}
       if (cell && r) {
         e.preventDefault();
         const p = +cell.dataset.p, g = +cell.dataset.g;
-        if (r.p !== p || r.g !== g) { setPG(r, p, g); toast(`🎯 R${numero(r)} → P${p} × G${g} = ${p * g}`); }
+        if (r.p !== p || r.g !== g) { setPG(r, p, g); toast(`🎯 R${numero(r)} → P${p} × ${severityCode()}${g} = ${p * g}`); }
         render();
       }
     }
@@ -7084,8 +7148,9 @@ ${S2.join("\n")}
     });
     document.querySelectorAll('[contenteditable="true"]').forEach(el => { el.setAttribute("contenteditable", "false"); });
   }
+  window.I18N.ready.then(() => {
   if (DEMO_MODE) {
-    document.title = "Cockpit Projet — vitrine en lecture seule";
+    document.title = window.I18N.t("demo.title");
     const sousTitre = $(".brand-sub"); if (sousTitre) sousTitre.textContent = "Vitrine en lecture seule";
     new MutationObserver(appliquerVerrouDemo).observe(document.body, { childList: true, subtree: true });
     appliquerVerrouDemo();
@@ -7118,4 +7183,5 @@ ${S2.join("\n")}
     render();
     initFichier();
   }
+  });
 })();

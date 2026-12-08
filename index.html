@@ -6,7 +6,7 @@
   <title>Cockpit Projet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261127-demo-content">
+  <link rel="stylesheet" href="style.css?v=20261208-v2.6">
 </head>
 <body>
   <header class="topbar">
@@ -17,6 +17,12 @@
         <div class="brand-sub">Pilotage de projet</div>
       </div>
     </div>
+    <label class="language-switch" for="languageSelect"><span aria-hidden="true">🌐</span><span class="sr-only" data-i18n="language.label">Langue</span>
+      <select id="languageSelect" aria-label="Langue">
+        <option value="fr" data-i18n="language.french">Français</option>
+        <option value="en" data-i18n="language.english">English</option>
+      </select>
+    </label>
     <div class="project-bar" id="projectBar"></div>
   </header>
 
@@ -35,6 +41,7 @@
   <input type="file" id="importFile" accept="application/json,.json" hidden>
 
   <script src="data.js?v=1795596842"></script>
-  <script src="app.js?v=20261127-demo-content"></script>
+  <script src="locales/i18n.js?v=20261208-v2.6"></script>
+  <script src="app.js?v=20261208-v2.6"></script>
 </body>
 </html>
