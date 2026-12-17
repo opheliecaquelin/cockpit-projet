@@ -4,7 +4,7 @@
 
   // ═══════════════ Quoi de neuf (journal des versions) et visite guidée
   const VERSIONS = [
-    { v: "1.23", date: "2026-12-17", titre: "Ma mission te guide pas à pas", items: [
+    { v: "4.0", date: "2026-12-17", titre: "Ma mission te guide pas à pas", items: [
       ["🧭", "Guidée sur chaque tâche", "Chaque tâche de Ma mission ouvre sa page avec un encadré : ce qui est attendu, comment faire, et les étapes à suivre, cochées d'après ton projet. Déjà fait en dehors de l'appli ? « C'est déjà fait autrement » coche la tâche. Pour les documents, le bouton « Modèle » devient « Ouvrir », et le modèle se trouve dans l'encadré.", "guidage"],
       ["⚠️", "Risques sans action signalés", "Ma mission affiche une alerte rouge quand un risque élevé ou critique n'a aucune action en cours, et un simple rappel pour les risques moins graves.", "mission"],
       ["🔁", "Revue des risques plus juste", "« Revoir les risques chaque semaine » ne se coche plus tant qu'un risque ouvert n'a pas de date de prochaine revue. L'encadré les passe un par un : « Revu, inchangé » reprogramme la revue dans 2 semaines.", "guidage"],
