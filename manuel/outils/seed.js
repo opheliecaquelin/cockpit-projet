@@ -83,8 +83,13 @@
     id: id(), nom: "Application de réservation de salles", code: "RES", emoji: "📱", couleur: "#5f9e76", creeLe: J(-200),
     description: "Réserver une salle de réunion depuis son téléphone.", enjeu: "Fluidifier l'usage des salles.",
     dateDebut: J(-200), dateFin: J(20), budget: { montant: "35", unite: "keur" }, options: { budget: false, charge: false },
-    interlocuteurs: [inter("Claire", "Sponsor", true), inter("Sophie", "Product Owner", true)],
-    risques: [risque(18, 1, 2, "surveille")], planning: null, actions: [], decisions: [],
+    objectifs: "Réserver une salle en moins de 30 secondes\nAucune salle réservée et inoccupée", perimetreIn: "Réservation, annulation, libération automatique", perimetreOut: "Gestion des visiteurs",
+    interlocuteurs: [inter("Claire", "Sponsor", true), inter("Sophie", "Product Owner", true), inter("Julien", "Chef de projet", true), inter("Élise", "Équipe projet", false)],
+    risques: [risque(18, 1, 2, "leve"), risque(12, 1, 2, "leve"), risque(33, 1, 1, "leve")], planning: null, actions: [], decisions: [],
+    livrables: [["Expression de besoin", "doc", -190], ["Note de cadrage", "doc", -170], ["Plan de recette", "doc", -60], ["PV de recette", "doc", -35], ["Guide utilisateur", "manuel", -25], ["Fiches How-to support", "support", -25]]
+      .map(([titre, cat, j]) => ({ id: id(), titre, cat, echeance: J(j), fichier: null, jalonId: "", lien: "", notes: "", responsable: "Sophie Laurent", statut: "valide", valideur: "Claire Martin", version: "1.0" })),
+    gonogo: { jalonId: "", criteres: [], anomalies: { bloquantes: "", majeures: "", mineures: "", majLe: "" }, verdict: { v: "go", date: J(-30), par: "Claire Martin", commentaire: "" } },
+    benefices: { dates: {}, lignes: [{ id: id(), lib: "Salles réservées et inoccupées", objectif: "Libérer les salles réservées pour rien", indicateur: "Part des réservations sans occupant", depart: "30", cible: "5", unite: "%", sens: "baisse", responsable: "Claire Martin", mesures: {} }] },
   };
   const S = { projets: [prh, mig, app], actif: prh.id, annuaire: pers, calendrier: { alsace: false, pentecoteTravaillee: false, fermetures: [{ id: id(), debut: "2026-12-24", fin: "2027-01-01", libelle: "Fermeture de fin d'année" }] } };
   localStorage.setItem("radar-risques-v1", JSON.stringify(S));

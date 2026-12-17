@@ -30,8 +30,8 @@ Puis ouvrir <http://localhost:8765>. Les lanceurs macOS et Windows sont égaleme
 
 ## Contenu
 
-- `index.html`, `app.js`, `style.css`, `data.js` : application web.
-- `DEMO - Portail RH en ligne.json`, `SIGN - Signature électronique des contrats.json` et `NDF - Notes de frais dématérialisées.json` : trois projets de démonstration décrits comme fictifs dans la documentation technique.
+- `index.html`, `js/` (code en 12 fichiers chargés dans l'ordre), `style.css`, `data.js` : application web.
+- `DEMO - Portail RH en ligne.json`, `SIGN - Signature électronique des contrats.json` et `NDF - Notes de frais dématérialisées.json` : trois projets de démonstration fictifs, avec `_commun.json` (annuaire fictif). La vitrine les charge ; si l'un manque, elle s'ouvre avec les autres.
 - `locales/` : libellés français et anglais et mécanisme de changement de langue.
 - `manuel/` : manuel utilisateur et ressources associées.
 - `DOCUMENTATION_TECHNIQUE.md` : architecture, installation et stockage des données.

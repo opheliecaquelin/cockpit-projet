@@ -144,6 +144,12 @@
         "personneId": "demo0007",
         "role": "Référent métier",
         "copil": true
+      },
+      {
+        "id": "pfqu5leuxxf2",
+        "personneId": "sioz3phyxxf2",
+        "role": "Éditeur / intégrateur",
+        "copil": false
       }
     ],
     "liens": [],
@@ -168,8 +174,9 @@
             "texte": "Organiser un atelier d'architecture avec l'éditeur de paie",
             "responsable": "Thomas Petit",
             "echeance": "2026-11-15",
-            "fait": false,
-            "creeLe": "2026-10-29"
+            "fait": true,
+            "creeLe": "2026-10-29",
+            "faitLe": "2026-12-11"
           },
           {
             "id": "demo000o",
@@ -199,7 +206,8 @@
           }
         ],
         "statutAvant": "traitement",
-        "avereLe": "2026-11-19"
+        "avereLe": "2026-11-19",
+        "resoluLe": "2026-12-14"
       },
       {
         "id": "demo000i",
@@ -492,6 +500,122 @@
             "g": 2
           }
         ]
+      },
+      {
+        "id": "chasen8zeqqf",
+        "refId": "ref-25",
+        "cat": "orga",
+        "titre": "Changement de priorités stratégiques",
+        "description": "L'entreprise réoriente ses priorités en cours de projet.",
+        "impact": "Projet gelé, réduit ou annulé.",
+        "p": 2,
+        "g": 3,
+        "critForce": null,
+        "statut": "identifie",
+        "responsable": "",
+        "revue": "",
+        "notes": "",
+        "actions": [],
+        "initial": {
+          "p": 2,
+          "g": 3,
+          "c": 6
+        },
+        "creeLe": "2026-12-11",
+        "historique": [
+          {
+            "date": "2026-12-11",
+            "p": 2,
+            "g": 3
+          }
+        ]
+      },
+      {
+        "id": "0if0waib2mk5",
+        "refId": null,
+        "cat": "orga",
+        "titre": "",
+        "description": "",
+        "impact": "",
+        "p": 2,
+        "g": 2,
+        "critForce": null,
+        "statut": "identifie",
+        "responsable": "",
+        "revue": "",
+        "notes": "",
+        "actions": [],
+        "initial": {
+          "p": 2,
+          "g": 2,
+          "c": 4
+        },
+        "creeLe": "2026-12-14",
+        "historique": [
+          {
+            "date": "2026-12-14",
+            "p": 2,
+            "g": 2
+          }
+        ]
+      },
+      {
+        "id": "4163pi8k3zqm",
+        "refId": "ref-14",
+        "cat": "humain",
+        "titre": "Départ d'une personne clé",
+        "description": "Un membre détenant une connaissance critique quitte le projet.",
+        "impact": "Perte de savoir, ralentissement, risque de blocage.",
+        "p": 2,
+        "g": 3,
+        "critForce": null,
+        "statut": "identifie",
+        "responsable": "",
+        "revue": "",
+        "notes": "",
+        "actions": [],
+        "initial": {
+          "p": 2,
+          "g": 3,
+          "c": 6
+        },
+        "creeLe": "2026-12-14",
+        "historique": [
+          {
+            "date": "2026-12-14",
+            "p": 2,
+            "g": 3
+          }
+        ]
+      },
+      {
+        "id": "zzt9ckvl4f2p",
+        "refId": null,
+        "cat": "orga",
+        "titre": "Si métier pas dispo, alors retard",
+        "description": "métier pas dispo",
+        "impact": "retard",
+        "p": 2,
+        "g": 2,
+        "critForce": null,
+        "statut": "identifie",
+        "responsable": "",
+        "revue": "",
+        "notes": "",
+        "actions": [],
+        "initial": {
+          "p": 2,
+          "g": 2,
+          "c": 4
+        },
+        "creeLe": "2026-12-14",
+        "historique": [
+          {
+            "date": "2026-12-14",
+            "p": 2,
+            "g": 2
+          }
+        ]
       }
     ],
     "planning": {
@@ -733,7 +857,7 @@
           "date": "2027-02-04",
           "dateInitiale": "2027-01-11",
           "frise": true,
-          "atteint": false,
+          "atteint": true,
           "verrou": false,
           "notes": "",
           "risques": [
@@ -2191,6 +2315,20 @@
           "verrou": false,
           "annulee": false,
           "dateInitiale": "2027-03-15"
+        },
+        {
+          "id": "fxbvfgr8xxf2",
+          "type": "entretien",
+          "titre": "Entretien utilisateurs : gestionnaires de paie",
+          "date": "2026-09-10",
+          "dateInitiale": "2026-09-10",
+          "heure": "14:00",
+          "duree": 60,
+          "annulee": false,
+          "auto": false,
+          "motif": "",
+          "notes": "",
+          "verrou": false
         }
       ],
       "base": {
@@ -2324,7 +2462,7 @@
         }
       },
       "tachesIgnorees": [],
-      "avReel": true
+      "avReel": false
     },
     "actions": [
       {
@@ -2345,7 +2483,7 @@
         "id": "demo000w",
         "texte": "Envoyer le planning de formation aux managers",
         "responsable": "Julien Moreau",
-        "echeance": "2026-11-16",
+        "echeance": "2026-11-26",
         "fait": false,
         "faitLe": "",
         "creeLe": "2026-10-29",
@@ -2414,13 +2552,14 @@
         "texte": "✉️ Envoyer l'invitation",
         "responsable": "",
         "echeance": "2026-12-18",
-        "fait": false,
+        "fait": true,
         "creeLe": "2026-11-18",
         "source": {
           "type": "reunion",
           "id": "w30p3vgs8tq3"
         },
-        "notes": ""
+        "notes": "",
+        "faitLe": "2026-12-11"
       },
       {
         "id": "iqw4izrd15or",
@@ -2459,13 +2598,14 @@
         "texte": "📝 Envoyer le compte rendu et le relevé de décisions",
         "responsable": "",
         "echeance": "2026-12-30",
-        "fait": false,
+        "fait": true,
         "creeLe": "2026-11-18",
         "source": {
           "type": "reunion",
           "id": "w30p3vgs8tq3"
         },
-        "notes": ""
+        "notes": "",
+        "faitLe": "2026-12-11"
       },
       {
         "id": "eky0muttnznt",
@@ -2478,6 +2618,67 @@
           "type": "libre"
         },
         "notes": "Issue du RETEX : Les environnements de test n'étaient pas prêts au sprint 1"
+      },
+      {
+        "id": "jttlg62q28gd",
+        "auto": true,
+        "cle": "kyifh8v68tq3:dtx7bseh8tq3",
+        "texte": "✉️ Envoyer l'invitation",
+        "responsable": "",
+        "echeance": "2027-01-15",
+        "fait": true,
+        "creeLe": "2026-12-11",
+        "source": {
+          "type": "reunion",
+          "id": "kyifh8v68tq3"
+        },
+        "notes": "",
+        "faitLe": "2026-12-11"
+      },
+      {
+        "id": "pdipf9af28gd",
+        "auto": true,
+        "cle": "kyifh8v68tq3:hwdc4ck48tq3",
+        "texte": "🏛️ Préparer le copil (météo, faits marquants, décisions attendues)",
+        "responsable": "",
+        "echeance": "2027-01-20",
+        "fait": false,
+        "creeLe": "2026-12-11",
+        "source": {
+          "type": "reunion",
+          "id": "kyifh8v68tq3"
+        },
+        "notes": ""
+      },
+      {
+        "id": "4u1zg1f028gd",
+        "auto": true,
+        "cle": "kyifh8v68tq3:m380o8b28tq3",
+        "texte": "📤 Envoyer le support",
+        "responsable": "",
+        "echeance": "2027-01-22",
+        "fait": false,
+        "creeLe": "2026-12-11",
+        "source": {
+          "type": "reunion",
+          "id": "kyifh8v68tq3"
+        },
+        "notes": ""
+      },
+      {
+        "id": "wd30w46u28gd",
+        "auto": true,
+        "cle": "kyifh8v68tq3:rkz4wdzo8tq3",
+        "texte": "📝 Envoyer le compte rendu et le relevé de décisions",
+        "responsable": "",
+        "echeance": "2027-01-27",
+        "fait": false,
+        "creeLe": "2026-12-11",
+        "source": {
+          "type": "reunion",
+          "id": "kyifh8v68tq3"
+        },
+        "notes": ""
       }
     ],
     "decisions": [
@@ -2494,14 +2695,7 @@
         ],
         "risques": [],
         "creeLe": "2026-10-09",
-        "captures": [
-          {
-            "id": "pk02ach0hfm0",
-            "fichier": "2026-11-18_cnbn8f5dhflx.webp",
-            "nom": "Capture d'écran",
-            "date": "2026-11-18"
-          }
-        ]
+        "captures": []
       },
       {
         "id": "demo000s",
@@ -2608,9 +2802,36 @@
         "risques": [],
         "creeLe": "2026-11-18",
         "changementId": "2uejx14k5fc9"
+      },
+      {
+        "id": "xctnwztrxxf2",
+        "titre": "Choix de l'éditeur de paie : PaieSoft",
+        "date": "2026-10-14",
+        "statut": "validee",
+        "instance": "Copil",
+        "decideur": "Claire Martin",
+        "description": "Offre la mieux notée sur la grille de choix (couverture fonctionnelle, coût sur 3 ans, références).",
+        "impacts": "",
+        "risques": "",
+        "creeLe": "2026-10-14",
+        "captures": []
       }
     ],
     "livrables": [
+      {
+        "id": "55e44xduxxf2",
+        "titre": "Expression de besoin",
+        "cat": "doc",
+        "echeance": "2026-09-18",
+        "fichier": null,
+        "jalonId": "",
+        "lien": "",
+        "notes": "",
+        "responsable": "Sophie Laurent",
+        "statut": "valide",
+        "valideur": "Nadia Roux",
+        "version": "1.0"
+      },
       {
         "id": "demo000z",
         "titre": "Note de cadrage",
@@ -2629,11 +2850,11 @@
         "id": "demo0010",
         "titre": "Spécifications fonctionnelles",
         "cat": "specs",
-        "statut": "relecture",
+        "statut": "valide",
         "responsable": "Sophie Laurent",
         "valideur": "Nadia Roux",
         "echeance": "2026-11-24",
-        "version": "0.9",
+        "version": "1.0",
         "lien": "",
         "jalonId": "",
         "notes": "",
@@ -2680,6 +2901,56 @@
         "jalonId": "",
         "notes": "",
         "fichier": null
+      },
+      {
+        "id": "1ayghdcavjol",
+        "titre": "Note de cadrage",
+        "cat": "doc",
+        "statut": "redaction",
+        "responsable": "Julien Moreau",
+        "valideur": "",
+        "echeance": "",
+        "version": "0.1",
+        "lien": "",
+        "jalonId": "",
+        "notes": "Créé à partir du template « Note de cadrage ».",
+        "fichier": {
+          "nom": "Note de cadrage - DEMO.doc",
+          "taille": 4491
+        },
+        "maj": "2026-12-11"
+      },
+      {
+        "id": "fh5tk0dxxxf2",
+        "titre": "Accord de confidentialité PaieSoft",
+        "cat": "nda",
+        "echeance": "2026-09-30",
+        "fichier": null,
+        "jalonId": "",
+        "lien": "",
+        "notes": "",
+        "responsable": "Julien Moreau",
+        "statut": "valide",
+        "valideur": "Claire Martin",
+        "version": "1.0"
+      },
+      {
+        "id": "ur6u1vfpgunv",
+        "titre": "Note de cadrage",
+        "cat": "doc",
+        "statut": "redaction",
+        "responsable": "Julien Moreau",
+        "valideur": "",
+        "echeance": "",
+        "version": "0.1",
+        "lien": "",
+        "jalonId": "",
+        "notes": "Créé à partir du template « Note de cadrage ».",
+        "fichier": {
+          "nom": "Note de cadrage - DEMO.doc",
+          "taille": 4620
+        },
+        "maj": "2026-12-15"
       }
     ],
     "retex": [
@@ -3699,6 +3970,19 @@
         "attention": "",
         "besoins": "",
         "envoyeLe": ""
+      },
+      "2026-12-14": {
+        "meteo": {
+          "global": "pluie",
+          "delais": "nuage",
+          "budget": "soleil",
+          "perimetre": "nuage",
+          "equipe": "soleil"
+        },
+        "faits": "",
+        "attention": "",
+        "besoins": "",
+        "envoyeLe": ""
       }
     },
     "flashRappel": true,
@@ -4142,16 +4426,28 @@
         "budget": 46
       },
       "2026-12-07": {
-        "sante": 51,
+        "sante": 58,
         "meteo": 2,
         "reel": 65,
-        "temps": 46,
+        "temps": 47,
         "backlog": 65,
-        "risques": 4,
-        "critiques": 2,
+        "risques": 5,
+        "critiques": 3,
         "problemes": 1,
-        "retard": 7,
-        "glissement": 24,
+        "retard": 6,
+        "glissement": 0,
+        "budget": 46
+      },
+      "2026-12-14": {
+        "sante": 58,
+        "meteo": 2,
+        "temps": 50,
+        "backlog": 65,
+        "risques": 8,
+        "critiques": 4,
+        "problemes": 0,
+        "retard": 6,
+        "glissement": 0,
         "budget": 46
       }
     },
@@ -4233,12 +4529,35 @@
       "qui": "sponsor",
       "delaiH": 48,
       "escalades": {},
-      "vu": {
-        "delai": "2026-12-07"
-      }
+      "vu": {}
     },
     "benefices": {
-      "lignes": [],
+      "lignes": [
+        {
+          "id": "ce1x3p2gxxf2",
+          "lib": "Demandes RH traitées en ligne",
+          "objectif": "Faire passer les demandes courantes (congés, attestations) par le portail",
+          "indicateur": "Part des demandes RH reçues via le portail",
+          "depart": "0",
+          "cible": "80",
+          "unite": "%",
+          "sens": "hausse",
+          "responsable": "Nadia Roux",
+          "mesures": {}
+        },
+        {
+          "id": "ablwfu62xxf2",
+          "lib": "Appels au service RH",
+          "objectif": "Désengorger l'accueil téléphonique RH",
+          "indicateur": "Nombre d'appels par mois",
+          "depart": "420",
+          "cible": "200",
+          "unite": "appels",
+          "sens": "baisse",
+          "responsable": "Claire Martin",
+          "mesures": {}
+        }
+      ],
       "dates": {}
     },
     "conduite": {
@@ -4288,6 +4607,44 @@
     "formation": {
       "sessions": [],
       "ressources": []
+    },
+    "atteint": "on",
+    "journal": [
+      {
+        "id": "jnk26ju03zai",
+        "date": "2026-12-11",
+        "texte": "── Compte rendu ──\nRéunion : Revue de sprint · Sprint 7\nJour : vendredi 11 décembre 2026\nLieu : \nPrésents : \nPoints abordés :\n- Rappel de l'objectif du sprint : \n- Démonstration des éléments livrés : \n- Retours des parties prenantes : \n- Risques apparus pendant le sprint : \n- Prochaines échéances : \nDécisions :\n- \nActions (une par ligne : action · qui · échéance) :\n-\n\n── Compte rendu ──\nRéunion : \nJour : vendredi 11 décembre 2026\nLieu : \nPrésents : \nPoints abordés :\n- Objectif de la réunion : \n- Points abordés :\n- Prochaine réunion : \nDécisions :\n- \nActions (une par ligne : action · qui · échéance) :\n- ",
+        "captures": [],
+        "majLe": "2026-12-11T13:47:47.835Z"
+      },
+      {
+        "id": "4dbz56acz1hw",
+        "date": "2026-12-14",
+        "texte": "",
+        "captures": [],
+        "majLe": ""
+      }
+    ],
+    "mco": {
+      "liens": {
+        "ticketing": "",
+        "stats": "",
+        "supervision": "",
+        "doc": "",
+        "backlog": ""
+      },
+      "support": {
+        "n1": "",
+        "n2": "",
+        "editeur": "",
+        "horaires": "",
+        "escalade": ""
+      },
+      "lot": {
+        "nom": "Prochain lot",
+        "date": ""
+      },
+      "backlog": []
     }
   },
   "personnes": [
@@ -4351,6 +4708,15 @@
       "fonction": "Référente paie",
       "entite": "RH",
       "email": "nadia.roux@exemple.fr",
+      "tel": "",
+      "capacite": ""
+    },
+    {
+      "id": "sioz3phyxxf2",
+      "nom": "Marc Vidal",
+      "fonction": "Consultant, éditeur de paie",
+      "entite": "PaieSoft",
+      "email": "marc.vidal@exemple.fr",
       "tel": "",
       "capacite": ""
     }

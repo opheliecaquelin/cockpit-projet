@@ -1,6 +1,6 @@
 # Cockpit Projet — Documentation technique
 
-*Version du 18 novembre 2026 (mise à jour : demandes de changement, Go / No-Go, rapport de portefeuille, thèmes, vue d'ensemble personnalisable, Safari et Firefox)*
+*Version du 14 décembre 2026 (mise à jour : code découpé en fichiers `js/`, thèmes Essentiel / Chill / Fun, annulation d'une suppression, projet créé à partir d'un autre, vitrine)*
 
 Ce document s'adresse à la personne qui installe, maintient ou fait évoluer l'application, ainsi qu'au service informatique qui doit la valider. Pour l'utilisation au quotidien, voir le manuel utilisateur (`manuel/index.html`, ou bouton **❓** dans l'appli).
 
@@ -53,19 +53,26 @@ Copiez le dossier de l'application (par exemple `Cockpit_Projet`) sur le poste. 
 ```
 Cockpit_Projet/
 ├── index.html                    page unique de l'application
-├── app.js                        toute la logique (≈ 5 800 lignes)
-├── style.css                     toute la mise en forme et les 3 thèmes (≈ 1 550 lignes)
-├── data.js                       catalogue de 86 risques types
+├── js/                           toute la logique (≈ 12 500 lignes), en 10 fichiers chargés dans l'ordre (§5.2)
+├── style.css                     toute la mise en forme et les 3 thèmes (≈ 2 700 lignes)
+├── data.js                       catalogue de 93 risques types
+├── locales/i18n.js               libellés français / anglais et changement de langue
+├── icon.svg                      icône de l'appli
 ├── serveur.py                    mini-serveur local (Python 3) : sert l'appli et, pour Safari/Firefox, les fichiers de données
 ├── config.json                   (facultatif) dossier des données du serveur, voir §4.6
 ├── Lancer Cockpit Projet.command lanceur macOS (double-clic)
 ├── Lancer Cockpit Projet.bat     lanceur Windows (double-clic)
 ├── DOCUMENTATION_TECHNIQUE.md    ce document
+├── README.md                     présentation courte (vitrine, copie locale)
+├── DEMO - … .json, NDF - … .json, SIGN - … .json, _commun.json
+│                                 projets de démonstration fictifs, chargés par la vitrine (§5.5)
 └── manuel/                       documentation (facultatif)
-    ├── index.html                manuel utilisateur illustré (bouton ❓ de l'appli)
+    ├── index.html                manuel utilisateur illustré (menu Aide › Manuel utilisateur)
     ├── doc-technique.html        affichage de ce document (⚙️ Réglages › Documentation)
-    ├── images/                   ≈ 50 captures d'écran annotées
+    ├── captures/                 les 67 captures d'écran annotées du manuel
     └── outils/                   scripts de génération des captures (facultatif)
+        └── v2/                   manuel actuel : manuel.txt (texte source), construire.py (fabrique index.html),
+                                  fabriquer_demo.js + seed_manuel.py (données fictives), lot_a/lot_b (captures)
 ```
 
 ### 3.2 macOS
@@ -138,6 +145,7 @@ Chaque modification est **enregistrée automatiquement** environ 0,4 s après la
 ```
 <dossier de données>/
 ├── DEMO - Portail RH en ligne.json   un fichier par projet : "<code> - <nom>.json"
+├── NDF - Notes de frais dématérialisées.json
 ├── SIGN - Signature électronique des contrats.json
 ├── _commun.json                      annuaire des personnes, jours fériés et fermetures, thème, tuiles, templates personnels
 ├── corbeille/                        projets supprimés : "<date> - <nom>.json"
@@ -147,7 +155,7 @@ Chaque modification est **enregistrée automatiquement** environ 0,4 s après la
     └── templates/                    vos propres templates de documents (communs à tous les projets)
 ```
 
-> **Projets de démonstration :** `DEMO - Portail RH en ligne.json` (Agile, 6 mois, avec budget) et `SIGN - Signature électronique des contrats.json` (Hybride, 4 semaines, sans budget, backlog Jira fictif). Données fictives ; on peut les supprimer depuis Réglages › Mes projets.
+> **Projets de démonstration :** `DEMO - Portail RH en ligne.json` (Agile, 6 mois, avec budget), `NDF - Notes de frais dématérialisées.json` et `SIGN - Signature électronique des contrats.json` (Hybride, 4 semaines, sans budget, backlog Jira fictif), avec leur `_commun.json` (annuaire fictif). Données fictives ; on peut les supprimer depuis Réglages › Mes projets. Ils servent aussi à la vitrine (§5.5) : les garder dans le dépôt publié.
 
 > **Recommandation :** utilisez un dossier de données **séparé** du dossier de l'application (par exemple `Documents/Cockpit Projet – données`). Les mises à jour de l'appli se font alors en remplaçant ses fichiers sans risque de toucher aux données.
 > *Situation actuelle : le dossier de données est le dossier de l'application lui-même. Cela fonctionne, mais demande de la prudence lors d'une mise à jour.*
@@ -176,7 +184,7 @@ Chaque modification est **enregistrée automatiquement** environ 0,4 s après la
 ```json
 { "app": "cockpit-projet", "type": "commun", "version": 3, "actif": "<id du projet ouvert>", "annuaire": [],
   "calendrier": { "alsace": false, "pentecoteTravaillee": false, "fermetures": [] },
-  "theme": "inter", "tuiles": { "n": 3, "cols": [["avancement", "meteo"], ["risques", "decisions"], ["echeances", "interlocuteurs"]] },
+  "theme": "essentiel", "tuiles": { "n": 3, "cols": [["avancement", "meteo"], ["risques", "decisions"], ["echeances", "interlocuteurs"]] },
   "modeles": [ { "id": "…", "nom": "…", "phase": "cadrage", "cat": "doc", "desc": "…", "fichier": { "nom": "…docx", "taille": 0 } } ] }
 ```
 
@@ -224,7 +232,7 @@ Côté appli, deux petites classes (`DossierServeur`, `FichierServeur`) imitent 
 - le serveur n'écoute que sur `127.0.0.1` : injoignable depuis un autre poste ;
 - il refuse toute requête dont l'en-tête `Host` n'est pas `localhost` / `127.0.0.1` (protection contre le *DNS rebinding*) ;
 - toute modification exige l'en-tête `X-Cockpit: 1`, qu'une page d'un autre site ne peut pas envoyer (protection CSRF) ;
-- les écritures sont limitées aux fichiers `.json` à la racine du dossier de données et aux sous-dossiers `documents/` et `corbeille/`. Les fichiers de l'appli (`app.js`, `index.html`…), les chemins avec `..` et les fichiers cachés sont refusés.
+- les écritures sont limitées aux fichiers `.json` à la racine du dossier de données et aux sous-dossiers `documents/` et `corbeille/`. Les fichiers de l'appli (`js/`, `index.html`…), les chemins avec `..` et les fichiers cachés sont refusés.
 
 ---
 
@@ -237,7 +245,7 @@ Côté appli, deux petites classes (`DossierServeur`, `FichierServeur`) imitent 
 ┌───────────────────────────────────────────┐            ┌──────────────────────────────┐
 │ index.html                                │  HTTP      │ serveur.py (127.0.0.1:8765)  │
 │  ├─ data.js   catalogue des risques       │◀───────────│ · sert l'appli               │
-│  ├─ app.js    état + rendu + événements   │  /api/…    │ · lit / écrit les données    │
+│  ├─ js/*.js   état + rendu + événements   │  /api/…    │ · lit / écrit les données    │
 │  └─ style.css thèmes                      │◀──────────▶│   (Safari, Firefox)          │
 │                                           │            └──────────────┬───────────────┘
 │  État en mémoire  S                       │                           │
@@ -248,9 +256,28 @@ Côté appli, deux petites classes (`DossierServeur`, `FichierServeur`) imitent 
 └───────────────────────────────────────────┘
 ```
 
-### 5.2 Organisation du code (`app.js`)
+### 5.2 Organisation du code (`js/`)
 
-Tout le code est dans **une seule fonction auto-exécutée** (IIFE), sans module ni dépendance.
+Le code est réparti en **11 fichiers** chargés l'un après l'autre par `index.html`, sans module ni dépendance. Chacun commence par `"use strict";`. Leurs déclarations de premier niveau (`const`, `let`, `function`) sont partagées entre tous les fichiers : un fichier utilise directement ce que déclarent les précédents. **L'ordre compte** : un nouveau fichier s'ajoute dans `index.html`, à sa place.
+
+| Fichier | Contenu |
+|---|---|
+| `01-socle.js` | Constantes, étapes du projet, état `S`, stockage (dossier, fichier, serveur local), `save()` et annulation, projets, rendu global |
+| `02-accueil.js` | Quoi de neuf (`VERSIONS`), visite guidée, bienvenue, portefeuille, vue d'ensemble, fiche d'identité, annuaire |
+| `03-planification.js` | Planification (méthodes, phases, sprints, jalons, réunions), frises, instances et copils |
+| `04-reunions-actions.js` | Kick-off, backlog de démarrage, décisions et actions, tâches de préparation, « Aujourd'hui », comptes rendus, jours fériés |
+| `05-budget-charge.js` | Budget détaillé, modules optionnels, météo, RACI et charge, analyse du backlog, impression, flash report |
+| `06-coach-sante.js` | Coach par étape, bilan de santé, tolérances et escalade, bénéfices, conduite du changement, profil du projet, contrats, grille de choix |
+| `07-mep-documents.js` | Journal de bord, mise en production, tests et anomalies, livrables, templates, balises, retex, captures, liens, bandeau « Recharger » |
+| `08-essentiel.js` | Thèmes et structure « À l'essentiel » (navigation, pages), lexique, revue de la semaine, exemples, aide à la rédaction, messages difficiles, aide à l'estimation |
+| `09-vues.js` | Demandes de changement, Go / No-Go, rapport de portefeuille, fiche en lecture, tuiles, vues risques et synthèse COPIL |
+| `10-modales-evenements.js` | Modales (création de projet, personne, risque), import / export, effets, écouteurs d'événements, glisser-déposer, démarrage (dont la vitrine) |
+| `11-export-pptx.js` | Export des diapos du copil en PowerPoint (.pptx) modifiable |
+| `12-guides-taches.js` | Encadré de guidage de chaque tâche de Ma mission (`GUIDES` : attendu, comment faire, pas selon l'état du projet) |
+
+> **Attention aux noms :** toutes les déclarations de premier niveau sont communes aux 11 fichiers. Deux fichiers ne peuvent pas déclarer le même nom (l'appli ne démarrerait pas : « Identifier … has already been declared »). Avant d'ajouter une fonction, vérifier que son nom est libre : `cat js/*.js | grep -oE "^  (const|let|function) [A-Za-z_$][A-Za-z0-9_$]*" | awk '{print $NF}' | sort | uniq -d` ne doit rien afficher.
+
+Le code a été découpé tel quel (aucune ligne modifiée) depuis l'ancien `app.js` unique, qui enfermait tout dans une fonction auto-exécutée.
 
 | Élément | Rôle |
 |---|---|
@@ -262,7 +289,9 @@ Tout le code est dans **une seule fonction auto-exécutée** (IIFE), sans module
 | Écouteurs délégués | Un écouteur `click` / `input` / `change` sur le document par domaine. Chaque bouton porte un attribut `data-act` préfixé : `pl-` planning, `in-` instances, `cr-` comptes rendus, `dc-` décisions, `bl-` backlog, `bu-` budget, `rx-` retex, `fl-` flash report, `cap-` captures, `chg-` demandes de changement, `gn-` Go / No-Go, `tu-` tuiles de la vue d'ensemble, `fiche-` fiche d'identité, `et-` étapes du projet, `lv-` livrables, `tpl-` templates fournis, `mo-` templates personnels, `pb-` problèmes, `rg-` réglages… |
 | Fenêtres | `openModal(html)` / `closeModal()`. |
 | Navigation | `renderTabs()` : ligne d'onglets du projet et ligne de sous-onglets (y compris portefeuille, annuaire, retex), toujours sur une ligne, flèches de défilement (`flechesNav`) si elle déborde. |
-| Thèmes | Classe `theme-sobre` ou `theme-fun` sur `<html>` (`syncTheme`) ; le thème Sobre retire les emojis décoratifs à l'affichage (`MutationObserver`). |
+| Annuler une modification | `save()` empile l'état précédent (`pileAnnul`, 20 états au plus ; les enregistrements à moins de 1,2 s d'intervalle comptent pour un). ⌘Z / Ctrl Z hors d'un champ de saisie : `annulerModif()` ; ⌘⇧Z ou Ctrl Y : `retablirModif()`. Le projet ouvert (`S.actif`) n'est pas changé par l'annulation. |
+| Annuler une suppression | `save()` garde l'état précédent (`etatAvant`). Après une suppression (confirmation « Supprimer… » / « Retirer… » ou message « 🗑️ »), un message propose **Annuler** pendant 10 s : l'état d'avant revient (`proposerAnnulation`). Les suppressions de fichiers (corbeille, captures, templates) ne sont pas concernées. |
+| Thèmes | Trois thèmes (`THEMES` : `essentiel`, `chill`, `fun`), tous sur la structure « À l'essentiel » : classe `theme-essentiel` toujours posée sur `<html>`, plus `theme-chill` ou `theme-vif` (`syncTheme`) qui ne changent que couleurs et animations. Les emojis sont retirés à l'affichage (`MutationObserver`). Un ancien choix (`inter`, `sobre`) revient à `essentiel`. |
 
 ### 5.3 Fonctions métier notables
 
@@ -276,6 +305,10 @@ Tout le code est dans **une seule fonction auto-exécutée** (IIFE), sans module
 - **Go / No-Go :** 14 critères par défaut (5 bloquants), anomalies de recette, recommandation calculée (`evalGoNoGo`) ; la décision est enregistrée dans le journal.
 - **Rapport de portefeuille :** synthèse tous projets (`vueRapportPortefeuille`) : météo, avancement, prochain jalon, points de vigilance, arbitrages, mise en production.
 - **Vue d'ensemble :** 27 tuiles au choix (`TUILES`), dont étape du projet, problèmes, avancement réel, objectifs, temps passé, réunions à préparer et tendances, disposées en colonnes libres : `S.tuiles = { n, cols }` (1 à 4 colonnes, une liste de tuiles par colonne ; l'ancienne liste simple est convertie par `dispoTuiles`). Glisser-déposer en direct dans n'importe quelle colonne (`dispoDeLaGrille` relit la disposition à l'écran), animé (`animerTuiles`, technique FLIP).
+- **Recherche « Aller à… » :** `esIndexPalette()` indexe pages, actions, risques, réunions et, via `contenuCherchable()`, les textes des comptes rendus (`texteCR`), décisions, demandes de changement, journal de bord, et les éléments des autres projets. Un texte long (`txt`) n'est cherché qu'à partir de 3 lettres ; l'extrait est fabriqué par `extraitTrouve()`. Recherche sans accents.
+- **Absences :** `personne.absences = [{ id, debut, fin, motif }]` dans l'annuaire (`_commun.json`). `dispoMois(personne, "AAAA-MM")` = disponibilité × (jours ouvrés − jours d'absence) / jours ouvrés, calendrier de l'entreprise compris (`nonOuvre`). Utilisée par la page Charge, la charge tous projets et le bandeau de surcharge.
+- **Export PowerPoint :** `exporterPptx()` affiche chaque diapo retenue hors de l'écran, la relit (`pptBlocs` : titres, listes, tableaux, tuiles, matrice), convertit les graphiques SVG en PNG (`pptSvgPng`, styles recopiés) et écrit un .pptx OOXML minimal (thème, masque, disposition vierge, diapos 16:9) avec `ecrireZip()`. Texte en Calibri, taille réduite automatiquement si la diapo déborde.
+- **Créer un projet à partir d'un autre :** l'assistant de création propose « Partir d'un projet existant » (aussi dans Aller à… › « Nouveau projet à partir de celui-ci »). `reprendreDepuis()` recopie au choix l'équipe, les risques remis à zéro (statut identifié, actions à faire sans échéance), le planning et les réunions (même méthode, recalés sur les nouvelles dates), les seuils de tolérance et le RACI (identifiants renumérotés).
 - **Fiche d'identité :** mode lecture (`vueIdentiteLecture`) et mode saisie.
 - **Étapes du projet :** 10 étapes types (`ETAPES` : opportunité, besoins, cadrage, consultation & contractualisation, conception, réalisation, recette, déploiement, accompagnement, clôture), chacune avec ses pages, ses templates et ses critères de sortie calculés sur les données (`criteresEtape`). Réglage par projet dans `etapes` : `mode` (`timeline` ou `libre`), `actives`, `dates` (sinon reprises des phases du planning, `datesProposees`), `courante`, `terminees`. Bandeau `#etapes` (`renderEtapes`) et onglets filtrés par étape dans `renderTabs`. Nouveaux projets en timeline ; projets existants sans réglage en libre.
 - **Templates de documents :** 17 modèles (`TEMPLATES`, sous-onglet de Livrables & docs), pré-remplis par `ctxTpl()` avec les données du projet. Un même HTML (`htmlTemplate`) sert à l'aperçu, à l'impression et au téléchargement Word : un fichier HTML enregistré en `.doc` (`docWord`), que Word ouvre directement. « ＋ Livrable » crée le livrable et range ce fichier dans `documents/<code> - <nom>/`. Aucune bibliothèque externe.
@@ -302,15 +335,32 @@ Tout le code est dans **une seule fonction auto-exécutée** (IIFE), sans module
 | localStorage | Cache des données. |
 | Événements `paste`, glisser-déposer, `canvas.toBlob` | Captures d'écran collées, converties en WebP (2 000 px max). |
 | `MutationObserver` | Affichage des vignettes et liens cliquables dans tous les écrans. |
-| `fetch` (requête `HEAD` sur `app.js`, toutes les 30 s) | Détecter une nouvelle version et afficher le bandeau « Recharger ». |
+| `canvas` + `XMLSerializer` | Graphiques SVG convertis en images pour l'export PowerPoint. |
+| `fetch` (requête `HEAD` sur `index.html`, toutes les 30 s) | Détecter une nouvelle version et afficher le bandeau « Recharger ». |
 | `Intl` | Formats de dates et de montants en français. |
+
+### 5.5 Vitrine en lecture seule (`?demo=1`)
+
+Ouverte avec `?demo=1` (ou publiée sur GitHub Pages), l'appli charge `_commun.json` et les trois projets de démonstration du dossier de l'appli, sans rien enregistrer. Un projet de démonstration absent n'empêche plus la vitrine de s'ouvrir : elle montre ceux qui sont présents (seul `_commun.json` est indispensable). Les boutons qui modifient sont désactivés ; ceux qui ne font que naviguer sont listés dans `DEMO_NAV_ACTIONS`.
+
+### 5.6 Traduction anglaise (`locales/`)
+
+L'appli est écrite en français ; l'anglais est appliqué **après** l'affichage par `locales/i18n.js`, sans toucher au code des écrans.
+
+- **Catalogues** : `locales/fr.json` et `locales/en.json` (≈ 6 700 libellés, même clé dans les deux). Les clés `ui.<empreinte>` couvrent les textes des écrans, des fenêtres, des infobulles et des messages.
+- **Principe** : un `MutationObserver` relit chaque texte affiché (et les attributs `title`, `aria-label`, `placeholder`) et le remplace par sa traduction. Correspondance exacte d'abord, puis modèles à variables, puis découpage des libellés assemblés (` · `, ` : `, ` — `, ` → `, `, `).
+- **Variables des modèles** : `{{v}}` = une valeur quelconque (ne déborde jamais sur un « · ») ; `{{n}}` = un nombre ; `{{x}}` côté anglais = une marque d'accord française (« risque{{v}} » → « risk{{x}} ») qui disparaît. Le modèle qui a le plus de texte fixe gagne.
+- **Les saisies ne sont jamais traduites** : à chaque affichage, `render()` passe les données à `I18N.setUserData` ; un texte saisi n'est traduit que s'il correspond exactement à un libellé de l'appli, et un modèle ne s'y applique que si ses variables sont des nombres ou des dates. Le contenu des champs de saisie (`textarea`, zones modifiables) n'est jamais modifié.
+- **Non traduits** : le lexique souligné (désactivé en anglais), les exports (PowerPoint, CSV, textes copiés pour un mail) et les modèles de documents restent en français.
+- **Contrôle** : `I18N.setPaused(true)` affiche le français brut et `I18N.probe(texte)` renvoie la traduction qui serait appliquée (`null` si aucune). Un parcours de toutes les pages et fenêtres en anglais avec ces deux fonctions liste ce qui reste en français.
+- **Ajouter un libellé** : ajouter la même clé dans `fr.json` et `en.json`, puis changer le paramètre `?v=` dans `index.html`. L'utilisateur peut aussi ajuster une traduction dans **Réglages › Libellés de l'application** (stocké dans le navigateur).
 
 ---
 
 ## 6. Mises à jour de l'application
 
-1. Remplacez `index.html`, `app.js`, `style.css`, `data.js` (et `manuel/` si besoin) par les nouvelles versions. **Ne touchez pas au dossier de données.**
-2. Dans `index.html`, les fichiers sont appelés avec un paramètre de version (`app.js?v=AAAAMMJJHHMMSS`). Changez-le à chaque livraison pour forcer le rechargement.
+1. Remplacez `index.html`, le dossier `js/`, `style.css`, `data.js`, `locales/` (et `manuel/` si besoin) par les nouvelles versions. **Ne touchez pas au dossier de données.**
+2. Dans `index.html`, les fichiers sont appelés avec un paramètre de version (`js/01-socle.js?v=v3.12.0`). Changez-le à chaque livraison pour forcer le rechargement.
 3. Les utilisateurs dont l'appli est ouverte voient, dans les 30 secondes, le bandeau **« ✨ Une nouvelle version est disponible · 🔄 Recharger »**.
 4. Les données existantes sont reprises automatiquement (`normaliser()`).
 5. **Si `serveur.py` a changé**, le bandeau ne suffit pas : fermez la fenêtre Terminal (ou d'invite de commandes) et relancez « Lancer Cockpit Projet » pour démarrer la nouvelle version du serveur.
@@ -321,19 +371,18 @@ Tout le code est dans **une seule fonction auto-exécutée** (IIFE), sans module
 
 ## 7. Développement et tests
 
-- **Aucun outil de compilation.** On modifie directement `app.js` / `style.css`, puis on recharge la page.
+- **Aucun outil de compilation.** On modifie directement les fichiers de `js/` et `style.css`, puis on recharge la page.
 - **Vérifier la syntaxe** du JavaScript (si Node.js est installé) :
   ```bash
-  node --check app.js
+  for f in js/*.js; do node --check "$f"; done
   ```
 - **Serveur de test séparé** sur le port **8766** (configuration `.claude/launch.json`) : c'est une autre origine, donc un cache et un dossier distincts. Les tests n'affectent pas les données réelles.
 - **Tests :** il n'y a pas de tests automatisés. Les vérifications se font à la main, dans le navigateur, avec un dossier de test.
 - **Tester le mode Safari dans Chrome :** lancer un second serveur sur un dossier de test (`COCKPIT_DONNEES=/chemin/test python3 serveur.py 8798`) et retirer à la page les fonctions de dossier de Chrome (`showDirectoryPicker`…) avant son chargement : l'appli passe alors par le serveur, exactement comme dans Safari.
-- **Manuel utilisateur :** les captures sont générées avec Chrome sans interface, piloté par le protocole DevTools. Les scripts sont dans `manuel/outils/` (Node.js 18+ requis) :
-  1. servir le dossier de l'appli sur le port 8766 (`python3 -m http.server 8766`) ;
-  2. `lancer.sh` démarre le pilote (`pilote.mjs`) ;
-  3. `remplir_opfs.js` (via `c.py evalf`) recrée le dossier de démo dans l'espace privé du navigateur de test : les deux projets de démonstration du dossier, plus deux petits projets tirés de `seed.js` (Migration, Réservation) ;
-  4. `tout.sh` enchaîne tous les lots de captures (`lot*.py` → `shots.py`) ; `planches2.py` produit des planches-contact pour vérifier les images.
+- **Manuel utilisateur :** le texte est dans `manuel/outils/v2/manuel.txt` ; `python3 construire.py` fabrique `manuel/index.html` (ne jamais modifier ce dernier à la main). Les captures sont prises avec Chrome sans interface, piloté par le protocole DevTools (Node.js 18+ requis), toujours sur des **données fictives** :
+  1. `node fabriquer_demo.js <dossier>` puis `python3 seed_manuel.py <dossier>` créent un dossier de données fictif ;
+  2. servir l'appli sur ce dossier : `COCKPIT_DONNEES=<dossier> python3 serveur.py 8792` ;
+  3. démarrer le pilote (`pilote.mjs`, port 9400), puis `python3 prises.py lot_a.json` et `lot_b.json` (fabriqué par `lot_b.py`) prennent et annotent les captures.
 
   Ce n'est utile que pour régénérer les images.
 

@@ -1752,13 +1752,24 @@
     "flashFreq": 2,
     "tendances": {
       "2026-12-07": {
-        "sante": 90,
+        "sante": 87,
         "meteo": 4,
-        "temps": 91,
+        "temps": 94,
         "risques": 1,
         "critiques": 0,
         "problemes": 0,
-        "retard": 0,
+        "retard": 1,
+        "glissement": 0,
+        "budget": 99
+      },
+      "2026-12-14": {
+        "sante": 84,
+        "meteo": 4,
+        "temps": 97,
+        "risques": 1,
+        "critiques": 0,
+        "problemes": 0,
+        "retard": 3,
         "glissement": 0,
         "budget": 99
       }
@@ -2301,8 +2312,76 @@
       }
     ],
     "raci": {
-      "activites": [],
-      "cells": {}
+      "activites": [
+        {
+          "id": "nj4pzuz0vn33",
+          "nom": "Pilotage du projet"
+        },
+        {
+          "id": "md9wudgh62ek",
+          "nom": "Expression du besoin"
+        },
+        {
+          "id": "0z7l3czy065o",
+          "nom": "Choix de la solution"
+        },
+        {
+          "id": "r1dv5uing2ca",
+          "nom": "Contrat et confidentialité"
+        },
+        {
+          "id": "i4xh8smcfrg9",
+          "nom": "Paramétrage"
+        },
+        {
+          "id": "hdjbtdt9hapm",
+          "nom": "Recette"
+        },
+        {
+          "id": "5amqoieczd17",
+          "nom": "Mise en production"
+        }
+      ],
+      "cells": {
+        "nj4pzuz0vn33": {
+          "sig0001": "A",
+          "sig0003": "R",
+          "ndfp0001": "I"
+        },
+        "md9wudgh62ek": {
+          "sig0001": "A",
+          "ndfp0001": "R",
+          "sig0003": "C"
+        },
+        "0z7l3czy065o": {
+          "sig0001": "A",
+          "sig0003": "R",
+          "sig0007": "C",
+          "ndfp0001": "C"
+        },
+        "r1dv5uing2ca": {
+          "sig0001": "A",
+          "sig0007": "R",
+          "sig0005": "C",
+          "ndfp0002": "C"
+        },
+        "i4xh8smcfrg9": {
+          "sig0003": "A",
+          "ndfp0002": "R",
+          "ndfp0001": "C"
+        },
+        "hdjbtdt9hapm": {
+          "ndfp0001": "A",
+          "sig0003": "R",
+          "ndfp0002": "C"
+        },
+        "5amqoieczd17": {
+          "sig0001": "A",
+          "sig0003": "R",
+          "ndfp0002": "R",
+          "ndfp0001": "I"
+        }
+      }
     }
   },
   "personnes": [

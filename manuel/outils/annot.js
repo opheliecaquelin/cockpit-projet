@@ -17,9 +17,9 @@ window.trouver = (s) => {
 };
 window.nettoyer = () => document.querySelectorAll(".ann-box, .ann-num").forEach(e => e.remove());
 window.marquer = (items) => {
-  nettoyer(); const manquants = [];
+  window.nettoyer(); const manquants = [];
   for (const [sel, n, pos = "tl", pad = 4] of items) {
-    const e = trouver(sel); if (!e) { manquants.push(sel); continue; }
+    const e = window.trouver(sel); if (!e) { manquants.push(sel); continue; }
     const r = e.getBoundingClientRect(); const x = r.left + scrollX - pad, y = r.top + scrollY - pad, W = r.width + 2 * pad, H = r.height + 2 * pad;
     const b = document.createElement("div"); b.className = "ann-box"; Object.assign(b.style, { left: x + "px", top: y + "px", width: W + "px", height: H + "px" }); document.body.appendChild(b);
     if (n == null) continue;

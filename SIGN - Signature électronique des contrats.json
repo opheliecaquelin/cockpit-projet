@@ -1403,21 +1403,6 @@
         "faitParPrep": true
       },
       {
-        "id": "vnrl6z9lw2ma",
-        "auto": true,
-        "cle": "zuq4mqwew2m6:lmszy8qbw2ma",
-        "texte": "📝 Envoyer le compte rendu",
-        "responsable": "",
-        "echeance": "2026-12-07",
-        "fait": false,
-        "creeLe": "2026-11-19",
-        "source": {
-          "type": "reunion",
-          "id": "zuq4mqwew2m6"
-        },
-        "notes": ""
-      },
-      {
         "id": "sigc0020",
         "texte": "Envoyer la note de cadrage à la sponsor pour validation",
         "responsable": "Camille Lefèvre",
@@ -3125,6 +3110,18 @@
         "problemes": 0,
         "retard": 12,
         "glissement": 0
+      },
+      "2026-12-14": {
+        "sante": 51,
+        "meteo": 3,
+        "reel": 51,
+        "temps": 100,
+        "backlog": 41,
+        "risques": 5,
+        "critiques": 3,
+        "problemes": 0,
+        "retard": 8,
+        "glissement": 0
       }
     },
     "sante": {
@@ -3172,7 +3169,32 @@
       }
     },
     "benefices": {
-      "lignes": [],
+      "lignes": [
+        {
+          "id": "esktlj7lxxf2",
+          "lib": "Contrats signés en électronique",
+          "objectif": "Signer tous les contrats de travail et avenants en électronique",
+          "indicateur": "Part des contrats signés en électronique",
+          "depart": "0",
+          "cible": "100",
+          "unite": "%",
+          "sens": "hausse",
+          "responsable": "Hélène Garnier",
+          "mesures": {}
+        },
+        {
+          "id": "d727fuu4xxf2",
+          "lib": "Délai de signature",
+          "objectif": "Réduire le délai moyen de signature",
+          "indicateur": "Délai moyen entre l'envoi et la signature",
+          "depart": "10",
+          "cible": "2",
+          "unite": "jours",
+          "sens": "baisse",
+          "responsable": "Hélène Garnier",
+          "mesures": {}
+        }
+      ],
       "dates": {}
     },
     "conduite": {

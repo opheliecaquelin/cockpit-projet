@@ -1,0 +1,706 @@
+{
+ "planning": {
+  "methode": "v",
+  "sprint": {
+   "duree": 14,
+   "jour": 1,
+   "avance": 6
+  },
+  "types": {
+   "lancement": {
+    "actif": true
+   },
+   "cadrage": {
+    "actif": true
+   },
+   "entretien": {
+    "actif": true,
+    "nombre": 3
+   },
+   "avancement": {
+    "actif": true,
+    "tousLes": 2,
+    "jourSemaine": 4
+   },
+   "planning": {
+    "actif": false
+   },
+   "affinage": {
+    "actif": false
+   },
+   "revue": {
+    "actif": false
+   },
+   "retro": {
+    "actif": false
+   },
+   "copil": {
+    "actif": false,
+    "regle": "jalons",
+    "tousLes": 2,
+    "rang": 1,
+    "jourSemaine": 2
+   },
+   "cloture": {
+    "actif": true
+   }
+  },
+  "phases": [
+   {
+    "id": "4yjwx8b10jws",
+    "nom": "Cadrage",
+    "jours": 25,
+    "sprints": false,
+    "verrou": false,
+    "debut": "2026-05-02",
+    "fin": "2026-05-26",
+    "debutInitial": "2026-05-02",
+    "finInitiale": "2026-05-26"
+   },
+   {
+    "id": "9rg0pm4x0jws",
+    "nom": "Spécifications",
+    "jours": 37,
+    "sprints": false,
+    "verrou": false,
+    "debut": "2026-05-27",
+    "fin": "2026-07-02",
+    "debutInitial": "2026-05-27",
+    "finInitiale": "2026-07-02"
+   },
+   {
+    "id": "k1ghqww90jws",
+    "nom": "Conception",
+    "jours": 25,
+    "sprints": false,
+    "verrou": false,
+    "debut": "2026-07-03",
+    "fin": "2026-07-27",
+    "debutInitial": "2026-07-03",
+    "finInitiale": "2026-07-27"
+   },
+   {
+    "id": "afu5ibge0jws",
+    "nom": "Réalisation",
+    "jours": 74,
+    "sprints": false,
+    "verrou": false,
+    "debut": "2026-07-28",
+    "fin": "2026-10-09",
+    "debutInitial": "2026-07-28",
+    "finInitiale": "2026-10-09"
+   },
+   {
+    "id": "ud1utuff0jws",
+    "nom": "Tests",
+    "jours": 25,
+    "sprints": false,
+    "verrou": false,
+    "debut": "2026-10-10",
+    "fin": "2026-11-03",
+    "debutInitial": "2026-10-10",
+    "finInitiale": "2026-11-03"
+   },
+   {
+    "id": "91v65sw00jws",
+    "nom": "Recette",
+    "jours": 25,
+    "sprints": false,
+    "verrou": false,
+    "debut": "2026-11-04",
+    "fin": "2026-11-28",
+    "debutInitial": "2026-11-04",
+    "finInitiale": "2026-11-28"
+   },
+   {
+    "id": "zj0815mj0jws",
+    "nom": "Déploiement",
+    "jours": 10,
+    "sprints": false,
+    "verrou": false,
+    "debut": "2026-11-29",
+    "fin": "2026-12-08",
+    "debutInitial": "2026-11-29",
+    "finInitiale": "2026-12-08"
+   }
+  ],
+  "sprints": [],
+  "jalons": [
+   {
+    "id": "j23nor8v0jwt",
+    "nom": "Fin de cadrage",
+    "ancre": "phase:4yjwx8b10jws",
+    "date": "2026-05-26",
+    "dateInitiale": "2026-05-26",
+    "frise": true,
+    "atteint": true,
+    "verrou": false,
+    "notes": ""
+   },
+   {
+    "id": "xf3yry940jwt",
+    "nom": "Spécifications validées",
+    "ancre": "phase:9rg0pm4x0jws",
+    "date": "2026-07-02",
+    "dateInitiale": "2026-07-02",
+    "frise": true,
+    "atteint": true,
+    "verrou": false,
+    "notes": ""
+   },
+   {
+    "id": "axravgrb0jwt",
+    "nom": "Conception validée",
+    "ancre": "phase:k1ghqww90jws",
+    "date": "2026-07-27",
+    "dateInitiale": "2026-07-27",
+    "frise": true,
+    "atteint": true,
+    "verrou": false,
+    "notes": ""
+   },
+   {
+    "id": "ldair71l0jwt",
+    "nom": "Fin de réalisation",
+    "ancre": "phase:afu5ibge0jws",
+    "date": "2026-10-09",
+    "dateInitiale": "2026-10-09",
+    "frise": true,
+    "atteint": true,
+    "verrou": false,
+    "notes": ""
+   },
+   {
+    "id": "tjz74aum0jwt",
+    "nom": "Fin des tests",
+    "ancre": "phase:ud1utuff0jws",
+    "date": "2026-11-03",
+    "dateInitiale": "2026-11-03",
+    "frise": true,
+    "atteint": true,
+    "verrou": false,
+    "notes": ""
+   },
+   {
+    "id": "fg7mpytr0jwt",
+    "nom": "Recette validée (VABF)",
+    "ancre": "phase:91v65sw00jws",
+    "date": "2026-11-27",
+    "dateInitiale": "2026-11-27",
+    "frise": true,
+    "atteint": true,
+    "verrou": false,
+    "notes": ""
+   },
+   {
+    "id": "wxkvowvj0jwt",
+    "nom": "Mise en production",
+    "ancre": "phase:zj0815mj0jws",
+    "date": "2026-12-08",
+    "dateInitiale": "2026-12-08",
+    "frise": true,
+    "atteint": true,
+    "verrou": false,
+    "notes": ""
+   }
+  ],
+  "reunions": [
+   {
+    "id": "wn7au8780jwt",
+    "auto": true,
+    "cle": "lancement:",
+    "type": "lancement",
+    "date": "2026-05-04",
+    "heure": "10:00",
+    "duree": 90,
+    "motif": "",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-05-04"
+   },
+   {
+    "id": "g5s5gdfq0jwt",
+    "auto": true,
+    "cle": "cadrage:",
+    "type": "cadrage",
+    "date": "2026-05-04",
+    "heure": "14:00",
+    "duree": 120,
+    "motif": "",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-05-04"
+   },
+   {
+    "id": "hdkrjsqc0jwt",
+    "auto": true,
+    "cle": "entretien:e1",
+    "type": "entretien",
+    "date": "2026-05-05",
+    "heure": "10:00",
+    "duree": 60,
+    "motif": "n°1",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-05-05"
+   },
+   {
+    "id": "rphqywfl0jwt",
+    "auto": true,
+    "cle": "entretien:e2",
+    "type": "entretien",
+    "date": "2026-05-13",
+    "heure": "10:00",
+    "duree": 60,
+    "motif": "n°2",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-05-13"
+   },
+   {
+    "id": "njigzs280jwt",
+    "auto": true,
+    "cle": "entretien:e3",
+    "type": "entretien",
+    "date": "2026-05-21",
+    "heure": "10:00",
+    "duree": 60,
+    "motif": "n°3",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-05-21"
+   },
+   {
+    "id": "f7yk6zsy0jwt",
+    "auto": true,
+    "cle": "avancement:2026-05-14",
+    "type": "avancement",
+    "date": "2026-05-15",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°1",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-05-15"
+   },
+   {
+    "id": "ytz10jhm0jwt",
+    "auto": true,
+    "cle": "avancement:2026-05-28",
+    "type": "avancement",
+    "date": "2026-05-28",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°2",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-05-28"
+   },
+   {
+    "id": "f9r5vff70jwt",
+    "auto": true,
+    "cle": "avancement:2026-06-11",
+    "type": "avancement",
+    "date": "2026-06-11",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°3",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-06-11"
+   },
+   {
+    "id": "6zir6qmp0jwt",
+    "auto": true,
+    "cle": "avancement:2026-06-25",
+    "type": "avancement",
+    "date": "2026-06-25",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°4",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-06-25"
+   },
+   {
+    "id": "d48rf7pw0jwt",
+    "auto": true,
+    "cle": "avancement:2026-07-09",
+    "type": "avancement",
+    "date": "2026-07-09",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°5",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-07-09"
+   },
+   {
+    "id": "qm3px1mo0jwt",
+    "auto": true,
+    "cle": "avancement:2026-07-23",
+    "type": "avancement",
+    "date": "2026-07-23",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°6",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-07-23"
+   },
+   {
+    "id": "7z1oahks0jwt",
+    "auto": true,
+    "cle": "avancement:2026-08-06",
+    "type": "avancement",
+    "date": "2026-08-06",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°7",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-08-06"
+   },
+   {
+    "id": "vynbi6r50jwt",
+    "auto": true,
+    "cle": "avancement:2026-08-20",
+    "type": "avancement",
+    "date": "2026-08-20",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°8",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-08-20"
+   },
+   {
+    "id": "3wo6pkq80jwt",
+    "auto": true,
+    "cle": "avancement:2026-09-03",
+    "type": "avancement",
+    "date": "2026-09-03",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°9",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-09-03"
+   },
+   {
+    "id": "l8dbpccx0jwt",
+    "auto": true,
+    "cle": "avancement:2026-09-17",
+    "type": "avancement",
+    "date": "2026-09-17",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°10",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-09-17"
+   },
+   {
+    "id": "1rpyc0580jwt",
+    "auto": true,
+    "cle": "avancement:2026-10-01",
+    "type": "avancement",
+    "date": "2026-10-01",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°11",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-10-01"
+   },
+   {
+    "id": "gz3usdo20jwt",
+    "auto": true,
+    "cle": "avancement:2026-10-15",
+    "type": "avancement",
+    "date": "2026-10-15",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°12",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-10-15"
+   },
+   {
+    "id": "ukktlyr70jwt",
+    "auto": true,
+    "cle": "avancement:2026-10-29",
+    "type": "avancement",
+    "date": "2026-10-29",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°13",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-10-29"
+   },
+   {
+    "id": "xazxm4tg0jwt",
+    "auto": true,
+    "cle": "avancement:2026-11-12",
+    "type": "avancement",
+    "date": "2026-11-12",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°14",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-11-12"
+   },
+   {
+    "id": "eamfy6rx0jwt",
+    "auto": true,
+    "cle": "avancement:2026-11-26",
+    "type": "avancement",
+    "date": "2026-11-26",
+    "heure": "11:00",
+    "duree": 45,
+    "motif": "n°15",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-11-26"
+   },
+   {
+    "id": "sfttw6mo0jwt",
+    "auto": true,
+    "cle": "cloture:",
+    "type": "cloture",
+    "date": "2026-12-08",
+    "heure": "14:00",
+    "duree": 90,
+    "motif": "",
+    "titre": "",
+    "notes": "",
+    "verrou": false,
+    "annulee": false,
+    "dateInitiale": "2026-12-08"
+   }
+  ],
+  "base": {
+   "dateDebut": "2026-05-02",
+   "dateFin": "2026-12-08"
+  },
+  "referenceLe": "2026-12-14",
+  "taches": {
+   "responsable": "",
+   "horizon": 45,
+   "modeles": {
+    "lancement": [
+     {
+      "id": "jnp6frx310ff",
+      "libelle": "✉️ Envoyer l'invitation",
+      "decalage": -10,
+      "actif": true
+     },
+     {
+      "id": "z1h5foqe10ff",
+      "libelle": "🚀 Préparer le support de lancement",
+      "decalage": -3,
+      "actif": true
+     },
+     {
+      "id": "b3pta7ga10ff",
+      "libelle": "📝 Envoyer le compte rendu",
+      "decalage": 2,
+      "actif": true
+     }
+    ],
+    "cadrage": [
+     {
+      "id": "tw8dx00310ff",
+      "libelle": "✉️ Envoyer l'invitation",
+      "decalage": -10,
+      "actif": true
+     },
+     {
+      "id": "mokb7y1k10ff",
+      "libelle": "🧭 Préparer le support de cadrage",
+      "decalage": -3,
+      "actif": true
+     },
+     {
+      "id": "ike0cqop10ff",
+      "libelle": "📝 Rédiger la note de cadrage",
+      "decalage": 5,
+      "actif": true
+     }
+    ],
+    "entretien": [
+     {
+      "id": "r9vmx1uz10ff",
+      "libelle": "✉️ Inviter la personne interrogée",
+      "decalage": -7,
+      "actif": true
+     },
+     {
+      "id": "05tro12h10ff",
+      "libelle": "📝 Rédiger la synthèse de l'entretien",
+      "decalage": 1,
+      "actif": true
+     }
+    ],
+    "avancement": [],
+    "planning": [],
+    "affinage": [],
+    "revue": [],
+    "retro": [],
+    "copil": [
+     {
+      "id": "ut1k9tpx10ff",
+      "libelle": "✉️ Envoyer l'invitation",
+      "decalage": -10,
+      "actif": true
+     },
+     {
+      "id": "lo4fuiq110ff",
+      "libelle": "🏛️ Préparer le copil (météo, faits marquants, décisions attendues)",
+      "decalage": -5,
+      "actif": true
+     },
+     {
+      "id": "x3std8a910ff",
+      "libelle": "📤 Envoyer le support",
+      "decalage": -1,
+      "actif": true
+     },
+     {
+      "id": "oty2hem410ff",
+      "libelle": "📝 Envoyer le compte rendu et le relevé de décisions",
+      "decalage": 2,
+      "actif": true
+     }
+    ],
+    "cloture": [
+     {
+      "id": "d908yzaf10ff",
+      "libelle": "✉️ Envoyer l'invitation",
+      "decalage": -10,
+      "actif": true
+     },
+     {
+      "id": "k5ipv30c10ff",
+      "libelle": "🏁 Préparer le bilan du projet",
+      "decalage": -5,
+      "actif": true
+     },
+     {
+      "id": "lu9f0dm410ff",
+      "libelle": "📝 Envoyer le compte rendu",
+      "decalage": 2,
+      "actif": true
+     }
+    ],
+    "libre": []
+   }
+  },
+  "tachesIgnorees": []
+ },
+ "raci": {
+  "activites": [
+   {
+    "id": "klygwvnk0jwt",
+    "nom": "Pilotage du projet"
+   },
+   {
+    "id": "gggxupxn0jwt",
+    "nom": "Expression du besoin"
+   },
+   {
+    "id": "zv98ozl10jwt",
+    "nom": "Recette"
+   },
+   {
+    "id": "eag9ukq10jwt",
+    "nom": "Mise en production"
+   }
+  ],
+  "cells": {
+   "klygwvnk0jwt": {
+    "demo0001": "A",
+    "demo0002": "R",
+    "demo0005": "C"
+   },
+   "gggxupxn0jwt": {
+    "demo0001": "A",
+    "demo0003": "R",
+    "demo0005": "C"
+   },
+   "zv98ozl10jwt": {
+    "demo0001": "A",
+    "demo0003": "R",
+    "demo0005": "C"
+   },
+   "eag9ukq10jwt": {
+    "demo0001": "A",
+    "demo0003": "R",
+    "demo0005": "C"
+   }
+  }
+ },
+ "mco": {
+  "liens": {
+   "ticketing": "https://support.exemple.fr",
+   "stats": "",
+   "supervision": "",
+   "doc": "",
+   "backlog": ""
+  },
+  "support": {
+   "n1": "Centre de services DSI",
+   "n2": "Équipe applications",
+   "editeur": "",
+   "horaires": "",
+   "escalade": ""
+  },
+  "lot": {
+   "nom": "Prochain lot",
+   "date": ""
+  },
+  "backlog": []
+ }
+}

@@ -1,0 +1,752 @@
+= demarrer | Démarrer l'appli
+> Cockpit Projet tourne sur ton ordinateur, dans ton navigateur (Chrome, Edge, Safari ou Firefox). Rien n'est envoyé sur Internet.
+
+## Explorer la vitrine en ligne
+Pour découvrir l'appli sans l'installer, ouvre la <a href="https://opheliecaquelin.github.io/cockpit-projet/" target="_blank" rel="noopener">vitrine Cockpit Projet</a> : trois projets fictifs à parcourir. C'est une démonstration en lecture seule : tu peux naviguer et changer la langue, mais tes modifications ne sont pas enregistrées.
+
+## Lancer Cockpit Projet
++ Dans le Finder, ouvre le dossier **Cockpit_Projet**.
++ Double-clique sur **Lancer Cockpit Projet.command**. Une fenêtre Terminal s'ouvre, puis ton navigateur affiche l'appli à l'adresse <code>http://localhost:8765</code>.
++ **Laisse la fenêtre Terminal ouverte** tant que tu utilises l'appli. Pour arrêter : ferme cette fenêtre.
+!retenir **Sous Windows :** double-clique sur **Lancer Cockpit Projet.bat** (Python 3 doit être installé). Une fenêtre noire s'ouvre : laisse-la ouverte, comme le Terminal sur Mac.
+!astuce Ajoute <code>http://localhost:8765</code> à tes favoris. Si la page affiche une erreur, la fenêtre Terminal a été fermée : relance **Lancer Cockpit Projet**.
+!attention N'ouvre pas l'appli en même temps dans deux navigateurs sur les mêmes données (Chrome et Safari, par exemple) : la dernière modification enregistrée écraserait l'autre.
+
+## La première fois : choisir où ranger tes projets
+[fig c00-demarrage "Écran « Où ranger tes projets ? »" etroit]
+1. [[Choisir un dossier]] : sélectionne (ou crée) un dossier, par exemple **Documents › Cockpit Projet**. Chrome demande ton accord pour y écrire : accepte. Avec Safari ou Firefox, choisis [[Utiliser le dossier de l'appli]] : le petit serveur lancé avec « Lancer Cockpit Projet » enregistre tout dans le dossier de l'appli.
+
+Dans ce dossier, l'appli range :
+| Fichier / dossier | Contenu |
+| <code>DEMO - Portail RH en ligne.json</code> | Un fichier par projet (code + nom du projet). |
+| <code>_commun.json</code> | Ce qui sert à tous tes projets : l'annuaire, les jours fériés et fermetures, le thème, tes modèles de documents modifiés. |
+| <code>documents/</code> | Les fichiers joints aux livrables, tes captures d'écran (<code>documents/captures/</code>) et tes modèles (<code>documents/templates/</code>). |
+| <code>corbeille/</code> | Les projets supprimés : rien n'est perdu définitivement. |
+- Tu peux aussi ouvrir ou créer un fichier unique contenant tous tes projets (« Ouvrir un fichier de données », « Créer un fichier de données »).
+- Si le dossier contient déjà des projets, l'appli demande confirmation : ce sont eux qui s'afficheront.
+- Tant que tu n'as aucun projet, un écran de bienvenue propose de créer ton premier projet, d'ajouter un projet reçu (.json) ou d'importer une copie de sauvegarde.
+Les fois suivantes, Chrome te demande simplement d'autoriser l'accès au dossier : un clic sur [[Autoriser l'accès]] suffit.
+
+## Quand l'appli est mise à jour
+Un bandeau apparaît en bas de l'écran quand une nouvelle version est disponible : clique sur [[Recharger]], tes données ne bougent pas. Après le rechargement, la fenêtre **Quoi de neuf ?** présente les nouveautés, une seule fois.
+[fig c10-quoi-de-neuf "La fenêtre Quoi de neuf ?" etroit]
+1. Chaque nouveauté a un lien **Manuel** qui ouvre ce manuel au bon endroit. L'historique de toutes les versions est dans **Réglages › Quoi de neuf**, ou dans le menu **Aide › Quoi de neuf ?**.
+
+## La visite guidée {#visite}
+Douze bulles présentent l'appli en pointant chaque entrée du menu : tes projets, Aller à…, Aujourd'hui, la Bibliothèque, le projet affiché, la Santé du projet, le parcours et Ma mission, Préparer & informer, Mes actions, Toutes les pages, le raccourci pour rattraper une erreur (<kbd>⌘</kbd> + <kbd>Z</kbd>, <kbd>Ctrl</kbd> + <kbd>Z</kbd> sous Windows) et l'aide. Elle se lance toute seule la première fois que tu ouvres l'appli (à la place de la fenêtre Quoi de neuf ?, qui ne sert qu'après une mise à jour), et à tout moment avec [[Lancer la visite guidée]] (fenêtre Quoi de neuf ? ou **Réglages › Quoi de neuf**). [[Suivant]] et [[Précédent]] pour avancer, [[Passer]] ou <kbd>Échap</kbd> pour l'arrêter.
+
+= se-reperer | Se repérer dans l'appli
+> Un menu à gauche, toujours le même, organisé par questions : qu'est-ce qui m'attend aujourd'hui ? comment va le projet ? que dois-je faire à cette étape ?
+@essentiel
+
+## Le menu de gauche
+[fig c01-menu "Le menu de gauche et la synthèse de santé d'un projet"]
+1. **Cockpit Projet** (la boussole) : tous tes projets, en cartes, en frise ou en rapport (chapitre 3).
+2. **Aller à…** : tape quelques lettres pour ouvrir n'importe quelle page (voir plus bas).
+3. **Aujourd'hui** : ce qui t'attend aujourd'hui, tous projets confondus (chapitre 4). Le badge donne le nombre de lignes.
+4. **Bibliothèque** : ce qui sert à tous les projets : lexique, modèles de documents, catalogue de risques, retex de tous les projets (chapitre 20).
+5. **Le projet ouvert** : clique pour passer à un autre projet. Le point est rouge si le projet sort de ses limites, vert sinon.
+6. **Santé du projet** : la synthèse, les écarts à traiter et les tendances (chapitre 5). Le badge rouge compte les points à traiter : c'est le même nombre que dans le titre de la page.
+7. **Parcours du projet** : les étapes, de haut en bas, chacune avec sa date de début. Les étapes terminées sont regroupées sur une ligne (clique pour les déplier). L'étape en cours est ouverte et montre ses outils : **Ma mission**, les pages utiles à cette étape, **Préparer & informer** et **Mes actions** (chapitres 6 à 8). Clique sur une autre étape pour voir ce qu'elle demandait ou ce qui t'attend.
+8. **Toutes les pages** : les autres pages du projet (planning, risques, budget, décisions, livrables, bénéfices, backlog, utilisateurs, retex). Le groupe s'ouvre tout seul quand tu es sur une de ses pages, et se replie d'un clic sur son titre. Les pages qui serviront plus tard (**Recette & mise en service** avant la recette, **Utilisateurs : conduite & formation** avant la réalisation) sont rangées en bas, sous **Pour plus tard**, avec le nom de leur étape (voir plus bas).
+9. **Réglages du projet** : ce qu'on règle une fois (fiche du projet, RACI, seuils de tolérance, paramètres du planning, tâches de préparation, types de réunions), et l'export ou la suppression du projet, chapitres 16 et 21.
+10. **Aide** : ce manuel, la **visite guidée** (à relancer quand tu veux) et **Quoi de neuf ?**.
+11. **Réglages** : ce qui concerne tous tes projets (apparence, langue, données, annuaire, jours fériés…).
+!retenir **Les pastilles de couleur** devant une page signalent un écart : rouge = hors limites, ocre = à surveiller. Pas de pastille colorée : rien à signaler. Replié, « Toutes les pages » affiche la pastille la plus grave de ses pages. Dans toute l'appli, la couleur est réservée aux écarts ; le reste est en bleu nuit et gris.
+
+## Les pages « Pour plus tard » {#plus-tard}
+[fig c51-plus-tard "Une page rangée « Pour plus tard », ouverte avant son étape"]
+1. **Pour plus tard** : en bas de Toutes les pages, chaque page porte le nom de l'étape où elle servira.
+2. Le bandeau bleu rappelle cette étape, avec un lien vers ta mission du moment.
+Pour ne pas te noyer dès le début, les pages qui ne servent qu'à une étape plus avancée sont rangées à part, en bas de **Toutes les pages**, avec le nom de leur étape (par exemple « Recette »).
+!astuce **Pour plus tard** ne bloque rien : tu peux ouvrir ces pages pour préparer la suite. Un bandeau bleu en haut de la page te rappelle à quelle étape elle sert, avec un lien vers ta mission du moment. Quand le projet arrive à cette étape, la page remonte d'elle-même avec les autres.
+
+## Les mots soulignés en pointillés {#mots}
+[fig c54-bulle "La bulle d'un mot du lexique, au survol de « risque »"]
+Dans les pages, les mots du métier (copil, jalon, tolérance, recette, MEP, backlog…) sont soulignés en pointillés la première fois qu'ils apparaissent dans le texte (jamais dans les titres ni les boutons). Survole-les, ou passe dessus avec la touche <kbd>Tab</kbd> : une bulle donne leur définition en une phrase et l'endroit de l'appli où ils servent. Tous les mots sont réunis dans **Bibliothèque › Lexique** (chapitre 20).
+!astuce Tu connais déjà ces mots ? Décoche **Souligner les mots du lexique dans les pages**, en bas du lexique.
+
+## Voir un exemple {#exemples}
+Quand tu ne sais pas quoi écrire, déplie **Voir un exemple** en haut du formulaire : un exemple rempli, avec ce qu'il faut faire et ce qu'il faut éviter.
+[fig c55-exemple "L'exemple déplié en haut de la fiche d'un risque" etroit]
+1. **Voir un exemple** : un clic pour déplier ou replier. En vert, ce qu'il faut faire ; en rouge, ce qu'il faut éviter.
+| Où | Ce que montre l'exemple |
+| **Réglages du projet › Fiche du projet**, en saisie | Une description, un enjeu, des objectifs mesurables et un périmètre bien écrits. |
+| La fiche d'un **risque** | Un risque formulé « Si… alors… », sa cause, son impact, sa criticité et son action. |
+| Une **décision** | La décision, son contexte, les options étudiées, le décideur et les impacts. |
+| Une **demande de changement** | La demande, sa raison, ses impacts chiffrés et la recommandation. |
+| Un **bénéfice** | Un indicateur mesurable, une valeur de départ, une cible et le responsable de la mesure. |
+L'exemple ne remplit rien à ta place : il reste replié tant que tu ne l'ouvres pas.
+
+## Une page, de haut en bas
+[fig c02-page "Anatomie d'une page : Planning & réunions › Jalons & phases"]
+1. **Le titre dit ce qui compte**, calculé avec les données : « Prochain jalon : Ouverture pilote, le 22 févr. 2027 », « 2 livrables en retard sur 4 en cours »…
+2. **Les sous-pages** de l'entrée du menu, en pastilles. Celle qui est foncée est ouverte.
+3. **Lecture d'abord** : Jalons & phases, Sprints, Budget, Charge et Seuils de tolérance s'ouvrent en lecture. [[Modifier]] fait apparaître les champs ; [[Terminer]] revient à la lecture.
+- Certaines pages ont une bascule **Essentiel / Complet** (matrice des risques, Go / No-Go) : « Complet » ajoute le détail (tableau de bord, ajout de critères…).
+- Les explications sont rangées derrière une petite icône <b>ⓘ</b> à côté des titres : survole-la ou clique dessus. Le bloc **Pourquoi c'est important** dit en deux phrases ce que t'évite une bonne pratique.
+- Les blocs secondaires sont repliés (flèche à droite du titre) : clique sur le titre pour les ouvrir.
+- **Tout s'enregistre tout seul**, à chaque modification. Pas de bouton « Enregistrer » à chercher. Une erreur ? <kbd>⌘</kbd> + <kbd>Z</kbd> (<kbd>Ctrl</kbd> + <kbd>Z</kbd>) l'annule (chapitre 22).
+
+## Aller à… : trouver une page ou un mot en trois lettres {#aller-a}
+[fig c03-aller-a "La fenêtre Aller à…, après avoir tapé « risq »"]
+1. Clique sur **Aller à…** en haut du menu, ou tape <kbd>⌘</kbd> + <kbd>K</kbd> (<kbd>Ctrl</kbd> + <kbd>K</kbd> sous Windows), puis quelques lettres : pages, actions, risques, réunions, projets. Les pages portent le nom de leur onglet (Synthèse, Écarts à traiter…), avec à droite l'entrée du menu où elles se trouvent. Flèches pour choisir, <kbd>Entrée</kbd> pour ouvrir, <kbd>Échap</kbd> pour fermer.
+[fig c60-recherche "Aller à… trouve aussi un mot dans tes comptes rendus et tes autres projets" etroit]
+1. Dès 3 lettres, **Aller à…** cherche aussi **dans le contenu** : comptes rendus de réunion, décisions, demandes de changement, journal de bord, descriptions des risques et notes des actions. Les accents ne comptent pas (« conges » trouve « congés »).
+2. Sous le résultat, un **extrait** montre le passage trouvé, le mot surligné.
+3. **Dans tes autres projets** : les mêmes recherches dans tous tes projets. <kbd>Entrée</kbd> ouvre le projet et l'élément trouvé.
+!astuce « Où a-t-on parlé de la reprise des données ? » : tape « reprise ».
+!astuce Quelques pages ne sont pas dans le menu, pour le garder court, mais restent dans **Aller à…** : le **bilan de santé détaillé**, le **tableau de bord personnalisable** (tuiles), le **registre des actions** complet, le **coach de toutes les étapes**, la **chronologie** en liste, le **plan d'actions des risques** et la **synthèse des risques à capturer**.
+
+= portefeuille | Mes projets
+> Tous tes projets d'un coup d'œil. Clique sur **Cockpit Projet**, tout en haut du menu.
+
+## Les cartes
+[fig c04-portefeuille "Le portefeuille en cartes"]
+1. Trois vues : **Cartes**, **Frise** et **Rapport**.
+2. [[Nouveau projet]] : lance l'assistant de création (ci-dessous).
+3. [[Ajouter un projet]] : ouvre un fichier de projet reçu d'un collègue (.json).
+4. **Une carte projet** : étape en cours, temps écoulé, sponsor, budget consommé, méthode et sprint, prochain copil, verdict de santé (À traiter, avec le nombre de points, À surveiller ou Dans les clous), risques, actions en retard, « Hors tolérance » s'il y a lieu. Clique dessus pour ouvrir le projet.
+Deux listes filtrent les cartes par taille (petit / grand) et par approche (make / buy).
+
+## La frise du portefeuille
+[fig c05-pf-frise "Le portefeuille en frise"]
+1. Toute la période, ou les 12 prochains mois.
+2. Une ligne par projet : étape et méthode, barre de dates, jalons et copils, et la ligne Aujourd'hui. Un jalon orange ou rouge est menacé par un risque ; une bordure en pointillés signale une date de fin non fixée. Clique sur un nom pour ouvrir le projet.
+La frise s'ajuste à la largeur de l'écran. [[Mode capture]] pour la présenter.
+
+## Le rapport de portefeuille (pour la direction)
+[fig c06-pf-rapport "Le rapport de portefeuille"]
+La synthèse de tous tes projets sur une page : chiffres clés (projets en glissement, risques élevés, actions en retard, arbitrages attendus, budget consolidé), une ligne par projet (météo, avancement, prochain jalon et son glissement, points de vigilance, mise en production), puis les jalons des 3 prochains mois, les risques à surveiller et les arbitrages attendus. Clique sur une ligne pour ouvrir le projet ; [[Mode capture]] pour ton comité de direction.
+
+## Créer un projet {#creer}
+[fig c07-assistant "L'assistant Nouveau projet" etroit]
+1. Un assistant en 5 étapes : **L'essentiel**, **Dates et budget**, **Profil**, **Étapes**, **Interlocuteurs**. Seuls le nom et la date de début (préremplie) sont obligatoires. Le code projet (ex. PRH) est facultatif mais pratique : il apparaît partout et dans le nom du fichier.
+- **L'essentiel** : nom, code, description, enjeu, emoji et couleur.
+- **Dates et budget** : date de début, date de fin si elle est connue (estimée, ou ferme = un engagement), budget et son unité (€, k€ ou jours-homme), modules optionnels (suivi du budget, charge des personnes).
+- **Profil** : petit ou grand projet, make, buy ou mixte, et la méthode envisagée (voir ci-dessous). Le projet est créé à la fin de cette étape.
+- **Étapes** : les étapes que le projet va traverser, choisies d'après son profil. Pour chacune : sa définition, ce qu'il faut pour en sortir, une case pour l'inclure ou non, et ses dates (facultatives). Avec une date de fin, [[Répartir les dates entre le … et le …]] les remplit d'un coup, en donnant plus de temps à la réalisation. Sans dates, l'appli prendra celles du planning quand tu le généreras.
+- **Interlocuteurs** : choisis les personnes dans l'annuaire et donne-leur un rôle (Sponsor, Chef de projet, Product Owner…). [[Nouvelle personne]] si elle n'y est pas ; coche **Copil** pour l'inviter aux comités de pilotage.
+[fig c62-assistant-etapes "L'assistant, étape 4 : les étapes du projet" etroit]
+1. Coche une étape facultative si ton projet en a besoin (contractualisation pour un achat, conception, accompagnement après la mise en production…), ou décoche une étape inutile.
+2. **Pour en sortir** : les critères de sortie de l'étape. Ce sont eux que l'appli vérifiera quand tu passeras à l'étape suivante.
+3. [[Répartir les dates entre le … et le …]] remplit les dates de toutes les étapes cochées, entre le début et la fin du projet.
+4. Ajuste les dates une par une si besoin. Elles sont facultatives : sans elles, l'appli prendra celles du planning.
+
+Un nouveau projet suit ses étapes (le **parcours** du menu). Tu peux modifier ses étapes et leurs dates, ou passer en navigation libre, dans **Réglages du projet › Fiche du projet**, mode Saisie (chapitre 16).
+
+## Créer un projet à partir d'un autre {#creer-depuis}
+[fig c59-depuis "Partir d'un projet existant, dans l'assistant" etroit]
+1. **Partir d'un projet existant** : choisis un projet proche (même équipe, même type de projet). Son emoji, sa couleur, ses modules et son profil sont repris.
+2. Coche ce qui sert encore : **l'équipe**, **les risques** (remis à zéro : à évaluer, actions à faire sans échéance), **le planning et les réunions** (même méthode, recalés sur les nouvelles dates), **les seuils de tolérance**, **la matrice RACI**.
+Le nom, les dates, le budget, les décisions, les comptes rendus et l'historique ne sont jamais repris : le nouveau projet démarre au début du parcours.
+!astuce Depuis le projet à copier : <kbd>⌘</kbd> + <kbd>K</kbd> (<kbd>Ctrl</kbd> + <kbd>K</kbd>), puis « Nouveau projet à partir de celui-ci ».
+
+## Le profil du projet : petit ou grand, make ou buy {#profil}
+Un projet de trois mois à quatre personnes n'a pas besoin du même process qu'un programme d'un an ; acheter une solution du marché (buy) ne se pilote pas comme un développement sur mesure (make). Le profil adapte l'appli au projet. L'assistant suggère la taille : « petit » si la plupart des repères le disent (moins de 4 mois, moins de 50 k€, 5 personnes ou moins, un seul métier).
+| | Petit projet | Grand projet |
+| Étapes | 4 : Cadrage, Réalisation, Recette & MEP, Clôture (+ contractualisation en buy ou mixte) | Toutes : besoins, cadrage, réalisation, recette, déploiement, clôture… |
+| Pages | Backlog, conduite du changement, tests, formation, MCO, tendances et charge masqués (réactivables) | Toutes |
+| Gouvernance | Un point sponsor de 30 min par mois à la place du copil ; flash report toutes les 2 semaines | Copil, points d'avancement, flash report chaque semaine |
+| Livrables | Note de cadrage d'une page, PV de recette simplifié, bilan d'une demi-page | Versions complètes |
+| Go / No-Go, kick-off | 8 critères (9 en buy) ; 5 diapos, 30 minutes | 15 critères ou plus ; toutes les diapos |
+| | Make | Buy (et mixte) |
+| Étapes | Conception = spécifications et architecture ; contractualisation si un prestataire développe | Consultation & contractualisation, avec la grille de choix de la solution |
+| Livrables proposés | Spécifications, dossier d'architecture, documentation d'exploitation | Cahier des charges, grille d'analyse des offres, contrat, NDA, SLA |
+| Risques suggérés | Dette technique, compétences rares, performances, sécurité | Dépendance à l'éditeur, réversibilité, hébergement et RGPD, coûts récurrents |
+| Go / No-Go | Tests de performance et de sécurité, documentation d'exploitation | SLA signé, reprise des données validée, plan de réversibilité |
+Quand le profil change, l'appli te propose les adaptations (étapes, pages, gouvernance, critères…) : décoche ce que tu veux garder tel quel, puis [[Appliquer]]. Rien n'est supprimé : une page masquée garde son contenu. Un projet créé avant les profils affiche un bandeau [[Compléter le profil]] en haut de sa fiche ; [[Plus tard]] le masque.
+
+= aujourdhui | Aujourd'hui
+> Ta liste du matin, tous projets confondus, triée pour toi : ce qui sort des limites d'abord, puis ce qui tombe aujourd'hui, puis la suite de ton parcours.
+
+[fig c08-aujourdhui "La page Aujourd'hui"]
+- **Maintenant** : ce qui sort des limites (tolérance dépassée à escalader, risque élevé sans action, alerte rouge). Chaque ligne a son bouton : [[Préparer le message au sponsor]], [[Ajouter des actions]]…
+- **Aujourd'hui** : réunions et jalons du jour, actions en retard ou dues aujourd'hui, comptes rendus à rédiger ou à finaliser (sauf ceux des rituels de sprint, facultatifs), revues de risques, copils à statuer, flash report du vendredi, livrables en retard, contrats à renouveler dans le mois, étapes du plan de mise en production, sessions de formation et présences à saisir, mesures de bénéfices.
+- [[Ouvrir]] ou [[Voir]] t'emmène sur la bonne page du bon projet. **Pourquoi c'est important** se déplie sous une ligne.
+## Pour avancer dans tes étapes {#pour-avancer}
+Le lundi et le vendredi, tant que la revue de la semaine n'est pas faite, la première ligne de cette partie te la propose : [[Commencer]] ouvre la revue du projet (chapitre 8).
+En bas de page, la prochaine chose à faire pour chaque projet, d'après le coach de l'étape en cours (une seule à la fois). [[Ouvrir]] t'emmène sur la bonne page, avec l'encadré qui te guide (chapitre 6). Coche-la quand c'est fait : le pas suivant prend sa place. [[Plus tard]] la masque jusqu'à demain. S'ajoutent, en suivi par étapes, la **fin d'étape proche** (5 jours avant, s'il manque des critères de sortie) et **Passer à l'étape suivante** quand tous les critères sont remplis.
+!retenir Le badge du menu compte ce qui demande une action aujourd'hui. Ce qui se prépare à l'avance (un renouvellement qui approche, un Go / No-Go dans les 10 jours) est rappelé sans gonfler le badge.
+
+= ensemble | Santé du projet
+> Comment va le projet, en un coup d'œil, et quoi corriger. Trois sous-pages : **Synthèse**, **Écarts à traiter**, **Tendances**.
+@sante
+@tuile-coach
+
+## La synthèse
+Reprends la capture du chapitre 2 : en haut, cinq indicateurs (**Délai, Budget, Risques, Actions, Périmètre**), chacun avec son état (Dans les clous, À surveiller, Hors limites) et son repère. Clique sur un indicateur : dessous s'affichent le **constat**, **pourquoi c'est important** et **comment rectifier**, avec le bouton recommandé. Plus bas : les jalons sur une ligne de temps, les prochains rendez-vous (« Ensuite ») et la carte **Santé du projet** : le verdict, le nombre de points à traiter, à surveiller et de conseils, et les points à traiter en premier.
+
+- [[Journal de bord]] et [[Rapport à partager]], en haut à droite (voir chapitres 6 et 7).
+- Le **tableau de bord à tuiles** (Santé, Coach, Risques, Jalons, Météo, Budget… 37 tuiles au choix) reste disponible : **Aller à… › Tableau de bord personnalisable**, puis **Personnaliser les tuiles**. La tuile **À faire aujourd'hui** y reprend les échéances du jour et les alertes hors limites (sponsor manquant…) ; s'il n'y en a aucune, elle indique combien d'écarts restent à surveiller, avec un lien vers **Écarts à traiter**.
+
+## Un seul verdict pour le projet {#verdict}
+Le titre de la page, la pastille rouge du menu, la carte Santé du projet et la pastille 🩺 du portefeuille disent tous la même chose :
+| Verdict | Quand |
+| **À traiter** | au moins un point hors limites (rouge). Le titre en donne le nombre et les thèmes, par exemple « 2 points à traiter : risques, actions ». |
+| **À surveiller** | aucun point rouge, mais au moins un point à surveiller (ocre). |
+| **Dans les clous** | ni rouge ni ocre : il ne reste au plus que des conseils. |
+Les cinq indicateurs suivent les mêmes règles que le bilan : par exemple, **Actions** passe hors limites au-delà de 5 actions en retard ou dès qu'une action a plus de 30 jours de retard, et **Risques** dès qu'un risque élevé ou critique n'a aucune action en cours.
+
+## Les écarts à traiter
+[fig c11-ecarts "Écarts à traiter : une tuile par thème et le détail à droite"]
+1. **Hors limites et à surveiller** : la liste des écarts, rangés par thème. Les tuiles du haut filtrent par thème (Actions, Tolérances, Risques, Planification…).
+2. Le panneau de droite détaille l'écart sélectionné et propose la correction ([[Préparer l'escalade]], [[Ajouter des actions]]…).
+3. [[Accepter l'écart]] : pour un écart voulu ou impossible à corriger tout de suite. Écris pourquoi et choisis une date de réexamen (30 jours par défaut) ; l'écart revient à cette date si le problème est toujours là.
+4. Les **Conseils** (bonnes pratiques qui manquent) et les écarts **Acceptés** sont dans les boutons du bas ; l'**indice de tenue**, en bas à droite.
+5. **+5**, **+2** : les points que rapporte chaque écart sur l'indice de tenue si tu le traites (voir plus bas).
+L'appli examine le projet en permanence : 51 contrôles (tolérances, fiche, planning, risques, actions, réunions, budget, livrables, backlog, conduite du changement, bénéfices, tests, formation, MCO, étape). L'**indice de tenue** (sur 100) mesure la part des contrôles réussis, chacun pesant selon sa gravité : ce n'est pas le verdict, il sert à suivre la tendance d'une semaine à l'autre. Le **bilan de santé détaillé**, avec l'évolution de l'indice, est dans **Aller à…**.
+!astuce Un bon réflexe : un œil sur les écarts chaque lundi, et avant chaque copil. Corrige un point, reviens : l'écart a disparu et l'indice remonte.
+
+## Par quoi commencer : les points gagnés {#gain}
+Dans la liste, chaque écart affiche à droite les points qu'il rapporte sur l'indice de tenue si tu le traites (**+5**, **+2**…). Dans le panneau de droite, une ligne le dit en clair : « Si tu le traites : +5 points sur l'indice de tenue (56 → 61) ».
+Quand c'est le dernier écart hors limites (ou le dernier à surveiller), la même ligne annonce que le verdict du projet change : « et le verdict passe à « À surveiller » ».
+!retenir Les écarts hors limites rapportent le plus de points : commence par eux. Un écart accepté ne rapporte rien, il ne compte plus jusqu'à sa date de réexamen.
+
+## Les tendances, semaine après semaine {#tendances}
+[fig c12-tendances "Les tendances du projet"]
+L'évolution des indicateurs : indice de tenue, météo, avancement réel, temps écoulé, backlog, risques, problèmes, actions en retard, glissement des jalons, budget consommé. Rien à saisir : l'appli prend une photo par semaine dès que tu ouvres le projet. Une courbe verte s'améliore, rouge se dégrade. Clique sur une carte pour ouvrir la page où agir. [[Mode capture]] pour ton support de copil. Les courbes apparaissent dès la deuxième semaine.
+
+## Les tolérances et l'escalade {#tolerances}
+Au cadrage, conviens avec ton sponsor de **seuils de tolérance** : tant que le projet reste dedans, tu gères ; au-delà, la décision revient au sponsor et tu dois escalader. Les seuils se règlent dans **Réglages du projet › Seuils de tolérance** (chapitre 21).
+- Quand un seuil est dépassé, l'indicateur passe en **Hors limites**, le point du projet devient rouge dans le menu, et la page Aujourd'hui propose **Escalader**.
+- [[Préparer le message au sponsor]] ouvre un message prérempli : constat, cause, impact, 3 options et la décision attendue. Complète les passages entre crochets, donne ta recommandation, puis copie-le ou ouvre-le dans ta messagerie.
+- **Marquer comme escaladé** ajoute une décision en attente au journal des décisions. L'alerte se tait, et revient seulement si l'écart grossit de plus de 50 %.
+!astuce Présente ces seuils au sponsor dès la note de cadrage ou le kick-off : une escalade prévue se passe bien mieux qu'une mauvaise surprise. Et viens toujours avec des options et ta recommandation.
+
+= coach | Le parcours et Ma mission
+> Le mode d'emploi de chaque étape : ce qu'il reste à faire pour la passer, dans l'ordre, avec les pièges classiques.
+@parcours
+
+## Ma mission {#mission}
+Dans le menu, sous l'étape en cours, clique sur **Ma mission**.
+[fig c13-mission "Ma mission à l'étape Réalisation"]
+1. Le titre dit ce qu'il reste : « 8 tâches et 2 critères avant de passer en Recette ». La barre d'avancement reprend les mêmes chiffres (« 8 tâches restantes · 0 déjà faite »). [[Passer à « Recette »]] valide l'étape. S'il manque des tâches ou des critères, une fenêtre les liste, chacun avec un lien vers la page où le compléter : [[Compléter d'abord]], ou [[Passer quand même]]. Ce qui n'est pas rempli à la fin d'une étape ne se perd pas : en haut de Ma mission de l'étape suivante, l'encadré **À rattraper des étapes précédentes** liste chaque point, avec un lien vers la page où le compléter (la tuile **Étape du projet** le rappelle aussi). Ces manques restent signalés en orange dans **Santé du projet › Écarts à traiter** (« éléments attendus aux étapes passées »), sauf le RACI : une matrice RACI vide une fois le cadrage passé est une alerte **rouge**.
+2. **L'alerte risques** : en rouge, les risques élevés ou critiques qui n'ont aucune action en cours, avec [[Ajouter une action]] (s'il n'y en a qu'un) ou [[Voir les risques]]. Les risques moins graves sans action sont cités en dessous : une action y est conseillée, pas indispensable. S'il ne reste que ceux-là, l'alerte devient un simple rappel sur fond blanc ; sans risque à signaler, rien ne s'affiche.
+3. **Par quoi commencer** (« À faire maintenant » quand il en reste trois ou moins) : les 3 prochaines tâches, dans l'ordre (« Voir les autres » pour la suite). Coche quand c'est fait. Clique sur la tâche, ou sur [[Ouvrir]], pour aller sur la bonne page, où un encadré te guide pas à pas (voir plus bas). Les tâches que l'appli peut vérifier se cochent toutes seules (fiche remplie, livrable créé, réunion tenue…). Quand toutes les tâches sont faites, cette zone liste les critères qui restent à remplir pour sortir de l'étape.
+4. **Pour sortir de l'étape** : les critères de sortie, cochés d'après les données du projet. Clique sur un critère pour ouvrir la page où le remplir (livrables, registre des risques, Mes actions…).
+5. **Outils de l'étape** : les pages utiles à cette étape, aussi listées dans le menu sous l'étape.
+
+[fig c63-rattraper "Ma mission : l'encadré À rattraper des étapes précédentes"]
+1. **À rattraper des étapes précédentes** : le nombre de points de sortie restés non remplis aux étapes déjà passées, chacun précédé du nom de son étape.
+2. Clique sur une ligne pour ouvrir la page où la compléter (ici, la matrice RACI). La ligne disparaît dès que le point est rempli ; l'encadré disparaît quand il n'y a plus rien à rattraper.
+
+[fig c65-taches-faites "Ma mission quand toutes les tâches sont faites"]
+1. **À faire maintenant** : les tâches sont faites ; la zone dit combien de critères restent à remplir pour sortir de l'étape.
+2. Clique sur un critère pour ouvrir la page où le remplir, avec l'encadré qui explique ce qui est attendu.
+
+## L'encadré qui te guide {#guidage}
+Chaque tâche de Ma mission ouvre sa page avec un encadré en haut : ce qui est attendu, comment faire, et les étapes à suivre. C'est le même encadré depuis la page Aujourd'hui.
+
+[fig c66-guide-tache "La page Livrables ouverte depuis la tâche « Rédiger l'expression de besoin »"]
+1. **Pour remplir « … »** : la tâche que tu es venue faire.
+2. **Ce qui est attendu** et **Comment faire**, en une ou deux phrases.
+3. **Les étapes**, cochées d'après ce qui existe déjà dans ton projet. Le bouton bleu est la prochaine chose à faire.
+4. [[Retour à Ma mission]], et [[C'est déjà fait autrement]] si tu as fait la tâche en dehors de l'appli : elle se coche quand même.
+
+| Type de tâche | Les étapes proposées |
+| **Document** (note de cadrage, PV de recette…) | Voir le modèle, l'ajouter aux livrables, le rédiger, le faire valider si besoin. |
+| **Réunion** (réunion de lancement, démonstration, copil…) | La planifier, la préparer, puis confirmer qu'elle a eu lieu. |
+| **Décision** (choix du fournisseur…) | La noter, puis la faire valider. |
+| **Action à confier** | La créer, choisir un responsable, la terminer. |
+
+!retenir Quand l'appli peut vérifier, la tâche se coche toute seule et l'encadré passe au vert : « C'est fait ». Quand elle ne peut pas, la dernière étape te propose [[Marquer comme fait]].
+
+Pour « Revoir les risques chaque semaine », l'encadré liste tes risques un par un, les plus graves d'abord, 5 à la fois.
+[fig c67-guide-risques "Le registre des risques ouvert depuis la tâche « Revoir les risques chaque semaine »"]
+1. [[Revu, inchangé]] : rien n'a bougé, la prochaine revue est reprogrammée dans 2 semaines. [[Ouvrir]] si la situation a changé.
+2. [[Ajouter une action]] : le risque est élevé et n'a aucune action en cours.
+!attention Un risque sans date de prochaine revue compte comme « jamais revu » : la tâche reste à faire tant que chaque risque ouvert n'a pas sa date, et chaque risque élevé une action en cours.
+
+Les critères de sortie ont le même encadré. Quand tu ouvres une page depuis un critère (dans Ma mission, la tuile Étape du projet, les écarts à traiter ou la fenêtre de passage), il te dit ce que l'appli vérifie.
+
+[fig c64-guide-critere "La page Jalons ouverte depuis le critère « Mise en production réalisée (jalon atteint) »"]
+1. **Pour remplir « … »** : le critère que tu es venue remplir.
+2. **Ce qui est attendu** et **Comment faire** : ce que l'appli vérifie, en clair, et comment le remplir.
+3. L'action directe quand elle existe : [[Marquer atteint]] pour un jalon, [[Marquer validé]] ou [[Ajouter « … »]] pour un livrable.
+4. [[Retour à Ma mission]]. Une fois le critère rempli, l'encadré passe au vert : « C'est fait ». Ferme-le avec la croix ; il disparaît aussi dès que tu changes de page.
+
+[fig c14-mission-bas "Le mode d'emploi complet de l'étape, déplié"]
+1. **Mode d'emploi complet de l'étape** : le métier en 2 minutes, les pièges fréquents, les questions à te poser, ce qui est déjà fait et les mots à connaître. [[Coach de toutes les étapes]] ouvre le mode d'emploi des autres étapes (aussi dans **Aller à…**).
+- Clique sur une autre étape du parcours pour voir sa mission : passée, pour relire ; à venir, pour préparer la suite.
+- Les dates des étapes viennent du planning ; tu peux les saisir à la main dans la fiche (chapitre 16). Sur la dernière étape, **Clore le projet** : même fenêtre, avec [[Clore quand même]] si tu choisis de clore malgré les manques.
+- En navigation libre (sans étapes), l'étape est déduite des dates du planning.
+
+## Le journal de bord {#journal}
+La mémoire du projet : un appel du sponsor, une information de couloir, un engagement pris à l'oral. **Ma mission › Journal de bord**, ou [[Journal de bord]] en haut de la Santé du projet.
+[fig c15-journal "Le journal de bord"]
+1. [[Horodater]] commence une ligne par l'heure (« 15h22 · »). Tape : tout s'enregistre au fil de la frappe. Colle tes captures d'écran (<kbd>⌘</kbd> + <kbd>V</kbd>) ou clique sur [[Capture]].
+2. [[Formater pour un CR]] : voir ci-dessous.
+5. [[Autre date]] : une note pour un jour passé. **Chercher dans le journal** retrouve un nom, un sujet, un mois ; [[Exporter]] télécharge tout le journal en texte.
+Les notes des jours précédents sont en dessous, de la plus récente à la plus ancienne ([[Modifier]] pour les compléter).
+## De la note au compte rendu et aux actions {#journal-cr}
+Ce que tu notes pendant ou après une réunion devient un compte rendu et des actions, sans ressaisie :
+- [[Formater pour un CR]] ajoute sous la note la trame d'un compte rendu : Réunion, Jour, Lieu, Présents, Points abordés (objectif, points, prochaine réunion), Décisions, Actions. Le curseur se place sur « Réunion ». Clique sur un nom de l'équipe pour l'ajouter aux présents. Plusieurs réunions dans la journée : un bloc par clic.
+- [[Générer les actions]] lit les lignes sous « Actions : », une par ligne, au format **action · qui · échéance** (« 18/12 », « vendredi », « fin janvier », « S+2 »… ; « @Sophie » marche aussi). Une fenêtre montre ce qui a été compris : corrige ou décoche avant de créer. Pas de doublon si tu recliques.
+- [[Transformer en CR de réunion]] complète la réunion du jour (ou en crée une) : lieu, présents, points abordés, décisions (ajoutées au journal des décisions) et actions. Le compte rendu s'ouvre : relis-le, puis copie-le ou imprime-le. Un bandeau vert, en haut de la note, rouvre le compte rendu ([[Ouvrir le CR]]).
+
+= actions | Mes actions
+> Toutes les actions du projet à faire, d'où qu'elles viennent : réunions, risques, décisions, journal de bord, préparation des réunions.
+
+[fig c16-actions "Mes actions"]
+1. Les filtres par origine : Toutes, Risques, Réunions, Préparation, Décisions, Autres. Les compteurs du haut : en retard, cette semaine, plus tard, sans échéance.
+2. [[Nouvelle action]] : texte, responsable, échéance, origine. Un encadré signale une action sans verbe, sans responsable ou sans échéance (chapitre 10).
+3. [[Exporter]] : un fichier de tâches pour Outlook (CSV) ou Rappels, Thunderbird… (.ics), avec les actions ouvertes (toutes, d'une personne, des 30 prochains jours…). C'est une copie : rien n'est synchronisé.
+- Les actions sont triées par urgence : **En retard** (en rouge), **Cette semaine**, puis **Plus tard** et **Sans échéance**, repliés. Coche la case pour clore une action ; clique sur son texte pour la modifier.
+- **Afficher les terminées** remet les actions closes. À droite, **Décisions à obtenir** rappelle les décisions en attente ([[Statuer]]).
+- Le **registre des actions** complet (export CSV, filtres par responsable) est dans **Aller à…**.
+
+= instances | Préparer & informer
+> Tout ce qui se prépare et s'envoie : le copil, le flash report, le kick-off, les comptes rendus et le rapport à partager. Les supports se remplissent avec les données du projet.
+
+## À préparer
+[fig c17-informer "Préparer & informer : ce qu'il faut préparer et envoyer, dans l'ordre"]
+Le titre annonce le prochain rendez-vous. En haut, la carte **Revue de la semaine** ([[Commencer]], ou [[Revoir]] si elle est faite). Puis une carte par chose à préparer, avec son état : le prochain copil ([[Préparer le copil]], [[Voir les diapos]]), le flash report de la semaine ([[Rédiger et envoyer]]), le rapport à partager ([[Créer le rapport]]), le journal de bord. **Déjà fait** liste ce qui est envoyé. En bas : [[Préparer le kick-off]] et [[Comptes rendus]].
+
+## La revue de la semaine {#revue}
+Dix minutes, une fois par semaine, pour garder le projet en main. Ouvre **Préparer & informer › Revue de la semaine**, ou [[Commencer]] depuis la carte en haut de **À préparer** ou depuis Aujourd'hui (le lundi et le vendredi).
+[fig c52-revue "La revue de la semaine, étape 3 : les actions à relancer"]
+1. **Les 4 étapes** : un clic pour passer de l'une à l'autre. Une étape cochée n'a plus rien qui t'attend. La revue s'ouvre sur la première étape qui reste à faire.
+2. **Le contenu de l'étape**, avec ses boutons pour agir sans changer de page.
+3. [[Précédent]] et [[Suivant]] pour avancer dans l'ordre.
+| Étape | Ce que tu fais |
+| **Météo et faits** | La météo de la semaine (générale et par axe) et les faits marquants, avec à côté le verdict de santé et la météo de la semaine dernière pour t'aider. |
+| **Risques à revoir** | Les risques élevés sans action, ceux dont la date de revue est passée, les nouveaux et ceux qui n'ont jamais été revus. [[Revu, inchangé]] le reprogramme dans 2 semaines ; [[Ouvrir]] ou [[Ajouter une action]] ouvre sa fiche. |
+| **Actions à relancer** | Les actions en retard et celles à faire d'ici 7 jours. Coche celles qui sont faites, [[Repousser d'une semaine]] les autres en connaissance de cause, ou [[Ouvrir]] pour les modifier. |
+| **Flash report** | Le flash report de la semaine est prêt : ajoute tes besoins, puis [[Copier le flash report]] ou [[Ouvrir dans la messagerie]]. [[Terminer la revue]] la retire de ta liste Aujourd'hui jusqu'à la semaine suivante. |
+!retenir La météo, les faits marquants, les points d'attention et les besoins saisis pendant la revue sont ceux du flash report de la semaine : tu ne les tapes qu'une fois.
+!astuce Une action repoussée trois fois cache souvent une décision qui manque ou une personne débordée : parles-en plutôt que de la repousser encore.
+
+## Les messages difficiles {#messages}
+Annoncer un retard, dire non, relancer, demander une décision : ces messages-là, on les repousse. **Préparer & informer › Messages difficiles** te donne un modèle prérempli avec les données du projet.
+[fig c57-messages "Messages difficiles : le modèle de relance, prérempli"]
+1. **Le type de message** : Annoncer un retard, Refuser une demande, Relancer une personne, Demander un arbitrage.
+2. **Le choix** (quel jalon, quelle demande, qui relancer, quelle décision) et le message : destinataire, objet, texte. Complète ce qui est entre crochets.
+3. [[Copier le message]] ou [[Ouvrir dans la messagerie]]. [[Repartir du modèle]] annule tes retouches.
+4. **Pour que ça passe bien** : trois conseils propres à chaque message.
+| Message | Ce qui est prérempli |
+| **Annoncer un retard** | Le jalon, sa date initiale et sa nouvelle date ; à toi la cause, l'effet et ce que tu mets en place. Envoyé au sponsor (ou au copil, selon les seuils de tolérance). |
+| **Refuser une demande** | La demande de changement, son besoin et son impact estimé ; à toi la raison et la suite proposée. Envoyé au demandeur. |
+| **Relancer une personne** | Ses actions en retard ou à faire dans les 7 jours, avec leurs dates. Les personnes les plus chargées sont proposées en premier. |
+| **Demander un arbitrage** | Une décision en attente du journal, ou une nouvelle question ; trois options et ta recommandation à compléter. Envoyé au sponsor. |
+!retenir Rien n'est envoyé ni enregistré tout seul : tu relis, tu copies ou tu ouvres ta messagerie. Pour un écart hors tolérance, utilise plutôt [[Préparer l'escalade]] : l'escalade est alors tracée dans le journal des décisions.
+!astuce À l'étape **Actions à relancer** de la revue de la semaine, le lien « préparer un message de relance » ouvre directement ce modèle.
+
+## Préparer un copil en 4 étapes {#copil}
+[fig c18-copil "La préparation du copil, avec l'aperçu des diapos à droite"]
+1. Les 4 étapes : **Météo et faits**, **Décisions et étapes**, **Risques et diapos**, **Invités et ordre du jour**. Une étape passe au vert quand elle est remplie. Le copil concerné se choisit en haut.
+2. [[Étape suivante]] pour avancer.
+3. [[Présenter]] : les diapos en plein écran, une à la fois (flèches <kbd>←</kbd> <kbd>→</kbd>, <kbd>Espace</kbd>), sans boutons, prêtes à capturer. <kbd>Échap</kbd> pour sortir.
+4. **Voir les diapos en planche** : toutes les vignettes d'un coup.
+- **Météo et faits** : la météo sur 5 axes (générale, délais, budget, périmètre, équipe), reprise du copil précédent, et les faits marquants. L'évolution de la météo, copil après copil, est juste en dessous.
+- **Décisions et étapes** : les décisions attendues du copil (après la séance, [[Statuer]] dans le journal des décisions) et les prochaines étapes.
+- **Risques et diapos** : les problèmes ouverts puis les risques les plus critiques, avec leur propriétaire et l'état de leurs actions (« nouveau », « aggravé », « en baisse »). Coche les diapos à présenter.
+- **Invités et ordre du jour** : coche les participants ; l'ordre du jour suit les diapos retenues, avec sa durée. [[Copier l'ordre du jour]], [[Invitation .ics]].
+[fig c19-planche "Les diapos du copil en planche"]
+Décoche une vignette pour retirer la diapo, clique dessus pour présenter à partir d'elle. Les diapos : page de titre, ordre du jour, météo et faits marquants, avancement et frise, frise du projet (dates initiales en pointillés et écart en jours), backlog, écarts de planning, top risques, actions, décisions, demandes de changement, budget, bénéfices, Go / No-Go… selon ce que le projet contient.
+**Exporter en PowerPoint** : [[PowerPoint]], en haut de la préparation et de la planche, télécharge les diapos retenues dans un fichier .pptx. Titres, listes, tableaux, tuiles et matrice des risques y sont **modifiables** ; les graphiques (frise, évolution de la météo, vélocité, budget) sont des images. Tu peux ensuite appliquer le modèle de ton entreprise dans PowerPoint (Conception › Thèmes).
+!astuce Pour une seule diapo dans un autre support : [[Présenter]], puis capture d'écran (<kbd>⌘</kbd> + <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>4</kbd> sur Mac, <kbd>Windows</kbd> + <kbd>Maj</kbd> + <kbd>S</kbd> sous Windows) et colle-la.
+
+## Le flash report de la semaine {#flash}
+[fig c20-flash "Le flash report"]
+1. Pour l'envoyer : [[Copier]] (texte pour un mail ou Teams), [[Messagerie]] (ouvre un nouveau mail, rien n'est envoyé sans toi), [[Imprimer / PDF]], [[Capture]].
+2. [[Marquer comme envoyé]] quand c'est parti : la semaine affiche **✓ Envoyé le…** en vert. Une erreur ? Le lien **Annuler le marquage** la remet en non envoyé. Avec **Rappel le vendredi**, l'envoi apparaît dans Aujourd'hui chaque vendredi.
+Remplis la météo de la semaine (un clic par axe), les faits marquants, les points d'attention et les besoins vis-à-vis du sponsor. Le reste se remplit tout seul : avancement, jalons des 5 semaines, frise du projet, risques et problèmes (avec ce qui a changé dans la semaine), décisions, actions en retard. Le menu **Semaine du…** rouvre les flash reports précédents.
+
+## Préparer le kick-off
+[fig c21-kickoff "La préparation du kick-off"]
+Tout pour réussir la réunion de lancement, même si le planning n'est pas encore posé. À gauche, la **liste de contrôle** (10 points avant, 3 après) : les points « détecté » se cochent tout seuls (fiche, équipe, RACI, planning, risques…). Au milieu, les zones à remplir (messages clés, règles du jeu, outils, prochaines étapes, points à valider). À droite, les **diapos à présenter** et l'**ordre du jour**, qui suit les diapos cochées (orange s'il dépasse la durée de la réunion). En haut : [[Date et heure]], [[Compte rendu]], [[Copier l'ordre du jour]], [[Invitation .ics]] et [[Voir les diapos]] (11 diapos : contexte, périmètre, équipe et rôles, gouvernance, planning, premiers risques, règles du jeu…).
+!astuce Pas encore de réunion de lancement ? [[Planifier la réunion de lancement]] la crée. Si tu viens de la tâche ou du critère de Ma mission, l'encadré te guide : la planifier, la préparer, puis confirmer qu'elle a eu lieu.
+
+## Le rapport à partager
+[[Rapport à partager]] (en haut de la Santé du projet, ou depuis À préparer) crée un fichier HTML en lecture seule, qui s'ouvre dans n'importe quel navigateur : idéal pour le sponsor ou l'équipe. Coche les parties (fiche et étapes, planning, tendances, risques, problèmes, décisions, actions, livrables, Go / No-Go, conduite du changement, bénéfices), puis [[Créer le rapport]]. C'est une photo du jour : refais-le pour le mettre à jour.
+
+= planif | Planning & réunions
+> Le calendrier du projet : frise, jalons et phases, sprints, réunions et comptes rendus. Dans **Toutes les pages › Planning & réunions**, ou sous l'étape en cours.
+@reunions
+
+## Mettre en place le planning (une seule fois)
+Tant qu'il n'y a pas de planning, la page propose de le générer : choisis la méthode (**Agile**, **Hybride** ou **Cycle en V**) et la durée des sprints (1 à 4 semaines, ils commencent un lundi), puis [[Générer le planning]]. Phases, sprints, jalons, cérémonies et copils sont créés d'un coup, en évitant les jours fériés et les fermetures. Les copils tombent tous les 2 sprints en Agile et Hybride, à chaque jalon en Cycle en V.
+
+## La frise du projet
+[fig c22-frise "La frise du projet"]
+1. **Frise / Liste** : la frise, ou la chronologie en liste.
+2. [[◆ Jalon]] et [[＋ Réunion]] : ajouter un jalon ou une réunion ponctuelle.
+3. [[↻ Recalculer]] : réaligne les dates non verrouillées, avec un aperçu avant de valider.
+4. **◇ Dates initiales** : montre où étaient prévus les jalons au départ (en pointillés), avec l'écart. À côté : **Avancement réel**, sprints, risques sur les jalons, autres réunions, et **Tout le projet** ou **Autour d'aujourd'hui**.
+5. [[Mode capture]] : la frise sans boutons, pour ton support.
+Couleur des jalons : gris = normal, vert = atteint, orange ou rouge = menacé par un risque élevé ou critique. Clique sur une réunion ou un jalon pour le modifier, l'annuler ou le supprimer. Une date déplacée à la main se verrouille (cadenas fermé) : « Recalculer » ne la touchera plus ; clique sur le cadenas pour la libérer.
+
+## Jalons & phases
+Reprends la capture du chapitre 2. En lecture : les jalons avec leur date initiale, leur date revue et l'**écart** (« à l'heure », ou « +24 j »), puis les phases. [[Modifier]] pour changer une date, cocher un jalon atteint, l'afficher ou non sur la frise, [[＋ Jalon]], [[＋ Phase]]. Modifier une date de phase la verrouille et décale les suivantes. **Avancement réel** : saisis le % réalisé de chaque phase, comparé au % prévu à la date du jour (en Agile sans phases, c'est l'avancement du backlog importé).
+!astuce Planning renégocié ? **Réglages du projet › Paramètres du planning › Figer le planning actuel comme référence** : les écarts repartent de zéro.
+
+## Sprints
+En lecture : chaque sprint avec ses dates et son objectif. [[Modifier]] pour donner à un sprint une durée particulière (1 à 4 semaines) ou noter son objectif, affiché sur la frise. En Agile sans date de fin, l'appli planifie 6 sprints d'avance et en ajoute au fil du temps.
+
+## Réunions & comptes rendus
+[fig c23-reunions "La liste des réunions"]
+1. [[＋ Réunion]] : une réunion qui n'était pas au planning, passée ou à venir.
+2. [[Exporter vers Outlook]] : les invitations de plusieurs réunions en une fois (à venir ou toutes, par type, avec ou sans les participants).
+3. Sur un copil à venir, [[Définir l'ordre du jour]] ouvre la préparation du copil (chapitre 8).
+4. [[Invitation]] télécharge l'invitation .ics : double-clique dessus pour l'ouvrir dans Outlook, puis envoie-la. L'appli n'envoie rien elle-même.
+**À venir** (45 prochains jours) puis **Passées** (60 derniers jours, ou « Tout l'historique »), avec leur état : à préparer, CR à finaliser, réalisée. Coche **Cérémonies agiles** pour voir aussi les rituels de sprint. Clique sur une réunion pour l'ouvrir.
+
+## Compte rendu attendu ou facultatif {#cr-facultatif}
+Un compte rendu est attendu pour les réunions qui engagent le projet : copil, lancement, cadrage, point d'avancement, bilan de clôture et réunions ajoutées à la main. Pour les rituels de sprint (planification, affinage, revue, rétrospective) et les entretiens utilisateurs, il est **facultatif** : l'appli ne te le réclame pas dans Aujourd'hui, et la réunion passée est marquée « CR facultatif ». Tu peux toujours en rédiger un si c'est utile.
+
+## Rédiger un compte rendu
+[fig c24-cr "Le compte rendu d'un copil"]
+1. [[Copier pour mail]] : le texte du compte rendu (date, lieu, présents, points, décisions, actions, prochaine réunion), à coller dans un mail.
+2. [[Copier pour ClickUp]] : la même chose en mise en forme ClickUp (titres, gras, actions en cases à cocher). [[Messagerie]] ouvre un mail prêt à envoyer.
+3. [[Imprimer / PDF]] : date, lieu et présents, points abordés avec leurs captures, puis décisions et actions en tableaux.
+- En haut : la date, l'heure et le **Lieu** (changer la date replanifie la réunion).
+- **État de la réunion** : ① en préparation → ② prête → ③ réalisée. Le bouton bleu à droite fait avancer (« Réunion faite, CR prêt : marquer comme réalisée ») ; le lien ↩︎ revient en arrière.
+- **Participants** : présent, excusé ou —, et les autres participants hors annuaire.
+- **Points abordés** : préremplis avec l'ordre du jour ; [[＋ Point]] en ajoute un. Colle des captures dans un point ; les liens web deviennent cliquables.
+- À droite, les **Décisions** et les **Actions** saisies ici rejoignent le journal des décisions et Mes actions, rattachées à la réunion. Sur un copil, [[Importer]] reprend les décisions attendues préparées. En bas, la **prochaine réunion** du même type.
+!retenir Le compte rendu du journal de bord (chapitre 6) atterrit ici : tu peux tout noter dans le journal pendant la réunion, puis « Transformer en CR de réunion ».
+
+= risques | Risques & problèmes
+> Identifier, évaluer et traiter les risques ; suivre les problèmes quand un risque se produit. Quatre onglets : **Matrice**, **Registre**, **Problèmes** et **Catalogue**. Criticité = probabilité × gravité (1 à 3 chacune) : 1-2 faible, 3-4 modéré, 6 élevé, 9 critique.
+
+## La matrice
+[fig c25-matrice "La matrice des risques et les risques à surveiller"]
+1. **Essentiel / Complet** : « Complet » ajoute le tableau de bord en dessous (niveaux, catégories, actions en retard).
+2. **À surveiller** : les risques classés, avec ce qui leur manque (« aucune action en cours », « 1 action en retard »). Clique pour ouvrir la fiche.
+Dans la matrice, une pastille = un risque : glisse-la dans une autre case pour le réévaluer. **Masquer levés / acceptés** allège la matrice.
+
+## Le registre
+[fig c26-registre "Le registre des risques"]
+1. [[Risque personnalisé]] : un risque qui n'est pas dans le catalogue. Pour partir des risques types tout prêts : onglet **Catalogue** de Risques & problèmes (le même que **Bibliothèque › Catalogue de risques**, chapitre 20). [[Export CSV]] pour Excel.
+2. Les filtres par statut (Ouverts, Tous, Identifié, En traitement…) et par catégorie, et le tri (criticité, catégorie, numéro).
+
+## La fiche d'un risque
+[fig c27-fiche-risque "La fiche d'un risque" etroit]
+- **Voir un exemple** (en haut) : un risque bien écrit, « Si… alors… », avec sa cause, son impact et son action.
+- **Description / cause** et **Impact** (les conséquences s'il survient).
+- **Probabilité** et **Gravité** : la criticité se calcule toute seule (**Forcer la criticité** pour imposer un autre niveau). L'historique des réévaluations est en bas.
+- **Risque avéré** : coche-le si le risque se produit, il devient un problème.
+- **Statut** (Identifié, Sous surveillance, En traitement, Accepté, Levé), **propriétaire** et **prochaine revue** (rappelée dans Aujourd'hui ; sans date, le risque compte comme « jamais revu »).
+- **Actions de traitement**, avec responsable et échéance ; des suggestions sont proposées. Elles rejoignent Mes actions.
+- [[Retirer du projet]] le supprime ; [[Terminé]] ferme la fiche.
+
+## Aide à la formulation {#formulation}
+Pendant que tu écris, la fiche relit avec toi. Un encadré jaune apparaît quand quelque chose peut être plus clair, et disparaît dès que c'est corrigé.
+[fig c56-formulation "L'aide à la formulation dans la fiche d'un risque" etroit]
+1. **Un titre trop court ou écrit comme un constat** (« test », « Manque de ressources ») : si la cause et l'impact sont remplis, la fiche propose un titre construit avec eux, « Si [cause], alors [impact] » : [[Utiliser ce titre]] le reprend. Sinon, [[Reformuler en « Si… alors… »]] transforme le titre en « Si le manque de ressources se prolonge, alors », et il te reste à écrire la conséquence. Une cause ou un impact de quelques mots (« retard ») sont aussi signalés.
+2. **Une action à préciser**, juste sous la liste des actions : elle ne commence pas par un verbe (« Point hebdo » au lieu de « Organiser un point hebdo »), elle n'a pas de responsable ou pas d'échéance.
+| Ce que la fiche repère | Pourquoi |
+| Un risque qui décrit une situation | Un risque, c'est ce qui **pourrait** arriver. « Manque de ressources » est un constat : on ne sait pas quoi surveiller ni quoi éviter. |
+| Un risque sans cause ni impact | Sans eux, impossible de choisir la bonne action. |
+| Une cause trop courte (« métier pas dispo ») | Qui, quoi, pourquoi : c'est sur la cause qu'agiront tes actions. |
+| Un impact non chiffré (« retard ») | Combien de jours, sur quel jalon, quel surcoût : c'est ce qui permet de juger la gravité. |
+| Une action sans verbe | « Fournisseur » ne dit pas quoi faire ; « Relancer le fournisseur » oui. |
+| Une action sans responsable ou sans échéance | Une action sans nom ni date n'est faite par personne. |
+La même aide s'affiche dans la fenêtre d'une action (**Mes actions › Nouvelle action**, ou en cliquant une action). Ce ne sont que des conseils : rien n'est bloqué.
+
+## Les problèmes
+Un risque avéré sort de la matrice et du registre et passe dans **Problèmes**, daté du jour ; ses actions deviennent le plan de résolution. [[＋ Problème]] pour un problème que personne n'avait prévu. Coche **Problème résolu** dans sa fiche quand c'est réglé : il reste visible, avec la durée moyenne de résolution. Décocher « Risque avéré » refait de lui un risque.
+## Le catalogue, à côté du registre {#catalogue-onglet}
+L'onglet **Catalogue** donne les 93 risques types, rangés par catégorie : [[＋]] en ajoute un au projet, avec une probabilité et une gravité suggérées, puis tu l'ajustes dans sa fiche. C'est le même catalogue que **Bibliothèque › Catalogue de risques** (chapitre 20), à portée de main pendant que tu remplis ton registre.
+!astuce Le **plan d'actions des risques** (actions rangées en retard, à venir, sans échéance, terminées, avec un ajout rapide) et la **synthèse des risques à capturer** pour le copil sont dans **Aller à…**.
+
+= budget | Budget
+> Prévu, engagé, consommé, atterrissage : où va l'argent, et le dépassement avant qu'il arrive. Module optionnel : à activer dans la fiche (Profil du projet › Pages affichées).
+
+[fig c28-budget "Le budget en lecture"]
+1. [[Modifier les postes]] : ajoute tes postes par catégorie (interne, prestations, licences, matériel…) avec Prévu, Engagé et Consommé. Le reste à faire est calculé (modifiable), ainsi que l'atterrissage et l'écart.
+2. [[Enregistrer un point budgétaire]] de temps en temps, avec un commentaire : l'**évolution** s'affiche en courbe.
+3. [[＋ Contrat ou licence]] : les renouvellements (ci-dessous).
+En lecture, le budget se lit en barres (consommé, reste à faire, prévu, dépassement) et par poste ; le titre dit d'où vient le dépassement. Tant qu'aucun poste n'est saisi, le budget de la fiche sert de prévu. La météo budget suggérée passe à la pluie au-delà de 2 % de dépassement prévu, à l'orage au-delà de 10 %. [[Export CSV]] pour Excel.
+
+## Les contrats et licences à renouveler {#renouvellements}
+Un abonnement reconduit sans y penser coûte cher ; un contrat oublié coupe le service. Pour chaque contrat ou licence : fournisseur, échéance, délai de rappel (30 jours par défaut) et montant annuel. Le rappel arrive dans Aujourd'hui avant l'échéance ; [[Renouvelé]] enregistre la nouvelle échéance et garde l'historique. Coche **Ne pas renouveler** si le contrat s'arrête.
+!astuce Tiens compte du préavis de résiliation : pour un contrat à résilier trois mois avant, mets le rappel à 90 jours.
+
+= decisions | Décisions & changements
+> Le journal des décisions, les demandes de changement et, pour un achat, le choix de la solution.
+
+## Le journal des décisions
+[fig c29-decisions "Le journal des décisions"]
+1. [[＋ Décision]] : la décision, son contexte, l'instance (le copil où elle a été prise), le décideur, les impacts et les risques concernés. Une action de suivi peut être créée en même temps.
+2. [[Statuer]] : après un copil, le bandeau « décisions attendues à enregistrer » permet d'indiquer pour chacune Validée, Refusée ou Reportée.
+En haut du formulaire, **Voir un exemple** montre une décision bien tracée. Filtre par statut (En attente, Validée, Refusée, Reportée) ; [[Export CSV]]. Les liens du texte sont cliquables et tu peux coller des captures.
+
+## Les demandes de changement
+[fig c30-changements "Les demandes de changement"]
+1. [[＋ Demande]] : qui demande quoi, pourquoi, et les impacts estimés (délai en jours, coût, charge, périmètre, jalons touchés). Donne une priorité et rattache-la à un copil : elle apparaît dans sa diapo Demandes de changement.
+2. [[Arbitrer]] : accepter, refuser ou reporter. La décision rejoint le journal ; si elle est acceptée, les jalons impactés peuvent être décalés et le surcoût ajouté au budget.
+En haut du formulaire, **Voir un exemple** montre une demande avec ses impacts chiffrés et une recommandation.
+!retenir Dès qu'on te demande d'ajouter, de retirer ou de décaler quelque chose, enregistre-le : c'est ta meilleure protection contre la dérive du périmètre. Le cumul des changements acceptés est surveillé par la tolérance **Périmètre**.
+
+## Choisir la solution : la grille pondérée {#choix}
+Pour un projet buy ou mixte (ou en make avec un prestataire), la sous-page **Choix de solution** compare les éditeurs ou les offres : des critères (couverture fonctionnelle, adéquation technique, coût sur 3 ans, solidité de l'éditeur, réversibilité…), leur poids en %, une note de 0 à 5 par solution, et le score pondéré sur 100. [[Acter le choix]] ajoute la décision au journal, avec une justification préremplie. Si tu retiens une solution qui n'est pas la mieux notée, l'appli te demande d'expliquer pourquoi.
+
+= livrables | Livrables
+> Tous les documents du projet, de la note de cadrage au manuel utilisateur, avec leur statut.
+
+[fig c31-livrables "La liste des livrables"]
+1. [[＋ Livrable / document]] : titre, catégorie, responsable, valideur, échéance, version, et le jalon pour lequel il doit être prêt.
+- Les chiffres clés : documents, validés ou diffusés, en cours, en retard, prêts pour le prochain jalon. Les pastilles filtrent par catégorie.
+- Le statut : À produire → En rédaction → En relecture → Validé → Diffusé.
+- Ajoute un lien (SharePoint, Confluence, Teams…) ou joins un fichier : il est copié dans <code>documents/</code>.
+- Les comptes rendus de réunions, de copils et de retex s'ajoutent tout seuls (« auto ») : [[Imprimer]] pour en faire un PDF.
+- Un livrable en retard apparaît dans Aujourd'hui. Pour partir d'un modèle : **Bibliothèque › Modèles de documents** (chapitre 20).
+
+= qualite | Recette & mise en service
+> Dans l'ordre du calendrier : les tests, les anomalies, la décision de Go / No-Go, le plan de mise en production, puis le MCO.
+
+## Les tests
+[fig c32-tests "Les cas de test d'une campagne"]
+1. **Suivis ici**, ou **Dans un autre outil** (Squash, Xray…) : dans ce cas, garde ici le lien et reporte un résumé (cas, joués, OK, KO).
+2. [[Coller une liste]] depuis Excel (réf., cas de test, fonction) pour créer tous les cas d'un coup.
+3. [[Importer (Squash, Excel)]] : les cas de test et leurs résultats depuis un export (voir plus bas).
+Les campagnes (recette fonctionnelle, utilisateurs…) filtrent la liste ; [[＋ Campagne]] en crée une. Les chiffres : cas de test, % joués, OK et KO, bloqués. Pour chaque cas, clique sur le résultat (non joué, OK, KO, bloqué) : la date est notée. Un cas KO propose [[＋ Anomalie]], reliée au cas. [[＋ Cas de test]] ; [[CSV]] pour Excel.
+
+## Les anomalies
+[fig c33-anomalies "Les anomalies"]
+1. [[Importer (Jira, ClickUp)]] : un export CSV ou Excel (seuls les types cochés, Bug par exemple ; la priorité donne la gravité).
+2. [[＋ Anomalie]] : titre, description et captures, environnement, qui l'a trouvée, à qui elle est assignée, lien vers le ticket.
+La gravité : **bloquante** (empêche la mise en production), majeure, mineure. Le statut se change directement : nouvelle, en correction, corrigée à vérifier, fermée, reportée au prochain lot, rejetée. **Prochain lot** reporte une anomalie non bloquante dans le backlog du MCO. Les anomalies suivies ailleurs (**Dans le backlog**, **Dans un autre outil**) : reporte simplement le compteur.
+
+## Importer depuis Squash, Excel, Jira ou ClickUp {#import-qualite}
+L'appli lit l'en-tête du fichier et propose la correspondance des colonnes et des valeurs (« SUCCESS » → OK, « In Progress » → en correction…) : corrige si besoin, un aperçu indique les nouveaux et les mis à jour. Tu peux aussi coller des lignes copiées d'Excel (avec l'en-tête), ou reprendre le dernier import du backlog. Réimporte quand tu veux : un élément déjà présent (même référence ou même clé Jira) est mis à jour, pas dupliqué. Le format .xls n'est pas lu : enregistre en .xlsx ou CSV.
+
+## Le Go / No-Go de mise en production
+[fig c34-gonogo "Le Go / No-Go, vue essentielle"]
+1. **Essentiel / Complet** : l'essentiel montre la recommandation, une jauge par famille de critères (recette, technique, contrat et éditeur en buy, exploitation et support, utilisateurs, organisation) et seulement les **critères à lever**. « Complet » remet tous les critères, l'ajout de critères et le mode capture.
+2. La décision : [[Go]], [[Go sous réserves]], [[No-Go]]. Elle part dans le journal des décisions ; une action peut être créée pour chaque réserve. Sur un Go, l'appli propose de marquer le jalon atteint.
+Chaque critère : Rempli, Non rempli, Sans objet, avec un commentaire. Un critère bloquant non rempli, ou une anomalie bloquante ouverte, entraîne une recommandation de No-Go. Les **objectifs du projet** (de la fiche) sont repris avec leur état. Dix jours avant la date, Aujourd'hui rappelle de préparer le Go / No-Go, et une diapo s'ajoute au copil.
+
+## Le plan de mise en production {#mep}
+Le Go / No-Go dit « on y va » ; le plan dit comment : qui fait quoi, à quelle heure, le point de non-retour et le retour arrière.
+[fig c35-mep "Les intervenants et le déroulé heure par heure"]
+1. [[Depuis l'équipe projet]] ajoute tous les interlocuteurs (retire ceux qui ne participent pas) ; [[＋ Intervenant]] pour les autres. Coche **Astreinte** pour les personnes joignables hors heures ouvrées.
+2. **Déroulé heure par heure** : avant la bascule, jour J, après (hypercare). [[Partir d'un déroulé type]] crée 14 étapes, du gel des changements au bilan de la première semaine, calées sur la date du jalon. Le jour J, mets à jour le statut de chaque étape au fur et à mesure.
+3. [[＋ Point de décision]] (go final, point de non-retour, surlignés) et [[＋ Étape]].
+En haut : le jalon de mise en production (détecté d'après son nom), le compte à rebours, la **fenêtre de bascule** (début, point de non-retour, ouverture, fin de l'hypercare). En bas : le **retour arrière** et la **communication**. [[Imprimer]] le plan pour le jour J, [[CSV]], [[Template]] (le modèle Word), [[Mode capture]].
+
+## Le MCO : la vie après la mise en production {#mco}
+[fig c36-mco "Le MCO : outils du run, support et backlog du prochain lot"]
+- **Outils du run** : ticketing, statistiques d'utilisation, supervision, documentation d'exploitation, backlog externe. [[Ouvrir]] ouvre le lien.
+- **Entité du support** : niveau 1, niveau 2 ou TMA, éditeur, horaires et délais, procédure d'escalade.
+- **Backlog du prochain lot** : son nom et sa date, puis les éléments (évolution, correctif, amélioration, dette technique) avec source, priorité, estimation et statut (à étudier, retenu, planifié, livré, abandonné). [[＋ Élément]] ; [[Importer le backlog (Jira, ClickUp)]] ; [[CSV]].
+Les anomalies reportées arrivent ici comme correctifs. À 15 jours de la mise en production, la santé du projet alerte s'il manque le support ou le ticketing.
+
+= benefices | Bénéfices
+> Les objectifs du projet ne valent que s'ils sont mesurés une fois l'outil en service : à M+1, M+3 et M+6 après la mise en production.
+
+[fig c37-benefices "Les bénéfices attendus et leurs mesures"]
+- [[Reprendre les objectifs de la fiche]] : chaque objectif mesurable devient un bénéfice. [[＋ Bénéfice]] pour en ajouter.
+- Pour chacun : l'indicateur, la valeur de départ, la cible et le responsable de la mesure. **Voir un exemple**, en haut du formulaire, montre un bénéfice vraiment mesurable.
+- Les trois dates de mesure sont calculées depuis la mise en production (modifiables en haut). Le jour venu, un rappel arrive dans Aujourd'hui : clique sur la case pour saisir la valeur et un commentaire.
+- L'état se calcule tout seul pour une valeur chiffrée : atteint, en progrès, pas atteint. Pour une mesure qualitative, choisis l'état à la main.
+Les bénéfices sont repris dans la mission des étapes Déploiement et Clôture, la santé du projet, une diapo copil et le rapport à partager.
+
+= identite | Fiche, RACI et charge
+> La carte d'identité du projet et l'organisation de l'équipe : qui fait quoi, et combien de jours. La **fiche du projet** et le **RACI** se remplissent au démarrage : ils sont rangés en tête de **Réglages du projet**. La **charge** se suit au fil du projet : c'est un onglet de **Ma mission**, à côté du journal de bord.
+
+## La fiche du projet
+[fig c38-fiche "La fiche du projet, en lecture"]
+1. **Lecture / Saisie** : la lecture met en forme l'essentiel (étapes, description, enjeu, objectifs, périmètre, repères, liens, tolérances, interlocuteurs, notes) ; la saisie permet de tout modifier.
+2. [[Mode capture]] : la fiche sans boutons, pour présenter le projet.
+!astuce En saisie, **Voir un exemple** (sous « L'essentiel ») montre une fiche bien remplie : des objectifs chiffrés et un périmètre écrit noir sur blanc.
+En mode **Saisie** : nom, dates (fin estimée ou ferme), description, enjeu, objectifs, périmètre, budget, interlocuteurs (coche **Copil** pour les inviter), liens utiles, notes, lien vers le backlog (Jira, ClickUp…). C'est aussi là que tu actives les modules optionnels (budget, charge), règles le **profil du projet** et ses pages affichées, et choisis les **étapes du projet** et leurs dates (laissées vides, elles viennent du planning) ou la navigation libre.
+
+## La matrice RACI
+[fig c39-raci "La matrice RACI"]
+Clique sur une case pour faire défiler R (réalise), A (approuve), C (consulté), I (informé), puis vide. Ajoute tes activités en bas, ou pars d'une liste type. Une coche en bout de ligne confirme qu'il y a un seul A et au moins un R ; sinon un avertissement s'affiche. [[Export CSV]], [[Mode capture]].
+
+## La charge et le temps passé
+[fig c40-charge "La charge des parties prenantes"]
+1. **Prévu / Temps passé** : la charge prévue par personne et par mois, ou les jours réellement passés (avec l'écart au prévu, en rouge si c'est plus).
+2. [[Charge tous projets]] : la vue globale de l'annuaire, pour repérer les personnes surchargées.
+3. [[Aide à l'estimation]] : estimer une charge en trois chiffres, avec la marge conseillée et des ordres de grandeur (voir plus bas).
+Sous chaque case, le pourcentage indique la charge tous projets confondus : vert sous 80 %, orange de 80 à 100 %, rouge au-delà. Dès qu'une personne dépasse 100 % sur un mois à venir, un bandeau rouge en haut de la page la nomme. [[Modifier]] pour saisir ; « remplir » met le même nombre de jours sur tous les mois ; « absences » ouvre les congés et absences de la personne (voir plus bas). La disponibilité d'une personne (18 jours par mois par défaut) se règle dans l'annuaire.
+
+## Les absences de l'équipe {#absences}
+[fig c61-absences "Les absences d'une personne, dans sa fiche" etroit]
+1. **Absences prévues** : congés, formation, temps partiel ponctuel… une ligne par période, avec le motif. On y arrive par le bouton **absences** sous le nom de la personne, dans la page Charge, ou par sa fiche dans l'annuaire.
+La disponibilité du mois baisse au prorata des jours ouvrés d'absence (jours fériés et fermetures déjà retirés) : 10 jours de congés sur un mois de 20 jours ouvrés font passer 18 jours disponibles à 9. Le pourcentage, la couleur et le bandeau de surcharge en tiennent compte, et la case indique « absent·e 10 j ».
+!astuce Les absences sont dans la fiche de la personne : elles valent pour tous tes projets.
+
+## Aide à l'estimation {#estimation}
+Tu ne sais pas combien de jours prévoir ? [[Aide à l'estimation]], en haut des pages Charge et Jalons & phases, ouvre une fiche en quatre parties.
+[fig c58-estimation "L'aide à l'estimation" etroit]
+1. **Estime en trois chiffres** : si tout va bien, le plus probable, si tout va mal. L'appli calcule l'estimation pondérée (le probable compte quatre fois) et le chiffre à annoncer avec 15 % de marge. Si l'écart entre le meilleur et le pire cas dépasse une fois et demie l'estimation, elle te conseille de découper la tâche ou de lever l'inconnue d'abord.
+2. **La marge conseillée** selon le projet : de 10 % pour une équipe qui connaît le sujet à 30 % avec un fournisseur externe ou une reprise de données.
+3. **Des ordres de grandeur** par type de tâche (atelier, cahier des charges, paramétrage, recette, formation, pilotage…), pour vérifier un chiffre.
+4. **Les pièges classiques** : personne n'est disponible à 100 %, on oublie la recette et la formation, une durée n'est pas une charge.
+!retenir Fais toujours valider l'estimation par la personne qui fera le travail : les repères servent à vérifier un chiffre, pas à le remplacer.
+
+= backlog | Backlog
+> Ton backlog reste dans Jira ou ClickUp. Ici, tu importes un export pour obtenir un tableau de bord. Au démarrage, l'appli peut aussi te fournir un backlog type.
+
+[fig c41-backlog "Le tableau de bord du backlog"]
+1. [[Nouvel import]] : charge le CSV exporté de Jira, ClickUp ou Azure DevOps (ou colle son contenu). L'appli reconnaît les colonnes (statut, sprint, points, responsable, epic, échéance…) ; corrige si besoin, range chaque statut dans À faire, En cours, Bloqué ou Terminé, et indique la date de la photo.
+2. [[Backlog de démarrage]] : voir ci-dessous.
+Tu obtiens : avancement, répartition par statut, vélocité par sprint (moyenne des 3 derniers), date de fin estimée comparée à la mise en production, avancement par epic, reste à faire par personne, éléments bloqués ou en retard, courbe cumulée. **Points / Nombre** pour compter en points ou en éléments ; [[Imports]] liste les photos précédentes ; [[Ouvrir dans ClickUp]] (ou Jira) si le lien est dans la fiche.
+!attention ClickUp n'exporte que les colonnes affichées : affiche au moins la colonne **Status** avant d'exporter.
+
+## Démarrer avec un backlog type
+[[Backlog de démarrage]] fabrique un CSV à importer dans ClickUp ou Jira : 42 tâches classiques de pilotage en 6 epics (cadrage, lancement, besoin, pilotage, livraison et recette, clôture), plus les epics de ton approche (Spécifications et Développement en make ; Choix de la solution, Paramétrage, Reprise de données en buy). Choisis l'outil, décoche les epics inutiles, puis [[Télécharger le CSV]]. Les échéances sont calculées en jours ouvrés, les responsables pris dans la fiche.
+
+## Epics de pilotage et epics de ton application {#epics-pilotage}
+Les tâches de pilotage (datées, sans points) faussent la vélocité si elles sont mélangées aux stories du produit. Dans Jira, les tâches du backlog de démarrage portent l'étiquette <code>demarrage</code> : exporte avec un filtre qui l'exclut (par exemple <code>labels IS EMPTY OR labels != demarrage</code>). Dans ClickUp, mets-les dans une liste « Pilotage » séparée et n'exporte que la liste produit.
+
+= conduite | Utilisateurs : conduite & formation
+> Un outil n'apporte rien s'il n'est pas adopté : qui est touché par le projet, est-il convaincu, et comment l'accompagner et le former ? Dans **Toutes les pages › Utilisateurs : conduite & formation**.
+@formation
+
+## La conduite du changement
+[fig c42-conduite "La conduite du changement"]
+- Les chiffres clés : populations, personnes impactées, actions réalisées, répartition de l'adhésion.
+- La carte **impact × adhésion** : les cases roses (impact fort, population résistante ou réservée) sont la priorité.
+- Une carte par population : ce qui change pour elle, effectif, relais, et l'**adhésion** (résistante, réservée, neutre, adhère), à noter à chaque point d'étape : l'appli garde l'historique.
+- Ses actions : communication, formation ou accompagnement, avec un responsable et une date (elles rejoignent Mes actions).
+Pour démarrer : [[＋ Population]], ou **partir de populations types** (utilisateurs finaux, managers, support, direction). [[＋ Action]] pour une action qui vise toutes les populations. [[Mode capture]] pour ton support ; une diapo copil reprend la carte.
+!astuce Fais noter l'adhésion par les relais eux-mêmes : ce sont eux qui entendent ce qui se dit dans les équipes.
+
+## La formation
+[fig c43-formation "Le plan de formation"]
+- Les chiffres clés : sessions, inscrits, taux de présence, satisfaction moyenne.
+- **Ressources pour les utilisateurs** : manuels, tutoriels, FAQ et autres liens, et l'outil de ticketing du MCO. [[＋ Manuel]] et [[＋ Tutoriel]] créent le livrable correspondant ; [[＋ Lien]] ajoute une FAQ ; [[Copier les liens]] pour un message.
+- Les sessions **À venir** et **Passées** : clique pour ouvrir. Date, lieu ou visio, formateur, places, population visée. **Convoquer** prépare un e-mail aux inscrits, **Outlook** crée l'invitation, **Feuille d'émargement** l'imprime. Après la session : présence et évaluation (1 à 5) de chaque participant.
+[[＋ Session]] pour en créer une ; **Inscrire** accepte une liste collée depuis Outlook ou Excel. [[CSV]] pour un bilan dans Excel.
+
+= retex | Retex du projet
+> Ce qui a bien marché, ce qui est à améliorer : par sprint ou pour tout le projet.
+
+[fig c44-retex "Le retex du projet"]
+- **Sprint** : choisis un sprint pour sa rétrospective, ou « Tous les sprints » pour le retex du projet. Les pastilles filtrent par catégorie.
+- **Ce qui a bien marché** et **À améliorer** : tape le constat, choisis la catégorie et le sprint, puis [[＋]].
+- Clique sur une carte pour ajouter la cause, la recommandation ou des captures, ou pour en faire une action. **Partager dans la bibliothèque tous projets** est coché par défaut.
+- [[Compte rendu]] : un CR imprimable du sprint ou de tout le projet. [[CSV]], [[Capture]].
+Les enseignements « à améliorer » partagés sont proposés comme risques dans le catalogue des autres projets.
+
+= bibliotheque | Bibliothèque
+> Ce qui sert à tous tes projets : le lexique, les modèles de documents, le catalogue de risques et les retex de tous les projets. Juste sous **Aujourd'hui** dans le menu.
+
+## Le lexique {#lexique}
+[fig c53-lexique "Le lexique, rangé par thème"]
+1. **Chercher un mot** : la liste se filtre au fil de la frappe (dans les mots et dans leurs définitions).
+2. **Une carte par mot** : sa définition en une phrase, et « Dans Cockpit » : la page où il sert.
+Une quarantaine de mots, rangés par thème : gouvernance, équipe et rôles, planning, risques, budget, recette et mise en service, agile, utilisateurs. Les mêmes définitions s'affichent en bulle sur les mots soulignés en pointillés dans les pages (chapitre 2). En bas, **Souligner les mots du lexique dans les pages** active ou coupe ce soulignement.
+
+## Les modèles de documents
+[fig c45-modeles "Les modèles de documents"]
+1. **Mes templates** : tes propres modèles (charte, trame de copil, tableur de budget…). Les autres pastilles filtrent par phase : cadrage, conception, recette, déploiement, pilotage, clôture, contractuel.
+2. [[＋ Ajouter un template]] : choisis le fichier (Word, Excel, PowerPoint, PDF…), son nom, sa phase et la catégorie du livrable qu'il produira. Il est copié dans <code>documents/templates/</code>.
+3. [[Modifier]] : modifier un modèle fourni (ci-dessous).
+4. [[Aperçu]] : lire le modèle, prérempli avec ce que l'appli sait du projet (nom, équipe, objectifs, périmètre, jalons, risques, enseignements du retex). En bas, [[Imprimer / PDF]].
+5. [[Word]] : le télécharger pour le compléter dans Word.
+6. [[＋ Livrable]] : l'ajouter aux livrables du projet (« En rédaction », version 0.1), avec le fichier Word joint. **Suivi** : un livrable de ce nom existe déjà.
+24 modèles sont fournis, dont des versions courtes pour un petit projet : note de cadrage, expression de besoin, guide d'entretien, RACI, spécifications, user story, dossier d'architecture, cahier et PV de recette, plan de conduite du changement, plan de mise en production, manuel utilisateur, fiche how-to support, documentation d'exploitation, compte rendu, demande de changement, bilan de clôture, grille d'analyse des offres, NDA, cahier des charges, SLA.
+
+## Modifier un modèle fourni {#modifier-template}
+[fig c46-modele-modifier "Modifier un modèle fourni" etroit]
+- Change son nom et sa description.
+- Renomme, déplace (↑ ↓) ou retire (✕) une section, ou ajoute la tienne.
+- **Garder le contenu proposé** conserve le texte et les tableaux remplis avec le projet ; décoche pour ne garder que ton texte.
+- **Modifier ce contenu** (4) copie la trame proposée (tableaux, consignes) dans ton texte : tu la changes alors librement, mais elle n'est plus remplie avec les données du projet.
+- Ton texte s'écrit comme dans un traitement de texte, avec la barre d'outils au-dessus : gras, italique, souligné, **Titre**, listes à puces ou numérotées, et **Consigne** (texte gris italique, à remplacer par le rédacteur).
+- **▦ Tableau** (1) insère un tableau de 3 colonnes. Curseur dans une case, la barre propose **＋ Ligne**, **＋ Colonne**, **− Ligne**, **− Colonne** et **Retirer le tableau** (2). <kbd>Tab</kbd> passe à la case suivante et ajoute une ligne après la dernière case.
+- **Valeur du projet** (3) insère une balise comme <code>{{projet}}</code> ou <code>{{sponsor}}</code>, remplacée par la valeur de chaque projet.
+- Tu peux aussi coller un texte ou un tableau depuis Word, Excel ou une page web : les tableaux, listes et le gras sont gardés, le reste de la mise en forme est retiré.
+La modification vaut pour tous les projets (enregistrée dans <code>_commun.json</code>) ; les documents déjà créés ne changent pas. La carte porte la mention « modifié » ; **Revenir au modèle d'origine** annule tes changements.
+
+## Les balises dans tes propres modèles
+Dans ton modèle Word, Excel ou PowerPoint, écris des balises entre doubles accolades là où tu veux une valeur du projet. Le petit bouton **i**, à côté de « Mes templates », les liste toutes avec leur valeur pour le projet ouvert. La carte du modèle compte les balises trouvées et signale une balise inconnue ; **Rempli** télécharge une copie où chaque balise est remplacée, **＋ Livrable** la range dans les documents du projet.
+| Balises | Valeur |
+| <code>{{projet}}</code> <code>{{code}}</code> | nom et code du projet |
+| <code>{{chef_de_projet}}</code> <code>{{sponsor}}</code> <code>{{product_owner}}</code> | personnes, selon leur rôle dans la fiche |
+| <code>{{date_debut}}</code> <code>{{date_fin}}</code> <code>{{date_du_jour}}</code> | dates |
+| <code>{{description}}</code> <code>{{enjeu}}</code> <code>{{objectifs}}</code> <code>{{perimetre_inclus}}</code> <code>{{perimetre_exclu}}</code> | textes de la fiche |
+| <code>{{budget}}</code> <code>{{methode}}</code> <code>{{etape}}</code> <code>{{prochain_jalon}}</code> <code>{{mise_en_production}}</code> | budget, méthode, étape, jalons |
+!attention Tape ou colle chaque balise d'un seul trait dans Word. Les PDF ne peuvent pas être remplis. Si Word signale que le format diffère de l'extension, réponds Oui puis enregistre en .docx.
+
+## Le catalogue de risques
+[fig c47-catalogue "Le catalogue de risques"]
+Aussi dans **Risques & problèmes › Catalogue**, juste à côté de ton registre. 93 risques types, rangés en 13 catégories (repliées : ouvre-en une, ou cherche un mot pour tout déplier). [[＋]] ajoute un risque au projet ouvert, avec une probabilité et une gravité suggérées ; il apparaît à droite (glisse-dépose aussi possible). En haut, **N risques suggérés par tes RETEX** : les enseignements « à améliorer » de tes autres projets, à ajouter comme risques. [[Risque personnalisé]] pour un risque hors catalogue ; [[Voir le registre]] pour le décrire et le traiter (chapitre 10).
+
+## Les retex de tous les projets
+Les enseignements partagés de tous tes projets, en lecture seule : cherche par mot-clé ou filtre par catégorie. Idéal avant de lancer un nouveau projet.
+
+= reglages | Réglages
+> Deux niveaux : les **Réglages du projet** (en bas du menu du projet), qu'on règle une fois ; les **Réglages** généraux (tout en bas du menu), pour tous tes projets.
+
+## Réglages du projet {#reglages-projet}
+[fig c48-tolerances "Réglages du projet › Seuils de tolérance"]
+1. **Seuils de tolérance** : en lecture, les 6 axes et leurs seuils. [[Modifier les seuils]] pour les ajuster avec ton sponsor, décocher un axe, ou choisir à qui escalader (sponsor ou copil) et sous quel délai (48 h par défaut).
+| Axe | Ce qui est mesuré | À surveiller | Hors tolérance |
+| Délai | Glissement d'un jalon non atteint, en jours ouvrés | 5 jours ou plus | plus de 10 jours |
+| Budget | Atterrissage au-dessus du prévu | +3 % ou plus | plus de +5 % |
+| Périmètre | Cumul des changements acceptés | 10 jours ou 5 k€ | plus de 20 jours ou 10 k€ |
+| Risques | Risque critique ouvert sans action | depuis 7 jours | plus de 15 jours |
+| Backlog | Fin estimée après la mise en production | 5 jours ou plus | plus de 10 jours |
+| Qualité | Anomalie bloquante ouverte | – | à moins de 15 jours de la MEP |
+[fig c49-param-planning "Réglages du projet › Paramètres du planning"]
+- **Paramètres du planning** : la méthode ([[Changer de méthode]], puis recréer le planning : les réunions ajoutées à la main sont gardées), la durée et le jour de début des sprints, la règle des copils (tous les N sprints, une fois par mois, à chaque jalon), et **Figer le planning actuel comme référence**.
+- **Tâches de préparation** : pour chaque type de réunion, des tâches types avec un décalage en jours (copil : invitation à J-10, support à J-5, compte rendu à J+2…). Elles sont créées toutes seules dans Mes actions et suivent la réunion si elle bouge. [[＋ Tâche]] ; décoche pour ne plus en créer.
+- **Types de réunions** : coche les types générés (cadrage, entretiens utilisateurs, points d'avancement métier, cérémonies, copils…) et règle leur fréquence. Les réunions à venir sont listées, avec [[Annuler]] (barre la réunion sans la supprimer) et le cadenas.
+- **Exporter ou supprimer** : [[Télécharger le fichier du projet]] pour en garder une copie ou l'envoyer à un autre PO. [[Supprimer ce projet…]] ouvre une fenêtre de confirmation : tape le nom du projet, puis [[Supprimer le projet]]. Le projet disparaît de Cockpit avec tout son contenu. Si tes données sont dans un dossier, son fichier part dans <code>corbeille/</code>, d'où tu peux le réimporter ; avec un fichier unique, télécharge d'abord une copie ([[Télécharger une copie]] dans la fenêtre). Les personnes de l'annuaire et les modèles de documents restent.
+
+## Les réglages généraux
+[fig c09-reglages "Réglages"]
+- **Apparence** : trois thèmes, avec le même menu et les mêmes pages ; seules les couleurs et les animations changent. **À l'essentiel** (par défaut : bleu nuit, épuré), **Chill** (doux et reposant : menu vert sauge, tons sable et lavande, titres en serif, transitions lentes), **Fun** (coloré et dynamique : menu indigo, boutons qui rebondissent, confettis quand tu termines une tâche). Les anciens thèmes Intermédiaire et Sobre n'existent plus : l'appli passe sur « À l'essentiel ».
+- **Quoi de neuf** : l'historique des versions et [[Lancer la visite guidée]].
+- **Mes données** : le dossier utilisé et la dernière sauvegarde. [[Gérer]] : changer de dossier, ajouter un projet, télécharger une copie de tous les projets, importer une copie (qui remplace tous tes projets).
+- **Annuaire** : les personnes communes à tous tes projets (nom, fonction, entité, e-mail, disponibilité, absences prévues). [[Ouvrir l'annuaire]], [[Charge tous projets]]. Attention : supprimer une personne la retire de tous tes projets.
+- **Mes projets** : [[Fichier du projet]] télécharge un projet pour l'envoyer ; [[Supprimer]] ouvre la même fenêtre de confirmation que **Réglages du projet › Exporter ou supprimer**, et le met dans <code>corbeille/</code>.
+- **Documentation** : ce manuel et la documentation technique (pour l'installer ou la présenter au service informatique).
+- **Libellés de l'application** : ajuster les traductions anglaises (voir ci-dessous).
+- **Jours fériés et fermetures** : les fériés français sont automatiques (options Alsace-Moselle, lundi de Pentecôte travaillé) ; [[＋ Fermeture]] pour les fermetures de l'entreprise. Chaque changement recalcule les plannings, sauf les dates verrouillées.
+
+## La langue {#langue}
+**Réglages › Langue** : Français ou English, immédiatement : toutes les pages, fenêtres, infobulles et messages passent en anglais. Les noms de projets et tes saisies restent tels quels. Les exports (PowerPoint, CSV, textes copiés pour un mail) et le lexique souligné restent en français. Pour adapter un terme anglais, **Réglages › Libellés de l'application** : modifie la colonne anglaise (garde les variables entre doubles accolades) ; « Afficher uniquement les libellés non traduits » aide à compléter ; [[↺ Restaurer les traductions anglaises d'origine]] revient à l'origine. Ces traductions sont propres au navigateur.
+
+## Partager un projet avec un collègue
++ **Réglages › Mes projets › Fichier du projet** : un fichier .json est téléchargé.
++ Envoie-le (mail, Teams…).
++ Ton collègue l'ouvre avec [[Ajouter un projet]], sur la page Mes projets. S'il a déjà ce projet, l'appli propose de le remplacer ou de l'ajouter comme copie.
+!attention Les captures d'écran et les fichiers joints restent dans ton dossier <code>documents/</code> : ils ne partent pas avec le fichier du projet.
+
+= astuces | Astuces & dépannage
+
+## Coller une capture d'écran dans un texte
+Partout où tu écris (comptes rendus, journal, décisions, risques, livrables, retex…) :
++ Fais une capture dans le presse-papiers : <kbd>⌘ Cmd</kbd> + <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>4</kbd> sur Mac (<kbd>Windows</kbd> + <kbd>Maj</kbd> + <kbd>S</kbd> sous Windows).
++ Clique dans le champ, puis colle (<kbd>⌘ Cmd</kbd> + <kbd>V</kbd>, ou <kbd>Ctrl</kbd> + <kbd>V</kbd>). La vignette apparaît sous le champ.
++ Clique sur la vignette pour l'agrandir ; la petite ✕ la retire.
+Tu peux aussi glisser une image sur le champ, ou utiliser le bouton [[Capture]] sous le champ. Tout texte qui commence par <code>http://</code>, <code>https://</code> ou <code>www.</code> devient un lien cliquable.
+
+## Faire une belle capture pour un support
+Les pages qui ont le bouton [[Mode capture]] (fiche, frise, RACI, flash report, tendances, journal, backlog, retex, Go / No-Go, plan de mise en production, conduite du changement, formation, MCO, diapos, frise et rapport de portefeuille) s'affichent sans menu ni boutons. Fais ta capture, puis <kbd>Échap</kbd>. La rose des vents en filigrane disparaît en mode capture et à l'impression.
+
+## Annuler une modification ou une suppression {#annuler}
+**Une modification** (un statut, une date, une criticité, un texte…) : <kbd>⌘</kbd> + <kbd>Z</kbd> (<kbd>Ctrl</kbd> + <kbd>Z</kbd> sous Windows) revient en arrière, une modification à la fois, jusqu'aux 20 dernières. <kbd>⌘</kbd> + <kbd>Maj</kbd> + <kbd>Z</kbd> (<kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>Z</kbd>) rétablit ce que tu viens d'annuler.
+!astuce Dans un champ en cours de saisie, <kbd>⌘</kbd> + <kbd>Z</kbd> défait seulement ta frappe, comme partout. Clique à côté du champ pour annuler la modification entière.
+**Une suppression** : après une suppression (un risque, une action, une décision, une réunion, une personne, un projet…), le message en bas de l'écran propose [[Annuler]] pendant 10 secondes : tout revient comme juste avant.
+!attention Le bouton [[Annuler]] ne vaut que pour la dernière suppression, tant que le message est affiché ; ensuite, <kbd>⌘</kbd> + <kbd>Z</kbd> prend le relais. Les captures et les modèles retirés vont dans <code>corbeille/</code> et ne passent pas par ce bouton.
+
+## Raccourcis clavier
+- <kbd>⌘</kbd> + <kbd>K</kbd> (<kbd>Ctrl</kbd> + <kbd>K</kbd>) ouvre **Aller à…**.
+- <kbd>⌘</kbd> + <kbd>Z</kbd> (<kbd>Ctrl</kbd> + <kbd>Z</kbd>) annule la dernière modification ; <kbd>⌘</kbd> + <kbd>Maj</kbd> + <kbd>Z</kbd> la rétablit.
+- <kbd>Échap</kbd> ferme une fenêtre (un clic à côté aussi) et quitte le mode capture.
+- <kbd>Entrée</kbd> valide un champ d'ajout rapide (nouvelle action, décision, point de compte rendu…).
+- En diapos : <kbd>←</kbd> <kbd>→</kbd>, <kbd>Espace</kbd>, Page suivante / précédente.
+
+## En cas de souci
+| Ce que tu vois | Que faire |
+| « Ce site est inaccessible » sur localhost:8765 | Le petit serveur est arrêté : double-clique sur **Lancer Cockpit Projet**. |
+| « Ouverture de tes données… » reste affiché | Au bout de 6 secondes, l'appli passe toute seule par le petit serveur et s'en souvient. Sinon : **Réglages › Mes données › Gérer › Utiliser le dossier de l'appli**. |
+| L'appli demande d'autoriser l'accès au dossier | Normal à chaque ouverture de Chrome : [[Autoriser l'accès]]. |
+| L'appli ne retrouve plus le dossier (renommé ou déplacé) | [[Choisir un dossier]] et sélectionne-le à son nouvel emplacement. Tes projets sont intacts. |
+| Safari ou Firefox : « Le petit serveur ne répond pas » | Lance l'appli avec **Lancer Cockpit Projet**, puis recharge la page. |
+| Une nouveauté annoncée n'apparaît pas | [[Recharger]] dans le bandeau, ou recharge la page (<kbd>⌘ Cmd</kbd> + <kbd>R</kbd>, <kbd>F5</kbd> sous Windows). |
+| « Erreur fichier », ou « Le dernier enregistrement dans ton dossier a échoué » | Clique sur **Voir mes données**, puis reconnecte ou choisis à nouveau ton dossier. |
+| Une modification faite par erreur | <kbd>⌘</kbd> + <kbd>Z</kbd> (<kbd>Ctrl</kbd> + <kbd>Z</kbd>), en dehors d'un champ de saisie. |
+| Un élément vient d'être supprimé par erreur | [[Annuler]] dans le message en bas de l'écran (10 secondes). |
+| Un projet a été supprimé par erreur | Tout de suite : [[Annuler]]. Plus tard : il est dans <code>corbeille/</code>, ouvre-le avec [[Ajouter un projet]]. |
+| Une page a disparu du menu | Elle est peut-être masquée par le profil du projet (Fiche › Profil › Pages affichées), ou rangée dans **Aller à…**. |

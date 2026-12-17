@@ -2,7 +2,7 @@
   "app": "cockpit-projet",
   "type": "commun",
   "version": 3,
-  "actif": "nda8r6h17dyn",
+  "actif": "demo0009",
   "annuaire": [
     {
       "id": "demo0001",
@@ -156,6 +156,15 @@
       "email": "lucas.bernard@kalifrais.exemple",
       "tel": "",
       "capacite": ""
+    },
+    {
+      "id": "sioz3phyxxf2",
+      "nom": "Marc Vidal",
+      "fonction": "Consultant, éditeur de paie",
+      "entite": "PaieSoft",
+      "email": "marc.vidal@exemple.fr",
+      "tel": "",
+      "capacite": ""
     }
   ],
   "calendrier": {
@@ -163,7 +172,7 @@
     "pentecoteTravaillee": false,
     "fermetures": []
   },
-  "theme": "inter",
+  "theme": "essentiel",
   "tuiles": {
     "n": 3,
     "cols": [
@@ -185,5 +194,6 @@
     "epure": true,
     "coach": true
   },
-  "modeles": []
+  "modeles": [],
+  "tplPerso": {}
 }
